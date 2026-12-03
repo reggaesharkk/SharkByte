@@ -1,0 +1,113 @@
+name: Experimental SBB2 quantum batch
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-quantum-batch:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Install Rust and show target
+        run: |
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          python -c "import platform; print(platform.machine())"
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
+      - name: Run Rust unit tests and compile release worker
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --bin sharkbyte-quantum-batch-worker --manifest-path native/sharkbyte-rust/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --bin sharkbyte-quantum-batch-worker --manifest-path native/sharkbyte-rust/Cargo.toml
+      - name: Verify installed batch CLI and bounded lifecycle
+        shell: pwsh
+        run: |
+          python -m pip install .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $worker = "native/sharkbyte-rust/target/release/sharkbyte-quantum-batch-worker$suffix"
+          $cli = (Get-Command sharkbyte -CommandType Application).Source
+          foreach ($mode in @('normal', 'OO')) {
+            Write-Host "Verifying batch at Python optimization mode: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p test_rust_quantum_batch.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m unittest discover -s tests -p test_rust_batch_process.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B tools/verify_rust_quantum_batch_cli.py --cli $cli --worker $worker
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Record hosted batch worker and source identity
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $worker = "native/sharkbyte-rust/target/release/sharkbyte-quantum-batch-worker$suffix"
+          $sources = [ordered]@{}
+          foreach ($path in @('native/sharkbyte-rust/src/bin/sharkbyte-quantum-batch-worker.rs', 'native/sharkbyte-rust/src/lib.rs', 'sharkbyte_alpha/rust_quantum_batch.py', 'sharkbyte_alpha/rust_batch_process.py', 'sharkbyte_alpha/quantum.py')) {
+            $sources[$path] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          $rustcVersion = rustc +1.85.1-${{ matrix.rust-host }} -vV | Out-String
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [ordered]@{
+            schema = 'sharkbyte-sbb2-hosted-test/v1'
+            git_commit = $env:GITHUB_SHA
+            target = '${{ matrix.rust-host }}'
+            worker_protocol = 'SBB2'
+            worker_sha256 = (Get-FileHash -LiteralPath $worker -Algorithm SHA256).Hash.ToLowerInvariant()
+            source_sha256 = $sources
+            rustc_verbose_version = $rustcVersion.Trim()
+            test_modes = @('normal', 'OO')
+          } | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 "$env:RUNNER_TEMP/batch-build-ci.json"
+      - name: Build test-only complex prefix probe
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml --example complex_prefix
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml --example complex_prefix --bin sharkbyte-quantum-worker
+      - name: Replay exact complex prefixes against the diagnostic reference
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $probe = "native/sharkbyte-rust/target/release/examples/complex_prefix$suffix"
+          $legacy = "native/sharkbyte-rust/target/release/sharkbyte-quantum-worker$suffix"
+          $rustc = (rustup which --toolchain 1.85.1-${{ matrix.rust-host }} rustc)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -OO tools/verify_rust_complex_prefix.py --worker $probe --legacy-worker $legacy --rustc $rustc --output "$env:RUNNER_TEMP/complex-prefix-ci.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbb2-and-complex-prefix-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/batch-build-ci.json
+            ${{ runner.temp }}/complex-prefix-ci.json
+          if-no-files-found: error

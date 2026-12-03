@@ -1,0 +1,192 @@
+name: Offline Clifford native and witness convergence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lean_replay:
+        description: Run the pinned Linux Lean trust-zero replay (large download)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  convergence:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Install pinned Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test and build only the inactive offline example
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml --example clifford_witness_native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml --example clifford_witness_native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify actual native proofs and reject altered requests under all Python modes
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $kernel = "native/sharkbyte-rust/target/release/examples/clifford_witness_native$suffix"
+          if (-not (Test-Path -LiteralPath $kernel -PathType Leaf)) { throw "Missing native example: $kernel" }
+          $env:SHARKBYTE_PHASE7_NATIVE_KERNEL = (Resolve-Path -LiteralPath $kernel).Path
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "Convergence attack and wire controls at Python optimization level: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            if ($mode -eq 'OO') {
+              $env:SHARKBYTE_PHASE7_NATIVE_CORPUS = 'sample'
+              $env:SHARKBYTE_PHASE7_NATIVE_REPORT = "$env:RUNNER_TEMP/native-convergence.json"
+            }
+            python @opt -B -m unittest discover -s tests -p test_clifford_convergence.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Replay the full unchanged 2,404-circuit Python exact corpus
+        shell: pwsh
+        run: |
+          $output = python -B -OO -m tools.replay_clifford_witness_exact
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $output
+          $result = $output | ConvertFrom-Json
+          if ($result.circuits -ne 2404 -or
+              $result.request_stream_sha256 -ne '7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838') {
+            throw 'The pinned Python exact corpus changed'
+          }
+      - name: Preserve the archived witness source and digest scope
+        run: python -B -OO -m tools.audit_clifford_witness_evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-convergence-${{ matrix.os }}
+          path: ${{ runner.temp }}/native-convergence.json
+          if-no-files-found: error
+
+  lean-trust-zero:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.lean_replay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Fetch and verify the pinned Lean 4.35.0 Linux x64 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean-4.35.0-linux.tar.zst \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          printf '%s  %s\n' \
+            '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d' \
+            'lean-4.35.0-linux.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean-4.35.0-linux.tar.zst
+      - name: Replay the scoped two-wire and archived terminal proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          L="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
+          python -OO -B -m tools.replay_clifford_convergence_archives --lean "$L" \
+            --output "$RUNNER_TEMP/archive-contract.json"
+          python -OO -B research/clifford-convergence/replay_two_wire.py --lean "$L" \
+            --archive "$RUNNER_TEMP/lean-4.35.0-linux.tar.zst" \
+            --out "$RUNNER_TEMP/two-wire.json"
+      - name: Rebuild the typed projection proof and prerequisites at trust zero
+        shell: bash
+        run: |
+          set -euo pipefail
+          L="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
+          export LEAN_PATH="$RUNNER_TEMP/projection-oleans"
+          mkdir "$LEAN_PATH"
+          sources=(
+            research/clifford-contract/AffineFoundations.lean
+            research/clifford-contract/HadamardContraction.lean
+            research/clifford-witness/TerminalWitness.lean
+            research/clifford-convergence/ProjectionWitness.lean
+          )
+          for source in "${sources[@]}"; do
+            module="$(basename "$source" .lean)"
+            "$L" --trust=0 --root="$(dirname "$source")" \
+              -o "$LEAN_PATH/$module.olean" "$source" > "$LEAN_PATH/$module.log" 2>&1
+            cat "$LEAN_PATH/$module.log"
+            if grep -E 'sorryAx|warning:' "$LEAN_PATH/$module.log"; then
+              exit 1
+            fi
+          done
+          python -OO -B - "$LEAN_PATH/ProjectionWitness.log" <<'PYTHON'
+          from pathlib import Path
+          import re
+          import sys
+
+          required = (
+              "dot_linear_identity", "dual_identity_independent", "linear_basis_unit",
+              "rankCheck_sound", "dot_basis_unit", "unit_expansion", "partitionCheck_sound",
+              "lift_unit", "lift_projects_to_image", "free_kernel_exact", "kernel_independent",
+              "derived_kernel_exact", "wiresCheck_sound", "checkMarginal_sound",
+              "demo_swapped_order_accepted", "demo_natural_order_zero_accepted",
+              "demo_order_rebinding_rejected", "demo_wrong_dual_rejected",
+              "demo_dependent_projection_accepted", "demo_forged_complement_rejected",
+          )
+          observed = []
+          for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+              row = re.fullmatch(
+                  r"'SharkByte\.ProjectionWitness\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)",
+                  line,
+              )
+              if row is None:
+                  raise RuntimeError(f"Unexpected projection proof output: {line}")
+              names = row[2].split(", ") if row[2] else []
+              if not set(names) <= {"propext", "Classical.choice", "Quot.sound"}:
+                  raise RuntimeError(f"Unexpected projection proof axioms: {names}")
+              observed.append(row[1])
+          if tuple(observed) != required:
+              raise RuntimeError(f"Incomplete projection proof inventory: {observed}")
+          PYTHON
+          {
+            "$L" --version
+            sha256sum "${sources[@]}"
+            cat "$LEAN_PATH/ProjectionWitness.log"
+          } > "$RUNNER_TEMP/projection-proof.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clifford-convergence-lean-linux-x64
+          path: |
+            ${{ runner.temp }}/archive-contract.json
+            ${{ runner.temp }}/two-wire.json
+            ${{ runner.temp }}/projection-proof.log
+          if-no-files-found: error

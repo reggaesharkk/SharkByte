@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "archive_sha256": "be5b664ad7e0d123703f79a5cfacf480c09118104845048d4c9978fe59bea3d6",
+    "statuses": {
+      "EXPECTED_RESOURCE_REFUSAL": 2,
+      "PASS": 19
+    }
+  },
+  "authenticated": false,
+  "circuits": 2404,
+  "marginal_probabilities": 31252,
+  "platform": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "python_optimization": 2,
+  "python_version": "3.12.16",
+  "request_stream_sha256": "7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838",
+  "schema": "sharkbyte-offline-native-convergence-test/v1",
+  "scope": "full-exact",
+  "signed_amplitudes": 9872,
+  "worker_sha256": "e726a85afd175983c4c6b950c8083a7143e144f5519de4580535b42bd558d421"
+}

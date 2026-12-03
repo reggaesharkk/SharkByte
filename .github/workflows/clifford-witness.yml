@@ -1,0 +1,71 @@
+name: Offline Clifford witness certificate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clifford-witness:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Verify span witnesses, exact claims, SCW3, and archived SCB2
+        shell: pwsh
+        run: |
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "Checking Clifford witnesses at Python optimization mode: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p test_clifford_witness_v3.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m unittest discover -s tests -p test_clifford_witness_binary.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m unittest discover -s tests -p test_clifford_witness_linear.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $fixture = 'evidence/rust-quantum-phase6'
+            python @opt -B -m tools.clifford_witness_v3 verify "$fixture/example-request.json" "$fixture/example-witness.scw3" --format binary
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m tools.replay_clifford_witness_exact
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Match archived evidence to checked-out source bytes
+        run: python -OO -B -m tools.audit_clifford_witness_evidence
+      - name: Install the explicit native Rust toolchain
+        run: |
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
+      - name: Verify experimental incremental packed GF(2) example
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml --example incremental_packed_affine
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} run --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml --example incremental_packed_affine -- --check-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

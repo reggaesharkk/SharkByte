@@ -1,0 +1,119 @@
+{
+  "accepted_olean_sha256": "d4dd2432bc16ecf0edf44140e1fc933f06544851618347e7e26d8de67b78e012",
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "inputs_sha256": {
+    "ExactInteger.lean": "8fab59620021eee88bf2b0f6f1bd66720b19a2e41cbe1647457224283f631b8e",
+    "replay.py": "b30a9680224653470bb2b971f048d5c65b1b628b8a0a1ef87b4fc5b789aaeb00"
+  },
+  "lean": {
+    "linux_distribution_archive_sha256": "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+    "native_executable_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "upstream_release": "https://github.com/leanprover/lean4/releases/tag/v4.19.0",
+    "version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)"
+  },
+  "lean_exit_code": 0,
+  "lean_stdout": [
+    "'SharkByte.ExactInteger.x_pair_transition' does not depend on any axioms",
+    "'SharkByte.ExactInteger.z_pair_transition' does not depend on any axioms",
+    "'SharkByte.ExactInteger.cx_pair_disabled' does not depend on any axioms",
+    "'SharkByte.ExactInteger.cx_pair_enabled' does not depend on any axioms",
+    "'SharkByte.ExactInteger.h_pair_transition' does not depend on any axioms",
+    "'SharkByte.ExactInteger.x_pair_energy' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.z_pair_energy' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.cx_pair_energy' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.h_pair_energy' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.gate_pair_energy' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.layer_width' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.layer_energy' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.zero_pairs_energy' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.energy_append' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.basis_energy' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.int_pow_add' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.tick_normalized' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.basis_normalized' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.run_normalized' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.run_width' depends on axioms: [propext]",
+    "'SharkByte.ExactInteger.run_h_count' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.ExactInteger.basis_prefix_energy' depends on axioms: [propext, Quot.sound]"
+  ],
+  "lean_trust_level": 0,
+  "observed_axioms_per_theorem": {
+    "SharkByte.ExactInteger.basis_energy": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.basis_normalized": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.basis_prefix_energy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.cx_pair_disabled": [],
+    "SharkByte.ExactInteger.cx_pair_enabled": [],
+    "SharkByte.ExactInteger.cx_pair_energy": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.energy_append": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.gate_pair_energy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.h_pair_energy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.h_pair_transition": [],
+    "SharkByte.ExactInteger.int_pow_add": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.layer_energy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.layer_width": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.run_h_count": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.run_normalized": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.run_width": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.tick_normalized": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.ExactInteger.x_pair_energy": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.x_pair_transition": [],
+    "SharkByte.ExactInteger.z_pair_energy": [
+      "propext"
+    ],
+    "SharkByte.ExactInteger.z_pair_transition": [],
+    "SharkByte.ExactInteger.zero_pairs_energy": [
+      "propext"
+    ]
+  },
+  "public_baseline_commit": "ebc9858e406bb3ef5a6368b7e040695fceb2324b",
+  "schema": "sharkbyte-phase3-standalone-lean-replay-v1",
+  "scope": "Standalone integer model, not implementation refinement, interval proof, or certificate verification.",
+  "standard_axiom_counts": {
+    "none": 5,
+    "propext_and_Quot.sound": 7,
+    "propext_only": 10
+  },
+  "status": "PASS",
+  "theorem_count": 22
+}

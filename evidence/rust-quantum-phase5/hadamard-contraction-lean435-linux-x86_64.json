@@ -1,0 +1,221 @@
+{
+  "axiom_counts": {
+    "Quot.sound": 1,
+    "none": 8,
+    "propext": 14,
+    "propext, Quot.sound": 19
+  },
+  "command_arguments": [
+    "--trust=0",
+    "-o",
+    "HadamardContraction.olean",
+    "HadamardContraction.lean"
+  ],
+  "compiler": {
+    "banner": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "linux_x86_64_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "native_executable_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "official_release": "https://github.com/leanprover/lean4/releases/tag/v4.35.0",
+    "release_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+  },
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "inputs_sha256": {
+    "HadamardContraction.lean": "325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283",
+    "replay_hadamard.py": "1aba861cfdc66f9a8abc1aa16fd27ffd64ccaaa75d13dbe1f5dbf10125a53853"
+  },
+  "lean_exit_code": 0,
+  "lean_stdout": [
+    "'SharkByte.HadamardContraction.xor_regroup' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.vadd_cancel_right' depends on axioms: [Quot.sound]",
+    "'SharkByte.HadamardContraction.xor_square_delta' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.linear_append' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.term_delta' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.quadratic_derivative' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.derivative_constant_at_zero' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.extend_at_pivot' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.restrict_extend' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.extend_restrict' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.join_at_pivot' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.join_after_split' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.split_after_join' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.join_false' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.join_true' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.hadamard_cancellation' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.hRow_nonzero' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.hRow_one_survivor' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.contraction_amplitudes' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.survivor_sign_after_two_factor' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.affine_implies_wire_flip' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.putBit_same_other_bits' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.surviving_coordinates_injective' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.support_exactly_reduced_image' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.support_unique_free_coordinate' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.polynomial_append' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.polynomial_linear_vars' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.term_restrict_zero' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.restrict_polynomial' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.restrict_linear' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.selector_free_affine' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.and_xor_distrib_left' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.and_xor_distrib_right' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.quadratic_fixed_left' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.quadratic_bilinear' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.affine_product_expansion' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.contracted_phase_quadratic' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.linear_vadd' does not depend on any axioms",
+    "'SharkByte.HadamardContraction.affine_eval_law' depends on axioms: [propext]",
+    "'SharkByte.HadamardContraction.extend_vadd_zero' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.extend_vzero' depends on axioms: [propext, Quot.sound]",
+    "'SharkByte.HadamardContraction.reduced_embedding_affine' depends on axioms: [propext, Quot.sound]"
+  ],
+  "not_proved": [
+    "rank-increase branch",
+    "packed implementation or decoder refinement",
+    "normalization over the reals",
+    "separate finite cardinality theorem",
+    "canonical coefficient and digest encoding",
+    "verification provenance"
+  ],
+  "observed_axioms": {
+    "SharkByte.HadamardContraction.affine_eval_law": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.affine_implies_wire_flip": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.affine_product_expansion": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.and_xor_distrib_left": [],
+    "SharkByte.HadamardContraction.and_xor_distrib_right": [],
+    "SharkByte.HadamardContraction.contracted_phase_quadratic": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.contraction_amplitudes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.derivative_constant_at_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.extend_at_pivot": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.extend_restrict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.extend_vadd_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.extend_vzero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.hRow_nonzero": [],
+    "SharkByte.HadamardContraction.hRow_one_survivor": [],
+    "SharkByte.HadamardContraction.hadamard_cancellation": [],
+    "SharkByte.HadamardContraction.join_after_split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.join_at_pivot": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.join_false": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.join_true": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.linear_append": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.linear_vadd": [],
+    "SharkByte.HadamardContraction.polynomial_append": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.polynomial_linear_vars": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.putBit_same_other_bits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.quadratic_bilinear": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.quadratic_derivative": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.quadratic_fixed_left": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.reduced_embedding_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.restrict_extend": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.restrict_linear": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.restrict_polynomial": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.selector_free_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.split_after_join": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.support_exactly_reduced_image": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.support_unique_free_coordinate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.surviving_coordinates_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.survivor_sign_after_two_factor": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.term_delta": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.term_restrict_zero": [
+      "propext"
+    ],
+    "SharkByte.HadamardContraction.vadd_cancel_right": [
+      "Quot.sound"
+    ],
+    "SharkByte.HadamardContraction.xor_regroup": [],
+    "SharkByte.HadamardContraction.xor_square_delta": []
+  },
+  "olean_sha256": "ec24877d491920fa0cfd5919b9e359d680a13109f9dfc6f8b36aef086471f9dd",
+  "public_base_commit": "cf4e41feed36916f811639723b5c88608e3b3205",
+  "schema": "sharkbyte-phase5-hadamard-contraction-replay-v1",
+  "scope": "Standalone Boolean affine/quadratic model of the rank-decreasing H branch.",
+  "status": "PASS",
+  "theorem_count": 42,
+  "trust_level": 0
+}

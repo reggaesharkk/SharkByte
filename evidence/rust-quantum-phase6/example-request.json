@@ -1,0 +1,1 @@
+{"amplitude_queries":[0,3,1,4],"circuit":{"gates":[["h",[0]],["cx",[0,1]],["z",[1]],["h",[1]],["h",[1]],["h",[2]]],"initial_basis":0,"qubits":3},"policy":"sharkbyte-clifford-offline-bounded/v1","probability_queries":[{"outcome":0,"wires":[0,1]},{"outcome":1,"wires":[0,1]},{"outcome":3,"wires":[1,0]},{"outcome":0,"wires":[]}],"schema":"sharkbyte-offline-clifford-request/v2"}

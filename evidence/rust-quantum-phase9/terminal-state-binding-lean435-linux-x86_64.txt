@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Trust level: 0
+Lean executable SHA-256: bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38
+443c057a6c6f40e356ba5a6efd584899345bd1681bb0c5d7386afa22e6e44d0b  research/clifford-scalable/TerminalStateBinding.lean
+6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372  research/clifford-witness/TerminalWitness.lean
+'SharkByte.TerminalStateBinding.nat_bitvec_roundtrip' depends on axioms: [propext]
+'SharkByte.TerminalStateBinding.encode_bounded' depends on axioms: [propext, Quot.sound]
+'SharkByte.TerminalStateBinding.rawToState_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.TerminalStateBinding.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.TerminalStateBinding.check_complete' depends on axioms: [propext]
+'SharkByte.TerminalStateBinding.adversarialFields_correct' does not depend on any axioms

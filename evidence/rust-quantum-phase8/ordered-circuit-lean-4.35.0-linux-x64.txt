@@ -1,0 +1,37 @@
+Command: lean --trust=0 -o <temporary oleans> for each listed source in order
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UTC: 2026-12-03T18:18:58Z
+5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4  research/clifford-contract/AffineFoundations.lean
+325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283  research/clifford-contract/HadamardContraction.lean
+6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372  research/clifford-witness/TerminalWitness.lean
+5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351  research/clifford-convergence/ProjectionWitness.lean
+addaafccbca484b80f8b10d0e52fececbca1e769815d54be284811ce7d3098ee  research/clifford-scalable/ContractionPointwise.lean
+fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672  research/clifford-scalable/PackedPhase.lean
+78fd152bbaa9e424ef62769aca5a52a3ae1e4b65dda7d7e903e54e2c92801af1  research/clifford-scalable/ScalableTransition.lean
+1a24a92c981cc1056fda7cda32061cd8bae7214b0a21c65698fad7d04b2527c5  research/clifford-scalable/NormalizeModel.lean
+a2e51456a1d44fd88ad319d4b0bb44b3c9c9c8dc2e2a3e521550bdbb0097bc4c  research/clifford-scalable/ExactScale.lean
+7bc666c471ce03e0a07c67241d3da5d659b65d0e381e044182c8ca2947c17999  research/clifford-scalable/OrderedTerminal.lean
+ff37c33fe1313513e5091e33c84413c7ec085f57dc82bc507263e0d5eb1d8f6a  research/clifford-scalable/CircuitDenominator.lean
+afd2045a72be622d2db95ed031261a5deaef83ce0625a0c486cfe82cb48a6278  research/clifford-scalable/ScalableCircuit.lean
+Build AffineFoundations: exit 0
+Build HadamardContraction: exit 0
+Build TerminalWitness: exit 0
+Build ProjectionWitness: exit 0
+Build ContractionPointwise: exit 0
+Build PackedPhase: exit 0
+Build ScalableTransition: exit 0
+Build NormalizeModel: exit 0
+Build ExactScale: exit 0
+Build OrderedTerminal: exit 0
+Build CircuitDenominator: exit 0
+Build ScalableCircuit: exit 0
+'SharkByte.OrderedTerminal.checkMarginals_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.OrderedTerminal.terminalCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.normalize_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.runStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.initial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.packed_amplitudes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.packed_marginals_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ScalableCircuit.circuitCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0

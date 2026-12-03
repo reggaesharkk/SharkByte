@@ -1,0 +1,20 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38  /tmp/sharkbyte-p9-lean/lean-4.35.0-linux/bin/lean
+ae63158a97f2750e6f90798689ee584dd8f1f383eef16abfb111132e2ffa3410  research/clifford-encoding/Scw3.lean
+bb234c6d613513f11ec4502fcec309038207a183397c8d4641521c55cb1cfdf5  research/clifford-encoding/Scw3Correspondence.lean
+c5cb9cb11f3cefb6e136f11a2a95fa0a14a8f976bec38ab9e5b27f640346d07a  research/clifford-encoding/Scw3CorrespondenceReplay.lean
+758b4c49b5f7273f672926981b24aac052b0b6c95957ae602637e366428faa07  evidence/rust-quantum-phase6/example-witness.scw3
+8951886beed140fff0c6b4cd63ca38a1788196777751c5f137fe1221c1c8b073  evidence/rust-quantum-phase6/example-request.json
+'Sharkbyte.Scw3.Correspondence.checked_parser_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharkbyte.Scw3.Correspondence.parser_exact_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharkbyte.Scw3.Correspondence.retained_bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharkbyte.Scw3.Correspondence.no_ast_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharkbyte.Scw3.Correspondence.checked_image_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharkbyte.Scw3.Correspondence.validate_external_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+archived SCW3: BYTE_REENCODE_AND_REQUEST_SHAPE_ACCEPTED (1084 bytes, declared seal 7e48547f8658a94b599c686b997d1e80bdf06fa0a361a161df3ea95f70aada61)
+truncated: REJECTED (truncated SCW3)
+trailing: REJECTED (trailing SCW3 bytes)
+wrong magic: REJECTED (invalid SCW3 magic)
+reencoded overlong integers: REJECTED (nonminimal SCW3 integer)
+swapped external request: REJECTED (embedded request differs from externally supplied canonical request)
+omitted external request: REJECTED (embedded request differs from externally supplied canonical request)

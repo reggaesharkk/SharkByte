@@ -1,0 +1,176 @@
+{
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "leanc_version": "clang version 23.1.0 (https://github.com/llvm/llvm-project ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /tmp/sharkbyte-p10-lean/lean-4.35.0-linux/bin",
+  "leanc_sha256": "1e0b075573c5ea98e6b196e35d3b159b93e3226714e28cd8febb30a240ec735c",
+  "executable": "scw3-compiled",
+  "executable_sha256": "c127602d82ffbcd21fc11b12aee7fb89e2909396ebc7004f06b03954156093cc",
+  "executable_bytes": 119003712,
+  "build_files": {
+    "research/clifford-encoding/Scw3.lean": {
+      "source_sha256": "ae63158a97f2750e6f90798689ee584dd8f1f383eef16abfb111132e2ffa3410",
+      "staged_source_sha256": "e2fd1effa670e87d9e2f6180f6fb21f2d15257bd5686381b69add64093fdcd52",
+      "lean_object_sha256": "07d209b65aea5aee9346783dc1a950b2064f6212129f44f0a1ef87b69b161ba3",
+      "generated_c_sha256": "7c6a9a84d8c80051f3acd9dbcc8ec7450ba807be57dfcc77121e9597b7416417",
+      "lean_elapsed_ns": 812675024
+    },
+    "research/clifford-encoding/Scw3Correspondence.lean": {
+      "source_sha256": "bb234c6d613513f11ec4502fcec309038207a183397c8d4641521c55cb1cfdf5",
+      "staged_source_sha256": "bb234c6d613513f11ec4502fcec309038207a183397c8d4641521c55cb1cfdf5",
+      "lean_object_sha256": "0293824f996acd582c883d3d41fe60421c339a9b9e543dbcfdb37e7b9949416e",
+      "generated_c_sha256": "4129e8fb400ea8784e55b0deac88693e6310b6f6fbec58b19ab6743ed338d9af",
+      "lean_elapsed_ns": 780218049
+    },
+    "research/clifford-contract/AffineFoundations.lean": {
+      "source_sha256": "5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4",
+      "staged_source_sha256": "5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4",
+      "lean_object_sha256": "1a44345ae0790e7c35e68a30d2e503ffa46a8c90cf7cf05887fe406741db39a6",
+      "generated_c_sha256": "3fbe934b0fa5f021f26fd7305e2e0688db553c47bba4ff2cec2bd0a75a5e9064",
+      "lean_elapsed_ns": 760758422
+    },
+    "research/clifford-contract/HadamardContraction.lean": {
+      "source_sha256": "325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283",
+      "staged_source_sha256": "325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283",
+      "lean_object_sha256": "ec24877d491920fa0cfd5919b9e359d680a13109f9dfc6f8b36aef086471f9dd",
+      "generated_c_sha256": "425c4bcb0178391927852366365cdebb1da0a92e15ead5f3876b4a8d1e10479a",
+      "lean_elapsed_ns": 1388419355
+    },
+    "research/clifford-witness/TerminalWitness.lean": {
+      "source_sha256": "6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372",
+      "staged_source_sha256": "6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372",
+      "lean_object_sha256": "cdecb9a7fb0f7f23888056a0b64df3283fe52bc52c0abfac4125e3112a6ea518",
+      "generated_c_sha256": "a5f3d91ce775cb5e4ec371fee8dbbfb8b1f6a96dfad519054338cba35ade2f5c",
+      "lean_elapsed_ns": 1377404378
+    },
+    "research/clifford-convergence/ProjectionWitness.lean": {
+      "source_sha256": "5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351",
+      "staged_source_sha256": "5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351",
+      "lean_object_sha256": "692bddf9fa00f716d958e3f3e6f68872cf2b3a58100c6f3ca10ba33afd8a35ca",
+      "generated_c_sha256": "2af46934a9be4d54100a2be5e4f3976b2201428d2bf22d48cf85e4f7ef96813d",
+      "lean_elapsed_ns": 1297235362
+    },
+    "research/clifford-scalable/OrderedTerminal.lean": {
+      "source_sha256": "7bc666c471ce03e0a07c67241d3da5d659b65d0e381e044182c8ca2947c17999",
+      "staged_source_sha256": "7bc666c471ce03e0a07c67241d3da5d659b65d0e381e044182c8ca2947c17999",
+      "lean_object_sha256": "83aa5873576b89b74212ec4a979edeac2548897d5d76ee79242195b4cb8700b9",
+      "generated_c_sha256": "ab550d569a7bb2c6330abe653f97239df62ae105c9b7c4612eed66db8f847e58",
+      "lean_elapsed_ns": 1178982070
+    },
+    "research/clifford-scalable/ContractionPointwise.lean": {
+      "source_sha256": "addaafccbca484b80f8b10d0e52fececbca1e769815d54be284811ce7d3098ee",
+      "staged_source_sha256": "addaafccbca484b80f8b10d0e52fececbca1e769815d54be284811ce7d3098ee",
+      "lean_object_sha256": "286f6cfe40ef7135737cbd45782029faaad6ff8f4cdc8599b90e4fa747852ee6",
+      "generated_c_sha256": "432751bc99e036646e0594a55825a65ec4c8051a9c2be3bf699fe7b9b96e3332",
+      "lean_elapsed_ns": 770007283
+    },
+    "research/clifford-scalable/ScalableTransition.lean": {
+      "source_sha256": "78fd152bbaa9e424ef62769aca5a52a3ae1e4b65dda7d7e903e54e2c92801af1",
+      "staged_source_sha256": "78fd152bbaa9e424ef62769aca5a52a3ae1e4b65dda7d7e903e54e2c92801af1",
+      "lean_object_sha256": "2644bfe50b4eb6a1c8d58824924201865ea710c490f72ace569b99136230c38d",
+      "generated_c_sha256": "29f0c072d515d304c3b5403bf46baaf9d1d563aa539bdc79c6ba605303dada40",
+      "lean_elapsed_ns": 1406705948
+    },
+    "research/clifford-scalable/PackedPhase.lean": {
+      "source_sha256": "fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672",
+      "staged_source_sha256": "fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672",
+      "lean_object_sha256": "531c5d7b4f390b8351392db93f9f05e3ae020615a2825511532071e1f0d0f6c8",
+      "generated_c_sha256": "8424b3b192ce7219b66c07b0b747640d0c5b1ae433a7dbfee1f08eda561a226b",
+      "lean_elapsed_ns": 1162841138
+    },
+    "research/clifford-scalable/NormalizeModel.lean": {
+      "source_sha256": "1a24a92c981cc1056fda7cda32061cd8bae7214b0a21c65698fad7d04b2527c5",
+      "staged_source_sha256": "1a24a92c981cc1056fda7cda32061cd8bae7214b0a21c65698fad7d04b2527c5",
+      "lean_object_sha256": "d21f9bdc7e1d797132f4b7d99428b369e152be85f0f87fc3769c80b1e4b5856e",
+      "generated_c_sha256": "f282382106df6545e297252a6fd742b805973b460a24c7170158b85e1110a56f",
+      "lean_elapsed_ns": 916129443
+    },
+    "research/clifford-scalable/ExactScale.lean": {
+      "source_sha256": "a2e51456a1d44fd88ad319d4b0bb44b3c9c9c8dc2e2a3e521550bdbb0097bc4c",
+      "staged_source_sha256": "a2e51456a1d44fd88ad319d4b0bb44b3c9c9c8dc2e2a3e521550bdbb0097bc4c",
+      "lean_object_sha256": "4c2b8093d3119373a208afd559338872e0de7b7b71cd9620031d27a776175fe6",
+      "generated_c_sha256": "811a814b52bb4f90873a52b21266273b6f0ea2766d6be3f75232fd8e7ccd2c2b",
+      "lean_elapsed_ns": 485249488
+    },
+    "research/clifford-scalable/CircuitDenominator.lean": {
+      "source_sha256": "ff37c33fe1313513e5091e33c84413c7ec085f57dc82bc507263e0d5eb1d8f6a",
+      "staged_source_sha256": "ff37c33fe1313513e5091e33c84413c7ec085f57dc82bc507263e0d5eb1d8f6a",
+      "lean_object_sha256": "cc0e0a3e48a9131daf8b35053248c38d511be08a1dabcbb5de8611a421a467de",
+      "generated_c_sha256": "f8146b49d69d18b26ba7ab16fe332da649b9a1d9ce8d04d523b750d822dff1f2",
+      "lean_elapsed_ns": 940811331
+    },
+    "research/clifford-scalable/ScalableCircuit.lean": {
+      "source_sha256": "afd2045a72be622d2db95ed031261a5deaef83ce0625a0c486cfe82cb48a6278",
+      "staged_source_sha256": "afd2045a72be622d2db95ed031261a5deaef83ce0625a0c486cfe82cb48a6278",
+      "lean_object_sha256": "2b78ed15ffd7ae7851bd0b93bf81607a4eb13073df1da85672b0a4be941ad9ac",
+      "generated_c_sha256": "fff4b4691818e20f553261d441cee3292d713d959b48478cf8ecca17f32eed04",
+      "lean_elapsed_ns": 991066966
+    },
+    "research/clifford-scalable/OriginalSemantics.lean": {
+      "source_sha256": "1fd5294365e9f31d8f417aec0c56437f59791cf06b5a29ce4511a38f02df72d1",
+      "staged_source_sha256": "1fd5294365e9f31d8f417aec0c56437f59791cf06b5a29ce4511a38f02df72d1",
+      "lean_object_sha256": "06a3284133396f7f6d2a23cc63c291784e524fa20386cb1d257373478c4c0f94",
+      "generated_c_sha256": "b4e3d1cc6495f9d81e733d3f55c672899ac9b5c18829d7e94e41c143e2f72459",
+      "lean_elapsed_ns": 905236345
+    },
+    "research/clifford-refinement/ProjectionTranslation.lean": {
+      "source_sha256": "4b91127382b0d2ed546ab73496cd65fadd80058d3e8b7a93eba7f06d2e46327e",
+      "staged_source_sha256": "4b91127382b0d2ed546ab73496cd65fadd80058d3e8b7a93eba7f06d2e46327e",
+      "lean_object_sha256": "c9d8619103c3938beb659ac92e11d99cb2f0bd3a00fbe9e1c200246a15bb4aa0",
+      "generated_c_sha256": "99f742f1b12c30855e98113707b556fa0b335d8fbd7a0236002ac882d7070823",
+      "lean_elapsed_ns": 1010485280
+    },
+    "research/clifford-scalable/TerminalStateBinding.lean": {
+      "source_sha256": "443c057a6c6f40e356ba5a6efd584899345bd1681bb0c5d7386afa22e6e44d0b",
+      "staged_source_sha256": "443c057a6c6f40e356ba5a6efd584899345bd1681bb0c5d7386afa22e6e44d0b",
+      "lean_object_sha256": "30cc89dd1c4fffe429e5312e9e9df2e48749df7255453537972c59870727044c",
+      "generated_c_sha256": "f8e676170a47079fea2451814474bf58be08111e01a56ba9b23caa2913362c16",
+      "lean_elapsed_ns": 794975493
+    },
+    "research/clifford-byte-bridge/CheckedBridge.lean": {
+      "source_sha256": "7aa426aff0f4b8b2a824219ee8a904d6f36cddb4a89b37fbf202b292d90b7916",
+      "staged_source_sha256": "7aa426aff0f4b8b2a824219ee8a904d6f36cddb4a89b37fbf202b292d90b7916",
+      "lean_object_sha256": "27d5f6d914c532f4611dcc5c30940373358a2547965b66223022cbc19e756148",
+      "generated_c_sha256": "4ec8ee41d19eb8b2cf1b916d6138d6ce35d3b3e2214e224e962675886d2367a4",
+      "lean_elapsed_ns": 1034036416
+    },
+    "research/clifford-byte-bridge/Scw3Mathematics.lean": {
+      "source_sha256": "6be475f454231bfa80cacfbb04776a753c0e042e351e3994b6acb1a2305554ce",
+      "staged_source_sha256": "6be475f454231bfa80cacfbb04776a753c0e042e351e3994b6acb1a2305554ce",
+      "lean_object_sha256": "efd0dce3badfeec5f195ccb6e45b5b98eca2f89cfe1264b45aeb1fe41ec5b27a",
+      "generated_c_sha256": "d0df7512c52623584f0fd8fca8362c475a84ce9c48f1bb9f2eb4d3db6d8496b5",
+      "lean_elapsed_ns": 1263076098
+    },
+    "research/clifford-compiled/CompiledScw3Entry.lean": {
+      "source_sha256": "c89d5d52be130ccc0a3ca3f4d0c195ce4b09aacaf2d428509986013691832189",
+      "staged_source_sha256": "c89d5d52be130ccc0a3ca3f4d0c195ce4b09aacaf2d428509986013691832189",
+      "lean_object_sha256": "a3fada276c161aade4b2fb48542b73fd1f345ee7d598adc0d3fc990aa7fd2445",
+      "generated_c_sha256": "ad2bdbb8f57e0b53945feae27f23fa014838ecc2d0f988e78bfc657db3305385",
+      "lean_elapsed_ns": 721800398
+    }
+  },
+  "build_logs": {
+    "Scw3": "",
+    "Scw3Correspondence": "'Sharkbyte.Scw3.Correspondence.checked_parser_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Sharkbyte.Scw3.Correspondence.parser_exact_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Sharkbyte.Scw3.Correspondence.retained_bytes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Sharkbyte.Scw3.Correspondence.no_ast_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Sharkbyte.Scw3.Correspondence.checked_image_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Sharkbyte.Scw3.Correspondence.validate_external_request' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "AffineFoundations": "'SharkByte.AffineFoundations.zero_apply' does not depend on any axioms\n'SharkByte.AffineFoundations.add_apply' does not depend on any axioms\n'SharkByte.AffineFoundations.add_zero' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.zero_add' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_self' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_comm' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_assoc' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_interchange' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_eq_zero_iff' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.add_cancel_left' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.scale_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.append_old' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.append_new' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.append_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.linear_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_map' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_append' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.independent_unique' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.empty_independent' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.point_unique' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.sign_sq' does not depend on any axioms\n'SharkByte.AffineFoundations.sign_xor' does not depend on any axioms\n'SharkByte.AffineFoundations.selected_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.selected_outside_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_length' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.support_list_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.normalized_signed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.selected_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.x_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.z_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.cx_add' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_involutive' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.clear_at' depends on axioms: [propext]\n'SharkByte.AffineFoundations.clear_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.clear_add' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.clear_point' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_at' depends on axioms: [propext]\n'SharkByte.AffineFoundations.put_if' depends on axioms: [propext]\n'SharkByte.AffineFoundations.clear_put' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_recovers' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_congr_clear' does not depend on any axioms\n'SharkByte.AffineFoundations.clear_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.grow_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_phase_signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.project_point' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.fiber_translation' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.translation_involutive' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.fiber_count_from_kernel_basis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.rank_nullity_from_bases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.projected_marginal_from_bases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.fiber_signed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "HadamardContraction": "'SharkByte.HadamardContraction.xor_regroup' does not depend on any axioms\n'SharkByte.HadamardContraction.vadd_cancel_right' depends on axioms: [Quot.sound]\n'SharkByte.HadamardContraction.xor_square_delta' does not depend on any axioms\n'SharkByte.HadamardContraction.linear_append' depends on axioms: [propext]\n'SharkByte.HadamardContraction.term_delta' depends on axioms: [propext]\n'SharkByte.HadamardContraction.quadratic_derivative' depends on axioms: [propext]\n'SharkByte.HadamardContraction.derivative_constant_at_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_at_pivot' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_extend' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_restrict' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_at_pivot' depends on axioms: [propext]\n'SharkByte.HadamardContraction.join_after_split' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.split_after_join' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_false' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.hadamard_cancellation' does not depend on any axioms\n'SharkByte.HadamardContraction.hRow_nonzero' does not depend on any axioms\n'SharkByte.HadamardContraction.hRow_one_survivor' does not depend on any axioms\n'SharkByte.HadamardContraction.contraction_amplitudes' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.survivor_sign_after_two_factor' depends on axioms: [propext]\n'SharkByte.HadamardContraction.affine_implies_wire_flip' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.putBit_same_other_bits' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.surviving_coordinates_injective' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.support_exactly_reduced_image' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.support_unique_free_coordinate' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.polynomial_append' depends on axioms: [propext]\n'SharkByte.HadamardContraction.polynomial_linear_vars' depends on axioms: [propext]\n'SharkByte.HadamardContraction.term_restrict_zero' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_polynomial' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_linear' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.selector_free_affine' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.and_xor_distrib_left' does not depend on any axioms\n'SharkByte.HadamardContraction.and_xor_distrib_right' does not depend on any axioms\n'SharkByte.HadamardContraction.quadratic_fixed_left' depends on axioms: [propext]\n'SharkByte.HadamardContraction.quadratic_bilinear' depends on axioms: [propext]\n'SharkByte.HadamardContraction.affine_product_expansion' depends on axioms: [propext]\n'SharkByte.HadamardContraction.contracted_phase_quadratic' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.linear_vadd' does not depend on any axioms\n'SharkByte.HadamardContraction.affine_eval_law' depends on axioms: [propext]\n'SharkByte.HadamardContraction.extend_vadd_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_vzero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.reduced_embedding_affine' depends on axioms: [propext, Quot.sound]\n",
+    "TerminalWitness": "'SharkByte.TerminalWitness.unpack_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.packedLinear_refines' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.every_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.same_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.dot_zero' does not depend on any axioms\n'SharkByte.TerminalWitness.dot_add' does not depend on any axioms\n'SharkByte.TerminalWitness.dot_annihilates_span' depends on axioms: [propext]\n'SharkByte.TerminalWitness.separator_excludes_span' depends on axioms: [propext]\n'SharkByte.TerminalWitness.witnessed_hadamard_grow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.triangular_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.pivot_split_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.witnessed_contraction_pair' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.independentCheck_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.checkClaim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.checkClaims_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.verify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ProjectionWitness": "'SharkByte.ProjectionWitness.dot_linear_identity' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.dual_identity_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.linear_basis_unit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.rankCheck_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.dot_basis_unit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.unit_expansion' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.partitionCheck_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.lift_unit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.lift_projects_to_image' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.free_kernel_exact' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.kernel_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.derived_kernel_exact' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.wiresCheck_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionWitness.checkMarginal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ProjectionWitness.demo_swapped_order_accepted' depends on axioms: [propext]\n'SharkByte.ProjectionWitness.demo_natural_order_zero_accepted' depends on axioms: [propext]\n'SharkByte.ProjectionWitness.demo_order_rebinding_rejected' depends on axioms: [propext]\n'SharkByte.ProjectionWitness.demo_wrong_dual_rejected' depends on axioms: [propext]\n'SharkByte.ProjectionWitness.demo_dependent_projection_accepted' depends on axioms: [propext]\n'SharkByte.ProjectionWitness.demo_forged_complement_rejected' depends on axioms: [propext]\n",
+    "OrderedTerminal": "'SharkByte.OrderedTerminal.checkMarginals_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.OrderedTerminal.terminalCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ContractionPointwise": "'SharkByte.ContractionPointwise.paired_point' depends on axioms: [propext, Quot.sound]\n'SharkByte.ContractionPointwise.physical_put_agrees' depends on axioms: [propext, Quot.sound]\n'SharkByte.ContractionPointwise.paired_chart' depends on axioms: [propext, Quot.sound]\n'SharkByte.ContractionPointwise.had_on_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ContractionPointwise.contraction_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ContractionPointwise.contraction_off_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ScalableTransition": "'SharkByte.ScalableTransition.init_valid' depends on axioms: [Quot.sound]\n'SharkByte.ScalableTransition.eval_rename' depends on axioms: [propext]\n'SharkByte.ScalableTransition.parity_rename' depends on axioms: [propext]\n'SharkByte.ScalableTransition.linear_bit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.wireForm_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.applyZ_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.applyGrow_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.applyX_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.applyZ_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.applyCX_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.applyGrow_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.drop_lift' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.lift_drop' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.freeView_surjective' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.contractionInput_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.applyContract_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.linear_basis_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.point_affine' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.affine_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.contractedMap_affine' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.applyContract_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.applyContract_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.applyContract_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableTransition.checkOutside_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.checkContraction_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ScalableTransition.checkStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "PackedPhase": "'SharkByte.PackedPhase.eval_collect' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.unpack_packBits' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.compile_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.compile_canonical' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.toTerms_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.contractPacked_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.PackedPhase.middlePivotRecord_correct' depends on axioms: [propext, Quot.sound]\n",
+    "NormalizeModel": "'SharkByte.NormalizeModel.freezeColumnMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.NormalizeModel.packed_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.NormalizeModel.packed_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.NormalizeModel.packed_phase' depends on axioms: [propext, Quot.sound]\n'SharkByte.NormalizeModel.normalize_valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.NormalizeModel.normalize_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ExactScale": "'SharkByte.ExactScale.initial_matches' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.reindex_matches' does not depend on any axioms\n'SharkByte.ExactScale.signed_matches' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.had_grow_matches' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.had_contract_matches' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.positive_scale_preserves_negative' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.signed_squared_magnitudes' depends on axioms: [propext, Quot.sound]\n'SharkByte.ExactScale.exact_energy_scaling' depends on axioms: [propext, Quot.sound]\n",
+    "CircuitDenominator": "'SharkByte.CircuitDenominator.initial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.CircuitDenominator.one_action_matches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.CircuitDenominator.ordered_exact_matches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.CircuitDenominator.checked_original_request_semantics' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "ScalableCircuit": "'SharkByte.ScalableCircuit.normalize_action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.runStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.initial_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.packed_amplitudes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.packed_marginals_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ScalableCircuit.circuitCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "OriginalSemantics": "'SharkByte.OriginalSemantics.amplitude_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.OriginalSemantics.energy_map' depends on axioms: [propext]\n'SharkByte.OriginalSemantics.marginal_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.OriginalSemantics.ordered_marginal_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.OriginalSemantics.accepted_original_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "ProjectionTranslation": "'SharkByte.ProjectionTranslation.orderedPacked_bit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.scatter_project_bit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.rank_dual_roundtrip_bit' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.rank_dual_roundtrip' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.translatedMarginal_fields' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ProjectionTranslation.translatedMarginal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ProjectionTranslation.boundedWord_exact' depends on axioms: [propext]\n'SharkByte.ProjectionTranslation.deriveDuals_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_ordered_mask' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_reject_unmeasured_rank_dual' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SharkByte.ProjectionTranslation.demo_free_complement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_separator_ignores_unmeasured' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_dual_generator' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_dependent_dual_rejected' depends on axioms: [propext, Quot.sound]\n'SharkByte.ProjectionTranslation.demo_checked_translated_marginal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SharkByte.ProjectionTranslation.demo_zero_width' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "TerminalStateBinding": "'SharkByte.TerminalStateBinding.nat_bitvec_roundtrip' depends on axioms: [propext]\n'SharkByte.TerminalStateBinding.encode_bounded' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalStateBinding.rawToState_encode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalStateBinding.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalStateBinding.check_complete' depends on axioms: [propext]\n'SharkByte.TerminalStateBinding.adversarialFields_correct' does not depend on any axioms\n",
+    "CheckedBridge": "'SharkByte.CheckedBridge.amplitude_queries_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.CheckedBridge.marginal_queries_preserved' depends on axioms: [propext]\n'SharkByte.CheckedBridge.accepted_original_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "Scw3Mathematics": "'SharkByte.Scw3Mathematics.acceptance_binds_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.Scw3Mathematics.checked_implies_circuitCheck' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.Scw3Mathematics.byte_to_original_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "CompiledScw3Entry": ""
+  },
+  "leanc_elapsed_ns": 8420215081,
+  "leanc_log": "",
+  "build_scope": "Fresh trust=0 Lean sources; standalone main rename only; compiler/linker correctness not established."
+}

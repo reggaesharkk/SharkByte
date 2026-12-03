@@ -1,0 +1,1857 @@
+{
+  "files": [
+    {
+      "bytes": 779,
+      "git_blob_sha1": "3d2a0f13d40edb7b86bae5c5e9f01136ba10c887",
+      "mode": "100644",
+      "path": ".github/workflows/bounded-support.yml",
+      "sha256": "eed0bb324ce964567aaa85980cc2ba332020b18140af26bc28926844b87ec872"
+    },
+    {
+      "bytes": 2721,
+      "git_blob_sha1": "5baffb35343cbf62f6d0c11e2e6f33d23d004666",
+      "mode": "100644",
+      "path": ".github/workflows/certified-support.yml",
+      "sha256": "fa046fee36d2cc96bb683e414bd5a3afa02fadf612998edb3b71ab189dd816f8"
+    },
+    {
+      "bytes": 3277,
+      "git_blob_sha1": "eeb7eaca67fca4468da3b8d8525c04c7b4888fdb",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-contract.yml",
+      "sha256": "c14330d0b92e4790140a440efc1b9fd38e763049080e085c0616a2a3a3673a65"
+    },
+    {
+      "bytes": 8463,
+      "git_blob_sha1": "bbb1536ac045a7963b43217a4e4c780b99047724",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-convergence.yml",
+      "sha256": "6a3532d33eaa99cd37d83b9d0b88fead987846b477137472d7f329d6e4fbf14e"
+    },
+    {
+      "bytes": 1455,
+      "git_blob_sha1": "6ab9c22f7362b3695b17c933b03d9d87b863d3f3",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-research.yml",
+      "sha256": "c2ed2cfc6df9a78ae5777311308e894b25ae89ae6293e557e2163a5168ec20c2"
+    },
+    {
+      "bytes": 5837,
+      "git_blob_sha1": "c664301b40eb3fce1b585217f3067a643dbb4bc4",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-scalable.yml",
+      "sha256": "efe0f20406732286f97e51a1a65de61cb6b0de2296a420b42c913ad9538ec1fd"
+    },
+    {
+      "bytes": 3205,
+      "git_blob_sha1": "75671ce275ca982d0123f12ad7f2f9329eebb3b9",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-scw3-lean.yml",
+      "sha256": "97ec3dd50bc34a3339fbfab8c77f30864ef745c3aff2490254a808e606baf262"
+    },
+    {
+      "bytes": 3020,
+      "git_blob_sha1": "6605d2e62d47338007da7765d558ac69aced030f",
+      "mode": "100644",
+      "path": ".github/workflows/clifford-witness.yml",
+      "sha256": "0a80455cc7afd49d3bea3eec72dc9ffb311278fae638eac20a531dcfe759a8e4"
+    },
+    {
+      "bytes": 2151,
+      "git_blob_sha1": "871918501af094b775e6b7f28d65da15bf0e8015",
+      "mode": "100644",
+      "path": ".github/workflows/h4-software.yml",
+      "sha256": "1c12886f999ec7f22475959abc728468789e4ce98ea50d3789abcdc0ad21d7a2"
+    },
+    {
+      "bytes": 967,
+      "git_blob_sha1": "16092ff46b284ef0a99c35f50b6c4a95ae07aaf7",
+      "mode": "100644",
+      "path": ".github/workflows/hadamard-foundations.yml",
+      "sha256": "7d24076197bb16d3114f67cb95d3b4378557113fbe838b981b073184311d1d68"
+    },
+    {
+      "bytes": 1840,
+      "git_blob_sha1": "11249b684b09297921378ae1507fdbf5813fa6b5",
+      "mode": "100644",
+      "path": ".github/workflows/independent-quantum-validation.yml",
+      "sha256": "f11e519438596f664c3ad52770632a314fadc2053ea8626c2efa4bba71a47f6c"
+    },
+    {
+      "bytes": 2741,
+      "git_blob_sha1": "617d0e8b2d2879263cd7a8aafcba57cba9a30e50",
+      "mode": "100644",
+      "path": ".github/workflows/quantum-exact.yml",
+      "sha256": "4378f07a47079ce4736429672439154c490c7fef43715440cd6703681c0982f2"
+    },
+    {
+      "bytes": 5547,
+      "git_blob_sha1": "7500a2b0834b73040508af9da9245e392adb7013",
+      "mode": "100644",
+      "path": ".github/workflows/rust-quantum-batch.yml",
+      "sha256": "07254639bae06f4a1c02f60915484a93954817c2119910a82e2b97a42aa0d643"
+    },
+    {
+      "bytes": 3209,
+      "git_blob_sha1": "455693441a11e9308c72c19ccd0e0d72b9e97d99",
+      "mode": "100644",
+      "path": ".github/workflows/rust-quantum.yml",
+      "sha256": "c5fdd9cf811e9917cbc2f42fd03abbbe8dbe6dd051aa8d38f6d8bb8b794b3dc1"
+    },
+    {
+      "bytes": 3572,
+      "git_blob_sha1": "36694fccda6b6f1786928f5421e4bb2fb9b9a334",
+      "mode": "100644",
+      "path": ".github/workflows/scw3-boundary-differential.yml",
+      "sha256": "3e9575c3dcaab53dd0c9d2154d8dcc3a696d0fef3140a38132b868b84ffddd24"
+    },
+    {
+      "bytes": 880,
+      "git_blob_sha1": "14800845043ebfdb47172f9d005a9d157429c6f4",
+      "mode": "100644",
+      "path": ".github/workflows/windows-bounded-job.yml",
+      "sha256": "fe89637fa88211d577f40fcc6f653e485b06591ff16558f924e25222ee4b8d0c"
+    },
+    {
+      "bytes": 105,
+      "git_blob_sha1": "ddeacf3e9bd288d5b14173090d273e6aa71475ab",
+      "mode": "100644",
+      "path": "BUILD_REQUIREMENTS.txt",
+      "sha256": "b635e04a463f370850fc597d14e00260ac8bcc60c4e39bc6c38ebcc7b72a1f46"
+    },
+    {
+      "bytes": 7103,
+      "git_blob_sha1": "154923d05d8f40a9b4e547465db1088160510867",
+      "mode": "100644",
+      "path": "CLAIM_BOUNDARIES.md",
+      "sha256": "8ca60121f784ec0c14d3d48af252a3941723f364e0c87cd4679c471c3d76c781"
+    },
+    {
+      "bytes": 2180,
+      "git_blob_sha1": "a35e429c1c77363d73b89156929e0d0cbee8894e",
+      "mode": "100644",
+      "path": "COMPATIBILITY.md",
+      "sha256": "05edca27e823a7b301b5a1241ca9dd1bd8f8042c2b609bc44a4bd505838f901b"
+    },
+    {
+      "bytes": 6690,
+      "git_blob_sha1": "28f7ce824402254be039cb9d986a64ea6dab1e8d",
+      "mode": "100644",
+      "path": "INDEPENDENT_QUANTUM_VALIDATION.md",
+      "sha256": "4eb1302c35f87b50f9a906b702f355f93708299fc4788a22d108d6fc95205b1c"
+    },
+    {
+      "bytes": 10174,
+      "git_blob_sha1": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "mode": "100644",
+      "path": "LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "bytes": 3016,
+      "git_blob_sha1": "06de3bcf436b41008baf323c6f5497185be4ca9e",
+      "mode": "100644",
+      "path": "docs/clifford-binary-v2.md",
+      "sha256": "1ab55483200e01e31c2fa1a6622b4e4f185f23db3ed0d2bc48576aea8a5c60ef"
+    },
+    {
+      "bytes": 6106,
+      "git_blob_sha1": "8ca99285691a297f2ca10bceff919b4a2d28a094",
+      "mode": "100644",
+      "path": "docs/clifford-byte-mathematics-phase9.md",
+      "sha256": "b89af752892ac1326e46558788692f09c5a32ae1c5c582bddf17d7fc5feb2084"
+    },
+    {
+      "bytes": 4560,
+      "git_blob_sha1": "6cc98c43a5723dccb58c257b6b23b8be3d969629",
+      "mode": "100644",
+      "path": "docs/clifford-contract-v2.md",
+      "sha256": "0811179ff926ffaeb75f45a57a70361a9b90341e31c756de1efade73785c0859"
+    },
+    {
+      "bytes": 7147,
+      "git_blob_sha1": "061932ab28c9204215fb7a9572a73a3c65fccb78",
+      "mode": "100644",
+      "path": "docs/clifford-convergence-phase7.md",
+      "sha256": "e1d6baf79cdd9c05f42d86a0423c06bf7f599b9aaec6e4beb1b5909cc6a00a63"
+    },
+    {
+      "bytes": 7124,
+      "git_blob_sha1": "b3fe9255762127a6342aae6a432db26790f3e663",
+      "mode": "100644",
+      "path": "docs/clifford-witness-v3.md",
+      "sha256": "ea7da5fa5eab2da9d4910f9e714d4bf53c265ee62b31e5778efb66c0ba413eb9"
+    },
+    {
+      "bytes": 6090,
+      "git_blob_sha1": "742e844178263a0fec66cc81a07d230fa5309cb4",
+      "mode": "100644",
+      "path": "docs/compact-clifford-research.md",
+      "sha256": "defd9de586cd97776104f8048780b524eec955e98ffa8db36a6335049bb97b17"
+    },
+    {
+      "bytes": 6964,
+      "git_blob_sha1": "ceeea436b39cdc2f748b7335d0289d0e92eb55c6",
+      "mode": "100644",
+      "path": "docs/native-backend-interface-design.md",
+      "sha256": "68b7b51e3cd986f64fda23acc8bc8b20ec39aa795ff2209724df992bd6fe25ed"
+    },
+    {
+      "bytes": 9213,
+      "git_blob_sha1": "6107b782f36631b56e355f68d983cae6a0ea4a52",
+      "mode": "100644",
+      "path": "docs/phase10-mathematical-audit.md",
+      "sha256": "3d7a8b8fef0027e0010a316379f2e7419470a1f41fc24049a7eb115e21bb6ded"
+    },
+    {
+      "bytes": 7486,
+      "git_blob_sha1": "87f176818cc98a1c66790da2a2cb737e33ed5a32",
+      "mode": "100644",
+      "path": "docs/phase10-phase-rank-audit.md",
+      "sha256": "d122e52db1e790223be642d540496daf54e1142fb7312a394db81343ed974baa"
+    },
+    {
+      "bytes": 4718,
+      "git_blob_sha1": "da727bf08328289f21bcece5fa6d5d2b288af571",
+      "mode": "100644",
+      "path": "docs/quantum-exact-reference.md",
+      "sha256": "ba95602e15dc29719b25061d0efaaf35f5c7e5414084adc90e9c45af8e6cc3e7"
+    },
+    {
+      "bytes": 2607,
+      "git_blob_sha1": "c2360f2a4af64e1fb15620a353705413bc275bb0",
+      "mode": "100644",
+      "path": "docs/rust-batch-process-cleanup.md",
+      "sha256": "3ba8d8a9ccb0030cc0379f1044a8b8b617865ca83ca79fff4612a86032d1f705"
+    },
+    {
+      "bytes": 3168,
+      "git_blob_sha1": "bb14a47a7c4206f1c48df2310321f12a7c6b5f2a",
+      "mode": "100644",
+      "path": "docs/rust-clifford-packed-experiment.md",
+      "sha256": "7fd2d5caef0fefb36bd18af3d240d0e08af098863501741c950af238d9f55dfc"
+    },
+    {
+      "bytes": 4055,
+      "git_blob_sha1": "560de448a6a2639ac927651ded2eb8f52473ac9a",
+      "mode": "100644",
+      "path": "docs/rust-quantum-backend.md",
+      "sha256": "055c54d26556cd35a55e0f4bab90dbd3f69d18b5197c864feaed60553dfc87ba"
+    },
+    {
+      "bytes": 4829,
+      "git_blob_sha1": "ca9f1e5e23e8ac21e40c7cee0b0fdb58f5b0bd9b",
+      "mode": "100644",
+      "path": "docs/rust-quantum-batch.md",
+      "sha256": "e5050f60799328e1e6d4e2a38ae0a8b9ffff418e10a727c36557c58828161f95"
+    },
+    {
+      "bytes": 5705,
+      "git_blob_sha1": "58db5cee8b1744825c54d55dad81cb74bc086de3",
+      "mode": "100644",
+      "path": "docs/rust-quantum-hardening-report.md",
+      "sha256": "163fb5f288fd57c60ce63d47c3c069cf7ee2338da0100e3fa51a8a203956a812"
+    },
+    {
+      "bytes": 10301,
+      "git_blob_sha1": "4120a97a8ed7d4eb62523ac82235c1cb1c0cdf91",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase10-report.md",
+      "sha256": "1609c53f37334dbb0e01e48f07e8e2aa2bb45287158d696499ae1885e168f67a"
+    },
+    {
+      "bytes": 5491,
+      "git_blob_sha1": "1265b7dd0409552a4c4d3c06b3c89dc2952e460c",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase2-report.md",
+      "sha256": "e45492dae70459c41a8d0d9f3439d72d07d4e4ab66043a5501f25b5a2244f8ce"
+    },
+    {
+      "bytes": 5263,
+      "git_blob_sha1": "4d72186df7f9875421e85cffcda63778e455b263",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase3-report.md",
+      "sha256": "36d9b6abf7c248769bd6a94d0fc8edf9623b2d222eaf6bf114f4632ae2c35e22"
+    },
+    {
+      "bytes": 6140,
+      "git_blob_sha1": "1d2a95e552bb2372bff5a5c27e86e0b3b3222c74",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase4-report.md",
+      "sha256": "43aae77624c002f40d54ca10756bf9e9c4b9110ddc57b57b583918667368142b"
+    },
+    {
+      "bytes": 5956,
+      "git_blob_sha1": "d752875f0222ec050b3447f40ca0a4535ea033fc",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase5-report.md",
+      "sha256": "772d824921ae595ba84308e1acddc39d2ec3ebbdaf183d74d3389d0bb66e00cf"
+    },
+    {
+      "bytes": 5717,
+      "git_blob_sha1": "bd552395d3d8c089f89182d7b5bad708c28b25ab",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase6-report.md",
+      "sha256": "027cf8c2490cd17f3772ebdb9fc2491c9bb5f844fc2d0e5b164e17b86f6bb0ec"
+    },
+    {
+      "bytes": 6457,
+      "git_blob_sha1": "8b7142eb8f8bff5d71e7746b6bd021b9f9804183",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase7-report.md",
+      "sha256": "0be0958ddf81131bc4905b02a30b8084f04f578dadfb48bb8dd666e3c78d182a"
+    },
+    {
+      "bytes": 5870,
+      "git_blob_sha1": "9412b98b25603ecb9129352d0e4386c3946463d4",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase8-report.md",
+      "sha256": "eb0fd0b04670917f2493de2ade75cc103b2591ea38b8a182355d86403bff662a"
+    },
+    {
+      "bytes": 4972,
+      "git_blob_sha1": "e0fcb96436f80f31bc09aeeed18980c297b3c801",
+      "mode": "100644",
+      "path": "docs/rust-quantum-phase9-report.md",
+      "sha256": "51f1a1fdf4c29e4f947d1a59c250c83deba90c7035bcae2eb188f81b19c93f5d"
+    },
+    {
+      "bytes": 7244,
+      "git_blob_sha1": "f4218010cc812a9f4e3ec2f3a855de07d4b63f31",
+      "mode": "100644",
+      "path": "docs/sharkbyte-native-release-readiness-audit.md",
+      "sha256": "9803badfab58fb1078f7d74a4b0644a514b19730d0faa205e29890a34f6e83c9"
+    },
+    {
+      "bytes": 14098,
+      "git_blob_sha1": "788b2ae57d23e62df12d59e1bbc484d0d2abca99",
+      "mode": "100644",
+      "path": "evidence/h4-candidate/receipt.json",
+      "sha256": "2d5d9f4a767cca1fe933a05f7b729efb1e72db4dbe6c0ac48e96bbd981909c33"
+    },
+    {
+      "bytes": 219,
+      "git_blob_sha1": "f68041750f4f12e1953965616f8e93cda6443973",
+      "mode": "100644",
+      "path": "evidence/h4-candidate/source.json",
+      "sha256": "9bda8fe9794ea6af6ab431ee1c6b81ccf8ad792ef1f11f5668ff7568bb761d59"
+    },
+    {
+      "bytes": 460,
+      "git_blob_sha1": "bd830121d8f80295f94012311cf6897b5377db2f",
+      "mode": "100644",
+      "path": "evidence/h4-compatibility/v1-baseline.json",
+      "sha256": "e7ab483a88fa70edeb3aaae60f030bbd6524f21caa652e1234fbf43faafd68a7"
+    },
+    {
+      "bytes": 33421,
+      "git_blob_sha1": "d680dcc22e20d94d720b0ddea304b362156ea51a",
+      "mode": "100644",
+      "path": "evidence/h4-gate1/ubuntu-wsl2-arm64.json",
+      "sha256": "1e950d0f8f57d5aaa092f39086f4bb2649c903ee9f53929254b9dc4c82ec8c55"
+    },
+    {
+      "bytes": 33529,
+      "git_blob_sha1": "994128be8e8ed5d6dcda98ffdfaf2498e28f31c2",
+      "mode": "100644",
+      "path": "evidence/h4-gate1/windows-arm64.json",
+      "sha256": "999f7ac20bd20a9f7a8968068506829a190c535e9f47097baef53f592eb81577"
+    },
+    {
+      "bytes": 1226,
+      "git_blob_sha1": "828e787a7a11c1ea34366bcc28ad2729d65c0233",
+      "mode": "100644",
+      "path": "evidence/h4-replay-remediation/differential.json",
+      "sha256": "0b853149102e11b482a6dac9e570e22c65b3824f3ae86c6f8f0676bd91cf8873"
+    },
+    {
+      "bytes": 78596,
+      "git_blob_sha1": "a78caba286ad246d985dbb8cf3a68b8a17415404",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/clean-lean-linux-x86_64.json",
+      "sha256": "30660f2907c4bb0f195822197f9190821290b4c2506e270b3a50a47f3365c64c"
+    },
+    {
+      "bytes": 23254,
+      "git_blob_sha1": "829e28048c289e1a539d8e5f698a877cca7784b4",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/hostile-format-linux-x86_64.json",
+      "sha256": "c3a13b4074bad8b62a22b84cab64b89b4e977cfc2798e15eb334be355d862197"
+    },
+    {
+      "bytes": 188558,
+      "git_blob_sha1": "eaa5730d625fc78f4d161dbae3b8b24294818ed2",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/independent-two-wire-orbit.json",
+      "sha256": "37089314eecf514f7ad4bae65ed13bde78d5cb3292f74ea67b8a1fb198ee7cf7"
+    },
+    {
+      "bytes": 22770,
+      "git_blob_sha1": "17c7a47ae15c89b600ce50ead2942b719a7861f0",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/lean-compiled-comparison-linux-x86_64.json.gz",
+      "sha256": "4060f6916aa0522b35360bd9120882e139a553d7156a27d59b1d21f627dc8e05"
+    },
+    {
+      "bytes": 2148,
+      "git_blob_sha1": "1e70cc57bd42d51e03a09f6b71f28eed1d1601c8",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/lean-instrumented-boundaries-linux-x86_64.json.gz",
+      "sha256": "7d1f6505a151370e2076c81182cce0a50ce9ea9def5204a1cbe632e6cf110343"
+    },
+    {
+      "bytes": 5629,
+      "git_blob_sha1": "c7380532e281c179395874439dccf6451ffca538",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/lean-reference-benchmark.md",
+      "sha256": "7899eaafd2f6389219091ac64e9372d4a5b70fdf851ad05709b657ff7a80c53a"
+    },
+    {
+      "bytes": 10966,
+      "git_blob_sha1": "9596885ec0400fd2e39dd29aff4f614a99d28e29",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/lean-source-comparison-linux-x86_64.json.gz",
+      "sha256": "49b63aa26faaee53d5eb6b05f44302c114951848a55f95b154256ef43d6f2d6c"
+    },
+    {
+      "bytes": 33808,
+      "git_blob_sha1": "464e641bf7f5b9d417eb2d9b7fb8019e696c447c",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/scw3-compiled-build-linux-x86_64.json",
+      "sha256": "b2cae2746f6745a50261fdf8dc7ae12b3c44d61b2cfc5d778870392d3afe7e6d"
+    },
+    {
+      "bytes": 1669,
+      "git_blob_sha1": "e541c8bd27cd4d27658b89249800ad0f5dd1f422",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/scw3-compiled-preliminary-linux-x86_64.md",
+      "sha256": "85d76c1f8dc9cc66b1cd8a32ba065118226c024804f7aa714f473412c6e985c4"
+    },
+    {
+      "bytes": 33839,
+      "git_blob_sha1": "6b69d60104982ca57cd077e644eac30647f21f27",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/scw3-compiled-profile-build-linux-x86_64.json",
+      "sha256": "1274290490ac261849929588db243d8aef71fe889522242202b537c97a150325"
+    },
+    {
+      "bytes": 30676,
+      "git_blob_sha1": "25f4bec6e8f51a4ad3f19ebdf24cd4491161af9e",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase10/scw3-compiled-replay-linux-x86_64.json",
+      "sha256": "6c090cdf6e5d9b6d49460ba777a7f6b28ae1787173b57ade0336f38ac044956b"
+    },
+    {
+      "bytes": 158809,
+      "git_blob_sha1": "1203c19b954ef354dc4d34713e5ffff3d3a79d1a",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase2/batch-benchmark-linux-x86_64.json",
+      "sha256": "6c5f8a525e8403579b6d0c4cff75b9288d3c27136fc1d0a33df1c8933f03f5ef"
+    },
+    {
+      "bytes": 5770,
+      "git_blob_sha1": "9b4ba80117e25c1925bee23a7d0a4a46c3e067bd",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase2/batch-benchmark.md",
+      "sha256": "47fb79c9aab4dd74f5f532bf4cda47424f3f7fd0723c13979584b75eaf811820"
+    },
+    {
+      "bytes": 15404,
+      "git_blob_sha1": "cd6d9b13b76dd6513e18fa049de08b243f508e53",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase2/complex-prefix-linux-x86_64.json",
+      "sha256": "d80086b3b6de05d8af62d47becb8d649c1532b5bb6dcdbab00ed91f3dc294eae"
+    },
+    {
+      "bytes": 3868,
+      "git_blob_sha1": "15e754c9571e605bfbebf091929e5c1dc03265dc",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase2/complex-prefix-protocol.md",
+      "sha256": "095970829bf3ff895880a0e6d8d97d3654730dd8778c40dfdbc6dee8d2b49a24"
+    },
+    {
+      "bytes": 535523,
+      "git_blob_sha1": "03bb327b580a1ba63e1f17138b56c5dcc0a96857",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase3/benchmark-exact-linux-x86_64.json",
+      "sha256": "2ac9c2da1d34c4fe230bcbb31e45a016061ebc9e448c32a0666eb42fd4d2490b"
+    },
+    {
+      "bytes": 6457,
+      "git_blob_sha1": "6439b95b475be79426e60737d136e29cc8604337",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase3/benchmark-exact.md",
+      "sha256": "73fae3570ffd297b46c030ed75d1e619a436f8878ab75036e2af3de8246e73c4"
+    },
+    {
+      "bytes": 92304,
+      "git_blob_sha1": "264c69ba416f2d3b3795e0501ee656455ce5164a",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase3/larger-exact-7-to-10q-linux-x64.json",
+      "sha256": "db4dbf02f5275c563b1882b48309ea5e0fe7d147af758c62037538fbb1004955"
+    },
+    {
+      "bytes": 3318,
+      "git_blob_sha1": "e3268e59bd0b419016509d8622ae2f4747a951bf",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase3/larger-profile.md",
+      "sha256": "66c4efd664c803698061a82341e46eca1db9ccd2b1a12d552883c748a3209088"
+    },
+    {
+      "bytes": 4641,
+      "git_blob_sha1": "69e95cc9ff2054012ef70c235929c0bfce6c16eb",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase3/lean-v4.19.0-linux-x86_64.json",
+      "sha256": "2f1ec6eec55a095db8bd57a22dad08197c545364987b83234723baa382d56a25"
+    },
+    {
+      "bytes": 177514,
+      "git_blob_sha1": "63408251784d8f6c2f3fb0ba6a8ed895814f7b9f",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/benchmark-affine-stim-linux-x86_64.json",
+      "sha256": "f0faccf39cebed4b7be7f91ddbf5841ffde66a639d9d2f2a8f63653105e84dbd"
+    },
+    {
+      "bytes": 6519,
+      "git_blob_sha1": "dd0db15e7f31e68ae838f9ef274e1cba4ccfcb9d",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/benchmark-affine-stim.md",
+      "sha256": "bc8fc8b2aafdc0824938369973ba029140a7103d113135ab1f49865166f6e1fe"
+    },
+    {
+      "bytes": 18074,
+      "git_blob_sha1": "d6bc6240430acf09448bd9d3b9e3540045440aec",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/example-1000q-ghz-certificate.json",
+      "sha256": "750ddd543d801246e76d4c84dc5fb3362627db2e8c899bef14d9c5e7da0d6228"
+    },
+    {
+      "bytes": 16831,
+      "git_blob_sha1": "13d74305e495066083dccb2d898450bb26e23f0d",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/example-1000q-ghz-request.json",
+      "sha256": "82956e6271494ead1e18a70ac7f21b4a9b9983dfda33cff3ba576ec1d1c1337c"
+    },
+    {
+      "bytes": 172991,
+      "git_blob_sha1": "781531119d2cc3ee50f3b09b903c80b4fd894f25",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/example-1000q-product-certificate.json",
+      "sha256": "c596d554ba2dd6b6a05a128387f35b61b8fd2e8f3d8ea22e68e8b049b0d7c8f9"
+    },
+    {
+      "bytes": 17879,
+      "git_blob_sha1": "974a9f0b7ea5dd851ec762df8e7063535035b5bf",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/example-1000q-product-request.json",
+      "sha256": "d44620b80b70ba5caf4b034ccc4f3483e0489da2169ae70d91fcf9afeaebb594"
+    },
+    {
+      "bytes": 2524,
+      "git_blob_sha1": "43f1f5135e84db58c90409aed438dfdf0ff0652f",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/interval-lean-4.19.0-linux-x64.txt",
+      "sha256": "f668886ad31333e794b0210400a01e93bbece1a3587e02a3bfaed8ea17054aa0"
+    },
+    {
+      "bytes": 2552,
+      "git_blob_sha1": "a485ba4e0e8d54e4377c4e59af4659cc93ddf2a9",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/interval-lean-4.35.0-linux-x64.txt",
+      "sha256": "1fe53f836be03551def27e368ecc4f65cecd0622f15fec1c4207e22d25b64877"
+    },
+    {
+      "bytes": 3302,
+      "git_blob_sha1": "151cc69711c47b7b13e609791c2ee4186b49f477",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/interval-proof-scope.md",
+      "sha256": "28e5e4e859d58dca2bf0d5a1c7e50908090604d9d5b4e091b10d817ba86b7bae"
+    },
+    {
+      "bytes": 28667,
+      "git_blob_sha1": "a05137376607b1ee89a93b7603ea4e686d6ddcf9",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/wire-kernel-linux-x86_64.json",
+      "sha256": "a16377461d41ad0ae3b11168045b0a94369f59b46fe80ca65acfa06746912ac0"
+    },
+    {
+      "bytes": 8839,
+      "git_blob_sha1": "a7cc8f4f71eef1fb7ccfab2967cb160b7ce9a4bd",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase4/wire-replay.py",
+      "sha256": "35e568b2635ec6964fa5168cef75b565606f62a082e572b841ffbd7a143663e9"
+    },
+    {
+      "bytes": 5581,
+      "git_blob_sha1": "694039d30c49c367ce1a7f864e6fc2285cb8f0f8",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/affine-lean-4.35.0-linux-x64.txt",
+      "sha256": "cbb592a4facd900229bfd050ef4f3683365a973b03e5f7b965681e93e1e68a59"
+    },
+    {
+      "bytes": 3168,
+      "git_blob_sha1": "042a5b2f78f02a4caa244991f0967084eb39d760",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/affine-proof-scope.md",
+      "sha256": "4d5aac602a2256da589f848782d94a4fc2d0702db0baa708e75cb1a2c9eae4ec"
+    },
+    {
+      "bytes": 460277,
+      "git_blob_sha1": "e5358bb2236583df23d84926bff469a4ad4f78d7",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/benchmark-contract-v2-linux-x86_64.json",
+      "sha256": "be5b664ad7e0d123703f79a5cfacf480c09118104845048d4c9978fe59bea3d6"
+    },
+    {
+      "bytes": 9501,
+      "git_blob_sha1": "cf0c175e712cff024dddf5db8e550538dbd7b4be",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/benchmark-contract-v2.md",
+      "sha256": "b1e51715c6f6835871e593c5f4823611a6afef9bddacd7b16ac2a1501a283e82"
+    },
+    {
+      "bytes": 1055,
+      "git_blob_sha1": "5b811a6f0b9e9003304203275d5c7d7d063f70dc",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/example-certificate.json",
+      "sha256": "a283f3bc8114072343cf959d2b095f72d375e5edb7a9716c4d8af32d82e000dc"
+    },
+    {
+      "bytes": 128,
+      "git_blob_sha1": "8154f677df1f84762ada9508c6f26bc753f1326e",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/example-certificate.scb2",
+      "sha256": "84c91e054f30829dd84576b0534446ccb0838acc3e716155b972b44f4a68b742"
+    },
+    {
+      "bytes": 383,
+      "git_blob_sha1": "3d0e85742dfd69323b05e875dff8415f6d8c4440",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/example-request.json",
+      "sha256": "078ca3c1e2d9f4248fc9740aa273851088df5422ef36e38beed2bcef6922a61d"
+    },
+    {
+      "bytes": 9296,
+      "git_blob_sha1": "1353cd3f6bc0185bed5e2bc11733f85ca8572261",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/hadamard-contraction-lean435-linux-x86_64.json",
+      "sha256": "e3e8398987b3b4179d82c5803f4b5e142ae48121227c62cfa9718d2040866087"
+    },
+    {
+      "bytes": 22766,
+      "git_blob_sha1": "4b885ce396aac9cfe9169544a3505f254c39ecdc",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/kernel-linux-x86_64.json",
+      "sha256": "ef8e42321d512ced2ce6d3f8ba998753b48749ebbcaed6073c642ad0168ae21e"
+    },
+    {
+      "bytes": 4465,
+      "git_blob_sha1": "0170e4b93ed70864ec9f9e50b27c3bbf7ba4547e",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase5/kernel.md",
+      "sha256": "52f8ba485e8f22a90b65dea60914c7f6c7e05c69500f8442cabbca1fbe6e377f"
+    },
+    {
+      "bytes": 612,
+      "git_blob_sha1": "5f5abbb53f879245c81cb5b2cd53608841ec6bd3",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/exact-crosscheck.jsonl",
+      "sha256": "28b5327a2433e436ac59ca42d0508eaea514d6fda6c6c36696af691e33e725b5"
+    },
+    {
+      "bytes": 377,
+      "git_blob_sha1": "c5135b9020c2516a97e9b32771c32a9d03f27201",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/example-request.json",
+      "sha256": "8951886beed140fff0c6b4cd63ca38a1788196777751c5f137fe1221c1c8b073"
+    },
+    {
+      "bytes": 1302,
+      "git_blob_sha1": "509a928dda80a75e332e45a431ab9aa26c8df318",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/example-witness.json",
+      "sha256": "7859b2ff3696154591fa744034c56be60e8130f2c95e18721ef0809bd5438bfd"
+    },
+    {
+      "bytes": 1084,
+      "git_blob_sha1": "08db4225399956d836920000ba82be00f2fae5d1",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/example-witness.scw3",
+      "sha256": "758b4c49b5f7273f672926981b24aac052b0b6c95957ae602637e366428faa07"
+    },
+    {
+      "bytes": 37468,
+      "git_blob_sha1": "67f725da6f39e78fdd3a015df9cec356ccb2203f",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/kernel-incremental-linux-x86_64.csv",
+      "sha256": "5b6fd99a3cbbcc83cf89160e76ce95ceff5fdbb22017a8e8e6477bdc1e562c02"
+    },
+    {
+      "bytes": 7183,
+      "git_blob_sha1": "467005e9d89bf9c9fa9cd34ae393291710012ade",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/kernel-incremental-metadata.json",
+      "sha256": "157725292bbce38bda6a3158fe15f3a925a8a2f6607eab18c5f1e862f2868407"
+    },
+    {
+      "bytes": 4127,
+      "git_blob_sha1": "8156c8b2e0eef56e3a6c9bce6650546f3254685b",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/kernel-incremental.md",
+      "sha256": "773dad0c5473b7bf08f2e85ac148c6cab1def85062d8b4e68f6d8d10186e5082"
+    },
+    {
+      "bytes": 13423,
+      "git_blob_sha1": "2faecc275b3ccba05d7ba22d39cd62b7639b97c7",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/terminal-witness-lean435-linux-x86_64.json",
+      "sha256": "f7cd71af5bb62931921cb64a78cef93fb324fb7a95f1c37286b6e318bb8d2404"
+    },
+    {
+      "bytes": 48618,
+      "git_blob_sha1": "50eb7801ca0b760250a522dcaf03a80e59c1e309",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/witness-benchmark-linux-x86_64.json.gz",
+      "sha256": "1d6b975c80016a18844c31e6a714447d4d21f4fa7e603d47f0b525312850b6f9"
+    },
+    {
+      "bytes": 7655,
+      "git_blob_sha1": "24730493515233e19188a7bba85cc7264883ad5c",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase6/witness-benchmark.md",
+      "sha256": "6c8bd7ff3bf4c512adc1518fdd1682a2a709f2e5fec32a306911f43f5aa21500"
+    },
+    {
+      "bytes": 15234,
+      "git_blob_sha1": "c56331e413ed05fd81e1a23f9aa14b7d13cc234b",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/archived-typed-lean435-linux-x86_64.json",
+      "sha256": "44fd47bedbe5e08e60d6e266aa55e4421f03b326c6beeda889b1b49df993dba9"
+    },
+    {
+      "bytes": 300000,
+      "git_blob_sha1": "ce72a7626966043f74b597bc96a837367f3c6577",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/fanout-benchmark-linux-x86_64.json.gz.part-00",
+      "sha256": "e7793bdfe6bdd156dcddd88b7ece1b1a7bb3656f31c34fd69ff8ef018f12a28d"
+    },
+    {
+      "bytes": 300000,
+      "git_blob_sha1": "9af1651f2fcd7c65ac3f1f17da268f0f538f93eb",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/fanout-benchmark-linux-x86_64.json.gz.part-01",
+      "sha256": "e61d1cc0cf4b41a7eae07401f849beca71bfece557f5ada5bcab336bd7b675c4"
+    },
+    {
+      "bytes": 300000,
+      "git_blob_sha1": "c3dbedf1e13ff7ff25332cd9c0566fac08c31c96",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/fanout-benchmark-linux-x86_64.json.gz.part-02",
+      "sha256": "0f6ff08b2fd98d168a5a04677a893174eb1ea6535f3ea863adfb40de57fab568"
+    },
+    {
+      "bytes": 169002,
+      "git_blob_sha1": "34c7ffda684494cc0efdfed00e28e2afea3fb330",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/fanout-benchmark-linux-x86_64.json.gz.part-03",
+      "sha256": "e96dab8ac34baa2720880a144e40f7ee6b0ec1b952aa6a94f9f3d5f2c1b8231b"
+    },
+    {
+      "bytes": 8252,
+      "git_blob_sha1": "1a725dd95fc37ee99a6aa12f90a64675e49e8490",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/fanout-benchmark.md",
+      "sha256": "bb892a8a09bb459cdce1805ec07cb527faed9015f3c43a38df3e0138a30c135b"
+    },
+    {
+      "bytes": 696,
+      "git_blob_sha1": "1fda6829138401a458986feb380004622c557b89",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/native-exact-linux-x86_64.json",
+      "sha256": "397fa9e4abdc4a55e7130a59cd6ab2cc8715c1c561756a8630a4eb5dcbd6b04e"
+    },
+    {
+      "bytes": 3874,
+      "git_blob_sha1": "734090247a9651eb069f0fc8444ea9c9fdcb23d1",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/native-full-benchmark.md",
+      "sha256": "131d2f3dc49049952248c5e59b323efc421f2b88062efb447b57b20756838455"
+    },
+    {
+      "bytes": 52546,
+      "git_blob_sha1": "bc437accd8309793a077982d664407c7ff24aed8",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/native-full-linux-x86_64.json.gz",
+      "sha256": "6b04eb4f71a61ee06e60c007222adb72bad74ab3394540d906ad7a7bb98a2996"
+    },
+    {
+      "bytes": 2523,
+      "git_blob_sha1": "7035f392c82291975491c3b602aebddf09fe6bd4",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/projection-lean-4.35.0-linux-x64.txt",
+      "sha256": "946729bea09f2564bc09b97c2d91208fb8b201b20855463c2205f6b4f66d4553"
+    },
+    {
+      "bytes": 2739,
+      "git_blob_sha1": "be90f1673bcbaf4a7ee1d2a9a0d26ed10c294292",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/projection-proof-scope.md",
+      "sha256": "628954015d84de13df3033c2542e3c32c79b7a45a73630f15ac4117280d31c80"
+    },
+    {
+      "bytes": 14291,
+      "git_blob_sha1": "78906024c07f704a823c645a199d8d472c66f8d3",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase7/two-wire-lean435-linux-x86_64.json",
+      "sha256": "f5920b7528998e201d0f4b804ce149a52b8c2b089851054643312aab1bd359a8"
+    },
+    {
+      "bytes": 187387,
+      "git_blob_sha1": "7dbe8cf63bc154f8a77d8e0adcce155c7b41d67d",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/native-pipeline-profile-linux-x86_64.json.gz",
+      "sha256": "389b983c19a8be3e90e5a8c5f9a6d29bd5b0a1e83efb2f7ac64f9e98400c9cbb"
+    },
+    {
+      "bytes": 8564,
+      "git_blob_sha1": "085937a1aff98577d8effefa5be115cfac46f923",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/native-pipeline-profile.md",
+      "sha256": "202b330726d09c61f9be419f5a7af0091c1050fb6de91f38bd22910458a7aa23"
+    },
+    {
+      "bytes": 696,
+      "git_blob_sha1": "e3061ec5b025c1ceabad351df89ff51a9364d3b6",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/optimized-exact-linux-x86_64.json",
+      "sha256": "661c9766cf6382a936b58e77481f5db27a85cd14dd00eaf37ec60511d8c5c25a"
+    },
+    {
+      "bytes": 2918,
+      "git_blob_sha1": "c122303f6351caf38fdae464dc338a6b5af85ae6",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/ordered-circuit-lean-4.35.0-linux-x64.txt",
+      "sha256": "34b26917353263bd3eb8add07ae8a11bb02a5543f8a116978a657b0ce3ef63ed"
+    },
+    {
+      "bytes": 2593,
+      "git_blob_sha1": "5c8dc4112e3cce93e484e99241a8743ff2db3ffe",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/ordered-circuit-proof-scope.md",
+      "sha256": "d979acdfccc0491a768cbf908326c813894532e4424208093b7134c32a2a3fe8"
+    },
+    {
+      "bytes": 1155,
+      "git_blob_sha1": "58f5d08991e358db917f6386a78f6d64fd72bf81",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/packed-phase-lean435-linux-x86_64.txt",
+      "sha256": "34e248262c8298b8a8af35883dfcd7ba694a5f74ab638de012d01b437d5a55e6"
+    },
+    {
+      "bytes": 31145,
+      "git_blob_sha1": "5b26f9625b2b144770a2101d74ffe84b1fcb3d6e",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/scalable-original-lean435-linux-x86_64.json",
+      "sha256": "1392765192b73aac72884e3f1e5fc1127f3cc15a7f7e740b59dd4e9a2a23b37f"
+    },
+    {
+      "bytes": 4575,
+      "git_blob_sha1": "649f5fb23e8ff4cc6560fe6e91fa396084044525",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase8/scw3-independent-replay-lean435-linux-x86_64.json",
+      "sha256": "8258b3910979990787dfe0cc152245425bf9acea468aa2000b716d6b899ce020"
+    },
+    {
+      "bytes": 56905,
+      "git_blob_sha1": "80c59f9971db50f46745b29d0bae87fb05cffe34",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/byte-to-original-circuit-lean435-linux-x86_64.json",
+      "sha256": "1afccccc9a76ffa0f0e41b4f5b617994face9513910ff5f59169a1a132268321"
+    },
+    {
+      "bytes": 2924,
+      "git_blob_sha1": "a32f1ca84e98d03ad978335633d5fc33cbc9099c",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/projection-translation-lean-4.35.0-linux-x64.txt",
+      "sha256": "701253ac49bfb30ea8d07c18dff75687a01f1212ea07e387588616179ab64777"
+    },
+    {
+      "bytes": 2572,
+      "git_blob_sha1": "52bd15898d6f7725ba038e51c74bc0d445e5be18",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/projection-translation-scope.md",
+      "sha256": "ed09f3cc7b9d764651289179ac07a5c5c2689db71055d83a451ce16288743c41"
+    },
+    {
+      "bytes": 2020,
+      "git_blob_sha1": "8e8edc212ca007bd0799c580b27aa1a34850b159",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/scw3-correspondence-lean435-linux-x86_64.txt",
+      "sha256": "f8d8f43d851bc94da70f2d6a9193c97f861bb94ebbdc37ceb33492a4958e7e2e"
+    },
+    {
+      "bytes": 26824,
+      "git_blob_sha1": "3c6175f56a6f5448c5890ce7b61509f1f526bf4c",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/scw3-lean-adversarial-linux-x86_64.json",
+      "sha256": "42b6f75fec8f9c74a8912b52abc43995384c99a7d9ded389ed90023bff4e16cf"
+    },
+    {
+      "bytes": 995,
+      "git_blob_sha1": "a0910a935e1e554ee6a8a5295a9701f8296f0a23",
+      "mode": "100644",
+      "path": "evidence/rust-quantum-phase9/terminal-state-binding-lean435-linux-x86_64.txt",
+      "sha256": "5b8789beb84c46e151d4696f062e26dcb8f75a5ac5f30b3fc1a861f702238ab2"
+    },
+    {
+      "bytes": 3393,
+      "git_blob_sha1": "890ac7d79b7acfe6895c62ea7d26d246c9a668a9",
+      "mode": "100644",
+      "path": "evidence/rust-quantum/README.md",
+      "sha256": "ba47f69c3eadc24960b308901dcb4302cb0ee4a47cd77f81a151608e1de263ef"
+    },
+    {
+      "bytes": 35052,
+      "git_blob_sha1": "6fb27d9a6581b1544f37b6f52ba96da0d8aa9f6f",
+      "mode": "100644",
+      "path": "evidence/rust-quantum/benchmark-linux-x86_64.json",
+      "sha256": "97213f4e654d20f2e60a1560e047a7f61839a8dde25d01549cddebaf01bceb45"
+    },
+    {
+      "bytes": 10114,
+      "git_blob_sha1": "984f83c2318e86b2cd79048e7d7d4b3ae634571d",
+      "mode": "100644",
+      "path": "evidence/rust-quantum/h4-real-prefix-linux-x64.json",
+      "sha256": "689d9917eb7d437a58e3235812b136fabacf184319149c29d8574c89f4f554b9"
+    },
+    {
+      "bytes": 9,
+      "git_blob_sha1": "b83d22266ac8aa2f8df2edef68082c789727841d",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/.gitignore",
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+    },
+    {
+      "bytes": 168,
+      "git_blob_sha1": "cb2177ec6ba7ca8608a58fb91dda62b0f89054cc",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/Cargo.lock",
+      "sha256": "806ce87e2960cce97ac136cd691cd4db155a70f22b73a928e7332ffe122a2a8f"
+    },
+    {
+      "bytes": 156,
+      "git_blob_sha1": "7d01aac20f54879da65420ba98234d46289cd668",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/Cargo.toml",
+      "sha256": "23ba0276dff8043e245ea4156f2c6920876435a9ea2cd2de8c197095751843e4"
+    },
+    {
+      "bytes": 9799,
+      "git_blob_sha1": "d345395d7172ac39866bc7f38b7e1704eac8eba1",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/affine_packed_kernel.rs",
+      "sha256": "a2ca6bccc1a458f724478ec8a37d52b8ea7c5cccdb388e8568ade5449913ad72"
+    },
+    {
+      "bytes": 1515,
+      "git_blob_sha1": "7367677d6db79815a0c7de3498e441af9ca49fb0",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/benchmark.rs",
+      "sha256": "c30b1ff2433f2bc2688e49d0ef1c851b7d60f2b54ba45a4d96a0fa430cfd308a"
+    },
+    {
+      "bytes": 22073,
+      "git_blob_sha1": "0af184a3475e6daa332e59ca3de29a4d773f7f2a",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/clifford_witness_native.rs",
+      "sha256": "0ee67eee89d8336177586c4a73ff350f2d5d99f76cc34f49ac57c3be15c4f9c9"
+    },
+    {
+      "bytes": 31777,
+      "git_blob_sha1": "de3108d14f6c41080c427e5d5b27e4479a96da9b",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/clifford_witness_native_packed.rs",
+      "sha256": "f34641cc62f693ea82c6adfc2a1bec681e0e90663bcbc11769a0b8c58d1b0177"
+    },
+    {
+      "bytes": 6336,
+      "git_blob_sha1": "c12e2f774364d4a0f20efe811bbb750be3de2676",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/complex_prefix.rs",
+      "sha256": "81b3ea98907e0aebc45ab4c2feb1d8ed0b80ecd9e8214bab8abafa820e395a50"
+    },
+    {
+      "bytes": 15366,
+      "git_blob_sha1": "d4d9faf39b8aac30d9d9db5f7f1fb32a28d12109",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/examples/incremental_packed_affine.rs",
+      "sha256": "588addb7bbe3ad3083b4dd3385b749352ba955555b49bc78143cc12405fbeb4b"
+    },
+    {
+      "bytes": 7624,
+      "git_blob_sha1": "6c14240abe0491e8e74b23238abcb71d07757a29",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/src/bin/sharkbyte-quantum-batch-worker.rs",
+      "sha256": "76728c5c7f2344f96c370c0a639edc0b84f1aeb8a20db4524ec1512de7f2ed03"
+    },
+    {
+      "bytes": 2234,
+      "git_blob_sha1": "e5939bcb9efef499ca37aa33a364ae26c76caa75",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/src/lib.rs",
+      "sha256": "392ab71e3902c8fd45e20dbdb5f4e5484b70f654b3e4f53a468b30936e72d76d"
+    },
+    {
+      "bytes": 1789,
+      "git_blob_sha1": "61b3daf77b56f4e333e937ab6def35df0fd130ea",
+      "mode": "100644",
+      "path": "native/sharkbyte-rust/src/main.rs",
+      "sha256": "21ed66e293412b53e52cd510d6b6c4c1f5043d1c8ad6b9670a86537f8ebf86a6"
+    },
+    {
+      "bytes": 636,
+      "git_blob_sha1": "1735b1070989394fdd33961e7da30fc344f3c7ec",
+      "mode": "100644",
+      "path": "pyproject.toml",
+      "sha256": "a5fa571e937c6392955a8897516272569f078676103faf081f4592040a151cdc"
+    },
+    {
+      "bytes": 10053,
+      "git_blob_sha1": "c90b95c80f54a5bb6888ccf09b32d0f80d4f2fb7",
+      "mode": "100644",
+      "path": "research/clifford-byte-bridge/CheckedBridge.lean",
+      "sha256": "7aa426aff0f4b8b2a824219ee8a904d6f36cddb4a89b37fbf202b292d90b7916"
+    },
+    {
+      "bytes": 850,
+      "git_blob_sha1": "60353598129cdda5f89f7eda923968de2cd34d54",
+      "mode": "100644",
+      "path": "research/clifford-byte-bridge/Scw3Entry.lean",
+      "sha256": "760c7c5e7a8da589be2f22b36d0e28102921433ecaa8bbdab8b0550915425009"
+    },
+    {
+      "bytes": 16415,
+      "git_blob_sha1": "5dc35d807d2c4f6eff4e0dd2f859caca3a80baf1",
+      "mode": "100644",
+      "path": "research/clifford-byte-bridge/Scw3Mathematics.lean",
+      "sha256": "6be475f454231bfa80cacfbb04776a753c0e042e351e3994b6acb1a2305554ce"
+    },
+    {
+      "bytes": 838,
+      "git_blob_sha1": "67da2c428bc30ac5afed9ef8f86deab5a5eb408c",
+      "mode": "100644",
+      "path": "research/clifford-compiled/CompiledScw3Entry.lean",
+      "sha256": "c89d5d52be130ccc0a3ca3f4d0c195ce4b09aacaf2d428509986013691832189"
+    },
+    {
+      "bytes": 2299,
+      "git_blob_sha1": "3f897a42160f493c5966af1447fba528b5e1afa8",
+      "mode": "100644",
+      "path": "research/clifford-compiled/ProfiledScw3Entry.lean",
+      "sha256": "2a66ff8bf2853c26a5e02107aec1794e97da9175511b64c88665bf32a864c7f8"
+    },
+    {
+      "bytes": 2810,
+      "git_blob_sha1": "40f31b8d4e7aef5fb40569320911e505a77a76c6",
+      "mode": "100644",
+      "path": "research/clifford-compiled/README.md",
+      "sha256": "f49642739cc308b69fa69349467fa836b4ffe1dd728d71c10d1d5f0428ff9781"
+    },
+    {
+      "bytes": 31477,
+      "git_blob_sha1": "05e37ef3915b7a05bed5693aec263c7b5454d368",
+      "mode": "100644",
+      "path": "research/clifford-contract/AffineFoundations.lean",
+      "sha256": "5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4"
+    },
+    {
+      "bytes": 22791,
+      "git_blob_sha1": "04ea370ec7dc70adaf11bfc7cb1c48182c137ac6",
+      "mode": "100644",
+      "path": "research/clifford-contract/HadamardContraction.lean",
+      "sha256": "325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283"
+    },
+    {
+      "bytes": 3975,
+      "git_blob_sha1": "0d851f6559dd477691b157424d9747830fccd518",
+      "mode": "100644",
+      "path": "research/clifford-contract/hadamard-model.md",
+      "sha256": "e977364e2efc46d8c69a5193ad62e33ed6bcec7c3d1ace7e6ffd8570e3d33b9c"
+    },
+    {
+      "bytes": 6700,
+      "git_blob_sha1": "9a0e51decab1626a47fef15a0f90b6172990769a",
+      "mode": "100644",
+      "path": "research/clifford-contract/replay_hadamard.py",
+      "sha256": "1aba861cfdc66f9a8abc1aa16fd27ffd64ccaaa75d13dbe1f5dbf10125a53853"
+    },
+    {
+      "bytes": 9029,
+      "git_blob_sha1": "a7a57702c979fcea6e8e4232720376e2db53b66a",
+      "mode": "100644",
+      "path": "research/clifford-convergence/ArchiveContract.lean",
+      "sha256": "a5bddd68c1214105d6ede14b040718a50b1da82d6f362f5760d708096fd248c4"
+    },
+    {
+      "bytes": 22084,
+      "git_blob_sha1": "e315c9ffc6f964a20dfe849528b14c904afb9a72",
+      "mode": "100644",
+      "path": "research/clifford-convergence/ProjectionWitness.lean",
+      "sha256": "5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351"
+    },
+    {
+      "bytes": 10642,
+      "git_blob_sha1": "1f452cfe065d3fbde9fed4f44c8d34f2766efa18",
+      "mode": "100644",
+      "path": "research/clifford-convergence/TwoWireAudit.lean",
+      "sha256": "5aefc0920dc097a0f9082f80eaea3b2463bcf15fd30c47c4066733420f3af7bb"
+    },
+    {
+      "bytes": 3813,
+      "git_blob_sha1": "b98744096d0b0460d2e41a70dbb8d69e0782e3fe",
+      "mode": "100644",
+      "path": "research/clifford-convergence/TwoWireDemo.lean",
+      "sha256": "8a6839ec90251a90445410523c778727ba23c4ef43571e43e1554c20a32c0ad4"
+    },
+    {
+      "bytes": 4675,
+      "git_blob_sha1": "276d3804b30615a03e9a8029d0c3992c271e3727",
+      "mode": "100644",
+      "path": "research/clifford-convergence/replay_two_wire.py",
+      "sha256": "43bed558411b081189460f2deeb56188bc8551a05ba5762027cfa97b5878ae8a"
+    },
+    {
+      "bytes": 3246,
+      "git_blob_sha1": "d12ff79da80598f05765112d95b98f69b923e809",
+      "mode": "100644",
+      "path": "research/clifford-convergence/two-wire-audit.md",
+      "sha256": "dcf0a1f3f6296b37d575bc18d08296edec16ad6f172d4235fe9665cb05ffc161"
+    },
+    {
+      "bytes": 2018,
+      "git_blob_sha1": "16299b81cf495b9e736cbadd9eb28eb9f5843ae5",
+      "mode": "100644",
+      "path": "research/clifford-encoding/PHASE9_CORRESPONDENCE.md",
+      "sha256": "71c2884952d1ac416de87aea3eae3bf1ea19d307b2f68b3598625f71398a5673"
+    },
+    {
+      "bytes": 2215,
+      "git_blob_sha1": "7b94a3caeda87f451d0eb8dc8249ae013b120f67",
+      "mode": "100644",
+      "path": "research/clifford-encoding/README.md",
+      "sha256": "68e5db0b791503b3b508a0705949d94a7dd5bb5d40f17ecc8e9f214da2424eb0"
+    },
+    {
+      "bytes": 14304,
+      "git_blob_sha1": "bce1ddc4ac689bc9ad60c8d1f3853716801f0299",
+      "mode": "100644",
+      "path": "research/clifford-encoding/Scw3.lean",
+      "sha256": "ae63158a97f2750e6f90798689ee584dd8f1f383eef16abfb111132e2ffa3410"
+    },
+    {
+      "bytes": 7956,
+      "git_blob_sha1": "1f3c773571d354644970d954121af009ed95a199",
+      "mode": "100644",
+      "path": "research/clifford-encoding/Scw3Correspondence.lean",
+      "sha256": "bb234c6d613513f11ec4502fcec309038207a183397c8d4641521c55cb1cfdf5"
+    },
+    {
+      "bytes": 1440,
+      "git_blob_sha1": "759cd1f27804b45be4108e10adc215daf2e1bda9",
+      "mode": "100644",
+      "path": "research/clifford-encoding/Scw3CorrespondenceReplay.lean",
+      "sha256": "c5cb9cb11f3cefb6e136f11a2a95fa0a14a8f976bec38ab9e5b27f640346d07a"
+    },
+    {
+      "bytes": 7795,
+      "git_blob_sha1": "68f4bf436027532d311bdc9b854664493cb093eb",
+      "mode": "100644",
+      "path": "research/clifford-encoding/replay.py",
+      "sha256": "137743374e07b5de11d07ed360026ab1a425faf32dbc2f802ea46a8d0787b582"
+    },
+    {
+      "bytes": 17393,
+      "git_blob_sha1": "b6bb8de2777be253c6993cc116fb82598807951c",
+      "mode": "100644",
+      "path": "research/clifford-formal/ExactIntervals.lean",
+      "sha256": "8f1e9ba9c7faee869d59311b4ebe64d2f48b0dd0dff29e04c09008e063146c6c"
+    },
+    {
+      "bytes": 17699,
+      "git_blob_sha1": "42016d5422ee0bb40a66228b7c8505ca49727d84",
+      "mode": "100644",
+      "path": "research/clifford-formal/WirePairing.lean",
+      "sha256": "668f73bf527a9368eb63eaa6ba238b4c55e82d523237e91affc50b074f4c1a8e"
+    },
+    {
+      "bytes": 13131,
+      "git_blob_sha1": "5d6b224ca3bdefca7043bb1ad3e4c231c1937dc1",
+      "mode": "100644",
+      "path": "research/clifford-refinement/ProjectionTranslation.lean",
+      "sha256": "4b91127382b0d2ed546ab73496cd65fadd80058d3e8b7a93eba7f06d2e46327e"
+    },
+    {
+      "bytes": 4126,
+      "git_blob_sha1": "642d6eecb583888c08eaed83489ef209ef3de06d",
+      "mode": "100644",
+      "path": "research/clifford-review/README.md",
+      "sha256": "40fd2f4905d153c3524bc4b2fe30605e9bd82cc18f7cb425a74c1ec571fd580b"
+    },
+    {
+      "bytes": 4283,
+      "git_blob_sha1": "e2ef7fdfb37c0611b611382442a29dad922277a2",
+      "mode": "100644",
+      "path": "research/clifford-scalable/CircuitDenominator.lean",
+      "sha256": "ff37c33fe1313513e5091e33c84413c7ec085f57dc82bc507263e0d5eb1d8f6a"
+    },
+    {
+      "bytes": 6638,
+      "git_blob_sha1": "3de715342da258236467186a312dfb29883284c1",
+      "mode": "100644",
+      "path": "research/clifford-scalable/ContractionPointwise.lean",
+      "sha256": "addaafccbca484b80f8b10d0e52fececbca1e769815d54be284811ce7d3098ee"
+    },
+    {
+      "bytes": 3967,
+      "git_blob_sha1": "1963fe378f1236fa53122b358bd1ecd22b8408e1",
+      "mode": "100644",
+      "path": "research/clifford-scalable/ExactScale.lean",
+      "sha256": "a2e51456a1d44fd88ad319d4b0bb44b3c9c9c8dc2e2a3e521550bdbb0097bc4c"
+    },
+    {
+      "bytes": 3181,
+      "git_blob_sha1": "ec220cad521983a317d44de22c0cc7c6d2e942d8",
+      "mode": "100644",
+      "path": "research/clifford-scalable/NormalizeModel.lean",
+      "sha256": "1a24a92c981cc1056fda7cda32061cd8bae7214b0a21c65698fad7d04b2527c5"
+    },
+    {
+      "bytes": 3915,
+      "git_blob_sha1": "0cedcb807c73157c59a5da5240dae50c2ba97686",
+      "mode": "100644",
+      "path": "research/clifford-scalable/OrderedTerminal.lean",
+      "sha256": "7bc666c471ce03e0a07c67241d3da5d659b65d0e381e044182c8ca2947c17999"
+    },
+    {
+      "bytes": 6492,
+      "git_blob_sha1": "1160016176dc42d4fa012b530a5d33e5ef24873f",
+      "mode": "100644",
+      "path": "research/clifford-scalable/OriginalSemantics.lean",
+      "sha256": "1fd5294365e9f31d8f417aec0c56437f59791cf06b5a29ce4511a38f02df72d1"
+    },
+    {
+      "bytes": 13295,
+      "git_blob_sha1": "002532a86ad1ce3e28b44458eef4ea193577e273",
+      "mode": "100644",
+      "path": "research/clifford-scalable/PackedPhase.lean",
+      "sha256": "fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672"
+    },
+    {
+      "bytes": 9054,
+      "git_blob_sha1": "cebfe043ffaa8774c4b02779911392f46c6c0206",
+      "mode": "100644",
+      "path": "research/clifford-scalable/ScalableCircuit.lean",
+      "sha256": "afd2045a72be622d2db95ed031261a5deaef83ce0625a0c486cfe82cb48a6278"
+    },
+    {
+      "bytes": 5851,
+      "git_blob_sha1": "43784283ab3bb2a4d4a213e044ae3ae15e9f49fb",
+      "mode": "100644",
+      "path": "research/clifford-scalable/ScalableDemo.lean",
+      "sha256": "dd2de36a1d22e223030f8ad37c7590392d323c0e7395c9b6b2de6e47beb49e69"
+    },
+    {
+      "bytes": 19671,
+      "git_blob_sha1": "f39d4969aad3e46c4bd82604bc0d1b848f38c379",
+      "mode": "100644",
+      "path": "research/clifford-scalable/ScalableTransition.lean",
+      "sha256": "78fd152bbaa9e424ef62769aca5a52a3ae1e4b65dda7d7e903e54e2c92801af1"
+    },
+    {
+      "bytes": 4670,
+      "git_blob_sha1": "4d307fab0f9568c7df0522c893bbecfd603d55cc",
+      "mode": "100644",
+      "path": "research/clifford-scalable/TerminalStateBinding.lean",
+      "sha256": "443c057a6c6f40e356ba5a6efd584899345bd1681bb0c5d7386afa22e6e44d0b"
+    },
+    {
+      "bytes": 2001,
+      "git_blob_sha1": "14dcea694bf25df77b924ee4e9550dc0122bf4af",
+      "mode": "100644",
+      "path": "research/clifford-scalable/packed-phase-scope.md",
+      "sha256": "3513a9a778e1f2eadc495301996d76032ada8fdd9230cfb7038f2a0f8f1d18a9"
+    },
+    {
+      "bytes": 1830,
+      "git_blob_sha1": "65753a4c4c8772731e63b81d596c89b9a70c2cbc",
+      "mode": "100644",
+      "path": "research/clifford-witness/Demo.lean",
+      "sha256": "b8e0ec8746d3272043e2f992d8b0c4164eb4c42d6b452eda274caa878a682498"
+    },
+    {
+      "bytes": 2711,
+      "git_blob_sha1": "2394425a1ba338dcdcb3b2e8c2139dd55b193a02",
+      "mode": "100644",
+      "path": "research/clifford-witness/README.md",
+      "sha256": "332ac96885e23cbe79d7fc078ff22f667ab5582e9fc27cab681dcf482904bc8d"
+    },
+    {
+      "bytes": 13692,
+      "git_blob_sha1": "3dc373a11e10d073edca5efbc2b1e307f33d8a98",
+      "mode": "100644",
+      "path": "research/clifford-witness/TerminalWitness.lean",
+      "sha256": "6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372"
+    },
+    {
+      "bytes": 4573,
+      "git_blob_sha1": "fd31f0bb0cf132c024ea867214d308547b23e653",
+      "mode": "100644",
+      "path": "research/clifford-witness/replay.py",
+      "sha256": "a90599127da6226d6d9cb29c7cab64f5e48b1679bb08e62a5d58feebf0a08bb8"
+    },
+    {
+      "bytes": 7325,
+      "git_blob_sha1": "0b5c51ddd29554ca6fd4f5c02bb1dbac3cd10512",
+      "mode": "100644",
+      "path": "research/exact-integer-verifier/ExactInteger.lean",
+      "sha256": "8fab59620021eee88bf2b0f6f1bd66720b19a2e41cbe1647457224283f631b8e"
+    },
+    {
+      "bytes": 3555,
+      "git_blob_sha1": "09a7d7bebdde41ca685b53f5391d464fc99ae319",
+      "mode": "100644",
+      "path": "research/exact-integer-verifier/README.md",
+      "sha256": "5e04a80c04d96441ff7f3189be31450f1f6dfe0ff10c05841b9f26f2d30277fa"
+    },
+    {
+      "bytes": 6544,
+      "git_blob_sha1": "5f7ee1b4d6c55b1bde2711fae03c133b76e0ac4b",
+      "mode": "100644",
+      "path": "research/exact-integer-verifier/replay.py",
+      "sha256": "b30a9680224653470bb2b971f048d5c65b1b628b8a0a1ef87b4fc5b789aaeb00"
+    },
+    {
+      "bytes": 98,
+      "git_blob_sha1": "ffa026c9135714285ab7f86a2d66507ee39f3c9a",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/__init__.py",
+      "sha256": "f97f6258a3a855e9473d6c9510833db1c15b786d8e5bb49dda49fd01246f6529"
+    },
+    {
+      "bytes": 47,
+      "git_blob_sha1": "13be635566e79adccc98892cc67a44e636908b35",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/__main__.py",
+      "sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    {
+      "bytes": 11331,
+      "git_blob_sha1": "d51f3dabc0cc645af79e930dd6c7bac1f4bd3a29",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/dependencies/8093/web_ide/native_evidence.py",
+      "sha256": "bb3d36f412d9a5e1b9b59f513dc261319c1132b25e938d0e31b9d3a0173b88dd"
+    },
+    {
+      "bytes": 388,
+      "git_blob_sha1": "3588b8b261c16e0b511c72eaeed3eea2f425dda9",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/frozen_pins_8099b.json",
+      "sha256": "c09bd571fbfdd103aae279510d75fad0d9be34aba0cc4f0827a64733a1c4eb3f"
+    },
+    {
+      "bytes": 3602,
+      "git_blob_sha1": "75536f0b249d26b18667d5cabc571dfe2e9b7085",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/gate2_parent.py",
+      "sha256": "db032230c200099e7a8c31eed61b55478c77ff7d1fcb522379ffc730cdf46cc2"
+    },
+    {
+      "bytes": 21291,
+      "git_blob_sha1": "bd778117ab1e4c3b0061e6d80cd06a3af78cd7c2",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/sharkbyte_8097.py",
+      "sha256": "4610d00d746025154fd2524d57c0066878499abe1f6813562bc3bc53cf589692"
+    },
+    {
+      "bytes": 14803,
+      "git_blob_sha1": "3eb009f828e454951f767f7a5b28c070a58ff27a",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/sharkbyte_8098.py",
+      "sha256": "129fa1218c4d5885f295ad6451ed3dc4a4116f9e55d48403183349c77bcb930b"
+    },
+    {
+      "bytes": 15290,
+      "git_blob_sha1": "abbd97207530ad2bb03e2dd8d20bb199532a40ab",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/sharkbyte_8099a.py",
+      "sha256": "05018772c982b9c54e05ac50477520cae7856edf7225de203c4da24258150ee6"
+    },
+    {
+      "bytes": 20146,
+      "git_blob_sha1": "ef8b731d17e555f0cc75a241a9ef86dfae8c48c2",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/sharkbyte_8099b.py",
+      "sha256": "68bb4e7c514d4e09b6a752813855e0f3bda74cd211979c904512488a7d93625b"
+    },
+    {
+      "bytes": 198,
+      "git_blob_sha1": "d19aec7c7265194defb1f695daf02d122073d430",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/_vendor/source_pins.json",
+      "sha256": "b41dcb35f5bd512733a5b5a8b691069bfd06fc9c78a44a3c06e3d4d9c0a549d6"
+    },
+    {
+      "bytes": 2042,
+      "git_blob_sha1": "e2377288296e1fa2211ba372a1be8e3681c3fb92",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/auto.py",
+      "sha256": "cbac8a2ffae09f9fcc481d4ee5e5e1af65e23577b36ef2dca5e0e7cb1951da60"
+    },
+    {
+      "bytes": 11244,
+      "git_blob_sha1": "555cb83e88c8c217ced73fec4d769846d1d5587f",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/cli.py",
+      "sha256": "288182f624610eb5feb3311ab0dc082884dd1e520d2f1ab78c445be3fbc14887"
+    },
+    {
+      "bytes": 5085,
+      "git_blob_sha1": "2a27024235c3d95fbd199906873ce394014bcc19",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/hybrid.py",
+      "sha256": "f542154a059d5ab0c75d451e51137f5b7128fe8bea3a099a3b19f5705107a746"
+    },
+    {
+      "bytes": 8010,
+      "git_blob_sha1": "7c8ff782a0635f8119e419558d77f8e5737a1a86",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/lucid_dynamics.py",
+      "sha256": "b1fb451e23a601ce210d4130ea26f8ff360d5e4626d8224bb20ecefa9b8f86e7"
+    },
+    {
+      "bytes": 17552,
+      "git_blob_sha1": "f7a47c7dc9f197b0e52979229af99fcab6fe5e62",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/quantum.py",
+      "sha256": "be83eaae4fd4b74e5150c68db1a985eeb818209862c24694fef5da494700d868"
+    },
+    {
+      "bytes": 6274,
+      "git_blob_sha1": "4c60b2b19345cea7e309a00e08c92d58a226211a",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/quantum_exact.py",
+      "sha256": "93e78e6263f35e3129a7254f75f38da838a3486fa011c63bc2e4bf201b1e9ebc"
+    },
+    {
+      "bytes": 9681,
+      "git_blob_sha1": "0790e8cb998f1e33857bb70d2cbc61737bb32fab",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/rust_batch_process.py",
+      "sha256": "cfee377efa15ed905078682c77ae82417026f3df99dca1be189898b2d411cae7"
+    },
+    {
+      "bytes": 7126,
+      "git_blob_sha1": "3d80cf3f8186b8b7f8ccb5352380da99a146dfd5",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/rust_quantum.py",
+      "sha256": "43f0376334c131c94aa769d0a55ec7308fcb5c9a67a4da114bda2dc2cf015e38"
+    },
+    {
+      "bytes": 14499,
+      "git_blob_sha1": "1da8f69228efc70e847bbfd07743d8fd1a7641d0",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/rust_quantum_batch.py",
+      "sha256": "0c8044ec8f33d3732a4eef08d80d3f469036614f162e9db1f66407fb2784abc7"
+    },
+    {
+      "bytes": 58728,
+      "git_blob_sha1": "0fb30c005fc7875d1c38a79a0828cd8b1ed24ec8",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/vm.py",
+      "sha256": "7a251e61acb94c06421a9b0e17b040be8c118ba06dab53d1188fa17008897dcd"
+    },
+    {
+      "bytes": 20025,
+      "git_blob_sha1": "bed45b7ab112d02c2c4479e00741ed4f10547fd6",
+      "mode": "100644",
+      "path": "sharkbyte_alpha/web.py",
+      "sha256": "18c530d117b4e77b71a6b9e2838d9b2f42f2dbd0944ea4ae96bcace71f2fec0d"
+    },
+    {
+      "bytes": 4701,
+      "git_blob_sha1": "284f7c569a6757a80ca785190dbc73a26b728e11",
+      "mode": "100644",
+      "path": "tests/test_clifford_affine_research.py",
+      "sha256": "5d1e965822a300f42dbb6f806a28b39de3fef80a1ae2db90692ecd5d5b210f3d"
+    },
+    {
+      "bytes": 8147,
+      "git_blob_sha1": "e44cba2df6fd3d442a3c403bbdbbae87f816d575",
+      "mode": "100644",
+      "path": "tests/test_clifford_binary_v2.py",
+      "sha256": "0541a08559448f2566ed022697e77952ee4289c54282bcdac32b115af264ab3b"
+    },
+    {
+      "bytes": 7533,
+      "git_blob_sha1": "351d95904b7f911daeaf3f527f2111b6fae554c3",
+      "mode": "100644",
+      "path": "tests/test_clifford_certificate.py",
+      "sha256": "2e50b7916dccadb2cc3a30baa66d5075cfff4c89c8f9b975bc3b2e175f3813d1"
+    },
+    {
+      "bytes": 14230,
+      "git_blob_sha1": "1c2c5087cefdf2832fefec0df8df104291e15ec3",
+      "mode": "100644",
+      "path": "tests/test_clifford_contract_v2.py",
+      "sha256": "ac623cd6d9e1d1e94348b6bc16ebbe851a496bba7eefd68ac583c7a6a2054fb6"
+    },
+    {
+      "bytes": 13853,
+      "git_blob_sha1": "16039960f39ec0084f5b63f9d37b8f887b029531",
+      "mode": "100644",
+      "path": "tests/test_clifford_convergence.py",
+      "sha256": "10389445de4f5fd1b8e3fb7a24593de912312cbd02aa8ea2710d0c875ba842f3"
+    },
+    {
+      "bytes": 4810,
+      "git_blob_sha1": "79cb0804b28cb0ac9c055cf85d6369208c18f1e7",
+      "mode": "100644",
+      "path": "tests/test_clifford_witness_binary.py",
+      "sha256": "84736b083f69d2773ba0400530c6ce35b93f32e7dda1db16db6cd362c0dbcdc8"
+    },
+    {
+      "bytes": 4168,
+      "git_blob_sha1": "3088b93dda23b8387b39152b479ba669b4a57515",
+      "mode": "100644",
+      "path": "tests/test_clifford_witness_linear.py",
+      "sha256": "930bc1a16ac7a4f8b1064dc593db4e6154ae6593c5017b1ee2540f2fbc69cc97"
+    },
+    {
+      "bytes": 12476,
+      "git_blob_sha1": "327e08e3f2796a9642975826449592da02f68ccd",
+      "mode": "100644",
+      "path": "tests/test_clifford_witness_v3.py",
+      "sha256": "3da51a1827a7f2892dbd91373ebf37aab6e223cbf90fc224a20b1c513aa6c0ba"
+    },
+    {
+      "bytes": 12114,
+      "git_blob_sha1": "9146e634da378e4ef7348a5206e821ee10bb042c",
+      "mode": "100644",
+      "path": "tests/test_quantum_exact.py",
+      "sha256": "0bb1a8509e97e5a940b1555ed4c118f353c84d52d5b73f248fc6fbed2c731419"
+    },
+    {
+      "bytes": 4493,
+      "git_blob_sha1": "3806f44d6a5e7e5cb239888e522e9789faf09623",
+      "mode": "100644",
+      "path": "tests/test_rust_batch_process.py",
+      "sha256": "dbac116390031310c2d04a64f582667065abecbbe2ceb102a052d20fed782c0b"
+    },
+    {
+      "bytes": 7050,
+      "git_blob_sha1": "767e67dc43fd1481695c23cd7edd1d0e83241d5d",
+      "mode": "100644",
+      "path": "tests/test_rust_quantum.py",
+      "sha256": "4cdeb846f308e09d5e415841e24680b8e9a099e51a4fda2e85d591260d50ecb6"
+    },
+    {
+      "bytes": 8619,
+      "git_blob_sha1": "ca1f3fa3be61fbc21aa02e2dca5b21ff1c68ddec",
+      "mode": "100644",
+      "path": "tests/test_rust_quantum_batch.py",
+      "sha256": "ae96ddb74fbae8a3b0ce3c9eb94aeedf0aa8a6cadce6de8c48e4db89b93a21c2"
+    },
+    {
+      "bytes": 1763,
+      "git_blob_sha1": "b2455fa525a4c51eb8815255469d10de433e0ddc",
+      "mode": "100644",
+      "path": "tests/test_scw3_lean_adversarial.py",
+      "sha256": "2f7b594cf7840509b97917e5fbc0f325cdd3341295f712b692c58f9b47fb37c8"
+    },
+    {
+      "bytes": 2411,
+      "git_blob_sha1": "80b9ce40ea3dc63efe37df910ea4f40597d6dc00",
+      "mode": "100644",
+      "path": "tools/audit_clifford_witness_evidence.py",
+      "sha256": "e22d506bd988b391e0a42e7a8922baf0888ec5bfe1a43c3fa39dbd306df43599"
+    },
+    {
+      "bytes": 12082,
+      "git_blob_sha1": "4394f117aa142299fa9f1b8f28a20c4db880c9db",
+      "mode": "100644",
+      "path": "tools/benchmark_affine_packed_kernel.py",
+      "sha256": "ab50da0207e3f3ca89cf976124ff6cf6e8de2a1a968f0b0a0154e6c4a26d74ce"
+    },
+    {
+      "bytes": 18522,
+      "git_blob_sha1": "bbd11384a1a34cea76ecfa8b6ace46da5e3cf207",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_affine.py",
+      "sha256": "30f5f3685ff182126ede815db43317fef5f068c2382bcb763dbc87211420f6c1"
+    },
+    {
+      "bytes": 22142,
+      "git_blob_sha1": "86ea29e5fabb2bd2352bc4b1574a84264f201f33",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_contract_v2.py",
+      "sha256": "03cf88134b0b36332a45ce430234435eb84ab7d4d570ad798c6840f99cfd7f5e"
+    },
+    {
+      "bytes": 15439,
+      "git_blob_sha1": "858124573aff9969f69f62cd3303c14e9fb76bef",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_fanout.py",
+      "sha256": "30539c3016a12ca5b00657c2263e0e0a1a2196e9e668bcc8cc926f723925d35d"
+    },
+    {
+      "bytes": 8119,
+      "git_blob_sha1": "948e839cf5f0c8dd85c37594fbf549968cfbc386",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_native.py",
+      "sha256": "b661ca9f48dc155b48b8b8efb0706a39b87b1600864db9715dff9cddb664cca1"
+    },
+    {
+      "bytes": 19423,
+      "git_blob_sha1": "babc8fb35d770223a81477d1724504526d65abc0",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_profile.py",
+      "sha256": "6970fe4fc8668f68274f184a285e5150e4e86677646896cc000da09f27723c34"
+    },
+    {
+      "bytes": 17446,
+      "git_blob_sha1": "e3624c67cdf36c56f9ba9b08a2156b2d2fc5cd5a",
+      "mode": "100644",
+      "path": "tools/benchmark_clifford_witness.py",
+      "sha256": "021f4ab194461fd74a26326aa83c5c4d7c69deffa45626b82059c422e37e8314"
+    },
+    {
+      "bytes": 15448,
+      "git_blob_sha1": "191263312aa2841493a05b376f1b7bf15dd22d67",
+      "mode": "100644",
+      "path": "tools/benchmark_quantum_exact.py",
+      "sha256": "168d57f78e6a90d4887273dbd9e5bbd371b6f0a7f5c90c8ffa9fec628f648b59"
+    },
+    {
+      "bytes": 16572,
+      "git_blob_sha1": "d766e1ddb1c3b54b7851bb631f15196e1c770118",
+      "mode": "100644",
+      "path": "tools/benchmark_rust_quantum.py",
+      "sha256": "b0e239fcf23670bfb83cf806d4bde768a69785427d1b526fbc6e6087b612dafe"
+    },
+    {
+      "bytes": 19229,
+      "git_blob_sha1": "f5c32971c6514f65fd273debdc986de4d6ef3aea",
+      "mode": "100644",
+      "path": "tools/benchmark_rust_quantum_batch.py",
+      "sha256": "f2087dfc76714518006d39985e5382e4e3fe3f887a2a86d8d0b9e259b36ed301"
+    },
+    {
+      "bytes": 21464,
+      "git_blob_sha1": "f52dcf6e101a02a0f63fb9656d3857a7a500e9a7",
+      "mode": "100644",
+      "path": "tools/benchmark_scw3_lean.py",
+      "sha256": "86755e1e6906d4da5ac48edb6f7cd7b4e235af38637f7d7ef722686d94b71082"
+    },
+    {
+      "bytes": 10514,
+      "git_blob_sha1": "148cf2ecd608e34e4b97756d1af3f8a89a9fafa4",
+      "mode": "100644",
+      "path": "tools/clifford_affine.py",
+      "sha256": "7aed144a82753498ec652a02ca7dcdb995307d1070b467ca8a961757698d581f"
+    },
+    {
+      "bytes": 7120,
+      "git_blob_sha1": "29a3aa2bbb97ab4b6d8874fe7e68040fa57d7ac6",
+      "mode": "100644",
+      "path": "tools/clifford_binary_v2.py",
+      "sha256": "b02ca6a58298d156db16d452b710babcb31e7a6eec64b19b6ddc359edcc308a7"
+    },
+    {
+      "bytes": 16282,
+      "git_blob_sha1": "00d7474aa82448b8047abcf573bbf6cc16f1d3a1",
+      "mode": "100644",
+      "path": "tools/clifford_certificate.py",
+      "sha256": "943ef674f421942449616e389e6d4b05eec80475362caa626a214aa275d4fc1d"
+    },
+    {
+      "bytes": 9483,
+      "git_blob_sha1": "677874bf4c99f4c816fa59f2a32be5a5702c9f1d",
+      "mode": "100644",
+      "path": "tools/clifford_contract_v2.py",
+      "sha256": "8f672a13c83f5064e894ee11be574bd14df9159492de935a3a554a71a5dfa184"
+    },
+    {
+      "bytes": 9458,
+      "git_blob_sha1": "525c0bb9fb638db98f965a1e53a5165740060f8e",
+      "mode": "100644",
+      "path": "tools/clifford_native.py",
+      "sha256": "e2c457ac25ea5fcb409729ae755ec26d5579845e6d9f3038af532a61ad43922c"
+    },
+    {
+      "bytes": 6193,
+      "git_blob_sha1": "1c035a6ae122b397177a7342cf4eb180daa8e3e9",
+      "mode": "100644",
+      "path": "tools/clifford_research.py",
+      "sha256": "c1ba8af55e07db32d5c6f15f3c5833d97e31d9cb059981ae425d1ad85f58cdca"
+    },
+    {
+      "bytes": 7520,
+      "git_blob_sha1": "225cf0703734cc071b64e8d0e7f26a3cef462caa",
+      "mode": "100644",
+      "path": "tools/clifford_witness_binary.py",
+      "sha256": "2ae7290cbc7bd14ad9f2c935adad24abfac93cf0f8cfdd0aae46d9fec9219c8b"
+    },
+    {
+      "bytes": 10101,
+      "git_blob_sha1": "3983848a082835ba30c8fd61dd7ff0b38caaa7f2",
+      "mode": "100644",
+      "path": "tools/clifford_witness_linear.py",
+      "sha256": "e89431585013fcf75855bd4a14aee8c92c6eec1d9a2793a8e648632558004a96"
+    },
+    {
+      "bytes": 6188,
+      "git_blob_sha1": "1a5568b91b673d9dd446b7a10e11ed29990001e7",
+      "mode": "100644",
+      "path": "tools/clifford_witness_producer.py",
+      "sha256": "565131479483f5699cdf57a76d7622bf062649c8fdae28373838e17571c63066"
+    },
+    {
+      "bytes": 10089,
+      "git_blob_sha1": "bbd5ade775ad504c2491e11f98f20c1c1913bf51",
+      "mode": "100644",
+      "path": "tools/clifford_witness_v3.py",
+      "sha256": "43923a761a005ca7f034b133788aab1d27d7c0f38116db5d356a4cb4a76047ba"
+    },
+    {
+      "bytes": 6362,
+      "git_blob_sha1": "9e5dfa0aea7214be41c873973b7c11ab5081ec6d",
+      "mode": "100644",
+      "path": "tools/freeze_clifford_review.py",
+      "sha256": "cd1125f4e0aaf38ac2686fa756d2aa520581c70bf30643f5fc4a705f9f2e249e"
+    },
+    {
+      "bytes": 8721,
+      "git_blob_sha1": "86330ea191385af23fdc2dc29fbf8dad65d3b033",
+      "mode": "100644",
+      "path": "tools/phase10_exact_orbit_control.py",
+      "sha256": "668f35336ea2347b5054ae16717187e0126fc35ce56f39f26815d03f50835c78"
+    },
+    {
+      "bytes": 1370,
+      "git_blob_sha1": "c55b82a9e56e2f837b15b1cf898f25137ffa11b2",
+      "mode": "100644",
+      "path": "tools/produce_clifford_native.py",
+      "sha256": "4c6caa2484bc4b8507a10dfbd47130cebbb2192cf2bf3bf0cbaa67473fd0f9f2"
+    },
+    {
+      "bytes": 6775,
+      "git_blob_sha1": "58871ec99ee9ed87ea202d70cde7046207485090",
+      "mode": "100644",
+      "path": "tools/profile_scw3_lean_boundaries.py",
+      "sha256": "eb9e4d19cb3c06e41d1f69017d8a8087d21b9f60cf00dfa17c7b9c53302f70a5"
+    },
+    {
+      "bytes": 9111,
+      "git_blob_sha1": "d89a117865ec465adc0d735501fca29057e6f5ba",
+      "mode": "100644",
+      "path": "tools/replay_clifford_convergence_archives.py",
+      "sha256": "c8f9d747305cd800b5b41bff07573543fd62a716a0be90c98aee56fe020ce4fa"
+    },
+    {
+      "bytes": 4983,
+      "git_blob_sha1": "38211efb32ff74875d7f463965ab32e058f2477b",
+      "mode": "100644",
+      "path": "tools/replay_clifford_scalable.py",
+      "sha256": "73cc7eb2377275b8d517f6a247078d269a4c7e50a343db0aa60bd375670bcbb1"
+    },
+    {
+      "bytes": 2923,
+      "git_blob_sha1": "1dfcce693e0284172e434b7cdf329a80ff2ec68a",
+      "mode": "100644",
+      "path": "tools/replay_clifford_witness_exact.py",
+      "sha256": "531884e1ae50fe9c05768d25469e9e9db6e5294da55c71dfb74696c394334e93"
+    },
+    {
+      "bytes": 5937,
+      "git_blob_sha1": "8f3495eb5d5f969787eeeeedd88c77b187c03711",
+      "mode": "100644",
+      "path": "tools/replay_scw3_compiled.py",
+      "sha256": "c743d885e19145f434c7bcc65a12afe9ce144c05c22b44367354658ef7285b99"
+    },
+    {
+      "bytes": 14027,
+      "git_blob_sha1": "e4851cb99ae9625a330e7f7534ece8c85ed8173d",
+      "mode": "100644",
+      "path": "tools/replay_scw3_lean_adversarial.py",
+      "sha256": "3446b9ef5114d519375d61e31bfd80f10214b8a1780d54c7d299349d3207fc5c"
+    },
+    {
+      "bytes": 12733,
+      "git_blob_sha1": "182c30c51ce8117fe3e2dcb1839075c43bd857e8",
+      "mode": "100644",
+      "path": "tools/replay_scw3_phase10_adversarial.py",
+      "sha256": "5e1e83357e83805b5558ae68fc8f0cef2bd7bdc4197d97b761ac75797a894d5d"
+    },
+    {
+      "bytes": 9149,
+      "git_blob_sha1": "0b6563797fcff3fdd6ecf76e17b36699b87f8e52",
+      "mode": "100644",
+      "path": "tools/replay_scw3_phase10_clean.py",
+      "sha256": "cf4f775d38407e549739d5fdc6fc4e5529422b7b6d5ae96543f0b6b46f52f5ab"
+    },
+    {
+      "bytes": 11080,
+      "git_blob_sha1": "7de6890aacffa3d93f9250f1d79fcdf78ce465b4",
+      "mode": "100644",
+      "path": "tools/verify_clifford_scw3_compiled.py",
+      "sha256": "22a0fe51f20c9baf1ea3005a75dfb21ef8bc939d5504d24cecb9bb06341a6363"
+    },
+    {
+      "bytes": 6871,
+      "git_blob_sha1": "c72745b0d197c0a457da8bb48ce53d4e1c732535",
+      "mode": "100644",
+      "path": "tools/verify_clifford_scw3_lean.py",
+      "sha256": "577adbc6efcae3ff62be90d314c75a3a6577d681eb32ed0ae7a4c3a76ac49580"
+    },
+    {
+      "bytes": 7975,
+      "git_blob_sha1": "0318a8947d5dd5abf4b5def45e35f50b8accdb34",
+      "mode": "100644",
+      "path": "tools/verify_quantum_exact_cli.py",
+      "sha256": "c05ee651bc8086aae88f07552c889bb2de8ffcb30905ad323033e44dd01dfef1"
+    },
+    {
+      "bytes": 11415,
+      "git_blob_sha1": "d72bc55f1c8308c5d06063ace9ae1f39d2ac1f4a",
+      "mode": "100644",
+      "path": "tools/verify_rust_complex_prefix.py",
+      "sha256": "df1757e69f7447eeee6b4255d3dfeb50775c913a5d3c2f2513b8c360be2d75b7"
+    },
+    {
+      "bytes": 4421,
+      "git_blob_sha1": "db041228a7b0c209121e513a4dd013c5d3ad4eac",
+      "mode": "100644",
+      "path": "tools/verify_rust_h4_overlap.py",
+      "sha256": "0625a906f25502db2fe3397b3c89257c12820f81d761be089da434fb62cf683a"
+    },
+    {
+      "bytes": 9861,
+      "git_blob_sha1": "701a39434465fb3d8844a9a246b5b8f973b301b7",
+      "mode": "100644",
+      "path": "tools/verify_rust_quantum_batch_cli.py",
+      "sha256": "7b029b256f459bb96e3a860578d620bd97b256d8c21e51358c6403923e69cb62"
+    },
+    {
+      "bytes": 9136,
+      "git_blob_sha1": "91c3e881481d8de9f87d10cac0ed23a0439b4119",
+      "mode": "100644",
+      "path": "tools/verify_rust_quantum_cli.py",
+      "sha256": "2d7437e7692e0da72684d00700f6b0e719a6872612960e6a59c51528c0646831"
+    }
+  ],
+  "manifest_sha256": "bb9dbe1272f0d89b00b0abc4d54ef47a9ddd3ded24e97bdd92cda0c22fed54b3",
+  "phase9_parent": "a8bb98ef26f96c5e2eb22a964dc5f1c2c6936d3c",
+  "phase9_parent_tree": "d067de6bb086dfe668d975e40aaed2bc64a8c9d9",
+  "schema": "sharkbyte-clifford-offline-review-manifest/v1",
+  "scope": "selected public research, provenance and verification sources/evidence; no executables, caches or registry activation"
+}

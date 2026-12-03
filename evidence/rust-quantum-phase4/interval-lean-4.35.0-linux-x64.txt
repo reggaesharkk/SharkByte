@@ -1,0 +1,31 @@
+Command: lean --trust=0 research/clifford-formal/ExactIntervals.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UTC: 2026-12-03T15:13:43Z
+8f1e9ba9c7faee869d59311b4ebe64d2f48b0dd0dff29e04c09008e063146c6c  research/clifford-formal/ExactIntervals.lean
+'SharkByte.ExactIntervals.floorSqrt_unique' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.scaled_sqrt_bracket' does not depend on any axioms
+'SharkByte.ExactIntervals.sqrt2_floor_128' does not depend on any axioms
+'SharkByte.ExactIntervals.sqrt2_bracket_128' does not depend on any axioms
+'SharkByte.ExactIntervals.rational_below_sqrt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ExactIntervals.rational_above_sqrt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ExactIntervals.mul_endpoints_nonnegative' depends on axioms: [propext]
+'SharkByte.ExactIntervals.mul_endpoints_nonpositive' depends on axioms: [propext]
+'SharkByte.ExactIntervals.mul_endpoints_either_sign' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.mul_rational_endpoints' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.twoPow_pos' depends on axioms: [propext]
+'SharkByte.ExactIntervals.twoPow_add' depends on axioms: [propext]
+'SharkByte.ExactIntervals.align_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.align_trans' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.align_order' depends on axioms: [propext]
+'SharkByte.ExactIntervals.align_square' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.align_linear' depends on axioms: [propext]
+'SharkByte.ExactIntervals.align_add_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.norm_accumulate_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.norm_fold_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ExactIntervals.endpoint_error_swap' depends on axioms: [propext]
+'SharkByte.ExactIntervals.endpoint_error_encloses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ExactIntervals.endpoint_error_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ExactIntervals.acceptance_monotone' depends on axioms: [propext]
+'SharkByte.ExactIntervals.endpoint_acceptance_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ExactIntervals.norm_acceptance_aligned' depends on axioms: [propext, Quot.sound]
+Exit: 0
