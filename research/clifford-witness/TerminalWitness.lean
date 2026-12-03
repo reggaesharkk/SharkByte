@@ -286,70 +286,6 @@ theorem checkClaims_sound {n r : Nat} (s : State n r)
       simp only [checkClaims, Bool.and_eq_true_iff] at h
       exact ⟨checkClaim_sound s x c hi h.1, ih cs h.2⟩
 
-theorem linear_coordinate_unit {n r : Nat} (cols : Fin r → Bits n) (j : Fin r) :
-    linear cols (basisBit j) = cols j := by
-  induction r with
-  | zero => exact Fin.elim0 j
-  | succ r ih =>
-    refine Fin.lastCases ?_ (fun k => ?_) j
-    · have hzero : (fun i : Fin r => basisBit (Fin.last r) i.castSucc) = zero r := by
-        funext i
-        simp [basisBit]
-      simp only [linear, hzero, linear_zero, basisBit, decide_true, scale, if_true, zero_add]
-    · have hbit :
-          (fun i : Fin r => basisBit k.castSucc i.castSucc) = basisBit k := by
-        funext i
-        simp [basisBit]
-      have hlast : basisBit k.castSucc (Fin.last r) = false := by
-        simp [basisBit, Ne.symm (Fin.castSucc_ne_last k)]
-      simp only [linear, hbit, hlast, scale, if_false, add_zero]
-      exact ih _ k
-
-/-- Rectangular basis witness. The original columns may be a projected
-matrix; the proposed basis consists of indicated original columns. This
-model checks an explicit coordinate for every original column (including
-selected columns), rather than the v3 encoding's omission of trivial units. -/
-def checkProjection {n r k : Nat} (cols : Fin r → BitVec n) (basis : Fin k → Fin r)
-    (rows : Fin k → BitVec n) (coords : Fin r → BitVec k) : Bool :=
-  let b := fun i => cols (basis i)
-  every k (fun i => every k (fun j =>
-    dot (unpack (rows i)) (unpack (b j)) == decide (i = j))) &&
-  every r (fun j => same (unpack (packedLinear b (unpack (coords j)))) (unpack (cols j)))
-
-/-- Independent witness basis and exact image, without running elimination.
-The image is the terminal projection's image when cols are the projected
-state columns. This statement does not certify a packed kernel or rank-nullity
-implementation. -/
-theorem checkProjection_sound {n r k : Nat} (cols : Fin r → BitVec n) (basis : Fin k → Fin r)
-    (rows : Fin k → BitVec n) (coords : Fin r → BitVec k)
-    (h : checkProjection cols basis rows coords = true) :
-    let b := fun i => unpack (cols (basis i))
-    let original := fun i => unpack (cols i)
-    Independent b ∧ ∀ x, (∃ z, linear original z = x) ↔ ∃ v, linear b v = x := by
-  let b := fun i => unpack (cols (basis i))
-  let original := fun i => unpack (cols i)
-  let coeff := fun j => unpack (coords j)
-  have hrows (i j : Fin k) :
-      dot (unpack (rows i)) (b j) = decide (i = j) :=
-    beq_iff_eq.mp (every_true.mp (every_true.mp (Bool.and_eq_true_iff.mp h).1 i) j)
-  have hcol (j : Fin r) : linear b (coeff j) = original j := by
-    have hv := same_true.mp (every_true.mp (Bool.and_eq_true_iff.mp h).2 j)
-    rw [packedLinear_refines] at hv
-    exact hv
-  have hi : Independent b :=
-    triangular_independent b (fun i => unpack (rows i)) (by intro i; simp [hrows])
-      (by intro i j hij; rw [hrows]; exact decide_eq_false (fun e => by subst j; exact (Nat.lt_irrefl _) hij))
-  refine ⟨hi, fun x => ⟨?_, ?_⟩⟩
-  · rintro ⟨z, hz⟩
-    refine ⟨linear coeff z, ?_⟩
-    rw [linear_map (linear b) (linear_zero b) (linear_xor b) coeff z]
-    simpa only [hcol] using hz
-  · rintro ⟨v, hv⟩
-    let embed : Fin k → Bits r := fun i => basisBit (basis i)
-    refine ⟨linear embed v, ?_⟩
-    rw [linear_map (linear original) (linear_zero original) (linear_xor original) embed v]
-    simpa only [embed, linear_coordinate_unit] using hv
-
 /-- The fixed terminal-amplitude v1 model. Rank, width, and query cap are
 checked; exact list pairing rejects missing and additional claims. -/
 def verify {n r : Nat} (s : State n r) (xs : List (BitVec n)) (rows : Fin r → BitVec n)
@@ -384,8 +320,6 @@ theorem verify_sound {n r : Nat} (s : State n r) (xs : List (BitVec n))
 #print axioms independentCheck_sound
 #print axioms checkClaim_sound
 #print axioms checkClaims_sound
-#print axioms linear_coordinate_unit
-#print axioms checkProjection_sound
 #print axioms verify_sound
 
 end SharkByte.TerminalWitness

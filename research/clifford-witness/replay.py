@@ -18,7 +18,7 @@ THEOREMS = (
     "dot_zero", "dot_add", "dot_annihilates_span", "separator_excludes_span",
     "witnessed_hadamard_grow", "triangular_independent", "pivot_split_sound",
     "witnessed_contraction_pair", "independentCheck_sound", "checkClaim_sound",
-    "checkClaims_sound", "linear_coordinate_unit", "checkProjection_sound", "verify_sound",
+    "checkClaims_sound", "verify_sound",
 )
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

@@ -56,6 +56,8 @@ jobs:
             python @opt -B -m tools.replay_clifford_witness_exact
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Match archived evidence to checked-out source bytes
+        run: python -OO -B -m tools.audit_clifford_witness_evidence
       - name: Install the explicit native Rust toolchain
         run: |
           rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
