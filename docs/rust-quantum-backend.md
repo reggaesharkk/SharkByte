@@ -39,5 +39,6 @@ lanes. It does not increase any simulation or memory limit.
 
 Verification: run `cargo test --locked --manifest-path native/sharkbyte-rust/Cargo.toml`
 and `python tools/verify_rust_quantum_cli.py --cli /path/to/sharkbyte --worker /path/to/sharkbyte-quantum-worker`
-after installing the package and building the worker. Hosted x64 checks
-do not establish Windows ARM64 or WSL ARM64 verification.
+after installing the package and building the worker. The CI matrix covers hosted Linux and Windows on x64 and ARM64;
+see the workflow results for actual pass/fail status. Hosted Linux ARM64
+is not a run on a Windows-on-ARM laptop under WSL.

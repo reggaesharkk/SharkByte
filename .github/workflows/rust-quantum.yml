@@ -2,7 +2,7 @@ name: Rust quantum backend
 
 on:
   push:
-    branches: [main, 'feature/rust-quantum-worker']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -14,7 +14,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -24,14 +36,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
       - name: Install Rust and show target
         run: |
-          rustup toolchain install 1.85.1 --profile minimal
-          rustc +1.85.1 -vV
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          python -c "import platform; print(platform.machine())"
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
       - name: Run Rust unit tests and compile release worker
         run: |
-          cargo +1.85.1 test --locked --manifest-path native/sharkbyte-rust/Cargo.toml
-          cargo +1.85.1 build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml
       - name: Install SharkByte and verify CLI parity
         shell: pwsh
         run: |
