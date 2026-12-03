@@ -1,0 +1,3 @@
+{"circuits": 2404, "marginals": 31252, "optimization": 0, "phase3_reference": true, "request_stream_sha256": "7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838", "signed_amplitudes": 9872}
+{"circuits": 2404, "marginals": 31252, "optimization": 1, "phase3_reference": true, "request_stream_sha256": "7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838", "signed_amplitudes": 9872}
+{"circuits": 2404, "marginals": 31252, "optimization": 2, "phase3_reference": true, "request_stream_sha256": "7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838", "signed_amplitudes": 9872}

@@ -1,0 +1,278 @@
+{
+  "captured_utc": "2026-12-03T17:15:55.396703+00:00",
+  "case_run_medians": [
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "paired_transition_plus_queries_ns_median": 4696782,
+      "query_ns_median": 1136787,
+      "query_work_median": 4425952,
+      "transition_ns_median": 3554150,
+      "transition_work_median": 13262880
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "paired_transition_plus_queries_ns_median": 5348709,
+      "query_ns_median": 1165077,
+      "query_work_median": 4425952,
+      "transition_ns_median": 4241782,
+      "transition_work_median": 17078928
+    },
+    {
+      "case": "grow100",
+      "mode": "incremental",
+      "paired_transition_plus_queries_ns_median": 54225,
+      "query_ns_median": 43099,
+      "query_work_median": 41062,
+      "transition_ns_median": 11127,
+      "transition_work_median": 12094
+    },
+    {
+      "case": "grow100",
+      "mode": "rebuild",
+      "paired_transition_plus_queries_ns_median": 59048,
+      "query_ns_median": 43176,
+      "query_work_median": 41062,
+      "transition_ns_median": 15886,
+      "transition_work_median": 16666
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "paired_transition_plus_queries_ns_median": 3147438,
+      "query_ns_median": 956790,
+      "query_work_median": 3468128,
+      "transition_ns_median": 2284735,
+      "transition_work_median": 8299792
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "paired_transition_plus_queries_ns_median": 5802948,
+      "query_ns_median": 992459,
+      "query_work_median": 3468128,
+      "transition_ns_median": 4729427,
+      "transition_work_median": 18056176
+    }
+  ],
+  "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+  "executable_sha256": "5feb0d542b3aac7925ac5ec737f2c8ff2b4cfc4999ca3771cae79ba2b7b3289b",
+  "host": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "machine": "x86_64",
+    "release": "6.18.64",
+    "system": "Linux"
+  },
+  "raw_sample_count": 480,
+  "raw_samples_sha256": "5b6fd99a3cbbcc83cf89160e76ce95ceff5fdbb22017a8e8e6477bdc1e562c02",
+  "repeats_per_mode": 15,
+  "schema": "sharkbyte-incremental-packed-affine-benchmark/v1",
+  "seed_hex": "d1b54a3264c8193f",
+  "source_sha256": {
+    "native/sharkbyte-rust/Cargo.lock": "806ce87e2960cce97ac136cd691cd4db155a70f22b73a928e7332ffe122a2a8f",
+    "native/sharkbyte-rust/Cargo.toml": "23ba0276dff8043e245ea4156f2c6920876435a9ea2cd2de8c197095751843e4",
+    "native/sharkbyte-rust/examples/incremental_packed_affine.rs": "588addb7bbe3ad3083b4dd3385b749352ba955555b49bc78143cc12405fbeb4b"
+  },
+  "transition_medians": [
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "append1",
+      "transition_ns_median": 96812
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "append1",
+      "transition_ns_median": 126074
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "append2",
+      "transition_ns_median": 520909
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "append2",
+      "transition_ns_median": 643927
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "append_after_reset1",
+      "transition_ns_median": 342408
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "append_after_reset1",
+      "transition_ns_median": 508089
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "append_after_reset2",
+      "transition_ns_median": 766238
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "append_after_reset2",
+      "transition_ns_median": 1283113
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "reset_same_rank_order",
+      "transition_ns_median": 1430413
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "reset_same_rank_order",
+      "transition_ns_median": 1335128
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "reset_shrink_mutate",
+      "transition_ns_median": 203828
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "reset_shrink_mutate",
+      "transition_ns_median": 174803
+    },
+    {
+      "case": "churn1000",
+      "mode": "incremental",
+      "step": "start",
+      "transition_ns_median": 31930
+    },
+    {
+      "case": "churn1000",
+      "mode": "rebuild",
+      "step": "start",
+      "transition_ns_median": 56451
+    },
+    {
+      "case": "grow100",
+      "mode": "incremental",
+      "step": "append1",
+      "transition_ns_median": 830
+    },
+    {
+      "case": "grow100",
+      "mode": "rebuild",
+      "step": "append1",
+      "transition_ns_median": 1211
+    },
+    {
+      "case": "grow100",
+      "mode": "incremental",
+      "step": "append2",
+      "transition_ns_median": 3273
+    },
+    {
+      "case": "grow100",
+      "mode": "rebuild",
+      "step": "append2",
+      "transition_ns_median": 4037
+    },
+    {
+      "case": "grow100",
+      "mode": "incremental",
+      "step": "append3",
+      "transition_ns_median": 6348
+    },
+    {
+      "case": "grow100",
+      "mode": "rebuild",
+      "step": "append3",
+      "transition_ns_median": 10003
+    },
+    {
+      "case": "grow100",
+      "mode": "incremental",
+      "step": "start",
+      "transition_ns_median": 694
+    },
+    {
+      "case": "grow100",
+      "mode": "rebuild",
+      "step": "start",
+      "transition_ns_median": 661
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "step": "append1",
+      "transition_ns_median": 109819
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "step": "append1",
+      "transition_ns_median": 152708
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "step": "append2",
+      "transition_ns_median": 572836
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "step": "append2",
+      "transition_ns_median": 763952
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "step": "append3",
+      "transition_ns_median": 857051
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "step": "append3",
+      "transition_ns_median": 1634199
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "step": "append4",
+      "transition_ns_median": 567406
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "step": "append4",
+      "transition_ns_median": 2207213
+    },
+    {
+      "case": "grow1000",
+      "mode": "incremental",
+      "step": "start",
+      "transition_ns_median": 32826
+    },
+    {
+      "case": "grow1000",
+      "mode": "rebuild",
+      "step": "start",
+      "transition_ns_median": 39485
+    }
+  ],
+  "validation": {
+    "cargo_unit_groups_passed": 4,
+    "fixture_transitions": 16,
+    "fixture_workloads": 3,
+    "negative_witnesses_per_mode_per_pass": 128,
+    "witnesses_per_mode_per_pass": 1024
+  }
+}
