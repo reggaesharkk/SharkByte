@@ -1,0 +1,75 @@
+name: Offline Clifford contract and packed kernel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clifford-contract:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Install Rust and show target
+        run: |
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          python -c "import platform; print(platform.machine())"
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
+      - name: Verify ordered requests, exact claim binding and version boundaries
+        shell: pwsh
+        run: |
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "Checking Clifford contract and binary format at Python optimization mode: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p test_clifford_contract_v2.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m unittest discover -s tests -p test_clifford_binary_v2.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $fixture = 'evidence/rust-quantum-phase5'
+            python @opt -B -m tools.clifford_contract_v2 verify "$fixture/example-request.json" "$fixture/example-certificate.json"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m tools.clifford_contract_v2 verify "$fixture/example-request.json" "$fixture/example-certificate.scb2" --format binary
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Test and build the standalone packed Rust research example
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml --example affine_packed_kernel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml --example affine_packed_kernel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Cross-check actual packed-kernel output against Python
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $kernel = "native/sharkbyte-rust/target/release/examples/affine_packed_kernel$suffix"
+          python -B -OO -m tools.benchmark_affine_packed_kernel --kernel $kernel --check-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

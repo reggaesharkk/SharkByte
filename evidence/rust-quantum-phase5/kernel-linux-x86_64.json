@@ -1,0 +1,923 @@
+{
+  "cases": [
+    {
+      "gate_count": 62,
+      "median_ns": {
+        "python_factor_ns": 8342,
+        "python_paired_factor_and_query_ns": 156344,
+        "python_query_ns": 150495,
+        "rust_factor_ns": 531,
+        "rust_paired_factor_and_query_ns": 9094,
+        "rust_process_roundtrip_ns": 1264644,
+        "rust_query_ns": 8543
+      },
+      "n": 10,
+      "producer_instrumented": [
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.0006727290000000001,
+          "function": "run",
+          "inclusive_seconds": 0.0012749600000000001
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.000116322,
+          "function": "_preflight",
+          "inclusive_seconds": 0.000167371
+        },
+        {
+          "calls": 18,
+          "exclusive_seconds": 0.000107935,
+          "function": "_linear_basis",
+          "inclusive_seconds": 0.000168312
+        },
+        {
+          "calls": 18,
+          "exclusive_seconds": 7.9653e-05,
+          "function": "_solve",
+          "inclusive_seconds": 8.6842e-05
+        },
+        {
+          "calls": 557,
+          "exclusive_seconds": 6.945000000000001e-05,
+          "function": "take",
+          "inclusive_seconds": 6.945000000000001e-05
+        },
+        {
+          "calls": 333,
+          "exclusive_seconds": 2.6112e-05,
+          "function": "_bit",
+          "inclusive_seconds": 2.6112e-05
+        },
+        {
+          "calls": 108,
+          "exclusive_seconds": 1.8690000000000002e-05,
+          "function": "_parity",
+          "inclusive_seconds": 2.765e-05
+        },
+        {
+          "calls": 153,
+          "exclusive_seconds": 1.8164e-05,
+          "function": "<genexpr>",
+          "inclusive_seconds": 1.8164e-05
+        },
+        {
+          "calls": 63,
+          "exclusive_seconds": 1.7585000000000002e-05,
+          "function": "<genexpr>",
+          "inclusive_seconds": 1.7585000000000002e-05
+        },
+        {
+          "calls": 108,
+          "exclusive_seconds": 1.5747e-05,
+          "function": "_omit",
+          "inclusive_seconds": 1.5747e-05
+        },
+        {
+          "calls": 9,
+          "exclusive_seconds": 1.0206e-05,
+          "function": "_phase",
+          "inclusive_seconds": 2.0912000000000002e-05
+        },
+        {
+          "calls": 46,
+          "exclusive_seconds": 7.651e-06,
+          "function": "_positions",
+          "inclusive_seconds": 9.043000000000001e-06
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 1.7000000000000001e-07,
+          "function": "__init__",
+          "inclusive_seconds": 1.7000000000000001e-07
+        }
+      ],
+      "queries": 64,
+      "rank": 10,
+      "request_bytes": 699,
+      "request_sha256": "05f3be5d1ed696fbbbe060eeb685e2f7e7611a25861f66ca915679d6b3f6540c",
+      "response_sha256": "eb8ab88a81daaf2ff1a9ff0ff9fabe63aaa7ec680d9f75d801ee8a4b3e62c2b0",
+      "sample_ns": {
+        "python_factor_ns": [
+          8843,
+          12038,
+          8744,
+          10626,
+          6510,
+          8342,
+          5959,
+          8973,
+          5759,
+          8262,
+          5789,
+          9814,
+          5849,
+          9404,
+          6099
+        ],
+        "python_paired_factor_and_query_ns": [
+          232839,
+          250966,
+          213841,
+          353549,
+          133570,
+          178737,
+          129835,
+          140440,
+          136595,
+          137125,
+          403855,
+          152949,
+          156344,
+          244476,
+          134311
+        ],
+        "python_query_ns": [
+          223996,
+          238928,
+          205097,
+          342923,
+          127060,
+          170395,
+          123876,
+          131467,
+          130836,
+          128863,
+          398066,
+          143135,
+          150495,
+          235072,
+          128212
+        ],
+        "rust_factor_ns": [
+          801,
+          661,
+          751,
+          461,
+          500,
+          510,
+          500,
+          531,
+          531,
+          471,
+          551,
+          501,
+          501,
+          570,
+          561
+        ],
+        "rust_paired_factor_and_query_ns": [
+          9884,
+          9925,
+          10436,
+          8723,
+          8863,
+          8963,
+          25688,
+          9284,
+          9324,
+          9474,
+          9094,
+          8934,
+          8983,
+          9063,
+          9063
+        ],
+        "rust_process_roundtrip_ns": [
+          1145175,
+          2946773,
+          1327188,
+          2571226,
+          1121580,
+          1022891,
+          1559676,
+          1511314,
+          1171575,
+          917574,
+          999176,
+          1514759,
+          1264644,
+          1064133,
+          1390312
+        ],
+        "rust_query_ns": [
+          9083,
+          9264,
+          9685,
+          8262,
+          8363,
+          8453,
+          25188,
+          8753,
+          8793,
+          9003,
+          8543,
+          8433,
+          8482,
+          8493,
+          8502
+        ]
+      },
+      "witnesses_verified": 64,
+      "zero_witnesses": 0
+    },
+    {
+      "gate_count": 512,
+      "median_ns": {
+        "python_factor_ns": 52258,
+        "python_paired_factor_and_query_ns": 2312754,
+        "python_query_ns": 2263420,
+        "rust_factor_ns": 7231,
+        "rust_paired_factor_and_query_ns": 60260,
+        "rust_process_roundtrip_ns": 1653466,
+        "rust_query_ns": 52689
+      },
+      "n": 100,
+      "producer_instrumented": [
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.008269699,
+          "function": "run",
+          "inclusive_seconds": 0.023290159
+        },
+        {
+          "calls": 128,
+          "exclusive_seconds": 0.0052766110000000005,
+          "function": "_linear_basis",
+          "inclusive_seconds": 0.008807517
+        },
+        {
+          "calls": 18177,
+          "exclusive_seconds": 0.0016455250000000001,
+          "function": "take",
+          "inclusive_seconds": 0.0016455250000000001
+        },
+        {
+          "calls": 16448,
+          "exclusive_seconds": 0.0015102890000000002,
+          "function": "_bit",
+          "inclusive_seconds": 0.0015102890000000002
+        },
+        {
+          "calls": 563,
+          "exclusive_seconds": 0.001131263,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.001131263
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.000760211,
+          "function": "_preflight",
+          "inclusive_seconds": 0.001138235
+        },
+        {
+          "calls": 4288,
+          "exclusive_seconds": 0.000690491,
+          "function": "_omit",
+          "inclusive_seconds": 0.000690491
+        },
+        {
+          "calls": 4288,
+          "exclusive_seconds": 0.000658564,
+          "function": "_parity",
+          "inclusive_seconds": 0.001041646
+        },
+        {
+          "calls": 1288,
+          "exclusive_seconds": 0.000129438,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.000129438
+        },
+        {
+          "calls": 128,
+          "exclusive_seconds": 0.000111588,
+          "function": "_solve",
+          "inclusive_seconds": 0.000163263
+        },
+        {
+          "calls": 64,
+          "exclusive_seconds": 9.090500000000001e-05,
+          "function": "_phase",
+          "inclusive_seconds": 0.00016352100000000002
+        },
+        {
+          "calls": 321,
+          "exclusive_seconds": 6.445600000000001e-05,
+          "function": "_positions",
+          "inclusive_seconds": 7.549500000000001e-05
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 3.1e-07,
+          "function": "__init__",
+          "inclusive_seconds": 3.1e-07
+        }
+      ],
+      "queries": 128,
+      "rank": 65,
+      "request_bytes": 4171,
+      "request_sha256": "97db1f8c4f7eb71ab7d86b14dadb40ccf9e24cdd3f79c405aeae93e641b654e5",
+      "response_sha256": "d5fff42f7ae9139ea5e8fba3257bc9e5b00a2ef91142412afef772345cf17dd2",
+      "sample_ns": {
+        "python_factor_ns": [
+          34482,
+          39620,
+          33189,
+          60190,
+          52258,
+          57175,
+          64297,
+          42063,
+          33560,
+          53791,
+          52058,
+          58087,
+          49334,
+          55693,
+          56745
+        ],
+        "python_paired_factor_and_query_ns": [
+          1582890,
+          1441519,
+          2424100,
+          4249754,
+          2243901,
+          2308848,
+          2292644,
+          1805474,
+          1817121,
+          2514276,
+          2329379,
+          2400354,
+          2312754,
+          6642227,
+          2395587
+        ],
+        "python_query_ns": [
+          1548408,
+          1401899,
+          2390911,
+          4189564,
+          2191643,
+          2251673,
+          2228347,
+          1763411,
+          1783561,
+          2460485,
+          2277321,
+          2342267,
+          2263420,
+          6586534,
+          2338842
+        ],
+        "rust_factor_ns": [
+          6159,
+          6160,
+          5549,
+          23295,
+          8012,
+          7642,
+          7912,
+          7471,
+          7251,
+          6890,
+          7721,
+          7070,
+          7080,
+          7231,
+          7060
+        ],
+        "rust_paired_factor_and_query_ns": [
+          52979,
+          113360,
+          61222,
+          77406,
+          63535,
+          60331,
+          73430,
+          59088,
+          58989,
+          57917,
+          60700,
+          59248,
+          59709,
+          60260,
+          59219
+        ],
+        "rust_process_roundtrip_ns": [
+          1769059,
+          1491803,
+          3349515,
+          1174118,
+          2435638,
+          1113658,
+          2187095,
+          1365064,
+          1204244,
+          1150222,
+          1653466,
+          1678023,
+          1364454,
+          3214334,
+          3090848
+        ],
+        "rust_query_ns": [
+          46820,
+          107200,
+          55673,
+          54111,
+          55523,
+          52689,
+          65518,
+          51617,
+          51738,
+          51027,
+          52979,
+          52178,
+          52629,
+          53029,
+          52159
+        ]
+      },
+      "witnesses_verified": 128,
+      "zero_witnesses": 32
+    },
+    {
+      "gate_count": 3137,
+      "median_ns": {
+        "python_factor_ns": 340707,
+        "python_paired_factor_and_query_ns": 14321859,
+        "python_query_ns": 13975414,
+        "rust_factor_ns": 41093,
+        "rust_paired_factor_and_query_ns": 680963,
+        "rust_process_roundtrip_ns": 2734602,
+        "rust_query_ns": 627983
+      },
+      "n": 1000,
+      "producer_instrumented": [
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.184418451,
+          "function": "run",
+          "inclusive_seconds": 0.395535181
+        },
+        {
+          "calls": 256,
+          "exclusive_seconds": 0.07485873800000001,
+          "function": "_linear_basis",
+          "inclusive_seconds": 0.124688951
+        },
+        {
+          "calls": 2586,
+          "exclusive_seconds": 0.027881562000000002,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.027881562000000002
+        },
+        {
+          "calls": 269826,
+          "exclusive_seconds": 0.025980151,
+          "function": "take",
+          "inclusive_seconds": 0.025980151
+        },
+        {
+          "calls": 261760,
+          "exclusive_seconds": 0.021358043,
+          "function": "_bit",
+          "inclusive_seconds": 0.021358043
+        },
+        {
+          "calls": 65792,
+          "exclusive_seconds": 0.010753386,
+          "function": "_omit",
+          "inclusive_seconds": 0.010753386
+        },
+        {
+          "calls": 65792,
+          "exclusive_seconds": 0.010326222000000001,
+          "function": "_parity",
+          "inclusive_seconds": 0.015682367000000003
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.0045126590000000005,
+          "function": "_preflight",
+          "inclusive_seconds": 0.0074433880000000004
+        },
+        {
+          "calls": 8202,
+          "exclusive_seconds": 0.001071848,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.001071848
+        },
+        {
+          "calls": 256,
+          "exclusive_seconds": 0.00029384400000000003,
+          "function": "_solve",
+          "inclusive_seconds": 0.00042408900000000005
+        },
+        {
+          "calls": 1024,
+          "exclusive_seconds": 0.00022836000000000002,
+          "function": "_positions",
+          "inclusive_seconds": 0.00025405400000000003
+        },
+        {
+          "calls": 128,
+          "exclusive_seconds": 0.00019927100000000002,
+          "function": "_phase",
+          "inclusive_seconds": 0.00043536100000000005
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 2.1100000000000002e-07,
+          "function": "__init__",
+          "inclusive_seconds": 2.1100000000000002e-07
+        }
+      ],
+      "queries": 128,
+      "rank": 512,
+      "request_bytes": 114891,
+      "request_sha256": "d8e1bfd59e13754a9df9ed93ea330bda0c44ab62ca2b536eb1c196be79af4631",
+      "response_sha256": "5e43e87be0915555f6ca0f7f91b48453baa31bd890fa65db528d8b5b0e83fce7",
+      "sample_ns": {
+        "python_factor_ns": [
+          341528,
+          410533,
+          284832,
+          343982,
+          284491,
+          341368,
+          283250,
+          461500,
+          340707,
+          409311,
+          306315,
+          316821,
+          346445,
+          308658,
+          299575
+        ],
+        "python_paired_factor_and_query_ns": [
+          15159660,
+          14812654,
+          14990874,
+          13971769,
+          13638753,
+          16411509,
+          13589889,
+          15985362,
+          14604278,
+          13379411,
+          13379671,
+          13681639,
+          14321859,
+          14445322,
+          13837796
+        ],
+        "python_query_ns": [
+          14818132,
+          14402121,
+          14706042,
+          13627787,
+          13354262,
+          16070141,
+          13306639,
+          15523862,
+          14263571,
+          12970100,
+          13073356,
+          13364818,
+          13975414,
+          14136664,
+          13538221
+        ],
+        "rust_factor_ns": [
+          521150,
+          41784,
+          40923,
+          41423,
+          40632,
+          41603,
+          40641,
+          40762,
+          42114,
+          41093,
+          40491,
+          40772,
+          40421,
+          41783,
+          41383
+        ],
+        "rust_paired_factor_and_query_ns": [
+          1149133,
+          680963,
+          823529,
+          785261,
+          630166,
+          594622,
+          633000,
+          732962,
+          604587,
+          664157,
+          683747,
+          591738,
+          624958,
+          775926,
+          753833
+        ],
+        "rust_process_roundtrip_ns": [
+          2940275,
+          2646033,
+          2553673,
+          4589580,
+          2734602,
+          2466120,
+          3551612,
+          3221235,
+          5641897,
+          2625767,
+          2724142,
+          3536308,
+          3066831,
+          2619202,
+          2600228
+        ],
+        "rust_query_ns": [
+          627983,
+          639179,
+          782606,
+          743838,
+          589534,
+          553019,
+          592359,
+          692200,
+          562473,
+          623064,
+          643256,
+          550966,
+          584537,
+          734143,
+          712450
+        ]
+      },
+      "witnesses_verified": 128,
+      "zero_witnesses": 32
+    },
+    {
+      "gate_count": 3286,
+      "median_ns": {
+        "python_factor_ns": 2013704,
+        "python_paired_factor_and_query_ns": 56384907,
+        "python_query_ns": 54353316,
+        "rust_factor_ns": 135155,
+        "rust_paired_factor_and_query_ns": 2244724,
+        "rust_process_roundtrip_ns": 5185784,
+        "rust_query_ns": 2091762
+      },
+      "n": 1000,
+      "producer_instrumented": [
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.29648291800000004,
+          "function": "run",
+          "inclusive_seconds": 0.425956814
+        },
+        {
+          "calls": 3816,
+          "exclusive_seconds": 0.075970523,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.075970523
+        },
+        {
+          "calls": 24,
+          "exclusive_seconds": 0.019398242,
+          "function": "_linear_basis",
+          "inclusive_seconds": 0.032381418
+        },
+        {
+          "calls": 55656,
+          "exclusive_seconds": 0.007145699,
+          "function": "take",
+          "inclusive_seconds": 0.007145699
+        },
+        {
+          "calls": 47964,
+          "exclusive_seconds": 0.004727711,
+          "function": "_bit",
+          "inclusive_seconds": 0.004727711
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 0.003986886,
+          "function": "_preflight",
+          "inclusive_seconds": 0.007164224
+        },
+        {
+          "calls": 12024,
+          "exclusive_seconds": 0.002446389,
+          "function": "_parity",
+          "inclusive_seconds": 0.00371102
+        },
+        {
+          "calls": 12024,
+          "exclusive_seconds": 0.00232289,
+          "function": "_omit",
+          "inclusive_seconds": 0.00232289
+        },
+        {
+          "calls": 8384,
+          "exclusive_seconds": 0.0012719530000000001,
+          "function": "<genexpr>",
+          "inclusive_seconds": 0.0012719530000000001
+        },
+        {
+          "calls": 1048,
+          "exclusive_seconds": 0.00011433400000000001,
+          "function": "_positions",
+          "inclusive_seconds": 0.00011798800000000001
+        },
+        {
+          "calls": 24,
+          "exclusive_seconds": 3.7834000000000004e-05,
+          "function": "_solve",
+          "inclusive_seconds": 5.5883e-05
+        },
+        {
+          "calls": 12,
+          "exclusive_seconds": 3.0631e-05,
+          "function": "_phase",
+          "inclusive_seconds": 5.6625e-05
+        },
+        {
+          "calls": 1,
+          "exclusive_seconds": 3.9e-07,
+          "function": "__init__",
+          "inclusive_seconds": 3.9e-07
+        }
+      ],
+      "queries": 128,
+      "rank": 1000,
+      "request_bytes": 272651,
+      "request_sha256": "71df11e69d8352358846e445272a011f5b941c7d020c040eaa9804eb43380d13",
+      "response_sha256": "bf9646055b5aae12f32a3a3a4c939a43289e57e601c0eb55c7ed912435e7caa7",
+      "sample_ns": {
+        "python_factor_ns": [
+          2177292,
+          1830286,
+          1412442,
+          1510611,
+          2013704,
+          2114096,
+          1813811,
+          1608709,
+          2334911,
+          1961775,
+          2031591,
+          2596417,
+          2060335,
+          2078332,
+          1271648
+        ],
+        "python_paired_factor_and_query_ns": [
+          37370213,
+          35012698,
+          35626454,
+          61162579,
+          56814540,
+          38390921,
+          47031004,
+          45519035,
+          57456793,
+          47887581,
+          56384907,
+          59967479,
+          57706953,
+          96106900,
+          77714639
+        ],
+        "python_query_ns": [
+          35192921,
+          33182412,
+          34214012,
+          59651968,
+          54800836,
+          36276825,
+          45217193,
+          43910326,
+          55121882,
+          45925806,
+          54353316,
+          57371062,
+          55646618,
+          94028568,
+          76442991
+        ],
+        "rust_factor_ns": [
+          326976,
+          135155,
+          128135,
+          124649,
+          250760,
+          206143,
+          209047,
+          124939,
+          122275,
+          121704,
+          267596,
+          181535,
+          152962,
+          123187,
+          124129
+        ],
+        "rust_paired_factor_and_query_ns": [
+          4589285,
+          2103751,
+          1808072,
+          1922115,
+          3142175,
+          2555846,
+          2337715,
+          1791447,
+          2066804,
+          2118962,
+          2249332,
+          2613443,
+          2244724,
+          2215330,
+          2288871
+        ],
+        "rust_process_roundtrip_ns": [
+          5185784,
+          9422720,
+          8487491,
+          5193867,
+          5035056,
+          6279123,
+          4657273,
+          4791636,
+          9268155,
+          4297928,
+          5567719,
+          4137680,
+          4455947,
+          3954277,
+          30906058
+        ],
+        "rust_query_ns": [
+          4262309,
+          1968596,
+          1679937,
+          1797466,
+          2891415,
+          2349703,
+          2128668,
+          1666508,
+          1944529,
+          1997258,
+          1981736,
+          2431908,
+          2091762,
+          2092143,
+          2164742
+        ]
+      },
+      "witnesses_verified": 128,
+      "zero_witnesses": 0
+    }
+  ],
+  "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7",
+  "executable_sha256": "225b66ae6d7d2c323d9162685d52685415323418378fe9e66ff5bf281c5f5616",
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "system": "Linux"
+  },
+  "malformed_refused": [
+    "bad_magic",
+    "count_zero",
+    "dependency",
+    "padding",
+    "quadratic_diagonal",
+    "trailing",
+    "truncated"
+  ],
+  "method": [
+    "Both executions factor once per sample and reuse the pivots for the identical ordered basis queries.",
+    "Paired phase duration is the sum within each observation, not a sum or difference of independent medians.",
+    "Rust round trip includes launch, input/output IPC, parsing, factor/solve, and serialization; no phase is inferred by subtracting medians.",
+    "Python int bitsets and Rust packed u64 use equivalent mathematics but not identical data-structure choices.",
+    "Compiled example only; no producer, checker or end-to-end backend speed claim."
+  ],
+  "repeats": 15,
+  "schema": "sharkbyte-affine-packed-kernel-benchmark/v1",
+  "seed": 524083,
+  "source_sha256": {
+    "native/sharkbyte-rust/Cargo.lock": "806ce87e2960cce97ac136cd691cd4db155a70f22b73a928e7332ffe122a2a8f",
+    "native/sharkbyte-rust/Cargo.toml": "23ba0276dff8043e245ea4156f2c6920876435a9ea2cd2de8c197095751843e4",
+    "native/sharkbyte-rust/examples/affine_packed_kernel.rs": "a2ca6bccc1a458f724478ec8a37d52b8ea7c5cccdb388e8568ade5449913ad72",
+    "tools/benchmark_affine_packed_kernel.py": "ab50da0207e3f3ca89cf976124ff6cf6e8de2a1a968f0b0a0154e6c4a26d74ce",
+    "tools/clifford_affine.py": "7aed144a82753498ec652a02ca7dcdb995307d1070b467ca8a961757698d581f"
+  },
+  "utc": "2026-12-03T16:18:56.760158+00:00"
+}
