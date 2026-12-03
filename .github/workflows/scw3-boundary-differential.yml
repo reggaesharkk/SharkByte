@@ -1,0 +1,98 @@
+name: Offline SCW3 boundary differential
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lean_replay:
+        description: Run the frozen Lean verifier as well (large Linux toolchain download)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-protocol:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+          - os: windows-latest
+            python-arch: x64
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+          - os: windows-11-arm
+            python-arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Check pinned finite fixtures under all Python optimization modes
+        shell: pwsh
+        run: |
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            $report = "$env:RUNNER_TEMP/scw3-boundary-$mode.json"
+            python @opt -B -m tools.replay_scw3_phase10_adversarial --output $report
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $result = Get-Content -Raw -LiteralPath $report | ConvertFrom-Json
+            if ($result.status -ne 'PASS' -or $result.fixture_count -ne 29 -or
+                $result.intended_verifies -ne 3 -or $result.intended_refuses -ne 26 -or
+                $result.fixture_stream_sha256 -ne '815f995432e08d5c50d9d2058e113ca3e3f10d3b1bd4584ba84faf8b93409d30') {
+              throw 'Pinned SCW3 boundary corpus changed'
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scw3-phase10-protocol-${{ matrix.os }}
+          path: ${{ runner.temp }}/scw3-boundary-*.json
+          if-no-files-found: error
+
+  frozen-lean-differential:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.lean_replay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Verify the pinned Lean 4.35.0 Linux archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean-4.35.0-linux.tar.zst \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          printf '%s  %s\n' \
+            '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d' \
+            'lean-4.35.0-linux.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean-4.35.0-linux.tar.zst
+      - name: Replay the finite corpus through the unchanged Lean verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -OO -B -m tools.replay_scw3_phase10_adversarial \
+            --lean "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" \
+            --build-dir "$RUNNER_TEMP/frozen-scw3-build" \
+            --output "$RUNNER_TEMP/phase10-scw3-boundaries.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scw3-phase10-frozen-lean-linux-x64
+          path: ${{ runner.temp }}/phase10-scw3-boundaries.json
+          if-no-files-found: error
