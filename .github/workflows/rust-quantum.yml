@@ -54,6 +54,26 @@ jobs:
           $suffix = if ($IsWindows) { '.exe' } else { '' }
           $worker = "native/sharkbyte-rust/target/release/sharkbyte-quantum-worker$suffix"
           $cli = (Get-Command sharkbyte -CommandType Application).Source
-          python -B -m unittest discover -s tests -p test_rust_quantum.py
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "Verifying installed CLI and worker at Python optimization mode: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p test_rust_quantum.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B tools/verify_rust_quantum_cli.py --cli $cli --worker $worker
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Replay the scoped H3/H4 overlap sample
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $worker = "native/sharkbyte-rust/target/release/sharkbyte-quantum-worker$suffix"
+          $pin = (Get-FileHash -LiteralPath $worker -Algorithm SHA256).Hash
+          python -B -OO -m tools.verify_rust_h4_overlap --worker $worker --worker-sha256 $pin --output "$env:RUNNER_TEMP/rust-h4-overlap.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -B tools/verify_rust_quantum_cli.py --cli $cli --worker $worker
+      - name: Upload the scoped H3/H4 overlap evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-h4-overlap-${{ matrix.os }}
+          path: ${{ runner.temp }}/rust-h4-overlap.json
+          if-no-files-found: error

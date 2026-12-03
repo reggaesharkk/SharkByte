@@ -1,0 +1,412 @@
+{
+  "cases": {
+    "bell_phase_uncompute": {
+      "h4_source": {
+        "budget": "1",
+        "gates": [
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ],
+            []
+          ],
+          [
+            "z",
+            [
+              1
+            ],
+            []
+          ],
+          [
+            "cx",
+            [
+              0,
+              1
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ]
+        ],
+        "initial": [
+          [
+            0,
+            "3ff0000000000000",
+            "0000000000000000"
+          ]
+        ],
+        "qubits": 2
+      },
+      "prefixes": [
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 1,
+          "real_words_match": true,
+          "rust_response_sha256": "4401f41a692eb8e0611ca294a8f42b7ca938013ce31a8caf0e22940401dd9571"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 2,
+          "real_words_match": true,
+          "rust_response_sha256": "78160874b99fcd2d5e76e7701bc5518b2502dc39ca3b80cb8b4e035bfb5ec722"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            2,
+            3
+          ],
+          "prefix": 3,
+          "real_words_match": true,
+          "rust_response_sha256": "03db4bf4ff2add19bde9147bd90d54eaa4ac81d97efce42fec01e63f87c0f700"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            1,
+            2
+          ],
+          "prefix": 4,
+          "real_words_match": true,
+          "rust_response_sha256": "bf7c3630bc7931f612640a2990340d2f2424d9a1599fb76f7ea25a3720dd8af7"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            3
+          ],
+          "prefix": 5,
+          "real_words_match": true,
+          "rust_response_sha256": "2b22fadabf861e11d22113c857923f1ad12ed9d86ae58ddab8e6c1e3f22c5615"
+        }
+      ]
+    },
+    "hadamard_cancellation": {
+      "h4_source": {
+        "budget": "1",
+        "gates": [
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ],
+          [
+            "z",
+            [
+              0
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ]
+        ],
+        "initial": [
+          [
+            0,
+            "3ff0000000000000",
+            "0000000000000000"
+          ]
+        ],
+        "qubits": 1
+      },
+      "prefixes": [
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 1,
+          "real_words_match": true,
+          "rust_response_sha256": "d6974b80c320e46e362b0172f08283aea0ee3fb046880b968530260620110901"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 2,
+          "real_words_match": true,
+          "rust_response_sha256": "7a984fd196fde1a9e829a8824268ed411d8f74a2ccb8f06e42e4832d7aeab59b"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            1
+          ],
+          "prefix": 3,
+          "real_words_match": true,
+          "rust_response_sha256": "b84b2bbf165d88fa8358fc2f1ff894786f7c5015efd8635e809d0670f9253670"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 4,
+          "real_words_match": true,
+          "rust_response_sha256": "a93fbc826cfa6a144e6b82e846afa2440cad4f0dc2241b3a5864c4f0d7d410a2"
+        }
+      ]
+    },
+    "six_qubit_mixed": {
+      "h4_source": {
+        "budget": "1",
+        "gates": [
+          [
+            "x",
+            [
+              5
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              0
+            ],
+            []
+          ],
+          [
+            "cx",
+            [
+              0,
+              4
+            ],
+            []
+          ],
+          [
+            "z",
+            [
+              4
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              4
+            ],
+            []
+          ],
+          [
+            "cx",
+            [
+              5,
+              2
+            ],
+            []
+          ],
+          [
+            "h",
+            [
+              2
+            ],
+            []
+          ],
+          [
+            "z",
+            [
+              5
+            ],
+            []
+          ]
+        ],
+        "initial": [
+          [
+            0,
+            "3ff0000000000000",
+            "0000000000000000"
+          ]
+        ],
+        "qubits": 6
+      },
+      "prefixes": [
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 1,
+          "real_words_match": true,
+          "rust_response_sha256": "44fe01e48f4aa2e31cd7504c4fb91189da456c8d12ad37af0f9828d6e29149fb"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 2,
+          "real_words_match": true,
+          "rust_response_sha256": "b2f152525cc8a8adbf83d1956ecd7e14b8997901572756a595567708fa27bfc4"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 3,
+          "real_words_match": true,
+          "rust_response_sha256": "afa15f0aed29020400b35e024c64a2e0eb29d440b5dd3c6354a06cd90f79b7da"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "prefix": 4,
+          "real_words_match": true,
+          "rust_response_sha256": "7ef87f46130c7e640e266cd029cdcc7f43826d88feb50f4b98a1620ed5479ef2"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 5,
+          "real_words_match": true,
+          "rust_response_sha256": "8a496044a9b629cd9f46fcc550bf4ec1dbe55cc2927f80f8b362db684c60ed3b"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 6,
+          "real_words_match": true,
+          "rust_response_sha256": "c31c7ab3305ee94ac09df08ead31d25a27cedce574fb0922f7158acec412c6d0"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [],
+          "prefix": 7,
+          "real_words_match": true,
+          "rust_response_sha256": "4fa2bdda40003af8b0e057b7f4f7cad63e206cb4f6bee40d951e84df65a78eb9"
+        },
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "prefix": 8,
+          "real_words_match": true,
+          "rust_response_sha256": "dbf05a0dc3cd34b5f9b4a454261f6f91b338ec504c7d3a63f3db681340e89a05"
+        }
+      ]
+    },
+    "z_signed_zero": {
+      "h4_source": {
+        "budget": "1",
+        "gates": [
+          [
+            "z",
+            [
+              0
+            ],
+            []
+          ]
+        ],
+        "initial": [
+          [
+            0,
+            "3ff0000000000000",
+            "0000000000000000"
+          ]
+        ],
+        "qubits": 1
+      },
+      "prefixes": [
+        {
+          "imaginary_negative_zero_indices_absent_from_sbq1": [
+            1
+          ],
+          "prefix": 1,
+          "real_words_match": true,
+          "rust_response_sha256": "5e9d905ef08923718da5998eb8ae14dc75a714656224d3753b679523d5a268d9"
+        }
+      ]
+    }
+  },
+  "h4_reference_modules": {
+    "h3_format.py": "01a280922972b1800fcbccb947e171c7c80671e8689ba331f55e20d518734ce5",
+    "h3_generate.py": "c768affe5044001466468f57611c2bbbae9e994579ec4361fdfea77a90803c83",
+    "h3_verify.py": "c77d6e7d4e7aa1c3862b0597c7b5ff05f3610ddc8935399fdeb9419adbf73e8e",
+    "h4_bits.py": "ab121d9ef611992665ad55842bc39c547223c372f6dc06067d861fc793619237",
+    "h4_ledger.py": "1f5e033e20055ac0c619ce7c7025351a8dd8ff34955fc6e768a58fcac967f890",
+    "h4_replay.py": "1ffffddaf40cf8608a26af5c3f2773cbb93d94d88a73229fedf4a82c47771d8b",
+    "h4_run.py": "0ae52413548b0c2fb22422dd6a0c5b5eade835e64a552f39bd838da0c61a732b"
+  },
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "real_word_prefixes_compared": 18,
+  "schema": "sharkbyte-rust-h4-real-prefix-overlap-v1",
+  "source_sha256": {
+    "native/sharkbyte-rust/src/lib.rs": "392ab71e3902c8fd45e20dbdb5f4e5484b70f654b3e4f53a468b30936e72d76d",
+    "sharkbyte_alpha/rust_quantum.py": "93e153691a54d6a5d88f79f4c0b796701fa92fb4f95eafb0b8cb8a12f70d699f",
+    "tools/verify_rust_h4_overlap.py": "0625a906f25502db2fe3397b3c89257c12820f81d761be089da434fb62cf683a"
+  },
+  "unsigned_imaginary_zero_is_not_h4_word_equivalence": true,
+  "worker_protocol": "SBQ1",
+  "worker_sha256": "f3b3ce0ab33507bff6be68ed07d9594a233760687aa45a6ff3284e97b3e37f69"
+}

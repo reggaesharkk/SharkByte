@@ -1,44 +1,72 @@
 # Experimental Rust quantum backend
 
-The standard SharkByte Python installation and its default VM, quantum,
-hybrid and Studio paths are unchanged. Build the optional Rust executable
-separately (Rust 1.74 or newer). No Cargo dependencies or Python extension
-modules are required.
+Python remains the default; the standard Python install, SharkVM, hybrid
+and Studio paths require neither Cargo nor a worker. Build the optional
+executable separately with Rust 1.74 or newer. The Rust crate has no external
+Cargo dependencies and installs no Python extension.
 
-From the checkout on WSL/Linux:
+## Build and run
+
+Use a Python virtual environment on Linux/WSL:
 
 ```sh
-python3 -m pip install .
-cargo build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml
-sharkbyte run examples/bell.sb --mode quantum --backend rust --rust-worker ./native/sharkbyte-rust/target/release/sharkbyte-quantum-worker
-```
-
-From PowerShell with a working native Rust toolchain:
-
-```powershell
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install .
 cargo build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml
-sharkbyte run examples/bell.sb --mode quantum --backend rust --rust-worker .\native\sharkbyte-rust\target\release\sharkbyte-quantum-worker.exe
+worker=./native/sharkbyte-rust/target/release/sharkbyte-quantum-worker
+pin=$(sha256sum "$worker" | cut -d' ' -f1)
+sharkbyte run examples/bell.sb --mode quantum --backend rust --rust-worker "$worker" --rust-worker-sha256 "$pin" --output bell-rust.json
+sharkbyte verify-run bell-rust.json --expected-rust-worker-sha256 "$pin"
 ```
 
-This backend accepts **1–6 qubits, up to 256 X/Z/CX/H gates**, and the usual
-seeded measurement syntax. Python still parses the circuit, checks the
-returned amplitudes against its independent matrix reference, samples the
-shots, and writes the normal source-bound execution record (labeled
-`rust_statevector_simulator`). Rotations and controlled phase are refused;
-use the default Python backend for those gates. Rust failures do not
-silently fall back to Python.
+On Windows PowerShell with a working native Rust toolchain:
 
-The subprocess accepts a bounded versioned binary request (SBQ1, qubit
-count, then 3 bytes per gate); its response is exactly one little-endian
-binary64 real amplitude per basis state, least-significant-bit qubit
-indexing. The launcher uses an explicit binary path and a five-second
-timeout. **Supply only a worker you trust.** This is not OS sandboxing,
-formal certification, a speedup claim, or a change to the H3/H4 research
-lanes. It does not increase any simulation or memory limit.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+cargo build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml
+$worker = ".\native\sharkbyte-rust\target\release\sharkbyte-quantum-worker.exe"
+$pin = (Get-FileHash -LiteralPath $worker -Algorithm SHA256).Hash
+.\.venv\Scripts\sharkbyte.exe run examples/bell.sb --mode quantum --backend rust --rust-worker $worker --rust-worker-sha256 $pin --output bell-rust.json
+.\.venv\Scripts\sharkbyte.exe verify-run bell-rust.json --expected-rust-worker-sha256 $pin
+```
 
-Verification: run `cargo test --locked --manifest-path native/sharkbyte-rust/Cargo.toml`
-and `python tools/verify_rust_quantum_cli.py --cli /path/to/sharkbyte --worker /path/to/sharkbyte-quantum-worker`
-after installing the package and building the worker. The CI matrix covers hosted Linux and Windows on x64 and ARM64;
-see the workflow results for actual pass/fail status. Hosted Linux ARM64
-is not a run on a Windows-on-ARM laptop under WSL.
+Computing the pin as above is for an executable you just built from trusted
+sources. When obtaining a worker elsewhere, use a trusted source for its
+expected digest. Do not accept a downloaded executable merely by calculating
+its own digest. The Rust path now refuses a missing pin; existing Python
+commands and default integrity-only receipt verification are unchanged.
+
+## What the launcher verifies
+
+- The caller supplies an expected 64-digit SHA-256 and an explicit path.
+  SharkByte copies at most 64 MiB into a temporary staging directory, checks
+  the copied bytes against the pin, and launches the staged file, not the
+  original path. It records `worker_sha256` and `worker_protocol: SBQ1` in the
+  source-bound receipt. A pin does not authenticate the publisher, loader,
+  libraries, execution environment, or origin of an unsigned receipt.
+- Only **1–6 qubits** and **up to 256 X/Z/CX/H gates** are admitted.
+  The bounded request contains at most 773 bytes. The worker sends one
+  little-endian binary64 real amplitude per basis state (at most 512 bytes).
+  Python reads at most one byte past the exact expected size, discards stderr,
+  and refuses short, oversized, or nonfinite results and nonzero exits.
+- The deadline is five seconds for launch/response/exit, plus up to one
+  second to confirm direct-child termination on error. Copying the executable
+  is outside that deadline. OS process creation is not always interruptible
+  ([Python subprocess documentation](https://docs.python.org/3/library/subprocess.html#timeout-behavior)).
+  This is not a filesystem, memory, CPU, or process-tree sandbox. A descendant
+  that keeps stdout open is not managed by this launcher. Run only a trusted
+  worker. No silent fallback occurs.
+- Python still parses the circuit, compares final amplitudes against its
+  independent floating-point matrix reference (absolute tolerance `1e-11`),
+  checks normalization (`1e-10`), samples shots, and creates the receipt.
+  It is not an exact, per-gate, or certified-error check. For rotations or
+  controlled phase, use the default Python backend.
+- The optional expected-pin check in `verify-run` only compares the recorded
+  evidence with the expected pin after verifying unkeyed hashes. It does not
+  replay the workload or prove that an executable actually ran.
+
+See the [hardening decision report](rust-quantum-hardening-report.md) for measured
+performance, tests, and H3/H4 limits, and the [inactive interface proposal](native-backend-interface-design.md)
+for future capabilities. No release or general sandbox is implied.

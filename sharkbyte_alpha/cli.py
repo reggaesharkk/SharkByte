@@ -20,7 +20,7 @@ def envelope(source,mode,result,binary=None):
           'source_sha256':digest(source.encode('utf8')),'result':result}
     if binary is not None:body['bytecode_hex']=binary.hex();body['bytecode_sha256']=digest(binary)
     return {**body,'record_sha256':digest(canonical(body))}
-def verify(record):
+def verify(record, *, expected_rust_worker_sha256=None):
     if not isinstance(record,dict) or record.get('schema')!=1:raise ValueError('invalid record schema')
     body={k:v for k,v in record.items() if k!='record_sha256'}
     if not isinstance(record.get('record_sha256'),str) or digest(canonical(body))!=record['record_sha256']:raise ValueError('record hash mismatch')
@@ -29,15 +29,28 @@ def verify(record):
     if 'bytecode_hex' in record:
         raw=bytes.fromhex(record['bytecode_hex'])
         if digest(raw)!=record.get('bytecode_sha256'):raise ValueError('bytecode hash mismatch')
-    return {'status':'INTEGRITY_VERIFIED','note':'Hashes are unkeyed; verification does not prove authorship or correctness.'}
+    verdict = {'status':'INTEGRITY_VERIFIED','note':'Hashes are unkeyed; verification does not prove authorship or correctness.'}
+    if expected_rust_worker_sha256 is not None:
+        if not isinstance(expected_rust_worker_sha256, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', expected_rust_worker_sha256):
+            raise ValueError('expected Rust worker SHA-256 must be exactly 64 hexadecimal digits')
+        result = record.get('result')
+        if (record.get('mode') != 'quantum' or not isinstance(result, dict)
+                or result.get('backend') != 'rust_statevector_simulator'
+                or result.get('worker_protocol') != 'SBQ1'
+                or result.get('worker_sha256') != expected_rust_worker_sha256.lower()):
+            raise ValueError('recorded Rust worker SHA-256 does not match the expected pin')
+        verdict['recorded_rust_worker_sha256_matches_expected'] = True
+    return verdict
 def main(argv=None):
     parser=argparse.ArgumentParser(prog='sharkbyte');parser.add_argument('--version',action='version',version='SharkByte standalone '+__version__)
     sub=parser.add_subparsers(dest='command',required=True);sub.add_parser('doctor')
     run=sub.add_parser('run');run.add_argument('source');run.add_argument('--mode',choices=('classical','quantum','hybrid'),default='classical');run.add_argument('--backend',default='vm');run.add_argument('--summary',action='store_true',help='print a human summary; requires --output to preserve the full record');run.add_argument('--output',help='create a new UTF-8 JSON execution record')
     run.add_argument('--memory-mib', type=int, help='auto backend state-memory planning budget (default 256 MiB)')
     run.add_argument('--rust-worker', help='explicit path to a trusted SharkByte Rust worker (requires --mode quantum --backend rust)')
+    run.add_argument('--rust-worker-sha256', help='expected SHA-256 of the trusted Rust executable (required for --backend rust)')
     qasm=sub.add_parser('qasm');qasm.add_argument('source');qasm.add_argument('--output',required=True)
     v=sub.add_parser('verify-run');v.add_argument('record')
+    v.add_argument('--expected-rust-worker-sha256', help='also compare the recorded worker digest with this pin')
     for group in ('web','app'):
         gp=sub.add_parser(group,help='create, build, or serve a SharkByte '+group+' project')
         actions=gp.add_subparsers(dest=group+'_action',required=True)
@@ -61,7 +74,9 @@ def main(argv=None):
                 if action == 'serve':
                     print(json.dumps(value,sort_keys=True));web_builder.serve_output(output,args.port);return 0
         elif args.command=='doctor':value={'version':__version__,'python':platform.python_version(),'architecture':platform.machine(),'vm_step_limit':VM_STEPS,'native':'disabled','hybrid':'experimental vm'}
-        elif args.command=='verify-run':value=verify(json.loads(pathlib.Path(args.record).read_text(encoding='utf8')))
+        elif args.command=='verify-run':
+            value=verify(json.loads(pathlib.Path(args.record).read_text(encoding='utf8')),
+                         expected_rust_worker_sha256=args.expected_rust_worker_sha256)
         elif args.command=='qasm':
             source=read_source(args.source);output=quantum.to_qasm(parse_quantum(source));target=pathlib.Path(args.output)
             if target.resolve()==pathlib.Path(args.source).resolve():raise ValueError('output must differ from source')
@@ -72,9 +87,13 @@ def main(argv=None):
                 raise ValueError('--memory-mib requires --backend auto')
             if args.rust_worker is not None and args.backend != 'rust':
                 raise ValueError('--rust-worker requires --backend rust')
+            if args.rust_worker_sha256 is not None and args.backend != 'rust':
+                raise ValueError('--rust-worker-sha256 requires --backend rust')
             if args.backend == 'rust':
                 if args.mode != 'quantum' or not args.rust_worker:
                     raise ValueError('--backend rust requires --mode quantum and --rust-worker')
+                if not args.rust_worker_sha256:
+                    raise ValueError('--backend rust requires --rust-worker-sha256')
             elif args.backend != 'vm' and (args.backend != 'auto' or args.mode != 'quantum'):
                 raise ValueError('native backends are disabled: containment unavailable')
             source=read_source(args.source)
@@ -84,7 +103,8 @@ def main(argv=None):
                 value = envelope(source, 'quantum', evaluate(source, budget))
             elif args.backend == 'rust':
                 from . import rust_quantum
-                value = envelope(source, 'quantum', rust_quantum.evaluate(parse_quantum(source), args.rust_worker))
+                value = envelope(source, 'quantum', rust_quantum.evaluate(
+                    parse_quantum(source), args.rust_worker, args.rust_worker_sha256))
             elif args.mode=='quantum':value=envelope(source,'quantum',quantum.evaluate(parse_quantum(source)))
             elif args.mode=='hybrid':
                 from . import hybrid
