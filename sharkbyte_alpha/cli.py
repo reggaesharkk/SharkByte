@@ -54,6 +54,8 @@ def main(argv=None):
     batch.add_argument('--rust-worker')
     batch.add_argument('--rust-worker-sha256')
     batch.add_argument('--output', help='write the batch receipt to a new file instead of stdout')
+    batch.add_argument('--experimental-exact-reference', action='store_true',
+                       help='opt in to rigorous final-state integer/interval verification instead of the matrix reference')
     batch.add_argument('--profile', help='write directly timed command stages to a new JSON file')
     qasm=sub.add_parser('qasm');qasm.add_argument('source');qasm.add_argument('--output',required=True)
     v=sub.add_parser('verify-run');v.add_argument('record')

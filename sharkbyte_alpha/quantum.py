@@ -271,19 +271,28 @@ def independent_matrix_reference(circuit):
     return state
 
 
-def evaluate(circuit, *, state=None, backend="classical_statevector_simulator", _profile=None):
+def evaluate(circuit, *, state=None, backend="classical_statevector_simulator", _profile=None,
+             _experimental_exact=False):
     if state is None:
         state = simulate(circuit)
     started = perf_counter_ns() if _profile is not None else 0
-    reference = independent_matrix_reference(circuit)
+    exact_evidence = None
+    if _experimental_exact:
+        from .quantum_exact import display_upper, verify_state
+        exact_evidence = verify_state(circuit, state)
+        error = display_upper(exact_evidence["max_component_error_upper"])
+        # Same candidate amplitudes and sampling conversion as the matrix path.
+        norm = sum(abs(a) ** 2 for a in state)
+    else:
+        reference = independent_matrix_reference(circuit)
 
-    error = max(abs(a - b) for a, b in zip(state, reference))
-    norm = sum(abs(a) ** 2 for a in state)
+        error = max(abs(a - b) for a, b in zip(state, reference))
+        norm = sum(abs(a) ** 2 for a in state)
 
-    if error > 1e-11:
-        raise RuntimeError("Quantum reference mismatch")
-    if abs(norm - 1.0) > 1e-10:
-        raise RuntimeError("State normalization failed")
+        if error > 1e-11:
+            raise RuntimeError("Quantum reference mismatch")
+        if abs(norm - 1.0) > 1e-10:
+            raise RuntimeError("State normalization failed")
     if _profile is not None:
         finished = perf_counter_ns()
         _profile["reference_verification_ns"] = _profile.get("reference_verification_ns", 0) + finished - started
@@ -328,6 +337,8 @@ def evaluate(circuit, *, state=None, backend="classical_statevector_simulator", 
         "probabilities": probabilities,
         "counts": histogram,
     }
+    if exact_evidence is not None:
+        result["exact_verification"] = exact_evidence
     if _profile is not None:
         _profile["sampling_result_ns"] = _profile.get("sampling_result_ns", 0) + perf_counter_ns() - started
     return result

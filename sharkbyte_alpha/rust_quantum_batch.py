@@ -244,7 +244,8 @@ def _decode(raw, state_count):
     return values
 
 
-def evaluate_batch(raw, backend, worker=None, expected_sha256=None, metrics=None):
+def evaluate_batch(raw, backend, worker=None, expected_sha256=None, metrics=None, *,
+                   experimental_exact=False):
     if backend not in {"python", "python-real", "rust-batch"}:
         raise ValueError("unsupported batch backend")
     if backend == "rust-batch" and (not worker or not expected_sha256):
@@ -260,6 +261,9 @@ def evaluate_batch(raw, backend, worker=None, expected_sha256=None, metrics=None
         raise RuntimeError("batch preparation timed out")
     receipt = {"schema": "sharkbyte-quantum-batch/v1", "backend": backend, "count": len(entries),
                "manifest_sha256": _sha(raw), "results": []}
+    if experimental_exact:
+        from .quantum_exact import SCHEMA
+        receipt["verification"] = SCHEMA
     if backend == "rust-batch":
         responses, actual = _native_responses(worker, expected_sha256, [r[1] for r in entries],
                                                metrics, overall_deadline)
@@ -278,9 +282,10 @@ def evaluate_batch(raw, backend, worker=None, expected_sha256=None, metrics=None
         else:
             state = quantum.simulate(circuit)
             _stage(metrics, "python_execution_ns", start)
-        # Same independent reference, comparison, normalization and seeded shots
-        # as the single-run interface. No batch result can bypass this check.
-        result = quantum.evaluate(circuit, state=state, _profile=metrics)
+        # Matrix verification is the default. The separately opted-in
+        # verifier also checks every state before the same seeded sampling.
+        result = quantum.evaluate(circuit, state=state, _profile=metrics,
+                                  _experimental_exact=experimental_exact)
         if monotonic() >= item_deadline:
             raise RuntimeError(f"batch item {i} host verification timed out")
         receipt["results"].append({"index": i, "source_sha256": source_digest,
@@ -309,7 +314,8 @@ def run_command(args):
             raise ValueError("batch manifest must be a regular file")
         raw = f.read(MAX_MANIFEST + 1)
     _stage(metrics, "manifest_read_ns", start)
-    receipt = evaluate_batch(raw, args.backend, args.rust_worker, args.rust_worker_sha256, metrics)
+    receipt = evaluate_batch(raw, args.backend, args.rust_worker, args.rust_worker_sha256, metrics,
+                             experimental_exact=args.experimental_exact_reference)
     start = _tick(metrics)
     receipt["record_sha256"] = _sha(canonical(receipt))
     _stage(metrics, "receipt_seal_ns", start)
