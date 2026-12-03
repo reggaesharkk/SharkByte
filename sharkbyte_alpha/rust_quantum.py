@@ -43,7 +43,7 @@ def _encode_request(circuit):
 
 
 @contextmanager
-def _pinned_worker(worker_path, expected_sha256):
+def _pinned_worker(worker_path, expected_sha256, *, basename="sharkbyte-quantum-worker"):
     """Copy and hash in one pass, then execute the staged bytes, not the source path."""
     if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256):
         raise ValueError("Rust worker SHA-256 pin must be exactly 64 hexadecimal digits")
@@ -51,9 +51,9 @@ def _pinned_worker(worker_path, expected_sha256):
     if not worker.is_file():
         raise ValueError("--rust-worker must name a regular compiled worker file")
     name = worker.name.lower()
-    allowed = {"sharkbyte-quantum-worker.exe"} if os.name == "nt" else {"sharkbyte-quantum-worker", "sharkbyte-quantum-worker.exe"}
+    allowed = {basename + ".exe"} if os.name == "nt" else {basename, basename + ".exe"}
     if name not in allowed:
-        raise ValueError("--rust-worker must name sharkbyte-quantum-worker (or its .exe)")
+        raise ValueError(f"--rust-worker must name {basename} (or its .exe)")
     hasher = hashlib.sha256()
     with TemporaryDirectory(prefix="sharkbyte-rust-") as directory:
         staged = Path(directory) / name

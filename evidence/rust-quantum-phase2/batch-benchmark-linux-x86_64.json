@@ -1,0 +1,3976 @@
+{
+  "groups": [
+    {
+      "count": 1,
+      "manifest_bytes": 1818,
+      "manifest_sha256": "e6b0ed7bde52bfcc5c5b63ebe0c9a5769063fa84bf22dbf878ef5a7f8e793285",
+      "raw_trials_by_backend": {
+        "python": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 5096538,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 49705,
+                "manifest_read_ns": 48202,
+                "output_ns": 59109,
+                "parse_prepare_ns": 742835,
+                "python_execution_ns": 870317,
+                "receipt_seal_ns": 76665,
+                "reference_verification_ns": 2973022,
+                "sampling_result_ns": 144306
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 49705,
+              "manifest_read_ns": 48202,
+              "output_ns": 59109,
+              "parse_prepare_ns": 742835,
+              "python_execution_ns": 870317,
+              "receipt_seal_ns": 76665,
+              "reference_verification_ns": 2973022,
+              "sampling_result_ns": 144306
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 63648949
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4831049,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 49715,
+                "manifest_read_ns": 47732,
+                "output_ns": 131447,
+                "parse_prepare_ns": 720471,
+                "python_execution_ns": 818439,
+                "receipt_seal_ns": 81923,
+                "reference_verification_ns": 2671970,
+                "sampling_result_ns": 171618
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 49715,
+              "manifest_read_ns": 47732,
+              "output_ns": 131447,
+              "parse_prepare_ns": 720471,
+              "python_execution_ns": 818439,
+              "receipt_seal_ns": 81923,
+              "reference_verification_ns": 2671970,
+              "sampling_result_ns": 171618
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 60014514
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 5226905,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 89094,
+                "manifest_read_ns": 100792,
+                "output_ns": 56915,
+                "parse_prepare_ns": 1032679,
+                "python_execution_ns": 919711,
+                "receipt_seal_ns": 74161,
+                "reference_verification_ns": 2683047,
+                "sampling_result_ns": 143525
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 89094,
+              "manifest_read_ns": 100792,
+              "output_ns": 56915,
+              "parse_prepare_ns": 1032679,
+              "python_execution_ns": 919711,
+              "receipt_seal_ns": 74161,
+              "reference_verification_ns": 2683047,
+              "sampling_result_ns": 143525
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 50338843
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4837279,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 49505,
+                "manifest_read_ns": 42593,
+                "output_ns": 62184,
+                "parse_prepare_ns": 688333,
+                "python_execution_ns": 861833,
+                "receipt_seal_ns": 79589,
+                "reference_verification_ns": 2701524,
+                "sampling_result_ns": 224567
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 49505,
+              "manifest_read_ns": 42593,
+              "output_ns": 62184,
+              "parse_prepare_ns": 688333,
+              "python_execution_ns": 861833,
+              "receipt_seal_ns": 79589,
+              "reference_verification_ns": 2701524,
+              "sampling_result_ns": 224567
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 51207567
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4257429,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48382,
+                "manifest_read_ns": 42994,
+                "output_ns": 55333,
+                "parse_prepare_ns": 636996,
+                "python_execution_ns": 877597,
+                "receipt_seal_ns": 72779,
+                "reference_verification_ns": 2261964,
+                "sampling_result_ns": 138868
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 48382,
+              "manifest_read_ns": 42994,
+              "output_ns": 55333,
+              "parse_prepare_ns": 636996,
+              "python_execution_ns": 877597,
+              "receipt_seal_ns": 72779,
+              "reference_verification_ns": 2261964,
+              "sampling_result_ns": 138868
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 47533498
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3305,
+            "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4771210,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 50256,
+                "manifest_read_ns": 38588,
+                "output_ns": 58107,
+                "parse_prepare_ns": 771658,
+                "python_execution_ns": 826220,
+                "receipt_seal_ns": 133330,
+                "reference_verification_ns": 2622836,
+                "sampling_result_ns": 142665
+              }
+            },
+            "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 50256,
+              "manifest_read_ns": 38588,
+              "output_ns": 58107,
+              "parse_prepare_ns": 771658,
+              "python_execution_ns": 826220,
+              "receipt_seal_ns": 133330,
+              "reference_verification_ns": 2622836,
+              "sampling_result_ns": 142665
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 51370286
+          }
+        ],
+        "python-real": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4787475,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 49344,
+                "manifest_read_ns": 48322,
+                "output_ns": 71978,
+                "parse_prepare_ns": 1213191,
+                "python_execution_ns": 754593,
+                "receipt_seal_ns": 84708,
+                "reference_verification_ns": 2205991,
+                "sampling_result_ns": 215173
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 49344,
+              "manifest_read_ns": 48322,
+              "output_ns": 71978,
+              "parse_prepare_ns": 1213191,
+              "python_execution_ns": 754593,
+              "receipt_seal_ns": 84708,
+              "reference_verification_ns": 2205991,
+              "sampling_result_ns": 215173
+            },
+            "wait4_maxrss_kib": 14848,
+            "wall_ns": 61913043
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 6283330,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 49184,
+                "manifest_read_ns": 72840,
+                "output_ns": 67071,
+                "parse_prepare_ns": 643946,
+                "python_execution_ns": 813410,
+                "receipt_seal_ns": 82624,
+                "reference_verification_ns": 4268897,
+                "sampling_result_ns": 152249
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 49184,
+              "manifest_read_ns": 72840,
+              "output_ns": 67071,
+              "parse_prepare_ns": 643946,
+              "python_execution_ns": 813410,
+              "receipt_seal_ns": 82624,
+              "reference_verification_ns": 4268897,
+              "sampling_result_ns": 152249
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 58499105
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4601786,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 60561,
+                "manifest_read_ns": 71538,
+                "output_ns": 98127,
+                "parse_prepare_ns": 762554,
+                "python_execution_ns": 971869,
+                "receipt_seal_ns": 97547,
+                "reference_verification_ns": 2245820,
+                "sampling_result_ns": 161783
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 60561,
+              "manifest_read_ns": 71538,
+              "output_ns": 98127,
+              "parse_prepare_ns": 762554,
+              "python_execution_ns": 971869,
+              "receipt_seal_ns": 97547,
+              "reference_verification_ns": 2245820,
+              "sampling_result_ns": 161783
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 52748495
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4311040,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 69104,
+                "manifest_read_ns": 39119,
+                "output_ns": 53680,
+                "parse_prepare_ns": 614832,
+                "python_execution_ns": 793941,
+                "receipt_seal_ns": 72478,
+                "reference_verification_ns": 2330268,
+                "sampling_result_ns": 186740
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 69104,
+              "manifest_read_ns": 39119,
+              "output_ns": 53680,
+              "parse_prepare_ns": 614832,
+              "python_execution_ns": 793941,
+              "receipt_seal_ns": 72478,
+              "reference_verification_ns": 2330268,
+              "sampling_result_ns": 186740
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 47564014
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4284360,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 51146,
+                "manifest_read_ns": 46089,
+                "output_ns": 62444,
+                "parse_prepare_ns": 652710,
+                "python_execution_ns": 743325,
+                "receipt_seal_ns": 77897,
+                "reference_verification_ns": 2368945,
+                "sampling_result_ns": 146700
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 51146,
+              "manifest_read_ns": 46089,
+              "output_ns": 62444,
+              "parse_prepare_ns": 652710,
+              "python_execution_ns": 743325,
+              "receipt_seal_ns": 77897,
+              "reference_verification_ns": 2368945,
+              "sampling_result_ns": 146700
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 53411900
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3310,
+            "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4477179,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48183,
+                "manifest_read_ns": 110265,
+                "output_ns": 53110,
+                "parse_prepare_ns": 682344,
+                "python_execution_ns": 800622,
+                "receipt_seal_ns": 73580,
+                "reference_verification_ns": 2387964,
+                "sampling_result_ns": 169574
+              }
+            },
+            "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 48183,
+              "manifest_read_ns": 110265,
+              "output_ns": 53110,
+              "parse_prepare_ns": 682344,
+              "python_execution_ns": 800622,
+              "receipt_seal_ns": 73580,
+              "reference_verification_ns": 2387964,
+              "sampling_result_ns": 169574
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 50390356
+          }
+        ],
+        "rust-batch": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 6772092,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 47811,
+                "manifest_read_ns": 48483,
+                "output_ns": 49324,
+                "parse_prepare_ns": 603256,
+                "pin_stage_ns": 948393,
+                "process_launch_ns": 400751,
+                "receipt_seal_ns": 78578,
+                "reference_verification_ns": 2261674,
+                "rust_decode_ns": 24477,
+                "sampling_result_ns": 139880,
+                "worker_finish_ns": 105188,
+                "worker_frames_wait_ns": 13650,
+                "worker_header_wait_ns": 743406,
+                "worker_request_write_ns": 12028
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 47811,
+              "manifest_read_ns": 48483,
+              "output_ns": 49324,
+              "parse_prepare_ns": 603256,
+              "pin_stage_ns": 948393,
+              "process_launch_ns": 400751,
+              "receipt_seal_ns": 78578,
+              "reference_verification_ns": 2261674,
+              "rust_decode_ns": 24477,
+              "sampling_result_ns": 139880,
+              "worker_finish_ns": 105188,
+              "worker_frames_wait_ns": 13650,
+              "worker_header_wait_ns": 743406,
+              "worker_request_write_ns": 12028
+            },
+            "wait4_maxrss_kib": 14848,
+            "wall_ns": 61112512
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 6207335,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48413,
+                "manifest_read_ns": 45839,
+                "output_ns": 43956,
+                "parse_prepare_ns": 592950,
+                "pin_stage_ns": 1205960,
+                "process_launch_ns": 309545,
+                "receipt_seal_ns": 73730,
+                "reference_verification_ns": 2240593,
+                "rust_decode_ns": 21352,
+                "sampling_result_ns": 139449,
+                "worker_finish_ns": 41382,
+                "worker_frames_wait_ns": 13671,
+                "worker_header_wait_ns": 811347,
+                "worker_request_write_ns": 11247
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 48413,
+              "manifest_read_ns": 45839,
+              "output_ns": 43956,
+              "parse_prepare_ns": 592950,
+              "pin_stage_ns": 1205960,
+              "process_launch_ns": 309545,
+              "receipt_seal_ns": 73730,
+              "reference_verification_ns": 2240593,
+              "rust_decode_ns": 21352,
+              "sampling_result_ns": 139449,
+              "worker_finish_ns": 41382,
+              "worker_frames_wait_ns": 13671,
+              "worker_header_wait_ns": 811347,
+              "worker_request_write_ns": 11247
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 60250653
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 6718693,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48262,
+                "manifest_read_ns": 43245,
+                "output_ns": 42083,
+                "parse_prepare_ns": 672820,
+                "pin_stage_ns": 1164277,
+                "process_launch_ns": 334532,
+                "receipt_seal_ns": 74602,
+                "reference_verification_ns": 2482906,
+                "rust_decode_ns": 21162,
+                "sampling_result_ns": 142324,
+                "worker_finish_ns": 128182,
+                "worker_frames_wait_ns": 16345,
+                "worker_header_wait_ns": 797356,
+                "worker_request_write_ns": 13450
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 48262,
+              "manifest_read_ns": 43245,
+              "output_ns": 42083,
+              "parse_prepare_ns": 672820,
+              "pin_stage_ns": 1164277,
+              "process_launch_ns": 334532,
+              "receipt_seal_ns": 74602,
+              "reference_verification_ns": 2482906,
+              "rust_decode_ns": 21162,
+              "sampling_result_ns": 142324,
+              "worker_finish_ns": 128182,
+              "worker_frames_wait_ns": 16345,
+              "worker_header_wait_ns": 797356,
+              "worker_request_write_ns": 13450
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 53904830
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 6668146,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48233,
+                "manifest_read_ns": 77567,
+                "output_ns": 122254,
+                "parse_prepare_ns": 690045,
+                "pin_stage_ns": 1066290,
+                "process_launch_ns": 472309,
+                "receipt_seal_ns": 76104,
+                "reference_verification_ns": 2437048,
+                "rust_decode_ns": 21732,
+                "sampling_result_ns": 139178,
+                "worker_finish_ns": 120611,
+                "worker_frames_wait_ns": 16474,
+                "worker_header_wait_ns": 640561,
+                "worker_request_write_ns": 11177
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 48233,
+              "manifest_read_ns": 77567,
+              "output_ns": 122254,
+              "parse_prepare_ns": 690045,
+              "pin_stage_ns": 1066290,
+              "process_launch_ns": 472309,
+              "receipt_seal_ns": 76104,
+              "reference_verification_ns": 2437048,
+              "rust_decode_ns": 21732,
+              "sampling_result_ns": 139178,
+              "worker_finish_ns": 120611,
+              "worker_frames_wait_ns": 16474,
+              "worker_header_wait_ns": 640561,
+              "worker_request_write_ns": 11177
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 53050989
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 7002429,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48242,
+                "manifest_read_ns": 50837,
+                "output_ns": 48292,
+                "parse_prepare_ns": 842795,
+                "pin_stage_ns": 1087813,
+                "process_launch_ns": 325188,
+                "receipt_seal_ns": 83244,
+                "reference_verification_ns": 2772461,
+                "rust_decode_ns": 33360,
+                "sampling_result_ns": 207731,
+                "worker_finish_ns": 42204,
+                "worker_frames_wait_ns": 16825,
+                "worker_header_wait_ns": 634943,
+                "worker_request_write_ns": 12368
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 48242,
+              "manifest_read_ns": 50837,
+              "output_ns": 48292,
+              "parse_prepare_ns": 842795,
+              "pin_stage_ns": 1087813,
+              "process_launch_ns": 325188,
+              "receipt_seal_ns": 83244,
+              "reference_verification_ns": 2772461,
+              "rust_decode_ns": 33360,
+              "sampling_result_ns": 207731,
+              "worker_finish_ns": 42204,
+              "worker_frames_wait_ns": 16825,
+              "worker_header_wait_ns": 634943,
+              "worker_request_write_ns": 12368
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 56055653
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 3417,
+            "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 6218472,
+              "count": 1,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 48182,
+                "manifest_read_ns": 35974,
+                "output_ns": 42013,
+                "parse_prepare_ns": 608814,
+                "pin_stage_ns": 975404,
+                "process_launch_ns": 307392,
+                "receipt_seal_ns": 74442,
+                "reference_verification_ns": 2421344,
+                "rust_decode_ns": 19820,
+                "sampling_result_ns": 158407,
+                "worker_finish_ns": 116986,
+                "worker_frames_wait_ns": 12549,
+                "worker_header_wait_ns": 696325,
+                "worker_request_write_ns": 75694
+              }
+            },
+            "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 48182,
+              "manifest_read_ns": 35974,
+              "output_ns": 42013,
+              "parse_prepare_ns": 608814,
+              "pin_stage_ns": 975404,
+              "process_launch_ns": 307392,
+              "receipt_seal_ns": 74442,
+              "reference_verification_ns": 2421344,
+              "rust_decode_ns": 19820,
+              "sampling_result_ns": 158407,
+              "worker_finish_ns": 116986,
+              "worker_frames_wait_ns": 12549,
+              "worker_header_wait_ns": 696325,
+              "worker_request_write_ns": 75694
+            },
+            "wait4_maxrss_kib": 14924,
+            "wall_ns": 53392611
+          }
+        ]
+      },
+      "request_sha256_ordered_digest": "e48d2cc7d454cbcdd2941f9d19ef6f145530c0bc901028eb910f124cec1b2036",
+      "summary_by_backend": {
+        "python": {
+          "circuits_per_second_at_median": 19.49738604881894,
+          "max_wait4_maxrss_kib": 14924,
+          "max_wall_ns": 63648949,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 49710.0,
+            "manifest_read_ns": 45363.0,
+            "output_ns": 58608.0,
+            "parse_prepare_ns": 731653.0,
+            "python_execution_ns": 866075.0,
+            "receipt_seal_ns": 78127.0,
+            "reference_verification_ns": 2677508.5,
+            "sampling_result_ns": 143915.5
+          },
+          "median_wait4_maxrss_kib": 14924.0,
+          "median_wall_ns": 51288926.5,
+          "min_wall_ns": 47533498
+        },
+        "python-real": {
+          "circuits_per_second_at_median": 18.839417468256407,
+          "max_wait4_maxrss_kib": 14924,
+          "max_wall_ns": 61913043,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 50245.0,
+            "manifest_read_ns": 59930.0,
+            "output_ns": 64757.5,
+            "parse_prepare_ns": 667527.0,
+            "python_execution_ns": 797281.5,
+            "receipt_seal_ns": 80260.5,
+            "reference_verification_ns": 2349606.5,
+            "sampling_result_ns": 165678.5
+          },
+          "median_wait4_maxrss_kib": 14924.0,
+          "median_wall_ns": 53080197.5,
+          "min_wall_ns": 47564014
+        },
+        "rust-batch": {
+          "circuits_per_second_at_median": 18.188352264694945,
+          "max_wait4_maxrss_kib": 14924,
+          "max_wall_ns": 61112512,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 48237.5,
+            "manifest_read_ns": 47161.0,
+            "output_ns": 46124.0,
+            "parse_prepare_ns": 640817.0,
+            "pin_stage_ns": 1077051.5,
+            "process_launch_ns": 329860.0,
+            "receipt_seal_ns": 75353.0,
+            "reference_verification_ns": 2429196.0,
+            "rust_decode_ns": 21542.0,
+            "sampling_result_ns": 141102.0,
+            "worker_finish_ns": 111087.0,
+            "worker_frames_wait_ns": 15008.0,
+            "worker_header_wait_ns": 719865.5,
+            "worker_request_write_ns": 12198.0
+          },
+          "median_wait4_maxrss_kib": 14924.0,
+          "median_wall_ns": 54980241.5,
+          "min_wall_ns": 53050989
+        }
+      },
+      "trial_orders": [
+        [
+          "python-real",
+          "rust-batch",
+          "python"
+        ],
+        [
+          "python",
+          "python-real",
+          "rust-batch"
+        ],
+        [
+          "python-real",
+          "python",
+          "rust-batch"
+        ],
+        [
+          "python",
+          "rust-batch",
+          "python-real"
+        ],
+        [
+          "rust-batch",
+          "python",
+          "python-real"
+        ],
+        [
+          "rust-batch",
+          "python-real",
+          "python"
+        ]
+      ],
+      "warmup_by_backend": {
+        "python": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 3305,
+          "output_file_sha256": "ef9093229ec21936cf3caca0abe097053bb1739ac43c4a269f319bb7fd47f5c4",
+          "profile": {
+            "backend": "python",
+            "command_instrumented_ns": 4319082,
+            "count": 1,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 49184,
+              "manifest_read_ns": 61282,
+              "output_ns": 75544,
+              "parse_prepare_ns": 639550,
+              "python_execution_ns": 870156,
+              "receipt_seal_ns": 80731,
+              "reference_verification_ns": 2263126,
+              "sampling_result_ns": 142454
+            }
+          },
+          "record_sha256": "cf3799f87f24bb5c2a761da6191031a000191fd83773ab0702334224e7ccd853",
+          "stages_ns": {
+            "json_encode_ns": 49184,
+            "manifest_read_ns": 61282,
+            "output_ns": 75544,
+            "parse_prepare_ns": 639550,
+            "python_execution_ns": 870156,
+            "receipt_seal_ns": 80731,
+            "reference_verification_ns": 2263126,
+            "sampling_result_ns": 142454
+          },
+          "wait4_maxrss_kib": 14848,
+          "wall_ns": 76098681
+        },
+        "python-real": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 3310,
+          "output_file_sha256": "08fbc0485488ea03d28bcf856164dbc0585eb8635ff9b5cc9d77deb98516cb47",
+          "profile": {
+            "backend": "python-real",
+            "command_instrumented_ns": 7398212,
+            "count": 1,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 49334,
+              "manifest_read_ns": 59059,
+              "output_ns": 1421944,
+              "parse_prepare_ns": 690256,
+              "python_execution_ns": 2490368,
+              "receipt_seal_ns": 80431,
+              "reference_verification_ns": 2203136,
+              "sampling_result_ns": 150966
+            }
+          },
+          "record_sha256": "a7b3c39a498a1eb4b3f2f89915c4c039a75f2559839bd937f11508f1b7d52d46",
+          "stages_ns": {
+            "json_encode_ns": 49334,
+            "manifest_read_ns": 59059,
+            "output_ns": 1421944,
+            "parse_prepare_ns": 690256,
+            "python_execution_ns": 2490368,
+            "receipt_seal_ns": 80431,
+            "reference_verification_ns": 2203136,
+            "sampling_result_ns": 150966
+          },
+          "wait4_maxrss_kib": 14848,
+          "wall_ns": 68508170
+        },
+        "rust-batch": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 3417,
+          "output_file_sha256": "f816cc07da6c720a6d6de2f6eead52a19a95da9478ab393b22060a6f640855a4",
+          "profile": {
+            "backend": "rust-batch",
+            "command_instrumented_ns": 7513576,
+            "count": 1,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 82044,
+              "manifest_read_ns": 53371,
+              "output_ns": 46991,
+              "parse_prepare_ns": 1100932,
+              "pin_stage_ns": 1137858,
+              "process_launch_ns": 345329,
+              "receipt_seal_ns": 186249,
+              "reference_verification_ns": 2489456,
+              "rust_decode_ns": 20841,
+              "sampling_result_ns": 143306,
+              "worker_finish_ns": 103245,
+              "worker_frames_wait_ns": 12879,
+              "worker_header_wait_ns": 751758,
+              "worker_request_write_ns": 12379
+            }
+          },
+          "record_sha256": "8c85ea8b69dadf1a06652cdc84db7aa309bba2faafa8933e84f1c6d7b842ede0",
+          "stages_ns": {
+            "json_encode_ns": 82044,
+            "manifest_read_ns": 53371,
+            "output_ns": 46991,
+            "parse_prepare_ns": 1100932,
+            "pin_stage_ns": 1137858,
+            "process_launch_ns": 345329,
+            "receipt_seal_ns": 186249,
+            "reference_verification_ns": 2489456,
+            "rust_decode_ns": 20841,
+            "sampling_result_ns": 143306,
+            "worker_finish_ns": 103245,
+            "worker_frames_wait_ns": 12879,
+            "worker_header_wait_ns": 751758,
+            "worker_request_write_ns": 12379
+          },
+          "wait4_maxrss_kib": 14848,
+          "wall_ns": 69076123
+        }
+      }
+    },
+    {
+      "count": 10,
+      "manifest_bytes": 17940,
+      "manifest_sha256": "e4ec5e7af59341e698786c5f51ed05b1d5b861924c7a67e58aa517685092fe82",
+      "raw_trials_by_backend": {
+        "python": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 65556090,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 335844,
+                "manifest_read_ns": 176855,
+                "output_ns": 602313,
+                "parse_prepare_ns": 26905412,
+                "python_execution_ns": 10058125,
+                "receipt_seal_ns": 547232,
+                "reference_verification_ns": 23425725,
+                "sampling_result_ns": 1570806
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 335844,
+              "manifest_read_ns": 176855,
+              "output_ns": 602313,
+              "parse_prepare_ns": 26905412,
+              "python_execution_ns": 10058125,
+              "receipt_seal_ns": 547232,
+              "reference_verification_ns": 23425725,
+              "sampling_result_ns": 1570806
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 117962507
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 39011325,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 290315,
+                "manifest_read_ns": 49214,
+                "output_ns": 88523,
+                "parse_prepare_ns": 5184912,
+                "python_execution_ns": 8481038,
+                "receipt_seal_ns": 415263,
+                "reference_verification_ns": 22834178,
+                "sampling_result_ns": 1368344
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 290315,
+              "manifest_read_ns": 49214,
+              "output_ns": 88523,
+              "parse_prepare_ns": 5184912,
+              "python_execution_ns": 8481038,
+              "receipt_seal_ns": 415263,
+              "reference_verification_ns": 22834178,
+              "sampling_result_ns": 1368344
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 85916736
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 40016273,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 291618,
+                "manifest_read_ns": 49084,
+                "output_ns": 101813,
+                "parse_prepare_ns": 5245151,
+                "python_execution_ns": 8840436,
+                "receipt_seal_ns": 445128,
+                "reference_verification_ns": 22548770,
+                "sampling_result_ns": 2228724
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 291618,
+              "manifest_read_ns": 49084,
+              "output_ns": 101813,
+              "parse_prepare_ns": 5245151,
+              "python_execution_ns": 8840436,
+              "receipt_seal_ns": 445128,
+              "reference_verification_ns": 22548770,
+              "sampling_result_ns": 2228724
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 84179674
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 41566579,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 310806,
+                "manifest_read_ns": 49914,
+                "output_ns": 107571,
+                "parse_prepare_ns": 5155247,
+                "python_execution_ns": 8890109,
+                "receipt_seal_ns": 468442,
+                "reference_verification_ns": 24517901,
+                "sampling_result_ns": 1752079
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 310806,
+              "manifest_read_ns": 49914,
+              "output_ns": 107571,
+              "parse_prepare_ns": 5155247,
+              "python_execution_ns": 8890109,
+              "receipt_seal_ns": 468442,
+              "reference_verification_ns": 24517901,
+              "sampling_result_ns": 1752079
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 89534545
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 41329163,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 435814,
+                "manifest_read_ns": 64437,
+                "output_ns": 103045,
+                "parse_prepare_ns": 6357250,
+                "python_execution_ns": 8704203,
+                "receipt_seal_ns": 412239,
+                "reference_verification_ns": 23481186,
+                "sampling_result_ns": 1468206
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 435814,
+              "manifest_read_ns": 64437,
+              "output_ns": 103045,
+              "parse_prepare_ns": 6357250,
+              "python_execution_ns": 8704203,
+              "receipt_seal_ns": 412239,
+              "reference_verification_ns": 23481186,
+              "sampling_result_ns": 1468206
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 90128776
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26383,
+            "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 41444926,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 351968,
+                "manifest_read_ns": 51477,
+                "output_ns": 111006,
+                "parse_prepare_ns": 5402748,
+                "python_execution_ns": 8505153,
+                "receipt_seal_ns": 563235,
+                "reference_verification_ns": 24624025,
+                "sampling_result_ns": 1385421
+              }
+            },
+            "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 351968,
+              "manifest_read_ns": 51477,
+              "output_ns": 111006,
+              "parse_prepare_ns": 5402748,
+              "python_execution_ns": 8505153,
+              "receipt_seal_ns": 563235,
+              "reference_verification_ns": 24624025,
+              "sampling_result_ns": 1385421
+            },
+            "wait4_maxrss_kib": 15308,
+            "wall_ns": 95159031
+          }
+        ],
+        "python-real": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 42969810,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 406160,
+                "manifest_read_ns": 61202,
+                "output_ns": 113430,
+                "parse_prepare_ns": 8447767,
+                "python_execution_ns": 7812138,
+                "receipt_seal_ns": 402925,
+                "reference_verification_ns": 24007901,
+                "sampling_result_ns": 1348883
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 406160,
+              "manifest_read_ns": 61202,
+              "output_ns": 113430,
+              "parse_prepare_ns": 8447767,
+              "python_execution_ns": 7812138,
+              "receipt_seal_ns": 402925,
+              "reference_verification_ns": 24007901,
+              "sampling_result_ns": 1348883
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 100574422
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 58788064,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 502794,
+                "manifest_read_ns": 53761,
+                "output_ns": 142824,
+                "parse_prepare_ns": 8459345,
+                "python_execution_ns": 11145075,
+                "receipt_seal_ns": 677697,
+                "reference_verification_ns": 35118501,
+                "sampling_result_ns": 2219293
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 502794,
+              "manifest_read_ns": 53761,
+              "output_ns": 142824,
+              "parse_prepare_ns": 8459345,
+              "python_execution_ns": 11145075,
+              "receipt_seal_ns": 677697,
+              "reference_verification_ns": 35118501,
+              "sampling_result_ns": 2219293
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 108928629
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 39186488,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 340891,
+                "manifest_read_ns": 56164,
+                "output_ns": 97025,
+                "parse_prepare_ns": 5133835,
+                "python_execution_ns": 7830440,
+                "receipt_seal_ns": 410145,
+                "reference_verification_ns": 23608262,
+                "sampling_result_ns": 1442753
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 340891,
+              "manifest_read_ns": 56164,
+              "output_ns": 97025,
+              "parse_prepare_ns": 5133835,
+              "python_execution_ns": 7830440,
+              "receipt_seal_ns": 410145,
+              "reference_verification_ns": 23608262,
+              "sampling_result_ns": 1442753
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 85380411
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 40087419,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 303365,
+                "manifest_read_ns": 42935,
+                "output_ns": 100962,
+                "parse_prepare_ns": 4909708,
+                "python_execution_ns": 7963703,
+                "receipt_seal_ns": 547091,
+                "reference_verification_ns": 23922450,
+                "sampling_result_ns": 2029785
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 303365,
+              "manifest_read_ns": 42935,
+              "output_ns": 100962,
+              "parse_prepare_ns": 4909708,
+              "python_execution_ns": 7963703,
+              "receipt_seal_ns": 547091,
+              "reference_verification_ns": 23922450,
+              "sampling_result_ns": 2029785
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 94602890
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 41112237,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 358649,
+                "manifest_read_ns": 47822,
+                "output_ns": 111568,
+                "parse_prepare_ns": 5542678,
+                "python_execution_ns": 8147095,
+                "receipt_seal_ns": 440561,
+                "reference_verification_ns": 24774579,
+                "sampling_result_ns": 1423296
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 358649,
+              "manifest_read_ns": 47822,
+              "output_ns": 111568,
+              "parse_prepare_ns": 5542678,
+              "python_execution_ns": 8147095,
+              "receipt_seal_ns": 440561,
+              "reference_verification_ns": 24774579,
+              "sampling_result_ns": 1423296
+            },
+            "wait4_maxrss_kib": 15308,
+            "wall_ns": 88137669
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26388,
+            "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 58898940,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 462214,
+                "manifest_read_ns": 73931,
+                "output_ns": 180211,
+                "parse_prepare_ns": 8334167,
+                "python_execution_ns": 11050334,
+                "receipt_seal_ns": 623215,
+                "reference_verification_ns": 35458403,
+                "sampling_result_ns": 2267842
+              }
+            },
+            "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 462214,
+              "manifest_read_ns": 73931,
+              "output_ns": 180211,
+              "parse_prepare_ns": 8334167,
+              "python_execution_ns": 11050334,
+              "receipt_seal_ns": 623215,
+              "reference_verification_ns": 35458403,
+              "sampling_result_ns": 2267842
+            },
+            "wait4_maxrss_kib": 15308,
+            "wall_ns": 115577638
+          }
+        ],
+        "rust-batch": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 32947915,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 291237,
+                "manifest_read_ns": 59319,
+                "output_ns": 75453,
+                "parse_prepare_ns": 5242157,
+                "pin_stage_ns": 1034853,
+                "process_launch_ns": 355444,
+                "receipt_seal_ns": 361653,
+                "reference_verification_ns": 21876833,
+                "rust_decode_ns": 114464,
+                "sampling_result_ns": 1314360,
+                "worker_finish_ns": 132979,
+                "worker_frames_wait_ns": 51948,
+                "worker_header_wait_ns": 1217917,
+                "worker_request_write_ns": 18147
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 291237,
+              "manifest_read_ns": 59319,
+              "output_ns": 75453,
+              "parse_prepare_ns": 5242157,
+              "pin_stage_ns": 1034853,
+              "process_launch_ns": 355444,
+              "receipt_seal_ns": 361653,
+              "reference_verification_ns": 21876833,
+              "rust_decode_ns": 114464,
+              "sampling_result_ns": 1314360,
+              "worker_finish_ns": 132979,
+              "worker_frames_wait_ns": 51948,
+              "worker_header_wait_ns": 1217917,
+              "worker_request_write_ns": 18147
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 83822252
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 36409289,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 301121,
+                "manifest_read_ns": 54361,
+                "output_ns": 107572,
+                "parse_prepare_ns": 6209869,
+                "pin_stage_ns": 1646120,
+                "process_launch_ns": 344557,
+                "receipt_seal_ns": 413049,
+                "reference_verification_ns": 23738252,
+                "rust_decode_ns": 122564,
+                "sampling_result_ns": 1537350,
+                "worker_finish_ns": 74281,
+                "worker_frames_wait_ns": 42013,
+                "worker_header_wait_ns": 938929,
+                "worker_request_write_ns": 18267
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 301121,
+              "manifest_read_ns": 54361,
+              "output_ns": 107572,
+              "parse_prepare_ns": 6209869,
+              "pin_stage_ns": 1646120,
+              "process_launch_ns": 344557,
+              "receipt_seal_ns": 413049,
+              "reference_verification_ns": 23738252,
+              "rust_decode_ns": 122564,
+              "sampling_result_ns": 1537350,
+              "worker_finish_ns": 74281,
+              "worker_frames_wait_ns": 42013,
+              "worker_header_wait_ns": 938929,
+              "worker_request_write_ns": 18267
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 83505347
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 35469199,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 295043,
+                "manifest_read_ns": 50286,
+                "output_ns": 101192,
+                "parse_prepare_ns": 5729218,
+                "pin_stage_ns": 1357177,
+                "process_launch_ns": 374652,
+                "receipt_seal_ns": 496235,
+                "reference_verification_ns": 23784844,
+                "rust_decode_ns": 120030,
+                "sampling_result_ns": 1340953,
+                "worker_finish_ns": 43826,
+                "worker_frames_wait_ns": 41803,
+                "worker_header_wait_ns": 874803,
+                "worker_request_write_ns": 18868
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 295043,
+              "manifest_read_ns": 50286,
+              "output_ns": 101192,
+              "parse_prepare_ns": 5729218,
+              "pin_stage_ns": 1357177,
+              "process_launch_ns": 374652,
+              "receipt_seal_ns": 496235,
+              "reference_verification_ns": 23784844,
+              "rust_decode_ns": 120030,
+              "sampling_result_ns": 1340953,
+              "worker_finish_ns": 43826,
+              "worker_frames_wait_ns": 41803,
+              "worker_header_wait_ns": 874803,
+              "worker_request_write_ns": 18868
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 90504445
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 45800193,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 478137,
+                "manifest_read_ns": 61722,
+                "output_ns": 143976,
+                "parse_prepare_ns": 6909709,
+                "pin_stage_ns": 1115935,
+                "process_launch_ns": 402885,
+                "receipt_seal_ns": 584707,
+                "reference_verification_ns": 31849968,
+                "rust_decode_ns": 196035,
+                "sampling_result_ns": 2040151,
+                "worker_finish_ns": 106510,
+                "worker_frames_wait_ns": 69604,
+                "worker_header_wait_ns": 798859,
+                "worker_request_write_ns": 21162
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 478137,
+              "manifest_read_ns": 61722,
+              "output_ns": 143976,
+              "parse_prepare_ns": 6909709,
+              "pin_stage_ns": 1115935,
+              "process_launch_ns": 402885,
+              "receipt_seal_ns": 584707,
+              "reference_verification_ns": 31849968,
+              "rust_decode_ns": 196035,
+              "sampling_result_ns": 2040151,
+              "worker_finish_ns": 106510,
+              "worker_frames_wait_ns": 69604,
+              "worker_header_wait_ns": 798859,
+              "worker_request_write_ns": 21162
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 103864140
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 36593051,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 291928,
+                "manifest_read_ns": 47191,
+                "output_ns": 480581,
+                "parse_prepare_ns": 5789529,
+                "pin_stage_ns": 1022094,
+                "process_launch_ns": 355473,
+                "receipt_seal_ns": 386640,
+                "reference_verification_ns": 24233041,
+                "rust_decode_ns": 161281,
+                "sampling_result_ns": 1692621,
+                "worker_finish_ns": 40991,
+                "worker_frames_wait_ns": 41873,
+                "worker_header_wait_ns": 1246310,
+                "worker_request_write_ns": 43075
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 291928,
+              "manifest_read_ns": 47191,
+              "output_ns": 480581,
+              "parse_prepare_ns": 5789529,
+              "pin_stage_ns": 1022094,
+              "process_launch_ns": 355473,
+              "receipt_seal_ns": 386640,
+              "reference_verification_ns": 24233041,
+              "rust_decode_ns": 161281,
+              "sampling_result_ns": 1692621,
+              "worker_finish_ns": 40991,
+              "worker_frames_wait_ns": 41873,
+              "worker_header_wait_ns": 1246310,
+              "worker_request_write_ns": 43075
+            },
+            "wait4_maxrss_kib": 15180,
+            "wall_ns": 85806069
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 26495,
+            "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 37991934,
+              "count": 10,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 292389,
+                "manifest_read_ns": 63195,
+                "output_ns": 91968,
+                "parse_prepare_ns": 8663010,
+                "pin_stage_ns": 1125059,
+                "process_launch_ns": 402434,
+                "receipt_seal_ns": 396475,
+                "reference_verification_ns": 23636181,
+                "rust_decode_ns": 125830,
+                "sampling_result_ns": 1350186,
+                "worker_finish_ns": 54091,
+                "worker_frames_wait_ns": 58668,
+                "worker_header_wait_ns": 813811,
+                "worker_request_write_ns": 23386
+              }
+            },
+            "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 292389,
+              "manifest_read_ns": 63195,
+              "output_ns": 91968,
+              "parse_prepare_ns": 8663010,
+              "pin_stage_ns": 1125059,
+              "process_launch_ns": 402434,
+              "receipt_seal_ns": 396475,
+              "reference_verification_ns": 23636181,
+              "rust_decode_ns": 125830,
+              "sampling_result_ns": 1350186,
+              "worker_finish_ns": 54091,
+              "worker_frames_wait_ns": 58668,
+              "worker_header_wait_ns": 813811,
+              "worker_request_write_ns": 23386
+            },
+            "wait4_maxrss_kib": 15308,
+            "wall_ns": 91979639
+          }
+        ]
+      },
+      "request_sha256_ordered_digest": "ef1f2271486c66b5796d2eb2e57e9ec3edd2fd7b8d53502a136e10ed6b6613b7",
+      "summary_by_backend": {
+        "python": {
+          "circuits_per_second_at_median": 111.3193271096219,
+          "max_wait4_maxrss_kib": 15308,
+          "max_wall_ns": 117962507,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 323325.0,
+            "manifest_read_ns": 50695.5,
+            "output_ns": 105308.0,
+            "parse_prepare_ns": 5323949.5,
+            "python_execution_ns": 8772319.5,
+            "receipt_seal_ns": 456785.0,
+            "reference_verification_ns": 23453455.5,
+            "sampling_result_ns": 1519506.0
+          },
+          "median_wait4_maxrss_kib": 15180.0,
+          "median_wall_ns": 89831660.5,
+          "min_wall_ns": 84179674
+        },
+        "python-real": {
+          "circuits_per_second_at_median": 102.4709265388387,
+          "max_wait4_maxrss_kib": 15308,
+          "max_wall_ns": 115577638,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 382404.5,
+            "manifest_read_ns": 54962.5,
+            "output_ns": 112499.0,
+            "parse_prepare_ns": 6938422.5,
+            "python_execution_ns": 8055399.0,
+            "receipt_seal_ns": 493826.0,
+            "reference_verification_ns": 24391240.0,
+            "sampling_result_ns": 1736269.0
+          },
+          "median_wait4_maxrss_kib": 15180.0,
+          "median_wall_ns": 97588656.0,
+          "min_wall_ns": 85380411
+        },
+        "rust-batch": {
+          "circuits_per_second_at_median": 113.43622990061728,
+          "max_wait4_maxrss_kib": 15308,
+          "max_wall_ns": 103864140,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 293716.0,
+            "manifest_read_ns": 56840.0,
+            "output_ns": 104382.0,
+            "parse_prepare_ns": 5999699.0,
+            "pin_stage_ns": 1120497.0,
+            "process_launch_ns": 365062.5,
+            "receipt_seal_ns": 404762.0,
+            "reference_verification_ns": 23761548.0,
+            "rust_decode_ns": 124197.0,
+            "sampling_result_ns": 1443768.0,
+            "worker_finish_ns": 64186.0,
+            "worker_frames_wait_ns": 46980.5,
+            "worker_header_wait_ns": 906866.0,
+            "worker_request_write_ns": 20015.0
+          },
+          "median_wait4_maxrss_kib": 15180.0,
+          "median_wall_ns": 88155257.0,
+          "min_wall_ns": 83505347
+        }
+      },
+      "trial_orders": [
+        [
+          "rust-batch",
+          "python",
+          "python-real"
+        ],
+        [
+          "python",
+          "python-real",
+          "rust-batch"
+        ],
+        [
+          "python-real",
+          "rust-batch",
+          "python"
+        ],
+        [
+          "rust-batch",
+          "python-real",
+          "python"
+        ],
+        [
+          "python",
+          "rust-batch",
+          "python-real"
+        ],
+        [
+          "python-real",
+          "python",
+          "rust-batch"
+        ]
+      ],
+      "warmup_by_backend": {
+        "python": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 26383,
+          "output_file_sha256": "ea8d84edd147555103389c901aa0fd28e68f6e6a4d4ffebc629ecffeebbb41fb",
+          "profile": {
+            "backend": "python",
+            "command_instrumented_ns": 45280032,
+            "count": 10,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 289595,
+              "manifest_read_ns": 60781,
+              "output_ns": 219589,
+              "parse_prepare_ns": 6777380,
+              "python_execution_ns": 10037885,
+              "receipt_seal_ns": 418007,
+              "reference_verification_ns": 25553417,
+              "sampling_result_ns": 1591768
+            }
+          },
+          "record_sha256": "9028ea81c65b84a86f4c9a575e04ca3b9cd6e38dd965fdb9df8acf9077cc1e5f",
+          "stages_ns": {
+            "json_encode_ns": 289595,
+            "manifest_read_ns": 60781,
+            "output_ns": 219589,
+            "parse_prepare_ns": 6777380,
+            "python_execution_ns": 10037885,
+            "receipt_seal_ns": 418007,
+            "reference_verification_ns": 25553417,
+            "sampling_result_ns": 1591768
+          },
+          "wait4_maxrss_kib": 14924,
+          "wall_ns": 104379829
+        },
+        "python-real": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 26388,
+          "output_file_sha256": "2e444ad2a4942a078e4c981ef53f424ac342d10fa1c93a063c21a0fd16568bde",
+          "profile": {
+            "backend": "python-real",
+            "command_instrumented_ns": 40718335,
+            "count": 10,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 298438,
+              "manifest_read_ns": 51848,
+              "output_ns": 103646,
+              "parse_prepare_ns": 4916838,
+              "python_execution_ns": 7633668,
+              "receipt_seal_ns": 403806,
+              "reference_verification_ns": 25634551,
+              "sampling_result_ns": 1401682
+            }
+          },
+          "record_sha256": "123da2870f7cd9fbe2a255fdb3d5aa90841bf2a438a5292e8cf120d7f1502263",
+          "stages_ns": {
+            "json_encode_ns": 298438,
+            "manifest_read_ns": 51848,
+            "output_ns": 103646,
+            "parse_prepare_ns": 4916838,
+            "python_execution_ns": 7633668,
+            "receipt_seal_ns": 403806,
+            "reference_verification_ns": 25634551,
+            "sampling_result_ns": 1401682
+          },
+          "wait4_maxrss_kib": 15052,
+          "wall_ns": 89511190
+        },
+        "rust-batch": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 26495,
+          "output_file_sha256": "2634433431dd83004b866cea1103721f5913417842a7c15a15c68657de7412a4",
+          "profile": {
+            "backend": "rust-batch",
+            "command_instrumented_ns": 39607474,
+            "count": 10,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 294722,
+              "manifest_read_ns": 77797,
+              "output_ns": 200581,
+              "parse_prepare_ns": 7424111,
+              "pin_stage_ns": 1192190,
+              "process_launch_ns": 428358,
+              "receipt_seal_ns": 524887,
+              "reference_verification_ns": 25573488,
+              "rust_decode_ns": 213561,
+              "sampling_result_ns": 1521013,
+              "worker_finish_ns": 225598,
+              "worker_frames_wait_ns": 41302,
+              "worker_header_wait_ns": 903807,
+              "worker_request_write_ns": 22223
+            }
+          },
+          "record_sha256": "09929a03f001b91c0c2de4e48064649316bca13b662c5b345dd95b8a173b2dd0",
+          "stages_ns": {
+            "json_encode_ns": 294722,
+            "manifest_read_ns": 77797,
+            "output_ns": 200581,
+            "parse_prepare_ns": 7424111,
+            "pin_stage_ns": 1192190,
+            "process_launch_ns": 428358,
+            "receipt_seal_ns": 524887,
+            "reference_verification_ns": 25573488,
+            "rust_decode_ns": 213561,
+            "sampling_result_ns": 1521013,
+            "worker_finish_ns": 225598,
+            "worker_frames_wait_ns": 41302,
+            "worker_header_wait_ns": 903807,
+            "worker_request_write_ns": 22223
+          },
+          "wait4_maxrss_kib": 15052,
+          "wall_ns": 97920019
+        }
+      }
+    },
+    {
+      "count": 100,
+      "manifest_bytes": 179417,
+      "manifest_sha256": "550d4d8835dd6bfe8b562f2b0cbc35ac5f01ee0b00b240e3bf343011e570c0ce",
+      "raw_trials_by_backend": {
+        "python": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 397031983,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 2947487,
+                "manifest_read_ns": 140010,
+                "output_ns": 235674,
+                "parse_prepare_ns": 48808976,
+                "python_execution_ns": 82557215,
+                "receipt_seal_ns": 3590021,
+                "reference_verification_ns": 242288396,
+                "sampling_result_ns": 14330399
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 2947487,
+              "manifest_read_ns": 140010,
+              "output_ns": 235674,
+              "parse_prepare_ns": 48808976,
+              "python_execution_ns": 82557215,
+              "receipt_seal_ns": 3590021,
+              "reference_verification_ns": 242288396,
+              "sampling_result_ns": 14330399
+            },
+            "wait4_maxrss_kib": 19448,
+            "wall_ns": 442037793
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 392257668,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 2884522,
+                "manifest_read_ns": 117597,
+                "output_ns": 243045,
+                "parse_prepare_ns": 48842091,
+                "python_execution_ns": 85749906,
+                "receipt_seal_ns": 3553917,
+                "reference_verification_ns": 234111807,
+                "sampling_result_ns": 14765502
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 2884522,
+              "manifest_read_ns": 117597,
+              "output_ns": 243045,
+              "parse_prepare_ns": 48842091,
+              "python_execution_ns": 85749906,
+              "receipt_seal_ns": 3553917,
+              "reference_verification_ns": 234111807,
+              "sampling_result_ns": 14765502
+            },
+            "wait4_maxrss_kib": 19440,
+            "wall_ns": 436435043
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 403486638,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3214267,
+                "manifest_read_ns": 483196,
+                "output_ns": 695424,
+                "parse_prepare_ns": 53306900,
+                "python_execution_ns": 86823697,
+                "receipt_seal_ns": 4403042,
+                "reference_verification_ns": 236795928,
+                "sampling_result_ns": 15592210
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 3214267,
+              "manifest_read_ns": 483196,
+              "output_ns": 695424,
+              "parse_prepare_ns": 53306900,
+              "python_execution_ns": 86823697,
+              "receipt_seal_ns": 4403042,
+              "reference_verification_ns": 236795928,
+              "sampling_result_ns": 15592210
+            },
+            "wait4_maxrss_kib": 19440,
+            "wall_ns": 513212913
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 485324297,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3601018,
+                "manifest_read_ns": 165849,
+                "output_ns": 1684279,
+                "parse_prepare_ns": 53774938,
+                "python_execution_ns": 96850717,
+                "receipt_seal_ns": 5466960,
+                "reference_verification_ns": 283693766,
+                "sampling_result_ns": 29847528
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 3601018,
+              "manifest_read_ns": 165849,
+              "output_ns": 1684279,
+              "parse_prepare_ns": 53774938,
+              "python_execution_ns": 96850717,
+              "receipt_seal_ns": 5466960,
+              "reference_verification_ns": 283693766,
+              "sampling_result_ns": 29847528
+            },
+            "wait4_maxrss_kib": 19444,
+            "wall_ns": 541172375
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 407919509,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 2951071,
+                "manifest_read_ns": 125869,
+                "output_ns": 356235,
+                "parse_prepare_ns": 56942891,
+                "python_execution_ns": 86177359,
+                "receipt_seal_ns": 3559816,
+                "reference_verification_ns": 239794533,
+                "sampling_result_ns": 15836459
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 2951071,
+              "manifest_read_ns": 125869,
+              "output_ns": 356235,
+              "parse_prepare_ns": 56942891,
+              "python_execution_ns": 86177359,
+              "receipt_seal_ns": 3559816,
+              "reference_verification_ns": 239794533,
+              "sampling_result_ns": 15836459
+            },
+            "wait4_maxrss_kib": 19440,
+            "wall_ns": 463818352
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257856,
+            "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 396223055,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3388349,
+                "manifest_read_ns": 132399,
+                "output_ns": 313221,
+                "parse_prepare_ns": 51032706,
+                "python_execution_ns": 84259054,
+                "receipt_seal_ns": 3748298,
+                "reference_verification_ns": 236218480,
+                "sampling_result_ns": 15001243
+              }
+            },
+            "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 3388349,
+              "manifest_read_ns": 132399,
+              "output_ns": 313221,
+              "parse_prepare_ns": 51032706,
+              "python_execution_ns": 84259054,
+              "receipt_seal_ns": 3748298,
+              "reference_verification_ns": 236218480,
+              "sampling_result_ns": 15001243
+            },
+            "wait4_maxrss_kib": 19444,
+            "wall_ns": 443942344
+          }
+        ],
+        "python-real": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 447689330,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3255069,
+                "manifest_read_ns": 114732,
+                "output_ns": 1219051,
+                "parse_prepare_ns": 48592787,
+                "python_execution_ns": 92183160,
+                "receipt_seal_ns": 4664174,
+                "reference_verification_ns": 264482216,
+                "sampling_result_ns": 28011759
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 3255069,
+              "manifest_read_ns": 114732,
+              "output_ns": 1219051,
+              "parse_prepare_ns": 48592787,
+              "python_execution_ns": 92183160,
+              "receipt_seal_ns": 4664174,
+              "reference_verification_ns": 264482216,
+              "sampling_result_ns": 28011759
+            },
+            "wait4_maxrss_kib": 19416,
+            "wall_ns": 493730899
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 371681958,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 2864933,
+                "manifest_read_ns": 211338,
+                "output_ns": 272739,
+                "parse_prepare_ns": 49670374,
+                "python_execution_ns": 77775331,
+                "receipt_seal_ns": 3571043,
+                "reference_verification_ns": 221350643,
+                "sampling_result_ns": 13983288
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 2864933,
+              "manifest_read_ns": 211338,
+              "output_ns": 272739,
+              "parse_prepare_ns": 49670374,
+              "python_execution_ns": 77775331,
+              "receipt_seal_ns": 3571043,
+              "reference_verification_ns": 221350643,
+              "sampling_result_ns": 13983288
+            },
+            "wait4_maxrss_kib": 19444,
+            "wall_ns": 421877471
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 389164674,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3051713,
+                "manifest_read_ns": 122744,
+                "output_ns": 551819,
+                "parse_prepare_ns": 49524495,
+                "python_execution_ns": 75930353,
+                "receipt_seal_ns": 3786747,
+                "reference_verification_ns": 238375924,
+                "sampling_result_ns": 15632542
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 3051713,
+              "manifest_read_ns": 122744,
+              "output_ns": 551819,
+              "parse_prepare_ns": 49524495,
+              "python_execution_ns": 75930353,
+              "receipt_seal_ns": 3786747,
+              "reference_verification_ns": 238375924,
+              "sampling_result_ns": 15632542
+            },
+            "wait4_maxrss_kib": 19444,
+            "wall_ns": 434357459
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 391397198,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3346055,
+                "manifest_read_ns": 122343,
+                "output_ns": 254111,
+                "parse_prepare_ns": 47996086,
+                "python_execution_ns": 75320712,
+                "receipt_seal_ns": 6043696,
+                "reference_verification_ns": 237793826,
+                "sampling_result_ns": 17920921
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 3346055,
+              "manifest_read_ns": 122343,
+              "output_ns": 254111,
+              "parse_prepare_ns": 47996086,
+              "python_execution_ns": 75320712,
+              "receipt_seal_ns": 6043696,
+              "reference_verification_ns": 237793826,
+              "sampling_result_ns": 17920921
+            },
+            "wait4_maxrss_kib": 19520,
+            "wall_ns": 437077080
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 377358967,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3430502,
+                "manifest_read_ns": 136254,
+                "output_ns": 398748,
+                "parse_prepare_ns": 47901894,
+                "python_execution_ns": 75047432,
+                "receipt_seal_ns": 3562780,
+                "reference_verification_ns": 230676757,
+                "sampling_result_ns": 14213712
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 3430502,
+              "manifest_read_ns": 136254,
+              "output_ns": 398748,
+              "parse_prepare_ns": 47901894,
+              "python_execution_ns": 75047432,
+              "receipt_seal_ns": 3562780,
+              "reference_verification_ns": 230676757,
+              "sampling_result_ns": 14213712
+            },
+            "wait4_maxrss_kib": 19444,
+            "wall_ns": 423515170
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257861,
+            "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 432459571,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 2985183,
+                "manifest_read_ns": 125368,
+                "output_ns": 397347,
+                "parse_prepare_ns": 49472753,
+                "python_execution_ns": 93135413,
+                "receipt_seal_ns": 4424214,
+                "reference_verification_ns": 254633523,
+                "sampling_result_ns": 22848565
+              }
+            },
+            "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 2985183,
+              "manifest_read_ns": 125368,
+              "output_ns": 397347,
+              "parse_prepare_ns": 49472753,
+              "python_execution_ns": 93135413,
+              "receipt_seal_ns": 4424214,
+              "reference_verification_ns": 254633523,
+              "sampling_result_ns": 22848565
+            },
+            "wait4_maxrss_kib": 19512,
+            "wall_ns": 481650321
+          }
+        ],
+        "rust-batch": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 298277274,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3205734,
+                "manifest_read_ns": 115704,
+                "output_ns": 865049,
+                "parse_prepare_ns": 50617626,
+                "pin_stage_ns": 1035946,
+                "process_launch_ns": 361973,
+                "receipt_seal_ns": 3846968,
+                "reference_verification_ns": 218238055,
+                "rust_decode_ns": 1139543,
+                "sampling_result_ns": 13446211,
+                "worker_finish_ns": 73400,
+                "worker_frames_wait_ns": 543476,
+                "worker_header_wait_ns": 2071901,
+                "worker_request_write_ns": 69124
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 3205734,
+              "manifest_read_ns": 115704,
+              "output_ns": 865049,
+              "parse_prepare_ns": 50617626,
+              "pin_stage_ns": 1035946,
+              "process_launch_ns": 361973,
+              "receipt_seal_ns": 3846968,
+              "reference_verification_ns": 218238055,
+              "rust_decode_ns": 1139543,
+              "sampling_result_ns": 13446211,
+              "worker_finish_ns": 73400,
+              "worker_frames_wait_ns": 543476,
+              "worker_header_wait_ns": 2071901,
+              "worker_request_write_ns": 69124
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 343186589
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 302383346,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3049960,
+                "manifest_read_ns": 120100,
+                "output_ns": 234212,
+                "parse_prepare_ns": 47319204,
+                "pin_stage_ns": 1172541,
+                "process_launch_ns": 448523,
+                "receipt_seal_ns": 3747178,
+                "reference_verification_ns": 225658827,
+                "rust_decode_ns": 1102309,
+                "sampling_result_ns": 13866554,
+                "worker_finish_ns": 53330,
+                "worker_frames_wait_ns": 598930,
+                "worker_header_wait_ns": 2068286,
+                "worker_request_write_ns": 72488
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 3049960,
+              "manifest_read_ns": 120100,
+              "output_ns": 234212,
+              "parse_prepare_ns": 47319204,
+              "pin_stage_ns": 1172541,
+              "process_launch_ns": 448523,
+              "receipt_seal_ns": 3747178,
+              "reference_verification_ns": 225658827,
+              "rust_decode_ns": 1102309,
+              "sampling_result_ns": 13866554,
+              "worker_finish_ns": 53330,
+              "worker_frames_wait_ns": 598930,
+              "worker_header_wait_ns": 2068286,
+              "worker_request_write_ns": 72488
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 350141249
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 326436431,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3108869,
+                "manifest_read_ns": 187231,
+                "output_ns": 255173,
+                "parse_prepare_ns": 57225079,
+                "pin_stage_ns": 1218710,
+                "process_launch_ns": 478569,
+                "receipt_seal_ns": 3571403,
+                "reference_verification_ns": 236996048,
+                "rust_decode_ns": 1271362,
+                "sampling_result_ns": 15018768,
+                "worker_finish_ns": 95063,
+                "worker_frames_wait_ns": 747343,
+                "worker_header_wait_ns": 2600975,
+                "worker_request_write_ns": 131908
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 3108869,
+              "manifest_read_ns": 187231,
+              "output_ns": 255173,
+              "parse_prepare_ns": 57225079,
+              "pin_stage_ns": 1218710,
+              "process_launch_ns": 478569,
+              "receipt_seal_ns": 3571403,
+              "reference_verification_ns": 236996048,
+              "rust_decode_ns": 1271362,
+              "sampling_result_ns": 15018768,
+              "worker_finish_ns": 95063,
+              "worker_frames_wait_ns": 747343,
+              "worker_header_wait_ns": 2600975,
+              "worker_request_write_ns": 131908
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 378796616
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 309069788,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3322099,
+                "manifest_read_ns": 222374,
+                "output_ns": 372300,
+                "parse_prepare_ns": 47865169,
+                "pin_stage_ns": 1056056,
+                "process_launch_ns": 445869,
+                "receipt_seal_ns": 3938023,
+                "reference_verification_ns": 230063474,
+                "rust_decode_ns": 1252986,
+                "sampling_result_ns": 14587986,
+                "worker_finish_ns": 84417,
+                "worker_frames_wait_ns": 608735,
+                "worker_header_wait_ns": 2333454,
+                "worker_request_write_ns": 98157
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 3322099,
+              "manifest_read_ns": 222374,
+              "output_ns": 372300,
+              "parse_prepare_ns": 47865169,
+              "pin_stage_ns": 1056056,
+              "process_launch_ns": 445869,
+              "receipt_seal_ns": 3938023,
+              "reference_verification_ns": 230063474,
+              "rust_decode_ns": 1252986,
+              "sampling_result_ns": 14587986,
+              "worker_finish_ns": 84417,
+              "worker_frames_wait_ns": 608735,
+              "worker_header_wait_ns": 2333454,
+              "worker_request_write_ns": 98157
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 354034782
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 326322225,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 3323251,
+                "manifest_read_ns": 169274,
+                "output_ns": 293991,
+                "parse_prepare_ns": 52645127,
+                "pin_stage_ns": 1522917,
+                "process_launch_ns": 391328,
+                "receipt_seal_ns": 4401209,
+                "reference_verification_ns": 241277076,
+                "rust_decode_ns": 1281167,
+                "sampling_result_ns": 15191370,
+                "worker_finish_ns": 85919,
+                "worker_frames_wait_ns": 638368,
+                "worker_header_wait_ns": 1927915,
+                "worker_request_write_ns": 123255
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 3323251,
+              "manifest_read_ns": 169274,
+              "output_ns": 293991,
+              "parse_prepare_ns": 52645127,
+              "pin_stage_ns": 1522917,
+              "process_launch_ns": 391328,
+              "receipt_seal_ns": 4401209,
+              "reference_verification_ns": 241277076,
+              "rust_decode_ns": 1281167,
+              "sampling_result_ns": 15191370,
+              "worker_finish_ns": 85919,
+              "worker_frames_wait_ns": 638368,
+              "worker_header_wait_ns": 1927915,
+              "worker_request_write_ns": 123255
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 386406204
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 257968,
+            "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 325694367,
+              "count": 100,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 4476573,
+                "manifest_read_ns": 136244,
+                "output_ns": 261873,
+                "parse_prepare_ns": 54333572,
+                "pin_stage_ns": 1318250,
+                "process_launch_ns": 472329,
+                "receipt_seal_ns": 4425676,
+                "reference_verification_ns": 236679142,
+                "rust_decode_ns": 1309740,
+                "sampling_result_ns": 15475467,
+                "worker_finish_ns": 58388,
+                "worker_frames_wait_ns": 910047,
+                "worker_header_wait_ns": 2271832,
+                "worker_request_write_ns": 77927
+              }
+            },
+            "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 4476573,
+              "manifest_read_ns": 136244,
+              "output_ns": 261873,
+              "parse_prepare_ns": 54333572,
+              "pin_stage_ns": 1318250,
+              "process_launch_ns": 472329,
+              "receipt_seal_ns": 4425676,
+              "reference_verification_ns": 236679142,
+              "rust_decode_ns": 1309740,
+              "sampling_result_ns": 15475467,
+              "worker_finish_ns": 58388,
+              "worker_frames_wait_ns": 910047,
+              "worker_header_wait_ns": 2271832,
+              "worker_request_write_ns": 77927
+            },
+            "wait4_maxrss_kib": 19712,
+            "wall_ns": 380576129
+          }
+        ]
+      },
+      "request_sha256_ordered_digest": "0eff126d1015057fa174e7ea88195be90b2a15a297c187834eb2a7af083e6133",
+      "summary_by_backend": {
+        "python": {
+          "circuits_per_second_at_median": 220.32238329032037,
+          "max_wait4_maxrss_kib": 19448,
+          "max_wall_ns": 541172375,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 3082669.0,
+            "manifest_read_ns": 136204.5,
+            "output_ns": 334728.0,
+            "parse_prepare_ns": 52169803.0,
+            "python_execution_ns": 85963632.5,
+            "receipt_seal_ns": 3669159.5,
+            "reference_verification_ns": 238295230.5,
+            "sampling_result_ns": 15296726.5
+          },
+          "median_wait4_maxrss_kib": 19442.0,
+          "median_wall_ns": 453880348.0,
+          "min_wall_ns": 436435043
+        },
+        "python-real": {
+          "circuits_per_second_at_median": 229.50662505241831,
+          "max_wait4_maxrss_kib": 19520,
+          "max_wall_ns": 493730899,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 3153391.0,
+            "manifest_read_ns": 124056.0,
+            "output_ns": 398047.5,
+            "parse_prepare_ns": 49032770.0,
+            "python_execution_ns": 76852842.0,
+            "receipt_seal_ns": 4105480.5,
+            "reference_verification_ns": 238084875.0,
+            "sampling_result_ns": 16776731.5
+          },
+          "median_wait4_maxrss_kib": 19444.0,
+          "median_wall_ns": 435717269.5,
+          "min_wall_ns": 421877471
+        },
+        "rust-batch": {
+          "circuits_per_second_at_median": 272.9140707478257,
+          "max_wait4_maxrss_kib": 19712,
+          "max_wall_ns": 386406204,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 3263916.5,
+            "manifest_read_ns": 152759.0,
+            "output_ns": 277932.0,
+            "parse_prepare_ns": 51631376.5,
+            "pin_stage_ns": 1195625.5,
+            "process_launch_ns": 447196.0,
+            "receipt_seal_ns": 3892495.5,
+            "reference_verification_ns": 233371308.0,
+            "rust_decode_ns": 1262174.0,
+            "sampling_result_ns": 14803377.0,
+            "worker_finish_ns": 78908.5,
+            "worker_frames_wait_ns": 623551.5,
+            "worker_header_wait_ns": 2171866.5,
+            "worker_request_write_ns": 88042.0
+          },
+          "median_wait4_maxrss_kib": 19712.0,
+          "median_wall_ns": 366415699.0,
+          "min_wall_ns": 343186589
+        }
+      },
+      "trial_orders": [
+        [
+          "python",
+          "rust-batch",
+          "python-real"
+        ],
+        [
+          "python-real",
+          "rust-batch",
+          "python"
+        ],
+        [
+          "python-real",
+          "python",
+          "rust-batch"
+        ],
+        [
+          "rust-batch",
+          "python-real",
+          "python"
+        ],
+        [
+          "rust-batch",
+          "python",
+          "python-real"
+        ],
+        [
+          "python",
+          "python-real",
+          "rust-batch"
+        ]
+      ],
+      "warmup_by_backend": {
+        "python": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 257856,
+          "output_file_sha256": "8746abce2e2edfc511527eeac88c17a3b5885b31613e7aa87736125c6780831a",
+          "profile": {
+            "backend": "python",
+            "command_instrumented_ns": 526412409,
+            "count": 100,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 4624360,
+              "manifest_read_ns": 134792,
+              "output_ns": 1214433,
+              "parse_prepare_ns": 65559886,
+              "python_execution_ns": 111344003,
+              "receipt_seal_ns": 11368370,
+              "reference_verification_ns": 307776325,
+              "sampling_result_ns": 22089531
+            }
+          },
+          "record_sha256": "3328ec438058073363375a5251ade22af39ad6fa4d7742d78d0eb92a7401978f",
+          "stages_ns": {
+            "json_encode_ns": 4624360,
+            "manifest_read_ns": 134792,
+            "output_ns": 1214433,
+            "parse_prepare_ns": 65559886,
+            "python_execution_ns": 111344003,
+            "receipt_seal_ns": 11368370,
+            "reference_verification_ns": 307776325,
+            "sampling_result_ns": 22089531
+          },
+          "wait4_maxrss_kib": 19436,
+          "wall_ns": 579849658
+        },
+        "python-real": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 257861,
+          "output_file_sha256": "d57318427981f5825f0afba881cfde557ad6ef084b6a27ee7f08862b4ca0eb32",
+          "profile": {
+            "backend": "python-real",
+            "command_instrumented_ns": 483016801,
+            "count": 100,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 4772843,
+              "manifest_read_ns": 119509,
+              "output_ns": 1292560,
+              "parse_prepare_ns": 61969889,
+              "python_execution_ns": 91546607,
+              "receipt_seal_ns": 7599244,
+              "reference_verification_ns": 292984651,
+              "sampling_result_ns": 20000752
+            }
+          },
+          "record_sha256": "204e4fafa9db70ca011df043c1e4440c716610ae8ddbb6ed50c88ebb7cbe3ddf",
+          "stages_ns": {
+            "json_encode_ns": 4772843,
+            "manifest_read_ns": 119509,
+            "output_ns": 1292560,
+            "parse_prepare_ns": 61969889,
+            "python_execution_ns": 91546607,
+            "receipt_seal_ns": 7599244,
+            "reference_verification_ns": 292984651,
+            "sampling_result_ns": 20000752
+          },
+          "wait4_maxrss_kib": 19440,
+          "wall_ns": 534130186
+        },
+        "rust-batch": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 257968,
+          "output_file_sha256": "02c03368eba6cf9e784c0ece020e62923b9a433fd7a7dd9fca1ce765b184b3d3",
+          "profile": {
+            "backend": "rust-batch",
+            "command_instrumented_ns": 357799510,
+            "count": 100,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 3015258,
+              "manifest_read_ns": 114942,
+              "output_ns": 892179,
+              "parse_prepare_ns": 70181982,
+              "pin_stage_ns": 1255004,
+              "process_launch_ns": 404658,
+              "receipt_seal_ns": 3592756,
+              "reference_verification_ns": 255734301,
+              "rust_decode_ns": 1281662,
+              "sampling_result_ns": 15322459,
+              "worker_finish_ns": 93861,
+              "worker_frames_wait_ns": 714773,
+              "worker_header_wait_ns": 2001073,
+              "worker_request_write_ns": 98718
+            }
+          },
+          "record_sha256": "b90a477264220d4ca995ebf61ac1f7ebcfebb444046fc2a2fa727a049040a177",
+          "stages_ns": {
+            "json_encode_ns": 3015258,
+            "manifest_read_ns": 114942,
+            "output_ns": 892179,
+            "parse_prepare_ns": 70181982,
+            "pin_stage_ns": 1255004,
+            "process_launch_ns": 404658,
+            "receipt_seal_ns": 3592756,
+            "reference_verification_ns": 255734301,
+            "rust_decode_ns": 1281662,
+            "sampling_result_ns": 15322459,
+            "worker_finish_ns": 93861,
+            "worker_frames_wait_ns": 714773,
+            "worker_header_wait_ns": 2001073,
+            "worker_request_write_ns": 98718
+          },
+          "wait4_maxrss_kib": 19712,
+          "wall_ns": 402308119
+        }
+      }
+    },
+    {
+      "count": 1000,
+      "manifest_bytes": 1791437,
+      "manifest_sha256": "e87212083ae7d5d1ffc8aa5eb316707564da0c5d9ef2a92ac3c73d5fddc5a9b8",
+      "raw_trials_by_backend": {
+        "python": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4127334992,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 35242104,
+                "manifest_read_ns": 964569,
+                "output_ns": 3343190,
+                "parse_prepare_ns": 572742586,
+                "python_execution_ns": 908304290,
+                "receipt_seal_ns": 37260505,
+                "reference_verification_ns": 2377750439,
+                "sampling_result_ns": 166656972
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 35242104,
+              "manifest_read_ns": 964569,
+              "output_ns": 3343190,
+              "parse_prepare_ns": 572742586,
+              "python_execution_ns": 908304290,
+              "receipt_seal_ns": 37260505,
+              "reference_verification_ns": 2377750439,
+              "sampling_result_ns": 166656972
+            },
+            "wait4_maxrss_kib": 76764,
+            "wall_ns": 4188350790
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4498639990,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 37633861,
+                "manifest_read_ns": 1206131,
+                "output_ns": 8343439,
+                "parse_prepare_ns": 689423848,
+                "python_execution_ns": 932601447,
+                "receipt_seal_ns": 40701077,
+                "reference_verification_ns": 2572570801,
+                "sampling_result_ns": 191234737
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 37633861,
+              "manifest_read_ns": 1206131,
+              "output_ns": 8343439,
+              "parse_prepare_ns": 689423848,
+              "python_execution_ns": 932601447,
+              "receipt_seal_ns": 40701077,
+              "reference_verification_ns": 2572570801,
+              "sampling_result_ns": 191234737
+            },
+            "wait4_maxrss_kib": 76756,
+            "wall_ns": 4570076649
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 3939379872,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 31228253,
+                "manifest_read_ns": 996567,
+                "output_ns": 4902873,
+                "parse_prepare_ns": 537820180,
+                "python_execution_ns": 849712078,
+                "receipt_seal_ns": 38134263,
+                "reference_verification_ns": 2300864103,
+                "sampling_result_ns": 154099046
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 31228253,
+              "manifest_read_ns": 996567,
+              "output_ns": 4902873,
+              "parse_prepare_ns": 537820180,
+              "python_execution_ns": 849712078,
+              "receipt_seal_ns": 38134263,
+              "reference_verification_ns": 2300864103,
+              "sampling_result_ns": 154099046
+            },
+            "wait4_maxrss_kib": 76848,
+            "wall_ns": 3998638870
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4451526188,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 33685497,
+                "manifest_read_ns": 2287245,
+                "output_ns": 11517736,
+                "parse_prepare_ns": 664578461,
+                "python_execution_ns": 916851913,
+                "receipt_seal_ns": 44488388,
+                "reference_verification_ns": 2576001264,
+                "sampling_result_ns": 177201241
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 33685497,
+              "manifest_read_ns": 2287245,
+              "output_ns": 11517736,
+              "parse_prepare_ns": 664578461,
+              "python_execution_ns": 916851913,
+              "receipt_seal_ns": 44488388,
+              "reference_verification_ns": 2576001264,
+              "sampling_result_ns": 177201241
+            },
+            "wait4_maxrss_kib": 76688,
+            "wall_ns": 4513327050
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 3925310685,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 32709841,
+                "manifest_read_ns": 1125951,
+                "output_ns": 5180821,
+                "parse_prepare_ns": 525770711,
+                "python_execution_ns": 835947811,
+                "receipt_seal_ns": 35757238,
+                "reference_verification_ns": 2317943173,
+                "sampling_result_ns": 146266232
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 32709841,
+              "manifest_read_ns": 1125951,
+              "output_ns": 5180821,
+              "parse_prepare_ns": 525770711,
+              "python_execution_ns": 835947811,
+              "receipt_seal_ns": 35757238,
+              "reference_verification_ns": 2317943173,
+              "sampling_result_ns": 146266232
+            },
+            "wait4_maxrss_kib": 76812,
+            "wall_ns": 4007077771
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515607,
+            "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+            "profile": {
+              "backend": "python",
+              "command_instrumented_ns": 4127475773,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 32608516,
+                "manifest_read_ns": 1409197,
+                "output_ns": 4116673,
+                "parse_prepare_ns": 575666339,
+                "python_execution_ns": 885530999,
+                "receipt_seal_ns": 35796845,
+                "reference_verification_ns": 2401359648,
+                "sampling_result_ns": 162781207
+              }
+            },
+            "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 32608516,
+              "manifest_read_ns": 1409197,
+              "output_ns": 4116673,
+              "parse_prepare_ns": 575666339,
+              "python_execution_ns": 885530999,
+              "receipt_seal_ns": 35796845,
+              "reference_verification_ns": 2401359648,
+              "sampling_result_ns": 162781207
+            },
+            "wait4_maxrss_kib": 76844,
+            "wall_ns": 4189745749
+          }
+        ],
+        "python-real": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4141681685,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 54638811,
+                "manifest_read_ns": 1292981,
+                "output_ns": 3691353,
+                "parse_prepare_ns": 531410321,
+                "python_execution_ns": 831412525,
+                "receipt_seal_ns": 40012947,
+                "reference_verification_ns": 2465703878,
+                "sampling_result_ns": 186967993
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 54638811,
+              "manifest_read_ns": 1292981,
+              "output_ns": 3691353,
+              "parse_prepare_ns": 531410321,
+              "python_execution_ns": 831412525,
+              "receipt_seal_ns": 40012947,
+              "reference_verification_ns": 2465703878,
+              "sampling_result_ns": 186967993
+            },
+            "wait4_maxrss_kib": 76884,
+            "wall_ns": 4204852362
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4198118614,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 39132261,
+                "manifest_read_ns": 942586,
+                "output_ns": 3755109,
+                "parse_prepare_ns": 592692503,
+                "python_execution_ns": 821724448,
+                "receipt_seal_ns": 51353922,
+                "reference_verification_ns": 2476557216,
+                "sampling_result_ns": 185017197
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 39132261,
+              "manifest_read_ns": 942586,
+              "output_ns": 3755109,
+              "parse_prepare_ns": 592692503,
+              "python_execution_ns": 821724448,
+              "receipt_seal_ns": 51353922,
+              "reference_verification_ns": 2476557216,
+              "sampling_result_ns": 185017197
+            },
+            "wait4_maxrss_kib": 76880,
+            "wall_ns": 4253928291
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 3932281930,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 33668007,
+                "manifest_read_ns": 1040042,
+                "output_ns": 1803418,
+                "parse_prepare_ns": 524674685,
+                "python_execution_ns": 783032348,
+                "receipt_seal_ns": 40167130,
+                "reference_verification_ns": 2366604057,
+                "sampling_result_ns": 158214677
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 33668007,
+              "manifest_read_ns": 1040042,
+              "output_ns": 1803418,
+              "parse_prepare_ns": 524674685,
+              "python_execution_ns": 783032348,
+              "receipt_seal_ns": 40167130,
+              "reference_verification_ns": 2366604057,
+              "sampling_result_ns": 158214677
+            },
+            "wait4_maxrss_kib": 76832,
+            "wall_ns": 3990393151
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4186872593,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 31815908,
+                "manifest_read_ns": 970908,
+                "output_ns": 4605647,
+                "parse_prepare_ns": 574247460,
+                "python_execution_ns": 838393255,
+                "receipt_seal_ns": 35185869,
+                "reference_verification_ns": 2514635703,
+                "sampling_result_ns": 165451778
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 31815908,
+              "manifest_read_ns": 970908,
+              "output_ns": 4605647,
+              "parse_prepare_ns": 574247460,
+              "python_execution_ns": 838393255,
+              "receipt_seal_ns": 35185869,
+              "reference_verification_ns": 2514635703,
+              "sampling_result_ns": 165451778
+            },
+            "wait4_maxrss_kib": 76884,
+            "wall_ns": 4246665765
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 4125219159,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 33146467,
+                "manifest_read_ns": 1441404,
+                "output_ns": 11927651,
+                "parse_prepare_ns": 561522079,
+                "python_execution_ns": 819375006,
+                "receipt_seal_ns": 44939576,
+                "reference_verification_ns": 2468164394,
+                "sampling_result_ns": 162214808
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 33146467,
+              "manifest_read_ns": 1441404,
+              "output_ns": 11927651,
+              "parse_prepare_ns": 561522079,
+              "python_execution_ns": 819375006,
+              "receipt_seal_ns": 44939576,
+              "reference_verification_ns": 2468164394,
+              "sampling_result_ns": 162214808
+            },
+            "wait4_maxrss_kib": 76840,
+            "wall_ns": 4200088120
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515612,
+            "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+            "profile": {
+              "backend": "python-real",
+              "command_instrumented_ns": 3951104099,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 31943851,
+                "manifest_read_ns": 1560483,
+                "output_ns": 1849788,
+                "parse_prepare_ns": 598698923,
+                "python_execution_ns": 766894759,
+                "receipt_seal_ns": 33730082,
+                "reference_verification_ns": 2324224459,
+                "sampling_result_ns": 169931552
+              }
+            },
+            "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 31943851,
+              "manifest_read_ns": 1560483,
+              "output_ns": 1849788,
+              "parse_prepare_ns": 598698923,
+              "python_execution_ns": 766894759,
+              "receipt_seal_ns": 33730082,
+              "reference_verification_ns": 2324224459,
+              "sampling_result_ns": 169931552
+            },
+            "wait4_maxrss_kib": 76880,
+            "wall_ns": 4010178087
+          }
+        ],
+        "rust-batch": [
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3281776264,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 34792978,
+                "manifest_read_ns": 879130,
+                "output_ns": 2685543,
+                "parse_prepare_ns": 555690553,
+                "pin_stage_ns": 1515436,
+                "process_launch_ns": 1243658,
+                "receipt_seal_ns": 39166551,
+                "reference_verification_ns": 2423897513,
+                "rust_decode_ns": 13289003,
+                "sampling_result_ns": 157288761,
+                "worker_finish_ns": 148503,
+                "worker_frames_wait_ns": 7598190,
+                "worker_header_wait_ns": 14640757,
+                "worker_request_write_ns": 1005170
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 0,
+            "stages_ns": {
+              "json_encode_ns": 34792978,
+              "manifest_read_ns": 879130,
+              "output_ns": 2685543,
+              "parse_prepare_ns": 555690553,
+              "pin_stage_ns": 1515436,
+              "process_launch_ns": 1243658,
+              "receipt_seal_ns": 39166551,
+              "reference_verification_ns": 2423897513,
+              "rust_decode_ns": 13289003,
+              "sampling_result_ns": 157288761,
+              "worker_finish_ns": 148503,
+              "worker_frames_wait_ns": 7598190,
+              "worker_header_wait_ns": 14640757,
+              "worker_request_write_ns": 1005170
+            },
+            "wait4_maxrss_kib": 77640,
+            "wall_ns": 3338855279
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3871970171,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 36972107,
+                "manifest_read_ns": 1041013,
+                "output_ns": 12602384,
+                "parse_prepare_ns": 674745107,
+                "pin_stage_ns": 2489909,
+                "process_launch_ns": 816416,
+                "receipt_seal_ns": 46518453,
+                "reference_verification_ns": 2832103934,
+                "rust_decode_ns": 16250314,
+                "sampling_result_ns": 189871977,
+                "worker_finish_ns": 1465365,
+                "worker_frames_wait_ns": 10204963,
+                "worker_header_wait_ns": 19249165,
+                "worker_request_write_ns": 1053602
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 1,
+            "stages_ns": {
+              "json_encode_ns": 36972107,
+              "manifest_read_ns": 1041013,
+              "output_ns": 12602384,
+              "parse_prepare_ns": 674745107,
+              "pin_stage_ns": 2489909,
+              "process_launch_ns": 816416,
+              "receipt_seal_ns": 46518453,
+              "reference_verification_ns": 2832103934,
+              "rust_decode_ns": 16250314,
+              "sampling_result_ns": 189871977,
+              "worker_finish_ns": 1465365,
+              "worker_frames_wait_ns": 10204963,
+              "worker_header_wait_ns": 19249165,
+              "worker_request_write_ns": 1053602
+            },
+            "wait4_maxrss_kib": 77724,
+            "wall_ns": 3934038358
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3287982289,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 34549559,
+                "manifest_read_ns": 1071759,
+                "output_ns": 4368119,
+                "parse_prepare_ns": 574085307,
+                "pin_stage_ns": 978289,
+                "process_launch_ns": 439210,
+                "receipt_seal_ns": 45429777,
+                "reference_verification_ns": 2415956402,
+                "rust_decode_ns": 13143358,
+                "sampling_result_ns": 152658963,
+                "worker_finish_ns": 179539,
+                "worker_frames_wait_ns": 6893030,
+                "worker_header_wait_ns": 15027730,
+                "worker_request_write_ns": 934764
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 2,
+            "stages_ns": {
+              "json_encode_ns": 34549559,
+              "manifest_read_ns": 1071759,
+              "output_ns": 4368119,
+              "parse_prepare_ns": 574085307,
+              "pin_stage_ns": 978289,
+              "process_launch_ns": 439210,
+              "receipt_seal_ns": 45429777,
+              "reference_verification_ns": 2415956402,
+              "rust_decode_ns": 13143358,
+              "sampling_result_ns": 152658963,
+              "worker_finish_ns": 179539,
+              "worker_frames_wait_ns": 6893030,
+              "worker_header_wait_ns": 15027730,
+              "worker_request_write_ns": 934764
+            },
+            "wait4_maxrss_kib": 77680,
+            "wall_ns": 3344732530
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 0,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3124182834,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 34731858,
+                "manifest_read_ns": 1020282,
+                "output_ns": 8416038,
+                "parse_prepare_ns": 524856893,
+                "pin_stage_ns": 990317,
+                "process_launch_ns": 762855,
+                "receipt_seal_ns": 33020958,
+                "reference_verification_ns": 2300369319,
+                "rust_decode_ns": 15800664,
+                "sampling_result_ns": 150699340,
+                "worker_finish_ns": 215323,
+                "worker_frames_wait_ns": 11356393,
+                "worker_header_wait_ns": 17749113,
+                "worker_request_write_ns": 980422
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 3,
+            "stages_ns": {
+              "json_encode_ns": 34731858,
+              "manifest_read_ns": 1020282,
+              "output_ns": 8416038,
+              "parse_prepare_ns": 524856893,
+              "pin_stage_ns": 990317,
+              "process_launch_ns": 762855,
+              "receipt_seal_ns": 33020958,
+              "reference_verification_ns": 2300369319,
+              "rust_decode_ns": 15800664,
+              "sampling_result_ns": 150699340,
+              "worker_finish_ns": 215323,
+              "worker_frames_wait_ns": 11356393,
+              "worker_header_wait_ns": 17749113,
+              "worker_request_write_ns": 980422
+            },
+            "wait4_maxrss_kib": 77688,
+            "wall_ns": 3178400479
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 1,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3314562813,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 32435810,
+                "manifest_read_ns": 1573073,
+                "output_ns": 10171875,
+                "parse_prepare_ns": 551250246,
+                "pin_stage_ns": 1001824,
+                "process_launch_ns": 432450,
+                "receipt_seal_ns": 75818208,
+                "reference_verification_ns": 2433578043,
+                "rust_decode_ns": 12814917,
+                "sampling_result_ns": 149041805,
+                "worker_finish_ns": 410206,
+                "worker_frames_wait_ns": 5958047,
+                "worker_header_wait_ns": 16722632,
+                "worker_request_write_ns": 813192
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 4,
+            "stages_ns": {
+              "json_encode_ns": 32435810,
+              "manifest_read_ns": 1573073,
+              "output_ns": 10171875,
+              "parse_prepare_ns": 551250246,
+              "pin_stage_ns": 1001824,
+              "process_launch_ns": 432450,
+              "receipt_seal_ns": 75818208,
+              "reference_verification_ns": 2433578043,
+              "rust_decode_ns": 12814917,
+              "sampling_result_ns": 149041805,
+              "worker_finish_ns": 410206,
+              "worker_frames_wait_ns": 5958047,
+              "worker_header_wait_ns": 16722632,
+              "worker_request_write_ns": 813192
+            },
+            "wait4_maxrss_kib": 77668,
+            "wall_ns": 3367247086
+          },
+          {
+            "max_probability_delta_vs_python": 0.0,
+            "maximum_reference_error": 0.0,
+            "order_position": 2,
+            "output_bytes": 2515719,
+            "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+            "profile": {
+              "backend": "rust-batch",
+              "command_instrumented_ns": 3142525554,
+              "count": 1000,
+              "schema": "sharkbyte-quantum-batch-profile/v1",
+              "stages_ns": {
+                "json_encode_ns": 31863890,
+                "manifest_read_ns": 962194,
+                "output_ns": 1859033,
+                "parse_prepare_ns": 526494293,
+                "pin_stage_ns": 1092891,
+                "process_launch_ns": 500251,
+                "receipt_seal_ns": 34237076,
+                "reference_verification_ns": 2340404309,
+                "rust_decode_ns": 12680587,
+                "sampling_result_ns": 149195824,
+                "worker_finish_ns": 185829,
+                "worker_frames_wait_ns": 5116704,
+                "worker_header_wait_ns": 15062128,
+                "worker_request_write_ns": 775194
+              }
+            },
+            "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+            "round": 5,
+            "stages_ns": {
+              "json_encode_ns": 31863890,
+              "manifest_read_ns": 962194,
+              "output_ns": 1859033,
+              "parse_prepare_ns": 526494293,
+              "pin_stage_ns": 1092891,
+              "process_launch_ns": 500251,
+              "receipt_seal_ns": 34237076,
+              "reference_verification_ns": 2340404309,
+              "rust_decode_ns": 12680587,
+              "sampling_result_ns": 149195824,
+              "worker_finish_ns": 185829,
+              "worker_frames_wait_ns": 5116704,
+              "worker_header_wait_ns": 15062128,
+              "worker_request_write_ns": 775194
+            },
+            "wait4_maxrss_kib": 77688,
+            "wall_ns": 3199381058
+          }
+        ]
+      },
+      "request_sha256_ordered_digest": "1ab71f57162bb59a64d5e001f82f13ac4adff53fa3fb21ab839c35ad1afab24e",
+      "summary_by_backend": {
+        "python": {
+          "circuits_per_second_at_median": 238.71770761890954,
+          "max_wait4_maxrss_kib": 76848,
+          "max_wall_ns": 4570076649,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 33197669.0,
+            "manifest_read_ns": 1166041.0,
+            "output_ns": 5041847.0,
+            "parse_prepare_ns": 574204462.5,
+            "python_execution_ns": 896917644.5,
+            "receipt_seal_ns": 37697384.0,
+            "reference_verification_ns": 2389555043.5,
+            "sampling_result_ns": 164719089.5
+          },
+          "median_wait4_maxrss_kib": 76788.0,
+          "median_wall_ns": 4189048269.5,
+          "min_wall_ns": 3998638870
+        },
+        "python-real": {
+          "circuits_per_second_at_median": 237.9552840716951,
+          "max_wait4_maxrss_kib": 76884,
+          "max_wall_ns": 4253928291,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 33407237.0,
+            "manifest_read_ns": 1166511.5,
+            "output_ns": 3723231.0,
+            "parse_prepare_ns": 567884769.5,
+            "python_execution_ns": 820549727.0,
+            "receipt_seal_ns": 40090038.5,
+            "reference_verification_ns": 2466934136.0,
+            "sampling_result_ns": 167691665.0
+          },
+          "median_wait4_maxrss_kib": 76880.0,
+          "median_wall_ns": 4202470241.0,
+          "min_wall_ns": 3990393151
+        },
+        "rust-batch": {
+          "circuits_per_second_at_median": 299.2404763960512,
+          "max_wait4_maxrss_kib": 77724,
+          "max_wall_ns": 3934038358,
+          "maximum_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "median_stages_ns": {
+            "json_encode_ns": 34640708.5,
+            "manifest_read_ns": 1030647.5,
+            "output_ns": 6392078.5,
+            "parse_prepare_ns": 553470399.5,
+            "pin_stage_ns": 1047357.5,
+            "process_launch_ns": 631553.0,
+            "receipt_seal_ns": 42298164.0,
+            "reference_verification_ns": 2419926957.5,
+            "rust_decode_ns": 13216180.5,
+            "sampling_result_ns": 151679151.5,
+            "worker_finish_ns": 200576.0,
+            "worker_frames_wait_ns": 7245610.0,
+            "worker_header_wait_ns": 15892380.0,
+            "worker_request_write_ns": 957593.0
+          },
+          "median_wait4_maxrss_kib": 77684.0,
+          "median_wall_ns": 3341793904.5,
+          "min_wall_ns": 3178400479
+        }
+      },
+      "trial_orders": [
+        [
+          "python",
+          "rust-batch",
+          "python-real"
+        ],
+        [
+          "python-real",
+          "python",
+          "rust-batch"
+        ],
+        [
+          "rust-batch",
+          "python",
+          "python-real"
+        ],
+        [
+          "rust-batch",
+          "python-real",
+          "python"
+        ],
+        [
+          "python-real",
+          "rust-batch",
+          "python"
+        ],
+        [
+          "python",
+          "python-real",
+          "rust-batch"
+        ]
+      ],
+      "warmup_by_backend": {
+        "python": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 2515607,
+          "output_file_sha256": "adea8fe4959cf6a1c7546022921d3b8fdc31e1cce8528ab24b75370cf5a4c8a5",
+          "profile": {
+            "backend": "python",
+            "command_instrumented_ns": 4455226312,
+            "count": 1000,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 52595973,
+              "manifest_read_ns": 1033302,
+              "output_ns": 1905181,
+              "parse_prepare_ns": 588119044,
+              "python_execution_ns": 937406089,
+              "receipt_seal_ns": 72031786,
+              "reference_verification_ns": 2583325090,
+              "sampling_result_ns": 184660447
+            }
+          },
+          "record_sha256": "85577d5efb5a2ca0190842641c8bb004e46f2e57229f930ec6067d1a720e4ba8",
+          "stages_ns": {
+            "json_encode_ns": 52595973,
+            "manifest_read_ns": 1033302,
+            "output_ns": 1905181,
+            "parse_prepare_ns": 588119044,
+            "python_execution_ns": 937406089,
+            "receipt_seal_ns": 72031786,
+            "reference_verification_ns": 2583325090,
+            "sampling_result_ns": 184660447
+          },
+          "wait4_maxrss_kib": 76840,
+          "wall_ns": 4517438657
+        },
+        "python-real": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 2515612,
+          "output_file_sha256": "12d374d44020f3f1ca7ae696717eb362d689c7938d7a8f8b49cf2dfc82e7abe7",
+          "profile": {
+            "backend": "python-real",
+            "command_instrumented_ns": 4690180140,
+            "count": 1000,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 35188826,
+              "manifest_read_ns": 1054734,
+              "output_ns": 2883480,
+              "parse_prepare_ns": 839227655,
+              "python_execution_ns": 857612901,
+              "receipt_seal_ns": 45068541,
+              "reference_verification_ns": 2685049640,
+              "sampling_result_ns": 197574304
+            }
+          },
+          "record_sha256": "806e28908d31b272f2cc052afb0ad5774af636e24ef4102a135f260d71401658",
+          "stages_ns": {
+            "json_encode_ns": 35188826,
+            "manifest_read_ns": 1054734,
+            "output_ns": 2883480,
+            "parse_prepare_ns": 839227655,
+            "python_execution_ns": 857612901,
+            "receipt_seal_ns": 45068541,
+            "reference_verification_ns": 2685049640,
+            "sampling_result_ns": 197574304
+          },
+          "wait4_maxrss_kib": 76884,
+          "wall_ns": 4745567920
+        },
+        "rust-batch": {
+          "max_probability_delta_vs_python": 0.0,
+          "maximum_reference_error": 0.0,
+          "output_bytes": 2515719,
+          "output_file_sha256": "8f8e62a917ea3262acfeb989cfe5728063bb05e19f86736c67c6765075a303ff",
+          "profile": {
+            "backend": "rust-batch",
+            "command_instrumented_ns": 3264168107,
+            "count": 1000,
+            "schema": "sharkbyte-quantum-batch-profile/v1",
+            "stages_ns": {
+              "json_encode_ns": 35933132,
+              "manifest_read_ns": 2394495,
+              "output_ns": 2933866,
+              "parse_prepare_ns": 544442122,
+              "pin_stage_ns": 1263257,
+              "process_launch_ns": 539971,
+              "receipt_seal_ns": 44039710,
+              "reference_verification_ns": 2397972541,
+              "rust_decode_ns": 13045590,
+              "sampling_result_ns": 158447115,
+              "worker_finish_ns": 155093,
+              "worker_frames_wait_ns": 22298401,
+              "worker_header_wait_ns": 13601729,
+              "worker_request_write_ns": 1078389
+            }
+          },
+          "record_sha256": "424242fdbcfc807bf02c410a0dcf8e3ace99dd99ba95f4126dc64885514778a0",
+          "stages_ns": {
+            "json_encode_ns": 35933132,
+            "manifest_read_ns": 2394495,
+            "output_ns": 2933866,
+            "parse_prepare_ns": 544442122,
+            "pin_stage_ns": 1263257,
+            "process_launch_ns": 539971,
+            "receipt_seal_ns": 44039710,
+            "reference_verification_ns": 2397972541,
+            "rust_decode_ns": 13045590,
+            "sampling_result_ns": 158447115,
+            "worker_finish_ns": 155093,
+            "worker_frames_wait_ns": 22298401,
+            "worker_header_wait_ns": 13601729,
+            "worker_request_write_ns": 1078389
+          },
+          "wait4_maxrss_kib": 77708,
+          "wall_ns": 3393392606
+        }
+      }
+    }
+  ],
+  "measurement_notes": [
+    "Sequential installed commands outside the checkout; six launch order permutations per cycle.",
+    "Complete wall time includes startup, I/O, independent reference, sampling, and output/profile files; no fsync claim.",
+    "Stage values are actual CLI profile timers, not differences of independent medians.",
+    "Linux wait4 ru_maxrss is kernel accounting for the waited CLI, not concurrent summed process-tree RSS.",
+    "One host, warm filesystem caches and uncontrolled residual load; no platform or workload extrapolation."
+  ],
+  "parameters": {
+    "gate_subset": [
+      "h",
+      "x",
+      "z",
+      "cx"
+    ],
+    "gates_per_circuit": 256,
+    "normalization_tolerance": 1e-10,
+    "probability_tolerance": 1e-12,
+    "qubits": 6,
+    "reference_tolerance": 1e-11,
+    "seed": 7514,
+    "shots_per_circuit": 128,
+    "sizes": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "timed_trials_per_backend_and_size": 6,
+    "warmup_trials_per_backend_and_size": 1
+  },
+  "platform": {
+    "architecture": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "eligible_cpus": 9,
+    "kernel_release": "6.18.64",
+    "load_average_after": [
+      0.88232421875,
+      0.37939453125,
+      0.14208984375
+    ],
+    "load_average_before": [
+      0.36474609375,
+      0.126953125,
+      0.03955078125
+    ],
+    "python_implementation": "CPython",
+    "python_optimization_level": 0,
+    "python_version": "3.12.16",
+    "system": "Linux",
+    "visible_logical_cpus": 9
+  },
+  "record_sha256": "bb68a382c1c0cb5c604fe2bfcb2a2fc927774c5b171553c37cf76d9a3c795f8a",
+  "recorded_utc": "2026-12-03T14:36:44+00:00",
+  "schema": "sharkbyte.quantum-batch-benchmark/v1",
+  "source": {
+    "checkout_head": "02d2cab55eb7022455811c3924233ce7102e33d3",
+    "checkout_head_note": "The source hashes identify measured bytes even if checkout HEAD predates them.",
+    "installed_cli_entry_sha256": "6b691c088652d3a0e7637e222244913f8e903c5a955cc6376052203eaae18a0a",
+    "source_file_sha256": {
+      "native/sharkbyte-rust/Cargo.lock": "806ce87e2960cce97ac136cd691cd4db155a70f22b73a928e7332ffe122a2a8f",
+      "native/sharkbyte-rust/Cargo.toml": "23ba0276dff8043e245ea4156f2c6920876435a9ea2cd2de8c197095751843e4",
+      "native/sharkbyte-rust/src/bin/sharkbyte-quantum-batch-worker.rs": "76728c5c7f2344f96c370c0a639edc0b84f1aeb8a20db4524ec1512de7f2ed03",
+      "native/sharkbyte-rust/src/lib.rs": "392ab71e3902c8fd45e20dbdb5f4e5484b70f654b3e4f53a468b30936e72d76d",
+      "native/sharkbyte-rust/src/main.rs": "21ed66e293412b53e52cd510d6b6c4c1f5043d1c8ad6b9670a86537f8ebf86a6",
+      "pyproject.toml": "a5fa571e937c6392955a8897516272569f078676103faf081f4592040a151cdc",
+      "setup.cfg": "294d88fadd0577ba82205225cc8ee39f2e0341cd2c8b00076109606837627452",
+      "sharkbyte_alpha/__init__.py": "f97f6258a3a855e9473d6c9510833db1c15b786d8e5bb49dda49fd01246f6529",
+      "sharkbyte_alpha/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "sharkbyte_alpha/auto.py": "cbac8a2ffae09f9fcc481d4ee5e5e1af65e23577b36ef2dca5e0e7cb1951da60",
+      "sharkbyte_alpha/cli.py": "2b2971ec97562b12d08b9746fc6a2fc622bc52c34022872e0ecd5bcf15e96b44",
+      "sharkbyte_alpha/hybrid.py": "f542154a059d5ab0c75d451e51137f5b7128fe8bea3a099a3b19f5705107a746",
+      "sharkbyte_alpha/lucid_dynamics.py": "b1fb451e23a601ce210d4130ea26f8ff360d5e4626d8224bb20ecefa9b8f86e7",
+      "sharkbyte_alpha/quantum.py": "ab52e06f10bf5c2c38ba7a9c4229ec04cc0db0afc90b794b80eabdeb9a57b92c",
+      "sharkbyte_alpha/rust_batch_process.py": "cfee377efa15ed905078682c77ae82417026f3df99dca1be189898b2d411cae7",
+      "sharkbyte_alpha/rust_quantum.py": "43f0376334c131c94aa769d0a55ec7308fcb5c9a67a4da114bda2dc2cf015e38",
+      "sharkbyte_alpha/rust_quantum_batch.py": "513ed012385d1d83bc46faaf8145fbe76d5b2278de0f156681b46819425c935a",
+      "sharkbyte_alpha/vm.py": "7a251e61acb94c06421a9b0e17b040be8c118ba06dab53d1188fa17008897dcd",
+      "sharkbyte_alpha/web.py": "18c530d117b4e77b71a6b9e2838d9b2f42f2dbd0944ea4ae96bcace71f2fec0d",
+      "sharkbyte_guarded_entry.py": "933f3470ddb9c5aa962277895574d4203e95e1d1133b5700878a75ee3dfc1369",
+      "tools/benchmark_rust_quantum_batch.py": "f2087dfc76714518006d39985e5382e4e3fe3f887a2a86d8d0b9e259b36ed301"
+    },
+    "worker_bytes": 464384,
+    "worker_sha256": "ccbb9fab71ae824a259e126cc11efd114d85fc929d0985ce8ca7933e460e0621"
+  },
+  "toolchain": {
+    "cargo_profile": "release",
+    "rustc_verbose_version": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7"
+  }
+}

@@ -48,6 +48,13 @@ def main(argv=None):
     run.add_argument('--memory-mib', type=int, help='auto backend state-memory planning budget (default 256 MiB)')
     run.add_argument('--rust-worker', help='explicit path to a trusted SharkByte Rust worker (requires --mode quantum --backend rust)')
     run.add_argument('--rust-worker-sha256', help='expected SHA-256 of the trusted Rust executable (required for --backend rust)')
+    batch=sub.add_parser('quantum-batch', help='evaluate a bounded array of independent quantum sources')
+    batch.add_argument('manifest', help='JSON array of SharkByte quantum source strings')
+    batch.add_argument('--backend', choices=('python', 'python-real', 'rust-batch'), default='python')
+    batch.add_argument('--rust-worker')
+    batch.add_argument('--rust-worker-sha256')
+    batch.add_argument('--output', help='write the batch receipt to a new file instead of stdout')
+    batch.add_argument('--profile', help='write directly timed command stages to a new JSON file')
     qasm=sub.add_parser('qasm');qasm.add_argument('source');qasm.add_argument('--output',required=True)
     v=sub.add_parser('verify-run');v.add_argument('record')
     v.add_argument('--expected-rust-worker-sha256', help='also compare the recorded worker digest with this pin')
@@ -59,6 +66,9 @@ def main(argv=None):
         serve=actions.add_parser('serve');serve.add_argument('project');serve.add_argument('--port',type=int,default=8121)
     args=parser.parse_args(argv)
     try:
+        if args.command == 'quantum-batch':
+            from .rust_quantum_batch import run_command
+            return run_command(args)
         if args.command in ('web','app'):
             from . import web as web_builder
             action = getattr(args, args.command + '_action')
