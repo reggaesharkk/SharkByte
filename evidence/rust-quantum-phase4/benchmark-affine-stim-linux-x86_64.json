@@ -1,0 +1,6583 @@
+{
+  "cases": [
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1023
+      ],
+      "canonical_circuit_sha256": "6f5eee01e9f6b95ad7ca15bed56d9f14c2e507a84465960aa954a078f27705ca",
+      "case_measurement_wires": [
+        9,
+        0,
+        5,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 813,
+        "certificate_sha256": "375b77854b0add6b9399fe52cb0020fdb50adddf1ee504c4ad42fa45e52e29a7",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 11,
+          "hadamards": 1,
+          "probabilities": 3,
+          "qubits": 10,
+          "rank": 1,
+          "record_sha256": "5ab819c6de0f04dd5cf6e42d11ba39ea72b074c202e1db47cdb220533fc102e0",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 50
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "family": "signed-ghz",
+      "gate_count": 11,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 10,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              516,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              508
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.00390625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 24036,
+            "affine_terminal_sample_ns": 241473,
+            "affine_three_marginal_queries_ns": 16936,
+            "affine_three_signed_amplitude_queries_ns": 8122,
+            "certificate_build_ns": 53871,
+            "certificate_canonical_encode_ns": 17056,
+            "certificate_verified_replay_ns": 79019,
+            "stim_bool_rows_to_python_ints_ns": 1941577,
+            "stim_prepare_compiled_sampler_ns": 66750,
+            "stim_python_translation_ns": 386751,
+            "stim_tableau_construct_ns": 11658,
+            "stim_terminal_bulk_sample_ns": 59409,
+            "stim_three_basis_probability_queries_ns": 58018,
+            "stim_three_marginal_queries_ns": 37546
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              504,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              520
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              498,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              526
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 26299,
+            "affine_terminal_sample_ns": 264728,
+            "affine_three_marginal_queries_ns": 17957,
+            "affine_three_signed_amplitude_queries_ns": 9304,
+            "certificate_build_ns": 67972,
+            "certificate_canonical_encode_ns": 19098,
+            "certificate_verified_replay_ns": 83065,
+            "stim_bool_rows_to_python_ints_ns": 1905042,
+            "stim_prepare_compiled_sampler_ns": 62955,
+            "stim_python_translation_ns": 343086,
+            "stim_tableau_construct_ns": 8422,
+            "stim_terminal_bulk_sample_ns": 37447,
+            "stim_three_basis_probability_queries_ns": 49545,
+            "stim_three_marginal_queries_ns": 36615
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              524,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              500
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              520,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              504
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 20020,
+            "affine_terminal_sample_ns": 234753,
+            "affine_three_marginal_queries_ns": 15122,
+            "affine_three_signed_amplitude_queries_ns": 6700,
+            "certificate_build_ns": 49635,
+            "certificate_canonical_encode_ns": 15774,
+            "certificate_verified_replay_ns": 70616,
+            "stim_bool_rows_to_python_ints_ns": 1918543,
+            "stim_prepare_compiled_sampler_ns": 64987,
+            "stim_python_translation_ns": 342113,
+            "stim_tableau_construct_ns": 8904,
+            "stim_terminal_bulk_sample_ns": 43626,
+            "stim_three_basis_probability_queries_ns": 50936,
+            "stim_three_marginal_queries_ns": 37076
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              491,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              533
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0205078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              505,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              519
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0068359375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 26290,
+            "affine_terminal_sample_ns": 241533,
+            "affine_three_marginal_queries_ns": 17946,
+            "affine_three_signed_amplitude_queries_ns": 9044,
+            "certificate_build_ns": 63345,
+            "certificate_canonical_encode_ns": 18518,
+            "certificate_verified_replay_ns": 81683,
+            "stim_bool_rows_to_python_ints_ns": 1936590,
+            "stim_prepare_compiled_sampler_ns": 63726,
+            "stim_python_translation_ns": 384337,
+            "stim_tableau_construct_ns": 9364,
+            "stim_terminal_bulk_sample_ns": 37056,
+            "stim_three_basis_probability_queries_ns": 49053,
+            "stim_three_marginal_queries_ns": 36745
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              528,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              496
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 20541,
+            "affine_terminal_sample_ns": 236645,
+            "affine_three_marginal_queries_ns": 14943,
+            "affine_three_signed_amplitude_queries_ns": 6450,
+            "certificate_build_ns": 48633,
+            "certificate_canonical_encode_ns": 15954,
+            "certificate_verified_replay_ns": 67552,
+            "stim_bool_rows_to_python_ints_ns": 1912724,
+            "stim_prepare_compiled_sampler_ns": 102674,
+            "stim_python_translation_ns": 357297,
+            "stim_tableau_construct_ns": 8693,
+            "stim_terminal_bulk_sample_ns": 44607,
+            "stim_three_basis_probability_queries_ns": 49614,
+            "stim_three_marginal_queries_ns": 36945
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              526,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              498
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              489,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              535
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0224609375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 25498,
+            "affine_terminal_sample_ns": 237597,
+            "affine_three_marginal_queries_ns": 17416,
+            "affine_three_signed_amplitude_queries_ns": 8322,
+            "certificate_build_ns": 67592,
+            "certificate_canonical_encode_ns": 18438,
+            "certificate_verified_replay_ns": 82785,
+            "stim_bool_rows_to_python_ints_ns": 1936640,
+            "stim_prepare_compiled_sampler_ns": 68393,
+            "stim_python_translation_ns": 332729,
+            "stim_tableau_construct_ns": 7501,
+            "stim_terminal_bulk_sample_ns": 36825,
+            "stim_three_basis_probability_queries_ns": 47151,
+            "stim_three_marginal_queries_ns": 36936
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 14996,
+          "post_import_peak_kib": 14984
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15068,
+          "post_import_peak_kib": 15028
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31684,
+          "post_import_peak_kib": 31012
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 26299,
+          "median_ns": 24767.0,
+          "min_ns": 20020
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 264728,
+          "median_ns": 239535.0,
+          "min_ns": 234753
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 17957,
+          "median_ns": 17176.0,
+          "min_ns": 14943
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 9304,
+          "median_ns": 8222.0,
+          "min_ns": 6450
+        },
+        "certificate_build_ns": {
+          "max_ns": 67972,
+          "median_ns": 58608.0,
+          "min_ns": 48633
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 19098,
+          "median_ns": 17747.0,
+          "min_ns": 15774
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 83065,
+          "median_ns": 80351.0,
+          "min_ns": 67552
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1941577,
+          "median_ns": 1927566.5,
+          "min_ns": 1905042
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 102674,
+          "median_ns": 65868.5,
+          "min_ns": 62955
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 386751,
+          "median_ns": 350191.5,
+          "min_ns": 332729
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 11658,
+          "median_ns": 8798.5,
+          "min_ns": 7501
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 59409,
+          "median_ns": 40536.5,
+          "min_ns": 36825
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 58018,
+          "median_ns": 49579.5,
+          "min_ns": 47151
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 37546,
+          "median_ns": 36940.5,
+          "min_ns": 36615
+        }
+      },
+      "support_cardinality_log2": 1,
+      "support_rank": 1,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 444139.3790123955,
+        "affine_terminal_shots_per_second": 4274949.3810925335,
+        "stim_precompiled_terminal_shots_per_second": 25261184.36470835,
+        "stim_tableau_construction_gates_per_second": 1250213.10450645
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            523
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0107421875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            526,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            498
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 34992,
+          "affine_terminal_sample_ns": 283306,
+          "affine_three_marginal_queries_ns": 26790,
+          "affine_three_signed_amplitude_queries_ns": 15413,
+          "certificate_build_ns": 101102,
+          "certificate_canonical_encode_ns": 21372,
+          "certificate_verified_replay_ns": 204006,
+          "stim_bool_rows_to_python_ints_ns": 1954987,
+          "stim_prepare_compiled_sampler_ns": 82965,
+          "stim_python_translation_ns": 475995,
+          "stim_tableau_construct_ns": 25518,
+          "stim_terminal_bulk_sample_ns": 384097,
+          "stim_three_basis_probability_queries_ns": 69315,
+          "stim_three_marginal_queries_ns": 69895
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          10
+        ],
+        [
+          -1,
+          10
+        ],
+        [
+          -1,
+          10
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1023
+      ],
+      "canonical_circuit_sha256": "d8e121982a5a4acffc09adc07410252acf17df07a53c02ec1c6a3832504a1cbf",
+      "case_measurement_wires": [
+        9,
+        0,
+        5,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 874,
+        "certificate_sha256": "b5d302ba278fc8907a348c8ef6727af696bf707de8e5809ef61b43c2a9e45a14",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 15,
+          "hadamards": 10,
+          "probabilities": 3,
+          "qubits": 10,
+          "rank": 10,
+          "record_sha256": "4dd000bb9a1d73f839c19e3b9e6a5e1d04242b6a0706ea3a2aa214543563ce49",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 335
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "family": "signed-full-support-product",
+      "gate_count": 15,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 10,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              53,
+              52,
+              73,
+              73,
+              65,
+              62,
+              71,
+              68,
+              74,
+              63,
+              64,
+              64,
+              45,
+              58,
+              62,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              79,
+              66,
+              53,
+              51,
+              57,
+              62,
+              67,
+              74,
+              62,
+              64,
+              69,
+              55,
+              65,
+              61,
+              66,
+              73
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0146484375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 30116,
+            "affine_terminal_sample_ns": 346170,
+            "affine_three_marginal_queries_ns": 32699,
+            "affine_three_signed_amplitude_queries_ns": 17186,
+            "certificate_build_ns": 190135,
+            "certificate_canonical_encode_ns": 15583,
+            "certificate_verified_replay_ns": 103536,
+            "stim_bool_rows_to_python_ints_ns": 1582287,
+            "stim_prepare_compiled_sampler_ns": 75243,
+            "stim_python_translation_ns": 289535,
+            "stim_tableau_construct_ns": 12770,
+            "stim_terminal_bulk_sample_ns": 46670,
+            "stim_three_basis_probability_queries_ns": 245058,
+            "stim_three_marginal_queries_ns": 160351
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              72,
+              70,
+              60,
+              59,
+              56,
+              75,
+              54,
+              75,
+              63,
+              56,
+              61,
+              66,
+              77,
+              54,
+              61,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              59,
+              74,
+              75,
+              63,
+              61,
+              55,
+              74,
+              69,
+              53,
+              65,
+              67,
+              52,
+              61,
+              70,
+              52,
+              74
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 37125,
+            "affine_terminal_sample_ns": 327582,
+            "affine_three_marginal_queries_ns": 34492,
+            "affine_three_signed_amplitude_queries_ns": 21472,
+            "certificate_build_ns": 454092,
+            "certificate_canonical_encode_ns": 71627,
+            "certificate_verified_replay_ns": 113150,
+            "stim_bool_rows_to_python_ints_ns": 1413864,
+            "stim_prepare_compiled_sampler_ns": 250396,
+            "stim_python_translation_ns": 264217,
+            "stim_tableau_construct_ns": 8032,
+            "stim_terminal_bulk_sample_ns": 35834,
+            "stim_three_basis_probability_queries_ns": 194583,
+            "stim_three_marginal_queries_ns": 170857
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              58,
+              68,
+              54,
+              57,
+              65,
+              58,
+              59,
+              69,
+              73,
+              66,
+              80,
+              68,
+              73,
+              62,
+              62,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              73,
+              71,
+              65,
+              69,
+              57,
+              61,
+              74,
+              53,
+              65,
+              72,
+              61,
+              56,
+              58,
+              63,
+              71,
+              55
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0107421875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 79960,
+            "affine_terminal_sample_ns": 613432,
+            "affine_three_marginal_queries_ns": 32229,
+            "affine_three_signed_amplitude_queries_ns": 18197,
+            "certificate_build_ns": 87432,
+            "certificate_canonical_encode_ns": 15494,
+            "certificate_verified_replay_ns": 104176,
+            "stim_bool_rows_to_python_ints_ns": 1774085,
+            "stim_prepare_compiled_sampler_ns": 59169,
+            "stim_python_translation_ns": 319911,
+            "stim_tableau_construct_ns": 13340,
+            "stim_terminal_bulk_sample_ns": 43946,
+            "stim_three_basis_probability_queries_ns": 307812,
+            "stim_three_marginal_queries_ns": 77927
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              67,
+              51,
+              54,
+              67,
+              58,
+              54,
+              70,
+              72,
+              78,
+              64,
+              61,
+              79,
+              46,
+              74,
+              57,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              71,
+              63,
+              58,
+              70,
+              67,
+              62,
+              57,
+              76,
+              63,
+              63,
+              67,
+              51,
+              53,
+              63,
+              71,
+              69
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 59880,
+            "affine_terminal_sample_ns": 373701,
+            "affine_three_marginal_queries_ns": 35233,
+            "affine_three_signed_amplitude_queries_ns": 20280,
+            "certificate_build_ns": 97216,
+            "certificate_canonical_encode_ns": 16174,
+            "certificate_verified_replay_ns": 108263,
+            "stim_bool_rows_to_python_ints_ns": 1567875,
+            "stim_prepare_compiled_sampler_ns": 51948,
+            "stim_python_translation_ns": 251948,
+            "stim_tableau_construct_ns": 7942,
+            "stim_terminal_bulk_sample_ns": 34782,
+            "stim_three_basis_probability_queries_ns": 226009,
+            "stim_three_marginal_queries_ns": 77897
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              62,
+              68,
+              64,
+              60,
+              68,
+              51,
+              52,
+              75,
+              61,
+              51,
+              60,
+              71,
+              70,
+              65,
+              70,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              58,
+              69,
+              59,
+              54,
+              74,
+              50,
+              66,
+              64,
+              70,
+              70,
+              55,
+              70,
+              74,
+              63,
+              60,
+              68
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 30586,
+            "affine_terminal_sample_ns": 373551,
+            "affine_three_marginal_queries_ns": 32599,
+            "affine_three_signed_amplitude_queries_ns": 17186,
+            "certificate_build_ns": 75984,
+            "certificate_canonical_encode_ns": 78308,
+            "certificate_verified_replay_ns": 115925,
+            "stim_bool_rows_to_python_ints_ns": 1397740,
+            "stim_prepare_compiled_sampler_ns": 52349,
+            "stim_python_translation_ns": 263906,
+            "stim_tableau_construct_ns": 8082,
+            "stim_terminal_bulk_sample_ns": 35834,
+            "stim_three_basis_probability_queries_ns": 230816,
+            "stim_three_marginal_queries_ns": 78328
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              64,
+              72,
+              62,
+              59,
+              69,
+              59,
+              71,
+              52,
+              58,
+              74,
+              70,
+              69,
+              60,
+              55,
+              72,
+              58
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              61,
+              59,
+              63,
+              67,
+              52,
+              52,
+              58,
+              78,
+              56,
+              68,
+              61,
+              69,
+              75,
+              66,
+              67,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 35603,
+            "affine_terminal_sample_ns": 308764,
+            "affine_three_marginal_queries_ns": 34752,
+            "affine_three_signed_amplitude_queries_ns": 20080,
+            "certificate_build_ns": 115283,
+            "certificate_canonical_encode_ns": 16675,
+            "certificate_verified_replay_ns": 107862,
+            "stim_bool_rows_to_python_ints_ns": 1676629,
+            "stim_prepare_compiled_sampler_ns": 107591,
+            "stim_python_translation_ns": 284888,
+            "stim_tableau_construct_ns": 7531,
+            "stim_terminal_bulk_sample_ns": 34232,
+            "stim_three_basis_probability_queries_ns": 193190,
+            "stim_three_marginal_queries_ns": 78568
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15000,
+          "post_import_peak_kib": 14988
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15076,
+          "post_import_peak_kib": 15032
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31728,
+          "post_import_peak_kib": 31052
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 79960,
+          "median_ns": 36364.0,
+          "min_ns": 30116
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 613432,
+          "median_ns": 359860.5,
+          "min_ns": 308764
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 35233,
+          "median_ns": 33595.5,
+          "min_ns": 32229
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 21472,
+          "median_ns": 19138.5,
+          "min_ns": 17186
+        },
+        "certificate_build_ns": {
+          "max_ns": 454092,
+          "median_ns": 106249.5,
+          "min_ns": 75984
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 78308,
+          "median_ns": 16424.5,
+          "min_ns": 15494
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 115925,
+          "median_ns": 108062.5,
+          "min_ns": 103536
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1774085,
+          "median_ns": 1575081.0,
+          "min_ns": 1397740
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 250396,
+          "median_ns": 67206.0,
+          "min_ns": 51948
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 319911,
+          "median_ns": 274552.5,
+          "min_ns": 251948
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 13340,
+          "median_ns": 8057.0,
+          "min_ns": 7531
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 46670,
+          "median_ns": 35834.0,
+          "min_ns": 34232
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 307812,
+          "median_ns": 228412.5,
+          "min_ns": 193190
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 170857,
+          "median_ns": 78448.0,
+          "min_ns": 77897
+        }
+      },
+      "support_cardinality_log2": 10,
+      "support_rank": 10,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 412495.8750412496,
+        "affine_terminal_shots_per_second": 2845547.0939433477,
+        "stim_precompiled_terminal_shots_per_second": 28576212.535580732,
+        "stim_tableau_construction_gates_per_second": 1861735.1371478217
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            74,
+            63,
+            59,
+            61,
+            61,
+            83,
+            45,
+            59,
+            65,
+            71,
+            71,
+            51,
+            59,
+            71,
+            67,
+            64
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0185546875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            73,
+            67,
+            65,
+            62,
+            67,
+            63,
+            56,
+            71,
+            60,
+            60,
+            63,
+            65,
+            73,
+            63,
+            68,
+            48
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.015625
+        },
+        "timings_ns": {
+          "affine_construct_ns": 50596,
+          "affine_terminal_sample_ns": 373872,
+          "affine_three_marginal_queries_ns": 38087,
+          "affine_three_signed_amplitude_queries_ns": 25608,
+          "certificate_build_ns": 121793,
+          "certificate_canonical_encode_ns": 17837,
+          "certificate_verified_replay_ns": 133571,
+          "stim_bool_rows_to_python_ints_ns": 5052931,
+          "stim_prepare_compiled_sampler_ns": 65479,
+          "stim_python_translation_ns": 428925,
+          "stim_tableau_construct_ns": 25158,
+          "stim_terminal_bulk_sample_ns": 67722,
+          "stim_three_basis_probability_queries_ns": 210136,
+          "stim_three_marginal_queries_ns": 78098
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1048575
+      ],
+      "canonical_circuit_sha256": "b745a1f95a192bd068683569b313b3ce7c9927ab9dc1d48fa09faa9e398bbbc3",
+      "case_measurement_wires": [
+        19,
+        0,
+        10,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 975,
+        "certificate_sha256": "11b0a0e620b69ed004a7d39d21d53b69e3a9329f2c09224eef46454d05df718b",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 21,
+          "hadamards": 1,
+          "probabilities": 3,
+          "qubits": 20,
+          "rank": 1,
+          "record_sha256": "6851bbe2dbf3ea51905172198a7abff0b19514420cb0b9aa8182e76dcdab16bc",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 70
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "family": "signed-ghz",
+      "gate_count": 21,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 20,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              516,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              508
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.00390625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 26149,
+            "affine_terminal_sample_ns": 244638,
+            "affine_three_marginal_queries_ns": 12609,
+            "affine_three_signed_amplitude_queries_ns": 5849,
+            "certificate_build_ns": 52910,
+            "certificate_canonical_encode_ns": 14923,
+            "certificate_verified_replay_ns": 125188,
+            "stim_bool_rows_to_python_ints_ns": 1545401,
+            "stim_prepare_compiled_sampler_ns": 47972,
+            "stim_python_translation_ns": 496546,
+            "stim_tableau_construct_ns": 9404,
+            "stim_terminal_bulk_sample_ns": 48392,
+            "stim_three_basis_probability_queries_ns": 44697,
+            "stim_three_marginal_queries_ns": 25799
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              504,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              520
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              498,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              526
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 32749,
+            "affine_terminal_sample_ns": 179419,
+            "affine_three_marginal_queries_ns": 14923,
+            "affine_three_signed_amplitude_queries_ns": 8783,
+            "certificate_build_ns": 67962,
+            "certificate_canonical_encode_ns": 69534,
+            "certificate_verified_replay_ns": 119429,
+            "stim_bool_rows_to_python_ints_ns": 1389207,
+            "stim_prepare_compiled_sampler_ns": 48563,
+            "stim_python_translation_ns": 447252,
+            "stim_tableau_construct_ns": 8623,
+            "stim_terminal_bulk_sample_ns": 51077,
+            "stim_three_basis_probability_queries_ns": 40471,
+            "stim_three_marginal_queries_ns": 25669
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              524,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              500
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              520,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              504
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 26560,
+            "affine_terminal_sample_ns": 241943,
+            "affine_three_marginal_queries_ns": 13781,
+            "affine_three_signed_amplitude_queries_ns": 6399,
+            "certificate_build_ns": 52308,
+            "certificate_canonical_encode_ns": 15573,
+            "certificate_verified_replay_ns": 76565,
+            "stim_bool_rows_to_python_ints_ns": 2104251,
+            "stim_prepare_compiled_sampler_ns": 50296,
+            "stim_python_translation_ns": 619581,
+            "stim_tableau_construct_ns": 10646,
+            "stim_terminal_bulk_sample_ns": 41953,
+            "stim_three_basis_probability_queries_ns": 45028,
+            "stim_three_marginal_queries_ns": 26000
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              491,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              533
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0205078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              505,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              519
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0068359375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 30716,
+            "affine_terminal_sample_ns": 260682,
+            "affine_three_marginal_queries_ns": 15694,
+            "affine_three_signed_amplitude_queries_ns": 8663,
+            "certificate_build_ns": 64607,
+            "certificate_canonical_encode_ns": 18258,
+            "certificate_verified_replay_ns": 83956,
+            "stim_bool_rows_to_python_ints_ns": 1590699,
+            "stim_prepare_compiled_sampler_ns": 49093,
+            "stim_python_translation_ns": 627432,
+            "stim_tableau_construct_ns": 10876,
+            "stim_terminal_bulk_sample_ns": 35564,
+            "stim_three_basis_probability_queries_ns": 43646,
+            "stim_three_marginal_queries_ns": 25889
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              528,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              496
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 30766,
+            "affine_terminal_sample_ns": 210276,
+            "affine_three_marginal_queries_ns": 12930,
+            "affine_three_signed_amplitude_queries_ns": 6119,
+            "certificate_build_ns": 50826,
+            "certificate_canonical_encode_ns": 14782,
+            "certificate_verified_replay_ns": 112449,
+            "stim_bool_rows_to_python_ints_ns": 1381946,
+            "stim_prepare_compiled_sampler_ns": 119349,
+            "stim_python_translation_ns": 649757,
+            "stim_tableau_construct_ns": 9764,
+            "stim_terminal_bulk_sample_ns": 40881,
+            "stim_three_basis_probability_queries_ns": 70936,
+            "stim_three_marginal_queries_ns": 51086
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              526,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              498
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              489,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              535
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0224609375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 33000,
+            "affine_terminal_sample_ns": 178869,
+            "affine_three_marginal_queries_ns": 15003,
+            "affine_three_signed_amplitude_queries_ns": 8243,
+            "certificate_build_ns": 59910,
+            "certificate_canonical_encode_ns": 17616,
+            "certificate_verified_replay_ns": 147011,
+            "stim_bool_rows_to_python_ints_ns": 1335226,
+            "stim_prepare_compiled_sampler_ns": 47140,
+            "stim_python_translation_ns": 476025,
+            "stim_tableau_construct_ns": 8203,
+            "stim_terminal_bulk_sample_ns": 32359,
+            "stim_three_basis_probability_queries_ns": 41122,
+            "stim_three_marginal_queries_ns": 25428
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 14996,
+          "post_import_peak_kib": 14984
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15064,
+          "post_import_peak_kib": 15024
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31628,
+          "post_import_peak_kib": 30952
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 33000,
+          "median_ns": 30741.0,
+          "min_ns": 26149
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 260682,
+          "median_ns": 226109.5,
+          "min_ns": 178869
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 15694,
+          "median_ns": 14352.0,
+          "min_ns": 12609
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 8783,
+          "median_ns": 7321.0,
+          "min_ns": 5849
+        },
+        "certificate_build_ns": {
+          "max_ns": 67962,
+          "median_ns": 56410.0,
+          "min_ns": 50826
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 69534,
+          "median_ns": 16594.5,
+          "min_ns": 14782
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 147011,
+          "median_ns": 115939.0,
+          "min_ns": 76565
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 2104251,
+          "median_ns": 1467304.0,
+          "min_ns": 1335226
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 119349,
+          "median_ns": 48828.0,
+          "min_ns": 47140
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 649757,
+          "median_ns": 558063.5,
+          "min_ns": 447252
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 10876,
+          "median_ns": 9584.0,
+          "min_ns": 8203
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 51077,
+          "median_ns": 41417.0,
+          "min_ns": 32359
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 70936,
+          "median_ns": 44171.5,
+          "min_ns": 40471
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 51086,
+          "median_ns": 25844.0,
+          "min_ns": 25428
+        }
+      },
+      "support_cardinality_log2": 1,
+      "support_rank": 1,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 683126.7688103835,
+        "affine_terminal_shots_per_second": 4528779.197689615,
+        "stim_precompiled_terminal_shots_per_second": 24724147.089359444,
+        "stim_tableau_construction_gates_per_second": 2191151.919866444
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            523
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0107421875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            526,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            498
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 42614,
+          "affine_terminal_sample_ns": 201483,
+          "affine_three_marginal_queries_ns": 18859,
+          "affine_three_signed_amplitude_queries_ns": 11217,
+          "certificate_build_ns": 84377,
+          "certificate_canonical_encode_ns": 18418,
+          "certificate_verified_replay_ns": 100441,
+          "stim_bool_rows_to_python_ints_ns": 1352562,
+          "stim_prepare_compiled_sampler_ns": 68914,
+          "stim_python_translation_ns": 635545,
+          "stim_tableau_construct_ns": 26329,
+          "stim_terminal_bulk_sample_ns": 69875,
+          "stim_three_basis_probability_queries_ns": 96345,
+          "stim_three_marginal_queries_ns": 26590
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          20
+        ],
+        [
+          -1,
+          20
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1048575
+      ],
+      "canonical_circuit_sha256": "337628e2d12c98a5db02400298634d181ea9c372ffd319130c217f70ac67b4aa",
+      "case_measurement_wires": [
+        19,
+        0,
+        10,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 1129,
+        "certificate_sha256": "dce48149925b230afbf2e9ac565b31485201ed07a7d70d33df72aa93919f2af5",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 30,
+          "hadamards": 20,
+          "probabilities": 3,
+          "qubits": 20,
+          "rank": 20,
+          "record_sha256": "a64c273b7e61308372f18001118360c17a303d22cfccf67793fe9ba6c1165897",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 1045
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "family": "signed-full-support-product",
+      "gate_count": 30,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 20,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              53,
+              52,
+              73,
+              73,
+              65,
+              62,
+              71,
+              68,
+              74,
+              63,
+              64,
+              64,
+              45,
+              58,
+              62,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              58,
+              81,
+              56,
+              68,
+              72,
+              53,
+              56,
+              65,
+              58,
+              69,
+              59,
+              89,
+              55,
+              70,
+              56,
+              59
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0244140625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 59189,
+            "affine_terminal_sample_ns": 317477,
+            "affine_three_marginal_queries_ns": 50706,
+            "affine_three_signed_amplitude_queries_ns": 27261,
+            "certificate_build_ns": 126630,
+            "certificate_canonical_encode_ns": 17266,
+            "certificate_verified_replay_ns": 179029,
+            "stim_bool_rows_to_python_ints_ns": 1361445,
+            "stim_prepare_compiled_sampler_ns": 53962,
+            "stim_python_translation_ns": 491118,
+            "stim_tableau_construct_ns": 8933,
+            "stim_terminal_bulk_sample_ns": 39479,
+            "stim_three_basis_probability_queries_ns": 398689,
+            "stim_three_marginal_queries_ns": 78548
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              72,
+              70,
+              60,
+              59,
+              56,
+              75,
+              54,
+              75,
+              63,
+              56,
+              61,
+              66,
+              77,
+              54,
+              61,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              52,
+              66,
+              64,
+              84,
+              64,
+              67,
+              67,
+              66,
+              64,
+              55,
+              61,
+              50,
+              62,
+              68,
+              56,
+              78
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01953125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 66469,
+            "affine_terminal_sample_ns": 315224,
+            "affine_three_marginal_queries_ns": 51837,
+            "affine_three_signed_amplitude_queries_ns": 29985,
+            "certificate_build_ns": 137817,
+            "certificate_canonical_encode_ns": 20341,
+            "certificate_verified_replay_ns": 310897,
+            "stim_bool_rows_to_python_ints_ns": 1410248,
+            "stim_prepare_compiled_sampler_ns": 48623,
+            "stim_python_translation_ns": 493622,
+            "stim_tableau_construct_ns": 6800,
+            "stim_terminal_bulk_sample_ns": 32819,
+            "stim_three_basis_probability_queries_ns": 374632,
+            "stim_three_marginal_queries_ns": 78157
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              58,
+              68,
+              54,
+              57,
+              65,
+              58,
+              59,
+              69,
+              73,
+              66,
+              80,
+              68,
+              73,
+              62,
+              62,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              65,
+              61,
+              62,
+              75,
+              72,
+              64,
+              60,
+              64,
+              51,
+              82,
+              55,
+              62,
+              69,
+              56,
+              49,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 61402,
+            "affine_terminal_sample_ns": 317567,
+            "affine_three_marginal_queries_ns": 50476,
+            "affine_three_signed_amplitude_queries_ns": 27501,
+            "certificate_build_ns": 114902,
+            "certificate_canonical_encode_ns": 17596,
+            "certificate_verified_replay_ns": 179800,
+            "stim_bool_rows_to_python_ints_ns": 1532312,
+            "stim_prepare_compiled_sampler_ns": 52458,
+            "stim_python_translation_ns": 494042,
+            "stim_tableau_construct_ns": 8282,
+            "stim_terminal_bulk_sample_ns": 36915,
+            "stim_three_basis_probability_queries_ns": 395834,
+            "stim_three_marginal_queries_ns": 77446
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              67,
+              51,
+              54,
+              67,
+              58,
+              54,
+              70,
+              72,
+              78,
+              64,
+              61,
+              79,
+              46,
+              74,
+              57,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              75,
+              61,
+              50,
+              78,
+              71,
+              56,
+              70,
+              63,
+              65,
+              54,
+              55,
+              55,
+              65,
+              58,
+              75,
+              73
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 67672,
+            "affine_terminal_sample_ns": 323876,
+            "affine_three_marginal_queries_ns": 53561,
+            "affine_three_signed_amplitude_queries_ns": 102143,
+            "certificate_build_ns": 120762,
+            "certificate_canonical_encode_ns": 20550,
+            "certificate_verified_replay_ns": 198147,
+            "stim_bool_rows_to_python_ints_ns": 1516308,
+            "stim_prepare_compiled_sampler_ns": 51688,
+            "stim_python_translation_ns": 549966,
+            "stim_tableau_construct_ns": 9113,
+            "stim_terminal_bulk_sample_ns": 34121,
+            "stim_three_basis_probability_queries_ns": 405560,
+            "stim_three_marginal_queries_ns": 79249
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              62,
+              68,
+              64,
+              60,
+              68,
+              51,
+              52,
+              75,
+              61,
+              51,
+              60,
+              71,
+              70,
+              65,
+              70,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              70,
+              57,
+              56,
+              61,
+              58,
+              66,
+              63,
+              63,
+              66,
+              74,
+              55,
+              57,
+              72,
+              65,
+              68,
+              73
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.009765625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 60110,
+            "affine_terminal_sample_ns": 387342,
+            "affine_three_marginal_queries_ns": 57717,
+            "affine_three_signed_amplitude_queries_ns": 26970,
+            "certificate_build_ns": 121973,
+            "certificate_canonical_encode_ns": 19650,
+            "certificate_verified_replay_ns": 179970,
+            "stim_bool_rows_to_python_ints_ns": 1319172,
+            "stim_prepare_compiled_sampler_ns": 49765,
+            "stim_python_translation_ns": 542134,
+            "stim_tableau_construct_ns": 9475,
+            "stim_terminal_bulk_sample_ns": 56796,
+            "stim_three_basis_probability_queries_ns": 376746,
+            "stim_three_marginal_queries_ns": 78888
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              64,
+              72,
+              62,
+              59,
+              69,
+              59,
+              71,
+              52,
+              58,
+              74,
+              70,
+              69,
+              60,
+              55,
+              72,
+              58
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              60,
+              64,
+              66,
+              76,
+              56,
+              44,
+              60,
+              64,
+              57,
+              65,
+              69,
+              64,
+              62,
+              81,
+              63,
+              73
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01953125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 66570,
+            "affine_terminal_sample_ns": 377097,
+            "affine_three_marginal_queries_ns": 52238,
+            "affine_three_signed_amplitude_queries_ns": 30196,
+            "certificate_build_ns": 125969,
+            "certificate_canonical_encode_ns": 21873,
+            "certificate_verified_replay_ns": 226480,
+            "stim_bool_rows_to_python_ints_ns": 1357359,
+            "stim_prepare_compiled_sampler_ns": 60872,
+            "stim_python_translation_ns": 476185,
+            "stim_tableau_construct_ns": 5689,
+            "stim_terminal_bulk_sample_ns": 35694,
+            "stim_three_basis_probability_queries_ns": 576186,
+            "stim_three_marginal_queries_ns": 78198
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 14996,
+          "post_import_peak_kib": 14988
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15076,
+          "post_import_peak_kib": 15020
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31732,
+          "post_import_peak_kib": 31120
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          20
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 67672,
+          "median_ns": 63935.5,
+          "min_ns": 59189
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 387342,
+          "median_ns": 320721.5,
+          "min_ns": 315224
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 57717,
+          "median_ns": 52037.5,
+          "min_ns": 50476
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 102143,
+          "median_ns": 28743.0,
+          "min_ns": 26970
+        },
+        "certificate_build_ns": {
+          "max_ns": 137817,
+          "median_ns": 123971.0,
+          "min_ns": 114902
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 21873,
+          "median_ns": 19995.5,
+          "min_ns": 17266
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 310897,
+          "median_ns": 189058.5,
+          "min_ns": 179029
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1532312,
+          "median_ns": 1385846.5,
+          "min_ns": 1319172
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 60872,
+          "median_ns": 52073.0,
+          "min_ns": 48623
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 549966,
+          "median_ns": 493832.0,
+          "min_ns": 476185
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 9475,
+          "median_ns": 8607.5,
+          "min_ns": 5689
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 56796,
+          "median_ns": 36304.5,
+          "min_ns": 32819
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 576186,
+          "median_ns": 397261.5,
+          "min_ns": 374632
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 79249,
+          "median_ns": 78373.0,
+          "min_ns": 77446
+        }
+      },
+      "support_cardinality_log2": 20,
+      "support_rank": 20,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 469222.88869251043,
+        "affine_terminal_shots_per_second": 3192801.2309745373,
+        "stim_precompiled_terminal_shots_per_second": 28205869.795755345,
+        "stim_tableau_construction_gates_per_second": 3485332.558814987
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            74,
+            63,
+            59,
+            61,
+            61,
+            83,
+            45,
+            59,
+            65,
+            71,
+            71,
+            51,
+            59,
+            71,
+            67,
+            64
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0185546875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            58,
+            66,
+            56,
+            57,
+            86,
+            60,
+            75,
+            66,
+            77,
+            55,
+            58,
+            58,
+            55,
+            69,
+            61,
+            67
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.021484375
+        },
+        "timings_ns": {
+          "affine_construct_ns": 87211,
+          "affine_terminal_sample_ns": 323026,
+          "affine_three_marginal_queries_ns": 57146,
+          "affine_three_signed_amplitude_queries_ns": 35263,
+          "certificate_build_ns": 142844,
+          "certificate_canonical_encode_ns": 20681,
+          "certificate_verified_replay_ns": 205408,
+          "stim_bool_rows_to_python_ints_ns": 1469527,
+          "stim_prepare_compiled_sampler_ns": 60431,
+          "stim_python_translation_ns": 580932,
+          "stim_tableau_construct_ns": 23966,
+          "stim_terminal_bulk_sample_ns": 62134,
+          "stim_three_basis_probability_queries_ns": 393772,
+          "stim_three_marginal_queries_ns": 79430
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1125899906842623
+      ],
+      "canonical_circuit_sha256": "8a8a8939e0b816d291df0ccd76f5b4f72785f9900f968ef17947718250b1a090",
+      "case_measurement_wires": [
+        49,
+        0,
+        25,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 1443,
+        "certificate_sha256": "1bb5209b6d6a2b453bcff5a2cc8c6208c9573e2ce573b90fdd9ee6f241939dfc",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 51,
+          "hadamards": 1,
+          "probabilities": 3,
+          "qubits": 50,
+          "rank": 1,
+          "record_sha256": "156b60423200c6d756380a5f29d3038d2449137bb5cf7e65d7bbc34a14a22303",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 130
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "family": "signed-ghz",
+      "gate_count": 51,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 50,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              516,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              508
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.00390625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 165819,
+            "affine_terminal_sample_ns": 178338,
+            "affine_three_marginal_queries_ns": 15033,
+            "affine_three_signed_amplitude_queries_ns": 7972,
+            "certificate_build_ns": 66090,
+            "certificate_canonical_encode_ns": 56475,
+            "certificate_verified_replay_ns": 119860,
+            "stim_bool_rows_to_python_ints_ns": 1581786,
+            "stim_prepare_compiled_sampler_ns": 109394,
+            "stim_python_translation_ns": 1160703,
+            "stim_tableau_construct_ns": 13180,
+            "stim_terminal_bulk_sample_ns": 53851,
+            "stim_three_basis_probability_queries_ns": 63786,
+            "stim_three_marginal_queries_ns": 34673
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              504,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              520
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              498,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              526
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 60481,
+            "affine_terminal_sample_ns": 311999,
+            "affine_three_marginal_queries_ns": 22173,
+            "affine_three_signed_amplitude_queries_ns": 8974,
+            "certificate_build_ns": 90887,
+            "certificate_canonical_encode_ns": 26260,
+            "certificate_verified_replay_ns": 132730,
+            "stim_bool_rows_to_python_ints_ns": 1555376,
+            "stim_prepare_compiled_sampler_ns": 51577,
+            "stim_python_translation_ns": 1525141,
+            "stim_tableau_construct_ns": 12429,
+            "stim_terminal_bulk_sample_ns": 64126,
+            "stim_three_basis_probability_queries_ns": 62724,
+            "stim_three_marginal_queries_ns": 26009
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              524,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              500
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              520,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              504
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 50826,
+            "affine_terminal_sample_ns": 176525,
+            "affine_three_marginal_queries_ns": 14482,
+            "affine_three_signed_amplitude_queries_ns": 6470,
+            "certificate_build_ns": 58969,
+            "certificate_canonical_encode_ns": 21523,
+            "certificate_verified_replay_ns": 135053,
+            "stim_bool_rows_to_python_ints_ns": 1733995,
+            "stim_prepare_compiled_sampler_ns": 52889,
+            "stim_python_translation_ns": 1176197,
+            "stim_tableau_construct_ns": 13510,
+            "stim_terminal_bulk_sample_ns": 45007,
+            "stim_three_basis_probability_queries_ns": 62163,
+            "stim_three_marginal_queries_ns": 26109
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              491,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              533
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0205078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              505,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              519
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0068359375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 115874,
+            "affine_terminal_sample_ns": 272149,
+            "affine_three_marginal_queries_ns": 16434,
+            "affine_three_signed_amplitude_queries_ns": 10205,
+            "certificate_build_ns": 101943,
+            "certificate_canonical_encode_ns": 25178,
+            "certificate_verified_replay_ns": 192549,
+            "stim_bool_rows_to_python_ints_ns": 1729719,
+            "stim_prepare_compiled_sampler_ns": 49634,
+            "stim_python_translation_ns": 1093283,
+            "stim_tableau_construct_ns": 10786,
+            "stim_terminal_bulk_sample_ns": 36705,
+            "stim_three_basis_probability_queries_ns": 59409,
+            "stim_three_marginal_queries_ns": 25779
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              528,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              496
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 50767,
+            "affine_terminal_sample_ns": 175373,
+            "affine_three_marginal_queries_ns": 13240,
+            "affine_three_signed_amplitude_queries_ns": 6490,
+            "certificate_build_ns": 63505,
+            "certificate_canonical_encode_ns": 23735,
+            "certificate_verified_replay_ns": 209816,
+            "stim_bool_rows_to_python_ints_ns": 2491643,
+            "stim_prepare_compiled_sampler_ns": 64176,
+            "stim_python_translation_ns": 1712513,
+            "stim_tableau_construct_ns": 15023,
+            "stim_terminal_bulk_sample_ns": 50536,
+            "stim_three_basis_probability_queries_ns": 65689,
+            "stim_three_marginal_queries_ns": 55833
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              526,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              498
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              489,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              535
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0224609375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 59229,
+            "affine_terminal_sample_ns": 292720,
+            "affine_three_marginal_queries_ns": 16505,
+            "affine_three_signed_amplitude_queries_ns": 10436,
+            "certificate_build_ns": 91678,
+            "certificate_canonical_encode_ns": 25929,
+            "certificate_verified_replay_ns": 131297,
+            "stim_bool_rows_to_python_ints_ns": 1406283,
+            "stim_prepare_compiled_sampler_ns": 108854,
+            "stim_python_translation_ns": 1305791,
+            "stim_tableau_construct_ns": 15313,
+            "stim_terminal_bulk_sample_ns": 50977,
+            "stim_three_basis_probability_queries_ns": 64647,
+            "stim_three_marginal_queries_ns": 26630
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15012,
+          "post_import_peak_kib": 15004
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15084,
+          "post_import_peak_kib": 15032
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31816,
+          "post_import_peak_kib": 31124
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 165819,
+          "median_ns": 59855.0,
+          "min_ns": 50767
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 311999,
+          "median_ns": 225243.5,
+          "min_ns": 175373
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 22173,
+          "median_ns": 15733.5,
+          "min_ns": 13240
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 10436,
+          "median_ns": 8473.0,
+          "min_ns": 6470
+        },
+        "certificate_build_ns": {
+          "max_ns": 101943,
+          "median_ns": 78488.5,
+          "min_ns": 58969
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 56475,
+          "median_ns": 25553.5,
+          "min_ns": 21523
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 209816,
+          "median_ns": 133891.5,
+          "min_ns": 119860
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 2491643,
+          "median_ns": 1655752.5,
+          "min_ns": 1406283
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 109394,
+          "median_ns": 58532.5,
+          "min_ns": 49634
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 1712513,
+          "median_ns": 1240994.0,
+          "min_ns": 1093283
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 15313,
+          "median_ns": 13345.0,
+          "min_ns": 10786
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 64126,
+          "median_ns": 50756.5,
+          "min_ns": 36705
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 65689,
+          "median_ns": 63255.0,
+          "min_ns": 59409
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 55833,
+          "median_ns": 26369.5,
+          "min_ns": 25779
+        }
+      },
+      "support_cardinality_log2": 1,
+      "support_rank": 1,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 852059.1429287444,
+        "affine_terminal_shots_per_second": 4546191.122052357,
+        "stim_precompiled_terminal_shots_per_second": 20174755.942588635,
+        "stim_tableau_construction_gates_per_second": 3821656.050955414
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            523
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0107421875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            526,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            498
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 68413,
+          "affine_terminal_sample_ns": 186701,
+          "affine_three_marginal_queries_ns": 18518,
+          "affine_three_signed_amplitude_queries_ns": 12880,
+          "certificate_build_ns": 99640,
+          "certificate_canonical_encode_ns": 25098,
+          "certificate_verified_replay_ns": 141102,
+          "stim_bool_rows_to_python_ints_ns": 1510900,
+          "stim_prepare_compiled_sampler_ns": 62604,
+          "stim_python_translation_ns": 1376528,
+          "stim_tableau_construct_ns": 27211,
+          "stim_terminal_bulk_sample_ns": 93831,
+          "stim_three_basis_probability_queries_ns": 84327,
+          "stim_three_marginal_queries_ns": 27341
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          50
+        ],
+        [
+          -1,
+          50
+        ],
+        [
+          -1,
+          50
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1125899906842623
+      ],
+      "canonical_circuit_sha256": "68d59310b097ccca0ead075bd33e3ed810ce46433cc752e0a19e26ca660f0c79",
+      "case_measurement_wires": [
+        49,
+        0,
+        25,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 2060,
+        "certificate_sha256": "42dac1e317434c2945bf3b1f5cd481b324e3e5535ebffe662342440195e03cf8",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 75,
+          "hadamards": 50,
+          "probabilities": 3,
+          "qubits": 50,
+          "rank": 50,
+          "record_sha256": "a7766af919beef52a69c072ce4debbc44c531febd36d36b1951036b5695c3d86",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 5575
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "family": "signed-full-support-product",
+      "gate_count": 75,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 50,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              53,
+              52,
+              73,
+              73,
+              65,
+              62,
+              71,
+              68,
+              74,
+              63,
+              64,
+              64,
+              45,
+              58,
+              62,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              59,
+              57,
+              57,
+              59,
+              71,
+              77,
+              66,
+              63,
+              63,
+              62,
+              78,
+              60,
+              64,
+              63,
+              57,
+              68
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 250106,
+            "affine_terminal_sample_ns": 394403,
+            "affine_three_marginal_queries_ns": 112579,
+            "affine_three_signed_amplitude_queries_ns": 60951,
+            "certificate_build_ns": 233641,
+            "certificate_canonical_encode_ns": 32649,
+            "certificate_verified_replay_ns": 666862,
+            "stim_bool_rows_to_python_ints_ns": 1385832,
+            "stim_prepare_compiled_sampler_ns": 55072,
+            "stim_python_translation_ns": 1203838,
+            "stim_tableau_construct_ns": 11718,
+            "stim_terminal_bulk_sample_ns": 59048,
+            "stim_three_basis_probability_queries_ns": 956587,
+            "stim_three_marginal_queries_ns": 78127
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              72,
+              70,
+              60,
+              59,
+              56,
+              75,
+              54,
+              75,
+              63,
+              56,
+              61,
+              66,
+              77,
+              54,
+              61,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              70,
+              67,
+              72,
+              64,
+              53,
+              59,
+              71,
+              74,
+              60,
+              65,
+              49,
+              65,
+              55,
+              69,
+              68,
+              63
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0146484375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 243156,
+            "affine_terminal_sample_ns": 350747,
+            "affine_three_marginal_queries_ns": 112379,
+            "affine_three_signed_amplitude_queries_ns": 63526,
+            "certificate_build_ns": 4592139,
+            "certificate_canonical_encode_ns": 34933,
+            "certificate_verified_replay_ns": 687774,
+            "stim_bool_rows_to_python_ints_ns": 1381505,
+            "stim_prepare_compiled_sampler_ns": 50886,
+            "stim_python_translation_ns": 1165120,
+            "stim_tableau_construct_ns": 8423,
+            "stim_terminal_bulk_sample_ns": 34031,
+            "stim_three_basis_probability_queries_ns": 946051,
+            "stim_three_marginal_queries_ns": 80040
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              58,
+              68,
+              54,
+              57,
+              65,
+              58,
+              59,
+              69,
+              73,
+              66,
+              80,
+              68,
+              73,
+              62,
+              62,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              52,
+              80,
+              66,
+              49,
+              73,
+              57,
+              76,
+              70,
+              68,
+              61,
+              66,
+              67,
+              54,
+              75,
+              57,
+              53
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 234192,
+            "affine_terminal_sample_ns": 404538,
+            "affine_three_marginal_queries_ns": 111858,
+            "affine_three_signed_amplitude_queries_ns": 61833,
+            "certificate_build_ns": 233671,
+            "certificate_canonical_encode_ns": 33450,
+            "certificate_verified_replay_ns": 688044,
+            "stim_bool_rows_to_python_ints_ns": 1402657,
+            "stim_prepare_compiled_sampler_ns": 54582,
+            "stim_python_translation_ns": 1198671,
+            "stim_tableau_construct_ns": 12389,
+            "stim_terminal_bulk_sample_ns": 46610,
+            "stim_three_basis_probability_queries_ns": 950738,
+            "stim_three_marginal_queries_ns": 79840
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              67,
+              51,
+              54,
+              67,
+              58,
+              54,
+              70,
+              72,
+              78,
+              64,
+              61,
+              79,
+              46,
+              74,
+              57,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              66,
+              73,
+              59,
+              65,
+              61,
+              63,
+              73,
+              64,
+              62,
+              53,
+              56,
+              55,
+              62,
+              65,
+              71,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 237166,
+            "affine_terminal_sample_ns": 337908,
+            "affine_three_marginal_queries_ns": 113330,
+            "affine_three_signed_amplitude_queries_ns": 63966,
+            "certificate_build_ns": 252359,
+            "certificate_canonical_encode_ns": 34382,
+            "certificate_verified_replay_ns": 826141,
+            "stim_bool_rows_to_python_ints_ns": 1331530,
+            "stim_prepare_compiled_sampler_ns": 50356,
+            "stim_python_translation_ns": 1181334,
+            "stim_tableau_construct_ns": 8993,
+            "stim_terminal_bulk_sample_ns": 33160,
+            "stim_three_basis_probability_queries_ns": 956848,
+            "stim_three_marginal_queries_ns": 79229
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              62,
+              68,
+              64,
+              60,
+              68,
+              51,
+              52,
+              75,
+              61,
+              51,
+              60,
+              71,
+              70,
+              65,
+              70,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              56,
+              73,
+              58,
+              59,
+              58,
+              64,
+              70,
+              56,
+              79,
+              52,
+              55,
+              76,
+              67,
+              79,
+              67,
+              55
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0146484375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 232409,
+            "affine_terminal_sample_ns": 335314,
+            "affine_three_marginal_queries_ns": 112329,
+            "affine_three_signed_amplitude_queries_ns": 61122,
+            "certificate_build_ns": 241713,
+            "certificate_canonical_encode_ns": 31337,
+            "certificate_verified_replay_ns": 672510,
+            "stim_bool_rows_to_python_ints_ns": 1349508,
+            "stim_prepare_compiled_sampler_ns": 52569,
+            "stim_python_translation_ns": 1264980,
+            "stim_tableau_construct_ns": 11598,
+            "stim_terminal_bulk_sample_ns": 40932,
+            "stim_three_basis_probability_queries_ns": 951119,
+            "stim_three_marginal_queries_ns": 79800
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              64,
+              72,
+              62,
+              59,
+              69,
+              59,
+              71,
+              52,
+              58,
+              74,
+              70,
+              69,
+              60,
+              55,
+              72,
+              58
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              65,
+              46,
+              55,
+              69,
+              56,
+              57,
+              76,
+              66,
+              66,
+              66,
+              66,
+              71,
+              72,
+              61,
+              70,
+              62
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 239269,
+            "affine_terminal_sample_ns": 356045,
+            "affine_three_marginal_queries_ns": 114162,
+            "affine_three_signed_amplitude_queries_ns": 63976,
+            "certificate_build_ns": 241553,
+            "certificate_canonical_encode_ns": 34412,
+            "certificate_verified_replay_ns": 681154,
+            "stim_bool_rows_to_python_ints_ns": 1329808,
+            "stim_prepare_compiled_sampler_ns": 49714,
+            "stim_python_translation_ns": 1173703,
+            "stim_tableau_construct_ns": 8262,
+            "stim_terminal_bulk_sample_ns": 63185,
+            "stim_three_basis_probability_queries_ns": 941735,
+            "stim_three_marginal_queries_ns": 78749
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15012,
+          "post_import_peak_kib": 15000
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15104,
+          "post_import_peak_kib": 15032
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31760,
+          "post_import_peak_kib": 31132
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          50
+        ],
+        [
+          1,
+          50
+        ],
+        [
+          1,
+          50
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 250106,
+          "median_ns": 238217.5,
+          "min_ns": 232409
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 404538,
+          "median_ns": 353396.0,
+          "min_ns": 335314
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 114162,
+          "median_ns": 112479.0,
+          "min_ns": 111858
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 63976,
+          "median_ns": 62679.5,
+          "min_ns": 60951
+        },
+        "certificate_build_ns": {
+          "max_ns": 4592139,
+          "median_ns": 241633.0,
+          "min_ns": 233641
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 34933,
+          "median_ns": 33916.0,
+          "min_ns": 31337
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 826141,
+          "median_ns": 684464.0,
+          "min_ns": 666862
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1402657,
+          "median_ns": 1365506.5,
+          "min_ns": 1329808
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 55072,
+          "median_ns": 51727.5,
+          "min_ns": 49714
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 1264980,
+          "median_ns": 1190002.5,
+          "min_ns": 1165120
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 12389,
+          "median_ns": 10295.5,
+          "min_ns": 8262
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 63185,
+          "median_ns": 43771.0,
+          "min_ns": 33160
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 956848,
+          "median_ns": 950928.5,
+          "min_ns": 941735
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 80040,
+          "median_ns": 79514.5,
+          "min_ns": 78127
+        }
+      },
+      "support_cardinality_log2": 50,
+      "support_rank": 50,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 314838.3305172794,
+        "affine_terminal_shots_per_second": 2897599.293710172,
+        "stim_precompiled_terminal_shots_per_second": 23394484.93294647,
+        "stim_tableau_construction_gates_per_second": 7284736.049730465
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            74,
+            63,
+            59,
+            61,
+            61,
+            83,
+            45,
+            59,
+            65,
+            71,
+            71,
+            51,
+            59,
+            71,
+            67,
+            64
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0185546875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            66,
+            62,
+            68,
+            71,
+            65,
+            77,
+            58,
+            57,
+            60,
+            63,
+            61,
+            60,
+            78,
+            55,
+            55,
+            68
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 486461,
+          "affine_terminal_sample_ns": 342144,
+          "affine_three_marginal_queries_ns": 134062,
+          "affine_three_signed_amplitude_queries_ns": 68282,
+          "certificate_build_ns": 576816,
+          "certificate_canonical_encode_ns": 33861,
+          "certificate_verified_replay_ns": 673882,
+          "stim_bool_rows_to_python_ints_ns": 1442657,
+          "stim_prepare_compiled_sampler_ns": 230055,
+          "stim_python_translation_ns": 1703208,
+          "stim_tableau_construct_ns": 71638,
+          "stim_terminal_bulk_sample_ns": 139800,
+          "stim_three_basis_probability_queries_ns": 980683,
+          "stim_three_marginal_queries_ns": 79510
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1267650600228229401496703205375
+      ],
+      "canonical_circuit_sha256": "291adfec9300691a6d9be8e8537d1512e2232b9abcc6f96586c7b7247b1439de",
+      "case_measurement_wires": [
+        99,
+        0,
+        50,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 2224,
+        "certificate_sha256": "2b576a12d553cc62bd16f108bf4ca3f91e620f4c91a8754de055b341c3ce0c93",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 101,
+          "hadamards": 1,
+          "probabilities": 3,
+          "qubits": 100,
+          "rank": 1,
+          "record_sha256": "81ffc1d162fc03eadc6d29537392fea9d046e9f0908b813388c8004ef038cb14",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 230
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "family": "signed-ghz",
+      "gate_count": 101,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 100,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              516,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              508
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.00390625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 92739,
+            "affine_terminal_sample_ns": 177216,
+            "affine_three_marginal_queries_ns": 13961,
+            "affine_three_signed_amplitude_queries_ns": 6609,
+            "certificate_build_ns": 82414,
+            "certificate_canonical_encode_ns": 35924,
+            "certificate_verified_replay_ns": 208162,
+            "stim_bool_rows_to_python_ints_ns": 1349117,
+            "stim_prepare_compiled_sampler_ns": 53841,
+            "stim_python_translation_ns": 2137571,
+            "stim_tableau_construct_ns": 14201,
+            "stim_terminal_bulk_sample_ns": 44897,
+            "stim_three_basis_probability_queries_ns": 92749,
+            "stim_three_marginal_queries_ns": 26560
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              504,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              520
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              498,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              526
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 98968,
+            "affine_terminal_sample_ns": 208033,
+            "affine_three_marginal_queries_ns": 15363,
+            "affine_three_signed_amplitude_queries_ns": 8833,
+            "certificate_build_ns": 99209,
+            "certificate_canonical_encode_ns": 36365,
+            "certificate_verified_replay_ns": 188614,
+            "stim_bool_rows_to_python_ints_ns": 1412392,
+            "stim_prepare_compiled_sampler_ns": 52178,
+            "stim_python_translation_ns": 2126304,
+            "stim_tableau_construct_ns": 12889,
+            "stim_terminal_bulk_sample_ns": 39700,
+            "stim_three_basis_probability_queries_ns": 89975,
+            "stim_three_marginal_queries_ns": 26160
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              524,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              500
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              520,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              504
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 91507,
+            "affine_terminal_sample_ns": 175183,
+            "affine_three_marginal_queries_ns": 12448,
+            "affine_three_signed_amplitude_queries_ns": 6189,
+            "certificate_build_ns": 106070,
+            "certificate_canonical_encode_ns": 37386,
+            "certificate_verified_replay_ns": 176736,
+            "stim_bool_rows_to_python_ints_ns": 1317049,
+            "stim_prepare_compiled_sampler_ns": 55113,
+            "stim_python_translation_ns": 2194056,
+            "stim_tableau_construct_ns": 14252,
+            "stim_terminal_bulk_sample_ns": 44066,
+            "stim_three_basis_probability_queries_ns": 92930,
+            "stim_three_marginal_queries_ns": 25959
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              491,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              533
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0205078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              505,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              519
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0068359375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 97566,
+            "affine_terminal_sample_ns": 179580,
+            "affine_three_marginal_queries_ns": 14772,
+            "affine_three_signed_amplitude_queries_ns": 8813,
+            "certificate_build_ns": 103786,
+            "certificate_canonical_encode_ns": 35764,
+            "certificate_verified_replay_ns": 188283,
+            "stim_bool_rows_to_python_ints_ns": 1322827,
+            "stim_prepare_compiled_sampler_ns": 52649,
+            "stim_python_translation_ns": 2208328,
+            "stim_tableau_construct_ns": 13651,
+            "stim_terminal_bulk_sample_ns": 40130,
+            "stim_three_basis_probability_queries_ns": 90126,
+            "stim_three_marginal_queries_ns": 26189
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              528,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              496
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 93070,
+            "affine_terminal_sample_ns": 194542,
+            "affine_three_marginal_queries_ns": 13039,
+            "affine_three_signed_amplitude_queries_ns": 6449,
+            "certificate_build_ns": 84327,
+            "certificate_canonical_encode_ns": 37085,
+            "certificate_verified_replay_ns": 182044,
+            "stim_bool_rows_to_python_ints_ns": 1309808,
+            "stim_prepare_compiled_sampler_ns": 54672,
+            "stim_python_translation_ns": 2781158,
+            "stim_tableau_construct_ns": 17977,
+            "stim_terminal_bulk_sample_ns": 42013,
+            "stim_three_basis_probability_queries_ns": 93370,
+            "stim_three_marginal_queries_ns": 26269
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              526,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              498
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              489,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              535
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0224609375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 101363,
+            "affine_terminal_sample_ns": 196636,
+            "affine_three_marginal_queries_ns": 14852,
+            "affine_three_signed_amplitude_queries_ns": 9784,
+            "certificate_build_ns": 152840,
+            "certificate_canonical_encode_ns": 36986,
+            "certificate_verified_replay_ns": 189024,
+            "stim_bool_rows_to_python_ints_ns": 1314736,
+            "stim_prepare_compiled_sampler_ns": 52078,
+            "stim_python_translation_ns": 2181257,
+            "stim_tableau_construct_ns": 13350,
+            "stim_terminal_bulk_sample_ns": 35564,
+            "stim_three_basis_probability_queries_ns": 89415,
+            "stim_three_marginal_queries_ns": 25949
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15008,
+          "post_import_peak_kib": 14992
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15116,
+          "post_import_peak_kib": 15040
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31960,
+          "post_import_peak_kib": 31256
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 101363,
+          "median_ns": 95318.0,
+          "min_ns": 91507
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 208033,
+          "median_ns": 187061.0,
+          "min_ns": 175183
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 15363,
+          "median_ns": 14366.5,
+          "min_ns": 12448
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 9784,
+          "median_ns": 7711.0,
+          "min_ns": 6189
+        },
+        "certificate_build_ns": {
+          "max_ns": 152840,
+          "median_ns": 101497.5,
+          "min_ns": 82414
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 37386,
+          "median_ns": 36675.5,
+          "min_ns": 35764
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 208162,
+          "median_ns": 188448.5,
+          "min_ns": 176736
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1412392,
+          "median_ns": 1319938.0,
+          "min_ns": 1309808
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 55113,
+          "median_ns": 53245.0,
+          "min_ns": 52078
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 2781158,
+          "median_ns": 2187656.5,
+          "min_ns": 2126304
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 17977,
+          "median_ns": 13926.0,
+          "min_ns": 12889
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 44897,
+          "median_ns": 41071.5,
+          "min_ns": 35564
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 93370,
+          "median_ns": 91437.5,
+          "min_ns": 89415
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 26560,
+          "median_ns": 26174.5,
+          "min_ns": 25949
+        }
+      },
+      "support_cardinality_log2": 1,
+      "support_rank": 1,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 1059610.986382425,
+        "affine_terminal_shots_per_second": 5474150.143536066,
+        "stim_precompiled_terminal_shots_per_second": 24932130.55281643,
+        "stim_tableau_construction_gates_per_second": 7252620.996696826
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            523
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0107421875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            526,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            498
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 117086,
+          "affine_terminal_sample_ns": 186820,
+          "affine_three_marginal_queries_ns": 19239,
+          "affine_three_signed_amplitude_queries_ns": 11988,
+          "certificate_build_ns": 216745,
+          "certificate_canonical_encode_ns": 35914,
+          "certificate_verified_replay_ns": 246790,
+          "stim_bool_rows_to_python_ints_ns": 1344620,
+          "stim_prepare_compiled_sampler_ns": 64728,
+          "stim_python_translation_ns": 2244792,
+          "stim_tableau_construct_ns": 30676,
+          "stim_terminal_bulk_sample_ns": 68713,
+          "stim_three_basis_probability_queries_ns": 115493,
+          "stim_three_marginal_queries_ns": 26931
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          100
+        ],
+        [
+          -1,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        1267650600228229401496703205375
+      ],
+      "canonical_circuit_sha256": "505c8979b84c88339acd9d9391eb8b4d76d5afefa43b3a0ef023e797bed51d96",
+      "case_measurement_wires": [
+        99,
+        0,
+        50,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 4213,
+        "certificate_sha256": "80aa993701c39e3a89b54f7797c9eb357133a32d1c721c5f359c5d5f94871ff6",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 150,
+          "hadamards": 100,
+          "probabilities": 3,
+          "qubits": 100,
+          "rank": 100,
+          "record_sha256": "bcdb127fb679529b43c4a9e5f44df6a4489c7764f10f73cf516198c39b460b8a",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 21125
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "family": "signed-full-support-product",
+      "gate_count": 150,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 100,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              53,
+              52,
+              73,
+              73,
+              65,
+              62,
+              71,
+              68,
+              74,
+              63,
+              64,
+              64,
+              45,
+              58,
+              62,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              74,
+              56,
+              73,
+              63,
+              60,
+              74,
+              50,
+              59,
+              69,
+              54,
+              56,
+              73,
+              69,
+              60,
+              71,
+              63
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 799300,
+            "affine_terminal_sample_ns": 406340,
+            "affine_three_marginal_queries_ns": 258048,
+            "affine_three_signed_amplitude_queries_ns": 116345,
+            "certificate_build_ns": 726572,
+            "certificate_canonical_encode_ns": 54692,
+            "certificate_verified_replay_ns": 2655198,
+            "stim_bool_rows_to_python_ints_ns": 1470968,
+            "stim_prepare_compiled_sampler_ns": 70355,
+            "stim_python_translation_ns": 2694256,
+            "stim_tableau_construct_ns": 16805,
+            "stim_terminal_bulk_sample_ns": 60301,
+            "stim_three_basis_probability_queries_ns": 2142227,
+            "stim_three_marginal_queries_ns": 80691
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              72,
+              70,
+              60,
+              59,
+              56,
+              75,
+              54,
+              75,
+              63,
+              56,
+              61,
+              66,
+              77,
+              54,
+              61,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              65,
+              68,
+              72,
+              74,
+              61,
+              55,
+              68,
+              67,
+              48,
+              57,
+              54,
+              60,
+              82,
+              62,
+              48,
+              83
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 880092,
+            "affine_terminal_sample_ns": 2580766,
+            "affine_three_marginal_queries_ns": 218018,
+            "affine_three_signed_amplitude_queries_ns": 118248,
+            "certificate_build_ns": 485849,
+            "certificate_canonical_encode_ns": 53781,
+            "certificate_verified_replay_ns": 3551974,
+            "stim_bool_rows_to_python_ints_ns": 4448551,
+            "stim_prepare_compiled_sampler_ns": 68242,
+            "stim_python_translation_ns": 2925093,
+            "stim_tableau_construct_ns": 12839,
+            "stim_terminal_bulk_sample_ns": 45218,
+            "stim_three_basis_probability_queries_ns": 2213425,
+            "stim_three_marginal_queries_ns": 82223
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              58,
+              68,
+              54,
+              57,
+              65,
+              58,
+              59,
+              69,
+              73,
+              66,
+              80,
+              68,
+              73,
+              62,
+              62,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              64,
+              66,
+              72,
+              69,
+              67,
+              65,
+              61,
+              59,
+              59,
+              61,
+              54,
+              55,
+              63,
+              75,
+              78,
+              56
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 993031,
+            "affine_terminal_sample_ns": 461343,
+            "affine_three_marginal_queries_ns": 216676,
+            "affine_three_signed_amplitude_queries_ns": 218318,
+            "certificate_build_ns": 427222,
+            "certificate_canonical_encode_ns": 90125,
+            "certificate_verified_replay_ns": 2409078,
+            "stim_bool_rows_to_python_ints_ns": 1484059,
+            "stim_prepare_compiled_sampler_ns": 74983,
+            "stim_python_translation_ns": 2581307,
+            "stim_tableau_construct_ns": 18127,
+            "stim_terminal_bulk_sample_ns": 54632,
+            "stim_three_basis_probability_queries_ns": 2332232,
+            "stim_three_marginal_queries_ns": 148323
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              67,
+              51,
+              54,
+              67,
+              58,
+              54,
+              70,
+              72,
+              78,
+              64,
+              61,
+              79,
+              46,
+              74,
+              57,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              68,
+              71,
+              59,
+              69,
+              65,
+              59,
+              68,
+              65,
+              54,
+              71,
+              75,
+              64,
+              58,
+              59,
+              68,
+              51
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 801574,
+            "affine_terminal_sample_ns": 378748,
+            "affine_three_marginal_queries_ns": 326460,
+            "affine_three_signed_amplitude_queries_ns": 135443,
+            "certificate_build_ns": 466731,
+            "certificate_canonical_encode_ns": 53180,
+            "certificate_verified_replay_ns": 2484501,
+            "stim_bool_rows_to_python_ints_ns": 1377739,
+            "stim_prepare_compiled_sampler_ns": 153401,
+            "stim_python_translation_ns": 2465653,
+            "stim_tableau_construct_ns": 13491,
+            "stim_terminal_bulk_sample_ns": 39950,
+            "stim_three_basis_probability_queries_ns": 2594767,
+            "stim_three_marginal_queries_ns": 82964
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              62,
+              68,
+              64,
+              60,
+              68,
+              51,
+              52,
+              75,
+              61,
+              51,
+              60,
+              71,
+              70,
+              65,
+              70,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              65,
+              56,
+              61,
+              66,
+              65,
+              65,
+              69,
+              47,
+              69,
+              72,
+              76,
+              66,
+              67,
+              69,
+              59,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0166015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 803356,
+            "affine_terminal_sample_ns": 372820,
+            "affine_three_marginal_queries_ns": 232629,
+            "affine_three_signed_amplitude_queries_ns": 116054,
+            "certificate_build_ns": 464818,
+            "certificate_canonical_encode_ns": 52649,
+            "certificate_verified_replay_ns": 2418362,
+            "stim_bool_rows_to_python_ints_ns": 1680534,
+            "stim_prepare_compiled_sampler_ns": 188773,
+            "stim_python_translation_ns": 2521988,
+            "stim_tableau_construct_ns": 13440,
+            "stim_terminal_bulk_sample_ns": 43886,
+            "stim_three_basis_probability_queries_ns": 2200095,
+            "stim_three_marginal_queries_ns": 81593
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              64,
+              72,
+              62,
+              59,
+              69,
+              59,
+              71,
+              52,
+              58,
+              74,
+              70,
+              69,
+              60,
+              55,
+              72,
+              58
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              62,
+              50,
+              64,
+              67,
+              60,
+              52,
+              63,
+              72,
+              64,
+              86,
+              71,
+              63,
+              60,
+              55,
+              65,
+              70
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.021484375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 1177528,
+            "affine_terminal_sample_ns": 386020,
+            "affine_three_marginal_queries_ns": 217376,
+            "affine_three_signed_amplitude_queries_ns": 121022,
+            "certificate_build_ns": 452770,
+            "certificate_canonical_encode_ns": 52508,
+            "certificate_verified_replay_ns": 2439583,
+            "stim_bool_rows_to_python_ints_ns": 1399682,
+            "stim_prepare_compiled_sampler_ns": 67150,
+            "stim_python_translation_ns": 2404020,
+            "stim_tableau_construct_ns": 11877,
+            "stim_terminal_bulk_sample_ns": 38798,
+            "stim_three_basis_probability_queries_ns": 2275587,
+            "stim_three_marginal_queries_ns": 82003
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15040,
+          "post_import_peak_kib": 15008
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15144,
+          "post_import_peak_kib": 15044
+        },
+        "stim": {
+          "complete_workload_peak_kib": 31672,
+          "post_import_peak_kib": 30956
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 1177528,
+          "median_ns": 841724.0,
+          "min_ns": 799300
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 2580766,
+          "median_ns": 396180.0,
+          "min_ns": 372820
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 326460,
+          "median_ns": 225323.5,
+          "min_ns": 216676
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 218318,
+          "median_ns": 119635.0,
+          "min_ns": 116054
+        },
+        "certificate_build_ns": {
+          "max_ns": 726572,
+          "median_ns": 465774.5,
+          "min_ns": 427222
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 90125,
+          "median_ns": 53480.5,
+          "min_ns": 52508
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 3551974,
+          "median_ns": 2462042.0,
+          "min_ns": 2409078
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 4448551,
+          "median_ns": 1477513.5,
+          "min_ns": 1377739
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 188773,
+          "median_ns": 72669.0,
+          "min_ns": 67150
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 2925093,
+          "median_ns": 2551647.5,
+          "min_ns": 2404020
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 18127,
+          "median_ns": 13465.5,
+          "min_ns": 11877
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 60301,
+          "median_ns": 44552.0,
+          "min_ns": 38798
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 2594767,
+          "median_ns": 2244506.0,
+          "min_ns": 2142227
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 148323,
+          "median_ns": 82113.0,
+          "min_ns": 80691
+        }
+      },
+      "support_cardinality_log2": 100,
+      "support_rank": 100,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 178205.68262280748,
+        "affine_terminal_shots_per_second": 2584683.7296178504,
+        "stim_precompiled_terminal_shots_per_second": 22984377.80571018,
+        "stim_tableau_construction_gates_per_second": 11139578.923916675
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            74,
+            63,
+            59,
+            61,
+            61,
+            83,
+            45,
+            59,
+            65,
+            71,
+            71,
+            51,
+            59,
+            71,
+            67,
+            64
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0185546875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            66,
+            75,
+            72,
+            68,
+            64,
+            65,
+            48,
+            66,
+            64,
+            71,
+            67,
+            59,
+            70,
+            51,
+            50,
+            68
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.015625
+        },
+        "timings_ns": {
+          "affine_construct_ns": 1025360,
+          "affine_terminal_sample_ns": 377867,
+          "affine_three_marginal_queries_ns": 519420,
+          "affine_three_signed_amplitude_queries_ns": 120121,
+          "certificate_build_ns": 550036,
+          "certificate_canonical_encode_ns": 53971,
+          "certificate_verified_replay_ns": 2418512,
+          "stim_bool_rows_to_python_ints_ns": 1447745,
+          "stim_prepare_compiled_sampler_ns": 164267,
+          "stim_python_translation_ns": 3607478,
+          "stim_tableau_construct_ns": 29314,
+          "stim_terminal_bulk_sample_ns": 66169,
+          "stim_three_basis_probability_queries_ns": 2303349,
+          "stim_three_marginal_queries_ns": 84497
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069375
+      ],
+      "canonical_circuit_sha256": "6fcc162e85a961d344a28f059a25a884d1710a94885d31caeaf00cc64263bd57",
+      "case_measurement_wires": [
+        999,
+        0,
+        500,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 18073,
+        "certificate_sha256": "6dbadd881d6d8b32152a507027679aeaa5f63a0b40001391343b6b58b91b2196",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 1001,
+          "hadamards": 1,
+          "probabilities": 3,
+          "qubits": 1000,
+          "rank": 1,
+          "record_sha256": "fdf3241a1b8d2f25d2428c02b30158d33213168fb2698b9bfb77e86b9a85ff27",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 2030
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "family": "signed-ghz",
+      "gate_count": 1001,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 1000,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              516,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              508
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.00390625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 899932,
+            "affine_terminal_sample_ns": 181913,
+            "affine_three_marginal_queries_ns": 17937,
+            "affine_three_signed_amplitude_queries_ns": 10016,
+            "certificate_build_ns": 481934,
+            "certificate_canonical_encode_ns": 260281,
+            "certificate_verified_replay_ns": 2815047,
+            "stim_bool_rows_to_python_ints_ns": 1409817,
+            "stim_prepare_compiled_sampler_ns": 635415,
+            "stim_python_translation_ns": 23456056,
+            "stim_tableau_construct_ns": 271347,
+            "stim_terminal_bulk_sample_ns": 177466,
+            "stim_three_basis_probability_queries_ns": 2871152,
+            "stim_three_marginal_queries_ns": 1944440
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              504,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              520
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              498,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              526
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 1048705,
+            "affine_terminal_sample_ns": 189865,
+            "affine_three_marginal_queries_ns": 20701,
+            "affine_three_signed_amplitude_queries_ns": 14522,
+            "certificate_build_ns": 782796,
+            "certificate_canonical_encode_ns": 247832,
+            "certificate_verified_replay_ns": 1689657,
+            "stim_bool_rows_to_python_ints_ns": 1577950,
+            "stim_prepare_compiled_sampler_ns": 694323,
+            "stim_python_translation_ns": 22120420,
+            "stim_tableau_construct_ns": 306610,
+            "stim_terminal_bulk_sample_ns": 184137,
+            "stim_three_basis_probability_queries_ns": 3001288,
+            "stim_three_marginal_queries_ns": 2131792
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              524,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              500
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              520,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              504
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0078125
+          },
+          "timings_ns": {
+            "affine_construct_ns": 1174003,
+            "affine_terminal_sample_ns": 183375,
+            "affine_three_marginal_queries_ns": 17767,
+            "affine_three_signed_amplitude_queries_ns": 9294,
+            "certificate_build_ns": 480672,
+            "certificate_canonical_encode_ns": 244397,
+            "certificate_verified_replay_ns": 1703889,
+            "stim_bool_rows_to_python_ints_ns": 1365922,
+            "stim_prepare_compiled_sampler_ns": 586241,
+            "stim_python_translation_ns": 22786991,
+            "stim_tableau_construct_ns": 274662,
+            "stim_terminal_bulk_sample_ns": 178809,
+            "stim_three_basis_probability_queries_ns": 2645824,
+            "stim_three_marginal_queries_ns": 1767104
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              491,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              533
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0205078125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              505,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              519
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0068359375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 945049,
+            "affine_terminal_sample_ns": 192639,
+            "affine_three_marginal_queries_ns": 21372,
+            "affine_three_signed_amplitude_queries_ns": 15393,
+            "certificate_build_ns": 600022,
+            "certificate_canonical_encode_ns": 248543,
+            "certificate_verified_replay_ns": 1507534,
+            "stim_bool_rows_to_python_ints_ns": 1309046,
+            "stim_prepare_compiled_sampler_ns": 676817,
+            "stim_python_translation_ns": 22328372,
+            "stim_tableau_construct_ns": 256886,
+            "stim_terminal_bulk_sample_ns": 179940,
+            "stim_three_basis_probability_queries_ns": 2625703,
+            "stim_three_marginal_queries_ns": 1783950
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              507,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              517
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0048828125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              528,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              496
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 853552,
+            "affine_terminal_sample_ns": 178268,
+            "affine_three_marginal_queries_ns": 15022,
+            "affine_three_signed_amplitude_queries_ns": 7261,
+            "certificate_build_ns": 496566,
+            "certificate_canonical_encode_ns": 266420,
+            "certificate_verified_replay_ns": 1455275,
+            "stim_bool_rows_to_python_ints_ns": 1494975,
+            "stim_prepare_compiled_sampler_ns": 785850,
+            "stim_python_translation_ns": 22666330,
+            "stim_tableau_construct_ns": 241563,
+            "stim_terminal_bulk_sample_ns": 177827,
+            "stim_three_basis_probability_queries_ns": 2781408,
+            "stim_three_marginal_queries_ns": 1816908
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              526,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              498
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              489,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              535
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0224609375
+          },
+          "timings_ns": {
+            "affine_construct_ns": 898620,
+            "affine_terminal_sample_ns": 187301,
+            "affine_three_marginal_queries_ns": 20010,
+            "affine_three_signed_amplitude_queries_ns": 13951,
+            "certificate_build_ns": 537748,
+            "certificate_canonical_encode_ns": 251378,
+            "certificate_verified_replay_ns": 1503688,
+            "stim_bool_rows_to_python_ints_ns": 1424279,
+            "stim_prepare_compiled_sampler_ns": 578499,
+            "stim_python_translation_ns": 22388202,
+            "stim_tableau_construct_ns": 230477,
+            "stim_terminal_bulk_sample_ns": 162314,
+            "stim_three_basis_probability_queries_ns": 2582418,
+            "stim_three_marginal_queries_ns": 1760204
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15312,
+          "post_import_peak_kib": 15184
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 15564,
+          "post_import_peak_kib": 15232
+        },
+        "stim": {
+          "complete_workload_peak_kib": 33244,
+          "post_import_peak_kib": 31276
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 1174003,
+          "median_ns": 922490.5,
+          "min_ns": 853552
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 192639,
+          "median_ns": 185338.0,
+          "min_ns": 178268
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 21372,
+          "median_ns": 18973.5,
+          "min_ns": 15022
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 15393,
+          "median_ns": 11983.5,
+          "min_ns": 7261
+        },
+        "certificate_build_ns": {
+          "max_ns": 782796,
+          "median_ns": 517157.0,
+          "min_ns": 480672
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 266420,
+          "median_ns": 249960.5,
+          "min_ns": 244397
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 2815047,
+          "median_ns": 1598595.5,
+          "min_ns": 1455275
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 1577950,
+          "median_ns": 1417048.0,
+          "min_ns": 1309046
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 785850,
+          "median_ns": 656116.0,
+          "min_ns": 578499
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 23456056,
+          "median_ns": 22527266.0,
+          "min_ns": 22120420
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 306610,
+          "median_ns": 264116.5,
+          "min_ns": 230477
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 184137,
+          "median_ns": 178318.0,
+          "min_ns": 162314
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 3001288,
+          "median_ns": 2713616.0,
+          "min_ns": 2582418
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 2131792,
+          "median_ns": 1800429.0,
+          "min_ns": 1760204
+        }
+      },
+      "support_cardinality_log2": 1,
+      "support_rank": 1,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 1085106.0254821053,
+        "affine_terminal_shots_per_second": 5525040.736384336,
+        "stim_precompiled_terminal_shots_per_second": 5742549.826714072,
+        "stim_tableau_construction_gates_per_second": 3789994.1881707506
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            501,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            523
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0107421875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            526,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            498
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.013671875
+        },
+        "timings_ns": {
+          "affine_construct_ns": 1610348,
+          "affine_terminal_sample_ns": 225739,
+          "affine_three_marginal_queries_ns": 22494,
+          "affine_three_signed_amplitude_queries_ns": 118258,
+          "certificate_build_ns": 562835,
+          "certificate_canonical_encode_ns": 245078,
+          "certificate_verified_replay_ns": 2096639,
+          "stim_bool_rows_to_python_ints_ns": 1542286,
+          "stim_prepare_compiled_sampler_ns": 609886,
+          "stim_python_translation_ns": 22175192,
+          "stim_tableau_construct_ns": 267642,
+          "stim_terminal_bulk_sample_ns": 240200,
+          "stim_three_basis_probability_queries_ns": 2572162,
+          "stim_three_marginal_queries_ns": 1983829
+        }
+      }
+    },
+    {
+      "affine_signed_amplitude_queries": [
+        [
+          1,
+          1000
+        ],
+        [
+          -1,
+          1000
+        ],
+        [
+          1,
+          1000
+        ]
+      ],
+      "basis_queries": [
+        0,
+        2,
+        10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069375
+      ],
+      "canonical_circuit_sha256": "b36b0806445d2b6be765e9b6d3820e7211e61385598b785354d83f19078eea73",
+      "case_measurement_wires": [
+        999,
+        0,
+        500,
+        1
+      ],
+      "certificate": {
+        "certificate_canonical_bytes": 172990,
+        "certificate_sha256": "b7e95baa2dab6581f55ae6267d0c9e0babe55873790d1e1866af941102320e80",
+        "verification_result": {
+          "amplitudes": 3,
+          "authenticated": false,
+          "gates": 1500,
+          "hadamards": 1000,
+          "probabilities": 3,
+          "qubits": 1000,
+          "rank": 1000,
+          "record_sha256": "cdc21eb708bec9f01830bf46d4eb9fd132a6584f7c7e3a998fdce33711cc0d28",
+          "schema": "sharkbyte-offline-clifford-certificate/v1",
+          "status": "VERIFIED",
+          "verification_work_units": 2011025
+        }
+      },
+      "common_dyadic_marginal_queries": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "family": "signed-full-support-product",
+      "gate_count": 1500,
+      "marginal_outcomes": [
+        0,
+        1,
+        15
+      ],
+      "qubits": 1000,
+      "raw_trials": [
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              53,
+              52,
+              73,
+              73,
+              65,
+              62,
+              71,
+              68,
+              74,
+              63,
+              64,
+              64,
+              45,
+              58,
+              62,
+              77
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0185546875
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 0,
+          "seed": 7515,
+          "stim_terminal_samples": {
+            "bins": [
+              62,
+              73,
+              59,
+              76,
+              61,
+              68,
+              60,
+              50,
+              53,
+              70,
+              66,
+              64,
+              54,
+              75,
+              52,
+              81
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0166015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 96437969,
+            "affine_terminal_sample_ns": 1078059,
+            "affine_three_marginal_queries_ns": 2213324,
+            "affine_three_signed_amplitude_queries_ns": 1260523,
+            "certificate_build_ns": 4993899,
+            "certificate_canonical_encode_ns": 842375,
+            "certificate_verified_replay_ns": 248516577,
+            "stim_bool_rows_to_python_ints_ns": 1328766,
+            "stim_prepare_compiled_sampler_ns": 617527,
+            "stim_python_translation_ns": 26830574,
+            "stim_tableau_construct_ns": 195654,
+            "stim_terminal_bulk_sample_ns": 194382,
+            "stim_three_basis_probability_queries_ns": 1483510332,
+            "stim_three_marginal_queries_ns": 6324769
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              72,
+              70,
+              60,
+              59,
+              56,
+              75,
+              54,
+              75,
+              63,
+              56,
+              61,
+              66,
+              77,
+              54,
+              61,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 1,
+          "seed": 7516,
+          "stim_terminal_samples": {
+            "bins": [
+              62,
+              63,
+              70,
+              65,
+              75,
+              49,
+              65,
+              81,
+              60,
+              65,
+              56,
+              65,
+              63,
+              61,
+              59,
+              65
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0166015625
+          },
+          "timings_ns": {
+            "affine_construct_ns": 93319995,
+            "affine_terminal_sample_ns": 1222246,
+            "affine_three_marginal_queries_ns": 2368336,
+            "affine_three_signed_amplitude_queries_ns": 1256817,
+            "certificate_build_ns": 5101851,
+            "certificate_canonical_encode_ns": 774643,
+            "certificate_verified_replay_ns": 244626925,
+            "stim_bool_rows_to_python_ints_ns": 1488375,
+            "stim_prepare_compiled_sampler_ns": 1030047,
+            "stim_python_translation_ns": 23838350,
+            "stim_tableau_construct_ns": 126921,
+            "stim_terminal_bulk_sample_ns": 268233,
+            "stim_three_basis_probability_queries_ns": 1483277041,
+            "stim_three_marginal_queries_ns": 6658250
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              58,
+              68,
+              54,
+              57,
+              65,
+              58,
+              59,
+              69,
+              73,
+              66,
+              80,
+              68,
+              73,
+              62,
+              62,
+              52
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.015625
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 2,
+          "seed": 7517,
+          "stim_terminal_samples": {
+            "bins": [
+              64,
+              76,
+              59,
+              67,
+              63,
+              59,
+              76,
+              59,
+              69,
+              59,
+              57,
+              55,
+              64,
+              66,
+              71,
+              60
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 93586126,
+            "affine_terminal_sample_ns": 1064639,
+            "affine_three_marginal_queries_ns": 2180765,
+            "affine_three_signed_amplitude_queries_ns": 1282776,
+            "certificate_build_ns": 5254551,
+            "certificate_canonical_encode_ns": 768444,
+            "certificate_verified_replay_ns": 251728320,
+            "stim_bool_rows_to_python_ints_ns": 1440714,
+            "stim_prepare_compiled_sampler_ns": 1020413,
+            "stim_python_translation_ns": 24976519,
+            "stim_tableau_construct_ns": 188784,
+            "stim_terminal_bulk_sample_ns": 717838,
+            "stim_three_basis_probability_queries_ns": 1510722021,
+            "stim_three_marginal_queries_ns": 6567622
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              67,
+              51,
+              54,
+              67,
+              58,
+              54,
+              70,
+              72,
+              78,
+              64,
+              61,
+              79,
+              46,
+              74,
+              57,
+              72
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.017578125
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 3,
+          "seed": 7518,
+          "stim_terminal_samples": {
+            "bins": [
+              68,
+              70,
+              71,
+              64,
+              71,
+              54,
+              70,
+              56,
+              61,
+              62,
+              64,
+              69,
+              50,
+              69,
+              63,
+              62
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 113431075,
+            "affine_terminal_sample_ns": 1554595,
+            "affine_three_marginal_queries_ns": 2470791,
+            "affine_three_signed_amplitude_queries_ns": 1504429,
+            "certificate_build_ns": 5971427,
+            "certificate_canonical_encode_ns": 793421,
+            "certificate_verified_replay_ns": 259112629,
+            "stim_bool_rows_to_python_ints_ns": 2117971,
+            "stim_prepare_compiled_sampler_ns": 3012834,
+            "stim_python_translation_ns": 24548935,
+            "stim_tableau_construct_ns": 237486,
+            "stim_terminal_bulk_sample_ns": 2097800,
+            "stim_three_basis_probability_queries_ns": 1567380798,
+            "stim_three_marginal_queries_ns": 7817059
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              62,
+              68,
+              64,
+              60,
+              68,
+              51,
+              52,
+              75,
+              61,
+              51,
+              60,
+              71,
+              70,
+              65,
+              70,
+              76
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.0126953125
+          },
+          "backend_order": [
+            "affine",
+            "stim"
+          ],
+          "index": 4,
+          "seed": 7519,
+          "stim_terminal_samples": {
+            "bins": [
+              62,
+              56,
+              57,
+              53,
+              63,
+              70,
+              55,
+              78,
+              69,
+              74,
+              56,
+              73,
+              68,
+              66,
+              68,
+              56
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 100865847,
+            "affine_terminal_sample_ns": 1103627,
+            "affine_three_marginal_queries_ns": 2192573,
+            "affine_three_signed_amplitude_queries_ns": 1268525,
+            "certificate_build_ns": 4863373,
+            "certificate_canonical_encode_ns": 755014,
+            "certificate_verified_replay_ns": 251565976,
+            "stim_bool_rows_to_python_ints_ns": 1650078,
+            "stim_prepare_compiled_sampler_ns": 1290938,
+            "stim_python_translation_ns": 24250056,
+            "stim_tableau_construct_ns": 335825,
+            "stim_terminal_bulk_sample_ns": 663727,
+            "stim_three_basis_probability_queries_ns": 1575883809,
+            "stim_three_marginal_queries_ns": 11127769
+          }
+        },
+        {
+          "affine_terminal_samples": {
+            "bins": [
+              64,
+              72,
+              62,
+              59,
+              69,
+              59,
+              71,
+              52,
+              58,
+              74,
+              70,
+              69,
+              60,
+              55,
+              72,
+              58
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.01171875
+          },
+          "backend_order": [
+            "stim",
+            "affine"
+          ],
+          "index": 5,
+          "seed": 7520,
+          "stim_terminal_samples": {
+            "bins": [
+              55,
+              54,
+              66,
+              55,
+              56,
+              59,
+              78,
+              67,
+              63,
+              62,
+              70,
+              65,
+              64,
+              76,
+              59,
+              75
+            ],
+            "hoeffding_epsilon": 0.09185917822090466,
+            "max_abs_frequency_delta": 0.013671875
+          },
+          "timings_ns": {
+            "affine_construct_ns": 99367256,
+            "affine_terminal_sample_ns": 1455556,
+            "affine_three_marginal_queries_ns": 2511341,
+            "affine_three_signed_amplitude_queries_ns": 1380703,
+            "certificate_build_ns": 6436325,
+            "certificate_canonical_encode_ns": 779560,
+            "certificate_verified_replay_ns": 263773268,
+            "stim_bool_rows_to_python_ints_ns": 1913624,
+            "stim_prepare_compiled_sampler_ns": 2586704,
+            "stim_python_translation_ns": 27653020,
+            "stim_tableau_construct_ns": 199580,
+            "stim_terminal_bulk_sample_ns": 2002878,
+            "stim_three_basis_probability_queries_ns": 1629003896,
+            "stim_three_marginal_queries_ns": 8092773
+          }
+        }
+      ],
+      "separate_rss_processes": {
+        "affine": {
+          "complete_workload_peak_kib": 15640,
+          "post_import_peak_kib": 15252
+        },
+        "certificate": {
+          "complete_workload_peak_kib": 16256,
+          "post_import_peak_kib": 15288
+        },
+        "stim": {
+          "complete_workload_peak_kib": 32908,
+          "post_import_peak_kib": 31424
+        }
+      },
+      "stim_basis_probability_queries": [
+        [
+          1,
+          1000
+        ],
+        [
+          1,
+          1000
+        ],
+        [
+          1,
+          1000
+        ]
+      ],
+      "summary_ns": {
+        "affine_construct_ns": {
+          "max_ns": 113431075,
+          "median_ns": 97902612.5,
+          "min_ns": 93319995
+        },
+        "affine_terminal_sample_ns": {
+          "max_ns": 1554595,
+          "median_ns": 1162936.5,
+          "min_ns": 1064639
+        },
+        "affine_three_marginal_queries_ns": {
+          "max_ns": 2511341,
+          "median_ns": 2290830.0,
+          "min_ns": 2180765
+        },
+        "affine_three_signed_amplitude_queries_ns": {
+          "max_ns": 1504429,
+          "median_ns": 1275650.5,
+          "min_ns": 1256817
+        },
+        "certificate_build_ns": {
+          "max_ns": 6436325,
+          "median_ns": 5178201.0,
+          "min_ns": 4863373
+        },
+        "certificate_canonical_encode_ns": {
+          "max_ns": 842375,
+          "median_ns": 777101.5,
+          "min_ns": 755014
+        },
+        "certificate_verified_replay_ns": {
+          "max_ns": 263773268,
+          "median_ns": 251647148.0,
+          "min_ns": 244626925
+        },
+        "stim_bool_rows_to_python_ints_ns": {
+          "max_ns": 2117971,
+          "median_ns": 1569226.5,
+          "min_ns": 1328766
+        },
+        "stim_prepare_compiled_sampler_ns": {
+          "max_ns": 3012834,
+          "median_ns": 1160492.5,
+          "min_ns": 617527
+        },
+        "stim_python_translation_ns": {
+          "max_ns": 27653020,
+          "median_ns": 24762727.0,
+          "min_ns": 23838350
+        },
+        "stim_tableau_construct_ns": {
+          "max_ns": 335825,
+          "median_ns": 197617.0,
+          "min_ns": 126921
+        },
+        "stim_terminal_bulk_sample_ns": {
+          "max_ns": 2097800,
+          "median_ns": 690782.5,
+          "min_ns": 194382
+        },
+        "stim_three_basis_probability_queries_ns": {
+          "max_ns": 1629003896,
+          "median_ns": 1539051409.5,
+          "min_ns": 1483277041
+        },
+        "stim_three_marginal_queries_ns": {
+          "max_ns": 11127769,
+          "median_ns": 7237654.5,
+          "min_ns": 6324769
+        }
+      },
+      "support_cardinality_log2": 1000,
+      "support_rank": 1000,
+      "throughput_from_medians": {
+        "affine_construction_gates_per_second": 15321.348038592943,
+        "affine_terminal_shots_per_second": 880529.5903946604,
+        "stim_precompiled_terminal_shots_per_second": 1482376.8697093513,
+        "stim_tableau_construction_gates_per_second": 7590440.0937166335
+      },
+      "warmup": {
+        "affine_terminal_samples": {
+          "bins": [
+            74,
+            63,
+            59,
+            61,
+            61,
+            83,
+            45,
+            59,
+            65,
+            71,
+            71,
+            51,
+            59,
+            71,
+            67,
+            64
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0185546875
+        },
+        "backend_order": [
+          "stim",
+          "affine"
+        ],
+        "index": -1,
+        "seed": 7514,
+        "stim_terminal_samples": {
+          "bins": [
+            71,
+            73,
+            66,
+            62,
+            67,
+            59,
+            64,
+            62,
+            56,
+            58,
+            62,
+            59,
+            69,
+            73,
+            65,
+            58
+          ],
+          "hoeffding_epsilon": 0.09185917822090466,
+          "max_abs_frequency_delta": 0.0087890625
+        },
+        "timings_ns": {
+          "affine_construct_ns": 90761513,
+          "affine_terminal_sample_ns": 1057058,
+          "affine_three_marginal_queries_ns": 2274266,
+          "affine_three_signed_amplitude_queries_ns": 1431990,
+          "certificate_build_ns": 5146369,
+          "certificate_canonical_encode_ns": 853822,
+          "certificate_verified_replay_ns": 245268539,
+          "stim_bool_rows_to_python_ints_ns": 1376597,
+          "stim_prepare_compiled_sampler_ns": 1030087,
+          "stim_python_translation_ns": 23343597,
+          "stim_tableau_construct_ns": 253591,
+          "stim_terminal_bulk_sample_ns": 399430,
+          "stim_three_basis_probability_queries_ns": 1460005322,
+          "stim_three_marginal_queries_ns": 6369366
+        }
+      }
+    }
+  ],
+  "measurement_notes": [
+    "One host; alternating timed trial order; no dense amplitude statevectors.",
+    "Stim full-basis probability is magnitude squared, not signed amplitude or global phase.",
+    "Stim uses a compiled bulk terminal sampler; setup and conversion are separate. Outputs and RNGs differ.",
+    "Each separately spawned fresh Linux process reports /proc/self/status VmHWM peak KiB for its complete workload.",
+    "Certificate replay has no like-for-like Stim operation. No simulator-wide speedup or ranking is claimed."
+  ],
+  "parameters": {
+    "histogram_check_alpha": 1e-06,
+    "one_warmup_per_case": true,
+    "seed_base": 7514,
+    "shots_per_trial": 1024,
+    "sizes": [
+      10,
+      20,
+      50,
+      100,
+      1000
+    ],
+    "timed_trials_per_case": 6
+  },
+  "platform": {
+    "architecture": "x86_64",
+    "eligible_cpus": 9,
+    "kernel_release": "6.18.64",
+    "python": "3.12.16",
+    "python_compiler": "Clang 23.1.3 ",
+    "system": "Linux"
+  },
+  "record_sha256": "1e0ff3e22d44b21abe80cd81401cf5631668d453572529866e774e48e33564f3",
+  "recorded_utc": "2026-12-03T15:15:21+00:00",
+  "schema": "sharkbyte.clifford-affine-benchmark/v1",
+  "source": {
+    "checkout_head": "25d0056f83b1dae475aa25b2b726d59151f72e1d",
+    "source_file_sha256": {
+      "tools/benchmark_clifford_affine.py": "30f5f3685ff182126ede815db43317fef5f068c2382bcb763dbc87211420f6c1",
+      "tools/clifford_affine.py": "7aed144a82753498ec652a02ca7dcdb995307d1070b467ca8a961757698d581f",
+      "tools/clifford_certificate.py": "943ef674f421942449616e389e6d4b05eec80475362caa626a214aa275d4fc1d",
+      "tools/clifford_research.py": "c1ba8af55e07db32d5c6f15f3c5833d97e31d9cb059981ae425d1ad85f58cdca"
+    }
+  },
+  "stim": {
+    "native_extension_name": "_stim_sse2.cpython-312-x86_64-linux-gnu.so",
+    "native_extension_sha256": "5a58348fbd2e0f1b903d72f8e773f4b73956eb68ef106a358efcffb192235c20",
+    "numpy_version": "2.5.5",
+    "python_init_sha256": "b0fa233a3f66c23ca893911752dd4ff873c346552891457c7377b5230aa82a97",
+    "reference": "https://arxiv.org/abs/2103.02202",
+    "version": "1.15.0"
+  }
+}

@@ -1,0 +1,49 @@
+name: Offline compact Clifford research
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compact-clifford:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x64
+          - os: ubuntu-24.04-arm
+            arch: arm64
+          - os: windows-latest
+            arch: x64
+          - os: windows-11-arm
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+      - name: Compare full signed small states and check large compact requests
+        shell: pwsh
+        run: |
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p 'test_clifford_*.py'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            foreach ($case in @('ghz', 'product')) {
+              $proof = "evidence/rust-quantum-phase4/example-1000q-$case"
+              python @opt -B -m tools.clifford_research verify "$($proof)-request.json" "$($proof)-certificate.json"
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+          }

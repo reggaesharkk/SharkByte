@@ -1,0 +1,688 @@
+{
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux"
+  },
+  "not_proved": [
+    "Python or Rust code refinement",
+    "binary64",
+    "receipt verification",
+    "runtime/compiler provenance",
+    "sandboxing"
+  ],
+  "public_base_commit": "25d0056f83b1dae475aa25b2b726d59151f72e1d",
+  "schema": "sharkbyte-phase4-wire-kernel-replay-v1",
+  "scope": "Lean indexed model to abstract pair model only.",
+  "source_sha256": {
+    "evidence/rust-quantum-phase4/wire-replay.py": "35e568b2635ec6964fa5168cef75b565606f62a082e572b841ffbd7a143663e9",
+    "research/clifford-formal/WirePairing.lean": "668f73bf527a9368eb63eaa6ba238b4c55e82d523237e91affc50b074f4c1a8e",
+    "research/exact-integer-verifier/ExactInteger.lean": "8fab59620021eee88bf2b0f6f1bd66720b19a2e41cbe1647457224283f631b8e"
+  },
+  "status": "PASS",
+  "toolchains": {
+    "4.19.0": {
+      "banner": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "compiler_commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+      "compiler_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+      "historical_unmodified": {
+        "axiom_counts": {
+          "none": 5,
+          "propext_and_Quot.sound": 7,
+          "propext_only": 10
+        },
+        "command_arguments": [
+          "--trust=0",
+          "-o",
+          "ExactInteger.olean",
+          "ExactInteger.lean"
+        ],
+        "exit_code": 0,
+        "observed_axioms": {
+          "SharkByte.ExactInteger.basis_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.basis_normalized": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.basis_prefix_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.cx_pair_disabled": [],
+          "SharkByte.ExactInteger.cx_pair_enabled": [],
+          "SharkByte.ExactInteger.cx_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.energy_append": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.gate_pair_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.h_pair_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.h_pair_transition": [],
+          "SharkByte.ExactInteger.int_pow_add": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.layer_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.layer_width": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.run_h_count": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.run_normalized": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.run_width": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.tick_normalized": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.x_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.x_pair_transition": [],
+          "SharkByte.ExactInteger.z_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.z_pair_transition": [],
+          "SharkByte.ExactInteger.zero_pairs_energy": [
+            "propext"
+          ]
+        },
+        "olean_sha256": "d4dd2432bc16ecf0edf44140e1fc933f06544851618347e7e26d8de67b78e012",
+        "status": "PASS",
+        "stdout": [
+          "'SharkByte.ExactInteger.x_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.z_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.cx_pair_disabled' does not depend on any axioms",
+          "'SharkByte.ExactInteger.cx_pair_enabled' does not depend on any axioms",
+          "'SharkByte.ExactInteger.h_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.x_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.z_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.cx_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.h_pair_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.gate_pair_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.layer_width' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.layer_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.zero_pairs_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.energy_append' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.basis_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.int_pow_add' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.tick_normalized' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.basis_normalized' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.run_normalized' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.run_width' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.run_h_count' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.basis_prefix_energy' depends on axioms: [propext, Quot.sound]"
+        ],
+        "theorems": 22
+      },
+      "linux_x86_64_archive_sha256": "6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe",
+      "official_release": "https://github.com/leanprover/lean4/releases/tag/v4.19.0",
+      "status": "PASS",
+      "wire_pairing": {
+        "axiom_counts": {
+          "none": 0,
+          "propext_and_Quot.sound": 33,
+          "propext_only": 6
+        },
+        "command_arguments": [
+          "--trust=0",
+          "-o",
+          "WirePairing.olean",
+          "WirePairing.lean"
+        ],
+        "exit_code": 0,
+        "observed_axioms": {
+          "SharkByte.CliffordWire.cx_control_preserved": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.energy_map_of_pair_scale": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.energy_pairs_to_flat": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.gathered_matches_register": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.high_as_or": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_member_iff": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_representative_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_representative_bound": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.mask_as_shift": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.nat_perm_cons_erase": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.nodup_append_fresh": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.nodup_perm_from_membership": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_both_in_range": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_complete": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_high_not_low": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_mem": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_perm_range": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_unique": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_member_representative": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_representatives_disjoint": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.range_nodup_constructive": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_injective": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_involution": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_lt_width": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.toggle_ne_self": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_other_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_target_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_register_energy": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "olean_sha256": "9a2a45381afd0fc3d5f0cdf6a47ccd68c0df1987f34a8d736574f3d707224a6b",
+        "status": "PASS",
+        "stdout": [
+          "'SharkByte.CliffordWire.mask_as_shift' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.toggle_target_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_other_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_involution' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_injective' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_ne_self' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_lt_width' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.high_as_or' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_member_iff' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_representative_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_representative_bound' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.pair_member_representative' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_complete' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_representatives_disjoint' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_both_in_range' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_high_not_low' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_control_preserved' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.x_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.energy_map_of_pair_scale' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.x_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_mem' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_unique' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nat_perm_cons_erase' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nodup_perm_from_membership' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nodup_append_fresh' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.range_nodup_constructive' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_perm_range' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.energy_pairs_to_flat' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.gathered_matches_register' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.x_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_register_energy' depends on axioms: [propext, Quot.sound]"
+        ],
+        "theorems": 39
+      }
+    },
+    "4.35.0": {
+      "banner": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+      "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "historical_unmodified": {
+        "axiom_counts": {
+          "none": 5,
+          "propext_and_Quot.sound": 7,
+          "propext_only": 10
+        },
+        "command_arguments": [
+          "--trust=0",
+          "-o",
+          "ExactInteger.olean",
+          "ExactInteger.lean"
+        ],
+        "exit_code": 0,
+        "observed_axioms": {
+          "SharkByte.ExactInteger.basis_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.basis_normalized": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.basis_prefix_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.cx_pair_disabled": [],
+          "SharkByte.ExactInteger.cx_pair_enabled": [],
+          "SharkByte.ExactInteger.cx_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.energy_append": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.gate_pair_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.h_pair_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.h_pair_transition": [],
+          "SharkByte.ExactInteger.int_pow_add": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.layer_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.layer_width": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.run_h_count": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.run_normalized": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.run_width": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.tick_normalized": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.ExactInteger.x_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.x_pair_transition": [],
+          "SharkByte.ExactInteger.z_pair_energy": [
+            "propext"
+          ],
+          "SharkByte.ExactInteger.z_pair_transition": [],
+          "SharkByte.ExactInteger.zero_pairs_energy": [
+            "propext"
+          ]
+        },
+        "olean_sha256": "ee3cd42c1edd8bf71cfda7c70f6abefbf249848113cc423de40c5a36e07a6ac0",
+        "status": "PASS",
+        "stdout": [
+          "'SharkByte.ExactInteger.x_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.z_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.cx_pair_disabled' does not depend on any axioms",
+          "'SharkByte.ExactInteger.cx_pair_enabled' does not depend on any axioms",
+          "'SharkByte.ExactInteger.h_pair_transition' does not depend on any axioms",
+          "'SharkByte.ExactInteger.x_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.z_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.cx_pair_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.h_pair_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.gate_pair_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.layer_width' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.layer_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.zero_pairs_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.energy_append' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.basis_energy' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.int_pow_add' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.tick_normalized' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.basis_normalized' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.run_normalized' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.run_width' depends on axioms: [propext]",
+          "'SharkByte.ExactInteger.run_h_count' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.ExactInteger.basis_prefix_energy' depends on axioms: [propext, Quot.sound]"
+        ],
+        "theorems": 22
+      },
+      "legacy_short_flag_control": {
+        "command_arguments": [
+          "-t=0",
+          "ExactInteger.lean"
+        ],
+        "exit_code": 1,
+        "note": "This option control is not a failure of historical Lean source.",
+        "stderr": [
+          "error: expected numeric argument for option '-t'"
+        ],
+        "stdout": []
+      },
+      "linux_x86_64_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+      "official_release": "https://github.com/leanprover/lean4/releases/tag/v4.35.0",
+      "status": "PASS",
+      "wire_pairing": {
+        "axiom_counts": {
+          "none": 0,
+          "propext_and_Quot.sound": 35,
+          "propext_only": 4
+        },
+        "command_arguments": [
+          "--trust=0",
+          "-o",
+          "WirePairing.olean",
+          "WirePairing.lean"
+        ],
+        "exit_code": 0,
+        "observed_axioms": {
+          "SharkByte.CliffordWire.cx_control_preserved": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.cx_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.energy_map_of_pair_scale": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.energy_pairs_to_flat": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.gathered_matches_register": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.h_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.high_as_or": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_member_iff": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_representative_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.low_representative_bound": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.mask_as_shift": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.nat_perm_cons_erase": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.nodup_append_fresh": [
+            "propext"
+          ],
+          "SharkByte.CliffordWire.nodup_perm_from_membership": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_both_in_range": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_complete": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_high_not_low": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_mem": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_perm_range": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_indices_unique": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_member_representative": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.pair_representatives_disjoint": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.range_nodup_constructive": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_injective": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_involution": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_lt_width": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_ne_self": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_other_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.toggle_target_bit": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.x_register_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_gathered_energy": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_pair_refinement": [
+            "propext",
+            "Quot.sound"
+          ],
+          "SharkByte.CliffordWire.z_register_energy": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "olean_sha256": "447fb321186ef8958a87f17854550edeb91be657ade2b5f9096b312a6c9a473e",
+        "status": "PASS",
+        "stdout": [
+          "'SharkByte.CliffordWire.mask_as_shift' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.toggle_target_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_other_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_involution' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_injective' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_ne_self' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.toggle_lt_width' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.high_as_or' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_member_iff' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_representative_bit' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.low_representative_bound' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_member_representative' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_complete' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_representatives_disjoint' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_both_in_range' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_high_not_low' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_control_preserved' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.x_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_pair_refinement' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.energy_map_of_pair_scale' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.x_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_gathered_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_mem' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_unique' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nat_perm_cons_erase' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nodup_perm_from_membership' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.nodup_append_fresh' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.range_nodup_constructive' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.pair_indices_perm_range' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.energy_pairs_to_flat' depends on axioms: [propext]",
+          "'SharkByte.CliffordWire.gathered_matches_register' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.x_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.z_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.cx_register_energy' depends on axioms: [propext, Quot.sound]",
+          "'SharkByte.CliffordWire.h_register_energy' depends on axioms: [propext, Quot.sound]"
+        ],
+        "theorems": 39
+      }
+    }
+  },
+  "trust_level": 0
+}
