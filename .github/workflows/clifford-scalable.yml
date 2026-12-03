@@ -1,0 +1,137 @@
+name: Offline scalable Clifford research
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lean_replay:
+        description: Run the pinned Linux Lean trust-zero replay (large download)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  packed-experiment:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+            rust-host: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            python-arch: x64
+            rust-host: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+            rust-host: aarch64-unknown-linux-gnu
+          - os: windows-11-arm
+            python-arch: arm64
+            rust-host: aarch64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Install pinned Rust toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.85.1-${{ matrix.rust-host }} --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc +1.85.1-${{ matrix.rust-host }} -vV
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test and build only the inactive offline example
+        shell: pwsh
+        run: |
+          cargo +1.85.1-${{ matrix.rust-host }} test --locked --manifest-path native/sharkbyte-rust/Cargo.toml --example clifford_witness_native_packed
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +1.85.1-${{ matrix.rust-host }} build --locked --release --manifest-path native/sharkbyte-rust/Cargo.toml --example clifford_witness_native_packed
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify experimental packed proposals and reject altered requests under all Python modes
+        shell: pwsh
+        run: |
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $original = "native/sharkbyte-rust/target/release/examples/clifford_witness_native_packed$suffix"
+          if (-not (Test-Path -LiteralPath $original -PathType Leaf)) { throw "Missing experimental binary" }
+          $kernel = Join-Path $env:RUNNER_TEMP "clifford_witness_native$suffix"
+          Copy-Item -LiteralPath $original -Destination $kernel
+          if (-not (Test-Path -LiteralPath $kernel -PathType Leaf)) { throw "Missing native example: $kernel" }
+          $env:SHARKBYTE_PHASE7_NATIVE_KERNEL = (Resolve-Path -LiteralPath $kernel).Path
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "Convergence attack and wire controls at Python optimization level: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            if ($mode -eq 'OO') {
+              $env:SHARKBYTE_PHASE7_NATIVE_CORPUS = 'sample'
+              $env:SHARKBYTE_PHASE7_NATIVE_REPORT = "$env:RUNNER_TEMP/native-convergence.json"
+            }
+            python @opt -B -m unittest discover -s tests -p test_clifford_convergence.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Replay the full unchanged 2,404-circuit Python exact corpus
+        shell: pwsh
+        run: |
+          $output = python -B -OO -m tools.replay_clifford_witness_exact
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $output
+          $result = $output | ConvertFrom-Json
+          if ($result.circuits -ne 2404 -or
+              $result.request_stream_sha256 -ne '7334e31e62eda111a1fbb64d59e49d2237ee2a1d1680edf3df102462311b2838') {
+            throw 'The pinned Python exact corpus changed'
+          }
+      - name: Preserve the archived witness source and digest scope
+        run: python -B -OO -m tools.audit_clifford_witness_evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scalable-packed-${{ matrix.os }}
+          path: ${{ runner.temp }}/native-convergence.json
+          if-no-files-found: error
+
+  lean-trust-zero:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.lean_replay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Fetch and verify the pinned Lean 4.35.0 Linux x64 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean-4.35.0-linux.tar.zst \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          printf '%s  %s\n' \
+            '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d' \
+            'lean-4.35.0-linux.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean-4.35.0-linux.tar.zst
+      - name: Replay scalable compact proofs and the existing SCW3 transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          L="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
+          python -OO -B -m tools.replay_clifford_scalable --lean "$L" \
+            --out "$RUNNER_TEMP/scalable-proof.json"
+          python -OO -B research/clifford-encoding/replay.py --lean "$L" \
+            > "$RUNNER_TEMP/scw3-replay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clifford-scalable-lean-linux-x64
+          path: |
+            ${{ runner.temp }}/scalable-proof.json
+            ${{ runner.temp }}/scw3-replay.json
+          if-no-files-found: error

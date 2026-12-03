@@ -1,0 +1,119 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_executable_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "input": {
+    "certificate_sha256": "758b4c49b5f7273f672926981b24aac052b0b6c95957ae602637e366428faa07",
+    "externally_supplied_request_sha256": "8951886beed140fff0c6b4cd63ca38a1788196777751c5f137fe1221c1c8b073"
+  },
+  "sources": {
+    "Scw3.lean": "ae63158a97f2750e6f90798689ee584dd8f1f383eef16abfb111132e2ffa3410",
+    "replay.py": "137743374e07b5de11d07ed360026ab1a425faf32dbc2f802ea46a8d0787b582"
+  },
+  "archived_acceptance": {
+    "status": "FRAMING_SHAPE_BINDING_SEAL_ACCEPTED",
+    "record_sha256": "7e48547f8658a94b599c686b997d1e80bdf06fa0a361a161df3ea95f70aada61"
+  },
+  "negative_replays": [
+    {
+      "case": "magic",
+      "status": "REJECTED",
+      "diagnostic": "invalid SCW3 magic",
+      "input_sha256": "3a2e55946239e736283f0400e9a34dda88c492c287616f6b83666b6283dadb42"
+    },
+    {
+      "case": "unknown_tag",
+      "status": "REJECTED",
+      "diagnostic": "unknown SCW3 tag",
+      "input_sha256": "6d430be33815775d6876ee7ee19602317e4b25949b3301f67e1e4e68b84aecde"
+    },
+    {
+      "case": "truncated",
+      "status": "REJECTED",
+      "diagnostic": "truncated SCW3",
+      "input_sha256": "c4d8ceecbf03f8e342b2fb135dd2a556652406cef7fa824a8566020fc2247766"
+    },
+    {
+      "case": "trailing",
+      "status": "REJECTED",
+      "diagnostic": "trailing SCW3 bytes",
+      "input_sha256": "e1b97d0ceb05b62e2baea9a274ba785ba81a654f912358f40a139b94f73d495b"
+    },
+    {
+      "case": "overlong_map_count",
+      "status": "REJECTED",
+      "diagnostic": "nonminimal SCW3 count",
+      "input_sha256": "6638ef29173a55352c1c77dd48c0abaebd52a33d4afa0205743d320056252578"
+    },
+    {
+      "case": "oversized_map_count",
+      "status": "REJECTED",
+      "diagnostic": "SCW3 count exceeds its budget",
+      "input_sha256": "61687bd82164c2d86547a936fc954e6ab2959d01ef47ad1631d18f79d36ff9b8"
+    },
+    {
+      "case": "non_ascii_key",
+      "status": "REJECTED",
+      "diagnostic": "non-ASCII SCW3 text",
+      "input_sha256": "4596f8708daf4706ffd897a4e279f37e19c878f96a2dcdf1391dcaec9d0e0d1e"
+    },
+    {
+      "case": "duplicate_map_key",
+      "status": "REJECTED",
+      "diagnostic": "duplicate or unordered SCW3 map key",
+      "input_sha256": "4a0a6b73d89cd98a7b24695f9744921c883650e247aa0ad1555e7ad79567dd37"
+    },
+    {
+      "case": "unordered_map_keys",
+      "status": "REJECTED",
+      "diagnostic": "duplicate or unordered SCW3 map key",
+      "input_sha256": "06b6c4bbb23dcfb3be1b8e26fbc73d14ee4a05a765c03519460d9ff4fb386e0c"
+    },
+    {
+      "case": "overlong_integer",
+      "status": "REJECTED",
+      "diagnostic": "nonminimal SCW3 integer",
+      "input_sha256": "c0dafaa096a2fc2bb26d9b320f154ceb65d2ec572ecf197479806f6c4710d2c0"
+    },
+    {
+      "case": "nesting_limit",
+      "status": "REJECTED",
+      "diagnostic": "SCW3 nesting budget exhausted",
+      "input_sha256": "8569efc22e0a33022aa8407a8c240b3cd99f99a92903a1514ca285fb4b85bd32"
+    },
+    {
+      "case": "file_byte_limit",
+      "status": "REJECTED",
+      "diagnostic": "file byte budget exceeded",
+      "input_sha256": "85d1e13cd9b259736cffb43ffbbd75bc2df468078fc48ec6f80ec51f7f8301e8"
+    },
+    {
+      "case": "forged_seal",
+      "status": "REJECTED",
+      "diagnostic": "record SHA-256 mismatch",
+      "input_sha256": "2292efca1c27cfd210e9515a9d8d37de17b92a6f632af79079bf5c4c37144a9f"
+    },
+    {
+      "case": "resealed_request_and_claim_reorder",
+      "status": "REJECTED",
+      "diagnostic": "embedded request differs from externally supplied canonical request",
+      "input_sha256": "69c2df612f0cc67810e7709e5fa38206c04b87d3b4579331640c64e572364224"
+    },
+    {
+      "case": "resealed_claim_reorder",
+      "status": "REJECTED",
+      "diagnostic": "amplitude claim order/binding mismatch",
+      "input_sha256": "c137895113df565fafc640903b6dd50761ab8434f66359ec55dd39e184ac38c3"
+    },
+    {
+      "case": "resealed_out_of_projection_dual",
+      "status": "REJECTED",
+      "diagnostic": "projection dual outside wire mask",
+      "input_sha256": "d29054ff20450b55a20a236c94466e58164bacecfb5a69a4c52cc97db1c600c0"
+    }
+  ],
+  "boundary_deliberately_false_signed_claim": {
+    "status": "FRAMING_SHAPE_BINDING_SEAL_ACCEPTED",
+    "record_sha256": "5bbe649d634175793e003ef60adf69e5c2f747ce0ba3fa857907be530777e6d4"
+  },
+  "boundary": "Framing, shape, ordered binding, unkeyed integrity only; no numerical verdict."
+}

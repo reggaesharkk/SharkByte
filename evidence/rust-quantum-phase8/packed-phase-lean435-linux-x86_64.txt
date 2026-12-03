@@ -1,0 +1,13 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Trust level: 0
+bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38  /tmp/sharkbyte-p8-lean/lean-4.35.0-linux/bin/lean
+fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672  research/clifford-scalable/PackedPhase.lean
+325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283  research/clifford-contract/HadamardContraction.lean
+6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372  research/clifford-witness/TerminalWitness.lean
+'SharkByte.PackedPhase.eval_collect' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.unpack_packBits' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.compile_phase' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.compile_canonical' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.toTerms_phase' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.contractPacked_phase' depends on axioms: [propext, Quot.sound]
+'SharkByte.PackedPhase.middlePivotRecord_correct' depends on axioms: [propext, Quot.sound]
