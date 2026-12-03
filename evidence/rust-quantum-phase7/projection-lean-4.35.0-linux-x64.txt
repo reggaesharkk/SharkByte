@@ -1,0 +1,28 @@
+Command: LEAN_PATH=<prerequisite oleans> lean --trust=0 research/clifford-convergence/ProjectionWitness.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UTC: 2026-12-03T17:40:32Z
+5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4  research/clifford-contract/AffineFoundations.lean
+325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283  research/clifford-contract/HadamardContraction.lean
+6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372  research/clifford-witness/TerminalWitness.lean
+5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351  research/clifford-convergence/ProjectionWitness.lean
+'SharkByte.ProjectionWitness.dot_linear_identity' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.dual_identity_independent' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.linear_basis_unit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.rankCheck_sound' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.dot_basis_unit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.unit_expansion' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.partitionCheck_sound' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.lift_unit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.lift_projects_to_image' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.free_kernel_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.kernel_independent' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.derived_kernel_exact' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.wiresCheck_sound' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionWitness.checkMarginal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ProjectionWitness.demo_swapped_order_accepted' depends on axioms: [propext]
+'SharkByte.ProjectionWitness.demo_natural_order_zero_accepted' depends on axioms: [propext]
+'SharkByte.ProjectionWitness.demo_order_rebinding_rejected' depends on axioms: [propext]
+'SharkByte.ProjectionWitness.demo_wrong_dual_rejected' depends on axioms: [propext]
+'SharkByte.ProjectionWitness.demo_dependent_projection_accepted' depends on axioms: [propext]
+'SharkByte.ProjectionWitness.demo_forged_complement_rejected' depends on axioms: [propext]
+Exit: 0

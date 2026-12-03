@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "scope": "Typed two-wire exact dense X/Z/CX/H gate-chain audit of each compact prefix and terminal state, with external request equality and ordered exact answers. No scalable transition arithmetic or external language/decoder refinement.",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "trust": 0,
+  "source_sha256": {
+    "AffineFoundations": "5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4",
+    "HadamardContraction": "325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283",
+    "TerminalWitness": "6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372",
+    "TwoWireAudit": "5aefc0920dc097a0f9082f80eaea3b2463bcf15fd30c47c4066733420f3af7bb",
+    "TwoWireDemo": "8a6839ec90251a90445410523c778727ba23c4ef43571e43e1554c20a32c0ad4"
+  },
+  "driver_sha256": "43bed558411b081189460f2deeb56188bc8551a05ba5762027cfa97b5878ae8a",
+  "new_theorem_axioms": {
+    "step_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "fold_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "paired_claim_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checkState_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checkCompact_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checkPrefixes_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "verify_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "runtime_demo": [
+    "PASS complete signed X/Z/CX/H circuit with expansion and cancellation: true",
+    "PASS empty circuit and nonzero initial basis: true",
+    "PASS missing prefix: false",
+    "PASS extra prefix: false",
+    "PASS correct endpoint but incorrect intermediate phase: false",
+    "PASS wrong terminal independence witness: false",
+    "PASS wrong signed amplitude with unchanged probability: false",
+    "PASS wrong marginal: false",
+    "PASS reordered request substitution: false",
+    "PASS wrong initial basis substitution: false",
+    "PASS same-wire CX refused: false",
+    "PASS outcome outside measurement mask refused: false",
+    "PASS gate cap refused: false"
+  ],
+  "logs": {
+    "AffineFoundations": "'SharkByte.AffineFoundations.zero_apply' does not depend on any axioms\n'SharkByte.AffineFoundations.add_apply' does not depend on any axioms\n'SharkByte.AffineFoundations.add_zero' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.zero_add' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_self' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_comm' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_assoc' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_interchange' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.add_eq_zero_iff' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.add_cancel_left' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.scale_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.append_old' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.append_new' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.append_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.linear_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_map' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.linear_append' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.independent_unique' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.empty_independent' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.point_unique' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.sign_sq' does not depend on any axioms\n'SharkByte.AffineFoundations.sign_xor' does not depend on any axioms\n'SharkByte.AffineFoundations.selected_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.selected_outside_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_length' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.coefficients_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.support_list_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.normalized_signed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.selected_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.x_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.z_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.cx_add' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_involutive' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.cx_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.clear_at' depends on axioms: [propext]\n'SharkByte.AffineFoundations.clear_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.clear_add' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.clear_point' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_at' depends on axioms: [propext]\n'SharkByte.AffineFoundations.put_if' depends on axioms: [propext]\n'SharkByte.AffineFoundations.clear_put' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_recovers' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.put_congr_clear' does not depend on any axioms\n'SharkByte.AffineFoundations.clear_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.grow_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_phase_signed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.grow_transition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.project_point' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.fiber_translation' depends on axioms: [propext, Quot.sound]\n'SharkByte.AffineFoundations.translation_involutive' depends on axioms: [Quot.sound]\n'SharkByte.AffineFoundations.fiber_count_from_kernel_basis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.rank_nullity_from_bases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.projected_marginal_from_bases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.AffineFoundations.fiber_signed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "HadamardContraction": "'SharkByte.HadamardContraction.xor_regroup' does not depend on any axioms\n'SharkByte.HadamardContraction.vadd_cancel_right' depends on axioms: [Quot.sound]\n'SharkByte.HadamardContraction.xor_square_delta' does not depend on any axioms\n'SharkByte.HadamardContraction.linear_append' depends on axioms: [propext]\n'SharkByte.HadamardContraction.term_delta' depends on axioms: [propext]\n'SharkByte.HadamardContraction.quadratic_derivative' depends on axioms: [propext]\n'SharkByte.HadamardContraction.derivative_constant_at_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_at_pivot' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_extend' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_restrict' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_at_pivot' depends on axioms: [propext]\n'SharkByte.HadamardContraction.join_after_split' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.split_after_join' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_false' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.join_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.hadamard_cancellation' does not depend on any axioms\n'SharkByte.HadamardContraction.hRow_nonzero' does not depend on any axioms\n'SharkByte.HadamardContraction.hRow_one_survivor' does not depend on any axioms\n'SharkByte.HadamardContraction.contraction_amplitudes' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.survivor_sign_after_two_factor' depends on axioms: [propext]\n'SharkByte.HadamardContraction.affine_implies_wire_flip' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.putBit_same_other_bits' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.surviving_coordinates_injective' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.support_exactly_reduced_image' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.support_unique_free_coordinate' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.polynomial_append' depends on axioms: [propext]\n'SharkByte.HadamardContraction.polynomial_linear_vars' depends on axioms: [propext]\n'SharkByte.HadamardContraction.term_restrict_zero' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_polynomial' depends on axioms: [propext]\n'SharkByte.HadamardContraction.restrict_linear' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.selector_free_affine' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.and_xor_distrib_left' does not depend on any axioms\n'SharkByte.HadamardContraction.and_xor_distrib_right' does not depend on any axioms\n'SharkByte.HadamardContraction.quadratic_fixed_left' depends on axioms: [propext]\n'SharkByte.HadamardContraction.quadratic_bilinear' depends on axioms: [propext]\n'SharkByte.HadamardContraction.affine_product_expansion' depends on axioms: [propext]\n'SharkByte.HadamardContraction.contracted_phase_quadratic' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.linear_vadd' does not depend on any axioms\n'SharkByte.HadamardContraction.affine_eval_law' depends on axioms: [propext]\n'SharkByte.HadamardContraction.extend_vadd_zero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.extend_vzero' depends on axioms: [propext, Quot.sound]\n'SharkByte.HadamardContraction.reduced_embedding_affine' depends on axioms: [propext, Quot.sound]\n",
+    "TerminalWitness": "'SharkByte.TerminalWitness.unpack_xor' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.packedLinear_refines' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.every_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.same_true' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.dot_zero' does not depend on any axioms\n'SharkByte.TerminalWitness.dot_add' does not depend on any axioms\n'SharkByte.TerminalWitness.dot_annihilates_span' depends on axioms: [propext]\n'SharkByte.TerminalWitness.separator_excludes_span' depends on axioms: [propext]\n'SharkByte.TerminalWitness.witnessed_hadamard_grow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.triangular_independent' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.pivot_split_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.witnessed_contraction_pair' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.independentCheck_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TerminalWitness.checkClaim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.checkClaims_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TerminalWitness.verify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "TwoWireAudit": "'SharkByte.TwoWireAudit.step_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TwoWireAudit.fold_sound' depends on axioms: [propext, Quot.sound]\n'SharkByte.TwoWireAudit.paired_claim_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TwoWireAudit.checkState_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TwoWireAudit.checkCompact_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TwoWireAudit.checkPrefixes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SharkByte.TwoWireAudit.verify_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "TwoWireDemo": "PASS complete signed X/Z/CX/H circuit with expansion and cancellation: true\nPASS empty circuit and nonzero initial basis: true\nPASS missing prefix: false\nPASS extra prefix: false\nPASS correct endpoint but incorrect intermediate phase: false\nPASS wrong terminal independence witness: false\nPASS wrong signed amplitude with unchanged probability: false\nPASS wrong marginal: false\nPASS reordered request substitution: false\nPASS wrong initial basis substitution: false\nPASS same-wire CX refused: false\nPASS outcome outside measurement mask refused: false\nPASS gate cap refused: false\n"
+  }
+}
