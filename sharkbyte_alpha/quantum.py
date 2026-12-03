@@ -270,8 +270,9 @@ def independent_matrix_reference(circuit):
     return state
 
 
-def evaluate(circuit):
-    state = simulate(circuit)
+def evaluate(circuit, *, state=None, backend="classical_statevector_simulator"):
+    if state is None:
+        state = simulate(circuit)
     reference = independent_matrix_reference(circuit)
 
     error = max(abs(a - b) for a, b in zip(state, reference))
@@ -310,7 +311,7 @@ def evaluate(circuit):
         histogram[labels[index]] += 1
 
     return {
-        "backend": "classical_statevector_simulator",
+        "backend": backend,
         "real_quantum_hardware_used": False,
         "qubits": n,
         "gates": len(circuit["gates"]),

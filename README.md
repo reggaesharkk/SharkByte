@@ -128,6 +128,8 @@ sharkbyte run examples/adaptive.sb --mode hybrid --backend vm
 
 The first classical example prints `42` inside a source-bound JSON execution record. The Bell example produces simulated probabilities and seeded counts; it does not use quantum hardware.
 
+For an opt-in X/Z/CX/H simulator, see the [experimental Rust quantum backend](docs/rust-quantum-backend.md). Python remains the default; Rust is not needed for a normal install.
+
 **Launch the unified local Studio** from a source checkout:
 
 ```sh

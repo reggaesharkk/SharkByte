@@ -35,6 +35,7 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True);sub.add_parser('doctor')
     run=sub.add_parser('run');run.add_argument('source');run.add_argument('--mode',choices=('classical','quantum','hybrid'),default='classical');run.add_argument('--backend',default='vm');run.add_argument('--summary',action='store_true',help='print a human summary; requires --output to preserve the full record');run.add_argument('--output',help='create a new UTF-8 JSON execution record')
     run.add_argument('--memory-mib', type=int, help='auto backend state-memory planning budget (default 256 MiB)')
+    run.add_argument('--rust-worker', help='explicit path to a trusted SharkByte Rust worker (requires --mode quantum --backend rust)')
     qasm=sub.add_parser('qasm');qasm.add_argument('source');qasm.add_argument('--output',required=True)
     v=sub.add_parser('verify-run');v.add_argument('record')
     for group in ('web','app'):
@@ -69,12 +70,21 @@ def main(argv=None):
         else:
             if args.memory_mib is not None and args.backend != 'auto':
                 raise ValueError('--memory-mib requires --backend auto')
-            if args.backend != 'vm' and (args.backend != 'auto' or args.mode != 'quantum'):raise ValueError('native backends are disabled: containment unavailable')
+            if args.rust_worker is not None and args.backend != 'rust':
+                raise ValueError('--rust-worker requires --backend rust')
+            if args.backend == 'rust':
+                if args.mode != 'quantum' or not args.rust_worker:
+                    raise ValueError('--backend rust requires --mode quantum and --rust-worker')
+            elif args.backend != 'vm' and (args.backend != 'auto' or args.mode != 'quantum'):
+                raise ValueError('native backends are disabled: containment unavailable')
             source=read_source(args.source)
             if args.backend == 'auto':
                 from .auto import evaluate
                 budget = 256 if args.memory_mib is None else args.memory_mib
                 value = envelope(source, 'quantum', evaluate(source, budget))
+            elif args.backend == 'rust':
+                from . import rust_quantum
+                value = envelope(source, 'quantum', rust_quantum.evaluate(parse_quantum(source), args.rust_worker))
             elif args.mode=='quantum':value=envelope(source,'quantum',quantum.evaluate(parse_quantum(source)))
             elif args.mode=='hybrid':
                 from . import hybrid
@@ -90,7 +100,7 @@ def main(argv=None):
                 if target.resolve()==pathlib.Path(args.source).resolve():raise ValueError('output must differ from source')
                 with target.open('x',encoding='utf8',newline='\n') as f:f.write(encoded+'\n')
             if args.summary:
-                result=value['result'];print('Mode: '+args.mode+' | Backend: '+('classical statevector simulator' if args.mode=='quantum' else 'SharkVM + classical statevector simulator' if args.mode=='hybrid' else 'SharkVM'))
+                result=value['result'];print('Mode: '+args.mode+' | Backend: '+('Rust statevector simulator' if args.backend=='rust' else 'classical statevector simulator' if args.mode=='quantum' else 'SharkVM + classical statevector simulator' if args.mode=='hybrid' else 'SharkVM'))
                 if args.mode=='hybrid':
                     print('Iterations: '+str(result.get('iterations_executed',1)))
                     for row in result.get('history',[]):print('  iteration '+str(row['iteration'])+': count='+str(row['zero_state_count'])+' theta='+str(row['theta']))
