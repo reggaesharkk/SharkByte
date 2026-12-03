@@ -1,0 +1,91 @@
+name: Offline SCW3 Lean replay
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lean_replay:
+        description: Run the pinned Linux Lean checker (large toolchain download)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  fixture-regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-arch: x64
+          - os: windows-latest
+            python-arch: x64
+          - os: ubuntu-24.04-arm
+            python-arch: arm64
+          - os: windows-11-arm
+            python-arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.python-arch }}
+      - name: Verify archive compatibility and SCW3 mutation oracles
+        shell: pwsh
+        run: |
+          foreach ($mode in @('normal', 'O', 'OO')) {
+            Write-Host "SCW3 fixture-oracle regression at Python optimization level: $mode"
+            $opt = @()
+            if ($mode -ne 'normal') { $opt = @("-$mode") }
+            python @opt -B -m unittest discover -s tests -p test_scw3_lean_adversarial.py
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python @opt -B -m unittest discover -s tests -p 'test_clifford_witness*.py'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Preserve the archived source and digest scope
+        run: python -B -OO -m tools.audit_clifford_witness_evidence
+
+  integrated-lean:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.lean_replay }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Fetch and verify the pinned Lean 4.35.0 Linux x64 archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean-4.35.0-linux.tar.zst \
+            'https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst'
+          printf '%s  %s\n' \
+            '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d' \
+            'lean-4.35.0-linux.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean-4.35.0-linux.tar.zst
+      - name: Replay real canonical SCW3 bytes and independent expected requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          L="$RUNNER_TEMP/lean-4.35.0-linux/bin/lean"
+          python -OO -B -m tools.replay_scw3_lean_adversarial --lean "$L" \
+            --build-dir "$RUNNER_TEMP/lean-scw3-build" \
+            --output "$RUNNER_TEMP/scw3-lean-replay.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-scw3-lean-linux-x64
+          path: ${{ runner.temp }}/scw3-lean-replay.json
+          if-no-files-found: error

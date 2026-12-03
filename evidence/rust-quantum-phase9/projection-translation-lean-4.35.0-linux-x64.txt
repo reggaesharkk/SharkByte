@@ -1,0 +1,38 @@
+Command: lean --trust=0 -o <fresh temporary olean path> for each listed source
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UTC: 2026-12-03T18:40:44Z
+5bbb5072dab7452c7bbb1cd8f1751a58c820a1be192d27434b1aff34376e84e4  research/clifford-contract/AffineFoundations.lean
+325e952633e34f5e90d5f74ef3ee7aecaea82d7ec8da66ab8043f6c473638283  research/clifford-contract/HadamardContraction.lean
+6ac99525a5916399c5a9f2c658a86ef73c07334e073db94cb93eca5f764c1372  research/clifford-witness/TerminalWitness.lean
+5255817cc097fca8e768ea771a4cf7e36e70f4edd7c72df324e0d2dd1c30e351  research/clifford-convergence/ProjectionWitness.lean
+7bc666c471ce03e0a07c67241d3da5d659b65d0e381e044182c8ca2947c17999  research/clifford-scalable/OrderedTerminal.lean
+fe85edf3e6a02e34ef8ef8fcd912aba85d73b51f844a36a235f384ecf47b1672  research/clifford-scalable/PackedPhase.lean
+4b91127382b0d2ed546ab73496cd65fadd80058d3e8b7a93eba7f06d2e46327e  research/clifford-refinement/ProjectionTranslation.lean
+Build AffineFoundations: exit 0
+Build HadamardContraction: exit 0
+Build TerminalWitness: exit 0
+Build ProjectionWitness: exit 0
+Build OrderedTerminal: exit 0
+Build PackedPhase: exit 0
+Build ProjectionTranslation: exit 0
+'SharkByte.ProjectionTranslation.orderedPacked_bit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.scatter_project_bit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.rank_dual_roundtrip_bit' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.rank_dual_roundtrip' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.translatedMarginal_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ProjectionTranslation.translatedMarginal_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ProjectionTranslation.boundedWord_exact' depends on axioms: [propext]
+'SharkByte.ProjectionTranslation.deriveDuals_sound' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_ordered_mask' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_reject_unmeasured_rank_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharkByte.ProjectionTranslation.demo_free_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_separator_ignores_unmeasured' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_dual_generator' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_dependent_dual_rejected' depends on axioms: [propext, Quot.sound]
+'SharkByte.ProjectionTranslation.demo_checked_translated_marginal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharkByte.ProjectionTranslation.demo_zero_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit: 0
