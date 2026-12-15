@@ -1,0 +1,758 @@
+{
+  "generated_by": "tools/frontier_mps_forge.py --write-evidence",
+  "samples": "tests/fixtures/frontier-mps-v1/bundle",
+  "cases": {
+    "f01-amplitude-altered": {
+      "sample": "brick10_d6",
+      "what": "one amplitude moved by 1e-3",
+      "expected_failing_check": "independent replay",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "independent replay"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f02-phase-flipped": {
+      "sample": "brick10_d6",
+      "what": "one amplitude's phase rotated by pi (sign flip)",
+      "expected_failing_check": "independent replay",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "independent replay"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f03-relative-phase-conjugated": {
+      "sample": "brick16_d8",
+      "what": "one amplitude conjugated (relative phase), MPS replay",
+      "expected_failing_check": "independent replay",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 0,
+        "failing_checks": [],
+        "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": false
+    },
+    "f04-expectation-altered": {
+      "sample": "brick16_d8",
+      "what": "a Pauli expectation moved by 1e-4",
+      "expected_failing_check": "independent replay",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 0,
+        "failing_checks": [],
+        "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": false
+    },
+    "f05-ghz-amplitude-altered": {
+      "sample": "ghz100",
+      "what": "100-qubit GHZ amplitude off its closed form by 1%",
+      "expected_failing_check": "exact algebraic reference",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "exact algebraic reference",
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "exact algebraic reference",
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "exact algebraic reference",
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "exact algebraic reference"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f06-omitted-gate-summary-kept": {
+      "sample": "brick10_d6",
+      "what": "a two-qubit gate removed from source.sb, receipt summary left as it was",
+      "expected_failing_check": "circuit summary",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "circuit summary"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "circuit summary"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "circuit summary"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "circuit summary"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f07-omitted-gate-summary-recomputed": {
+      "sample": "brick10_d6",
+      "what": "a gate removed and every count recomputed: the answers no longer fit",
+      "expected_failing_check": "independent replay",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "independent replay"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "independent replay"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f08-fabricated-two-site-updates": {
+      "sample": "brick10_d6",
+      "what": "one extra two-site update claimed",
+      "expected_failing_check": "contraction record",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "contraction record"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f09-fabricated-bond": {
+      "sample": "brick10_d6",
+      "what": "first bond set beyond its Schmidt-rank ceiling 2",
+      "expected_failing_check": "contraction record",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "contraction record"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f10-contraction-claims-exact": {
+      "sample": "brick10_d6",
+      "what": "contraction strategy rewritten to claim exactness",
+      "expected_failing_check": "contraction strategy",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction strategy"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction strategy"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction strategy"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "contraction strategy"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f11-budget-below-usage": {
+      "sample": "brick16_d8",
+      "what": "declared bond budget lowered below the bond actually used",
+      "expected_failing_check": "contraction record",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "contraction record"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f12-truncation-hidden": {
+      "sample": "brick20_d12_uncertified",
+      "what": "a truncated run relabelled NUMERICAL with its truncation erased",
+      "expected_failing_check": "error accounting",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "error accounting"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f13-bound-understated": {
+      "sample": "brick20_d12_bounded",
+      "what": "truncation bound divided by 1000",
+      "expected_failing_check": "error accounting",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "error accounting"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f14-norm-forged": {
+      "sample": "brick20_d12_bounded",
+      "what": "||psi||^2 forged to 1 on a truncated state",
+      "expected_failing_check": "error accounting",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "error accounting"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f15-false-precision-tolerance": {
+      "sample": "brick20_d12_tolerance_exceeded",
+      "what": "a tolerance stop relabelled as a success within tolerance",
+      "expected_failing_check": "receipt rejected",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "receipt rejected"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "receipt rejected"
+          ],
+          "state_correctness": "FAIL"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "receipt rejected"
+          ],
+          "state_correctness": "FAIL"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "receipt rejected"
+        ],
+        "state_correctness": "FAIL"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f16-entropy-inflated": {
+      "sample": "brick16_d8",
+      "what": "entanglement entropy above log2 of its bond",
+      "expected_failing_check": "contraction record",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "contraction record"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "contraction record"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f17-stopped-run-with-results": {
+      "sample": "adversarial30_bond",
+      "what": "a budget stop that still reports an amplitude",
+      "expected_failing_check": "error accounting",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "error accounting"
+          ],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "error accounting"
+        ],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "f18-unresealed-edit": {
+      "sample": "brick10_d6",
+      "what": "an edit without resealing",
+      "expected_failing_check": "seal",
+      "python": {
+        "normal": {
+          "exit": 1,
+          "failing_checks": [
+            "seal"
+          ],
+          "state_correctness": "NOT CHECKED"
+        },
+        "-O": {
+          "exit": 1,
+          "failing_checks": [
+            "seal"
+          ],
+          "state_correctness": "NOT CHECKED"
+        },
+        "-OO": {
+          "exit": 1,
+          "failing_checks": [
+            "seal"
+          ],
+          "state_correctness": "NOT CHECKED"
+        }
+      },
+      "browser": {
+        "exit": 1,
+        "failing_checks": [
+          "seal"
+        ],
+        "state_correctness": "NOT CHECKED"
+      },
+      "detected_by_python": true,
+      "detected_by_browser": true
+    },
+    "u01-stop-reason-swapped": {
+      "sample": "brick30_work",
+      "what": "a work stop relabelled as a memory stop: stop reasons are self-reported and not replayed",
+      "expected_failing_check": null,
+      "python": {
+        "normal": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PASS"
+        },
+        "-O": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PASS"
+        },
+        "-OO": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PASS"
+        }
+      },
+      "browser": {
+        "exit": 0,
+        "failing_checks": [],
+        "state_correctness": "PASS"
+      },
+      "detected_by_python": false,
+      "detected_by_browser": false
+    },
+    "u02-budget-stop-rewritten-as-success": {
+      "sample": "adversarial30_bond",
+      "what": "a 30-qubit bond stop rewritten as a NUMERICAL success with an invented amplitude: it needs bond 256, beyond the verifier's replay, so the state verdict is PARTIAL and nothing contradicts it",
+      "expected_failing_check": null,
+      "python": {
+        "normal": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        },
+        "-O": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        },
+        "-OO": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        }
+      },
+      "browser": {
+        "exit": 0,
+        "failing_checks": [],
+        "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+      },
+      "detected_by_python": false,
+      "detected_by_browser": false
+    },
+    "u03-bound-understated-but-consistent": {
+      "sample": "brick20_d12_bounded",
+      "what": "bound lowered to sqrt(total discarded weight), still a valid lower limit for the sum of square roots; the per-event weights are not in the receipt",
+      "expected_failing_check": null,
+      "python": {
+        "normal": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        },
+        "-O": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        },
+        "-OO": {
+          "exit": 0,
+          "failing_checks": [],
+          "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+        }
+      },
+      "browser": {
+        "exit": 0,
+        "failing_checks": [],
+        "state_correctness": "PARTIAL (1 receipt(s) not independently replayed)"
+      },
+      "detected_by_python": false,
+      "detected_by_browser": false
+    }
+  }
+}

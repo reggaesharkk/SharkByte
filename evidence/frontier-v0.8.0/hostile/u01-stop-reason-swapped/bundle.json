@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "Robolectric",
+    "android": "15",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-42d60c7f",
+      "dir": "receipts/mps-42d60c7f/",
+      "title": "brick30_work \u00b7 BUDGET_EXHAUSTED",
+      "workspace": "Frontier Lab",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "7648f250960ec2de04aa378a6076c8a059bc4ed0718b43a7a3ba6595ea4cf82b",
+      "has_source": true,
+      "has_attestation": false
+    }
+  ]
+}

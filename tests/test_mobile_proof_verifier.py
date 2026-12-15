@@ -122,14 +122,17 @@ class OriginalReceipt(Workspace):
                 self.assertEqual(code, 0, failures(summary))
                 self.assertEqual(summary["verdicts"], {
                     "receipt_integrity": "PASS", "state_correctness": "PASS",
+                    "numerical_assurance": "NOT CHECKED",
                     "performance_claims": "SELF-REPORTED, CONSISTENT",
+                    "signer_identity": "NOT ESTABLISHED",
                     "execution_provenance": "NOT ESTABLISHED"})
 
     def test_text_output_states_the_four_verdicts(self):
         p = run(VERIFIER, ORIGINAL, opt=("-OO",))
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         for phrase in ("receipt integrity", "state correctness", "performance claims",
-                       "execution provenance  NOT ESTABLISHED", "SHA-256 is not proof of execution"):
+                       "signer identity       NOT ESTABLISHED", "execution provenance  NOT OBSERVED",
+                       "SHA-256 is not proof of execution"):
             self.assertIn(phrase, p.stdout)
 
     def test_factored_digest_is_recomputed_not_copied(self):
@@ -394,8 +397,9 @@ class BrowserVerifier(Workspace):
         code, out = self.node(self.page(ORIGINAL))
         self.assertEqual(code, 0, out)
         self.assertEqual(out["verdicts"], {
-            "receipt_integrity": "PASS", "state_correctness": "PASS",
-            "performance_claims": "SELF-REPORTED, CONSISTENT", "execution_provenance": "NOT ESTABLISHED"})
+            "receipt_integrity": "PASS", "state_correctness": "PASS", "numerical_assurance": "NOT CHECKED",
+            "performance_claims": "SELF-REPORTED, CONSISTENT", "signer_identity": "NOT ESTABLISHED",
+            "execution_provenance": "NOT ESTABLISHED"})
         digest = [c["detail"] for c in out["checks"] if c["name"] == "Factored state digest"]
         self.assertIn("befb3a407fcf6e00", digest[0])
 

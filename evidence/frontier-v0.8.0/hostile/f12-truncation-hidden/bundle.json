@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "Robolectric",
+    "android": "15",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-770a37c8",
+      "dir": "receipts/mps-770a37c8/",
+      "title": "brick20_d12_uncertified \u00b7 UNCERTIFIED_APPROXIMATION",
+      "workspace": "Frontier Lab",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "09b5450d221cc1ab6b06a0a11c778ba3b379a6217cb9e7a32cb2919ce124b237",
+      "has_source": true,
+      "has_attestation": false
+    }
+  ]
+}

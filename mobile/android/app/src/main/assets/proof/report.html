@@ -130,7 +130,7 @@ python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitu
 // digest, the v2 enumeration fingerprint, and resource admission from independently computed values.
 // Four separate verdicts: receipt integrity, state correctness, performance claims, execution provenance.
 var SharkVerify = (function () {
-  const VERSION = "2.2";
+  const VERSION = "2.3";
   const PRUNE = 1e-30;
   const REPO_BASE_SHA = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316";
   const ADDED_SEQUENCE = [14, 16, 18, 20, 22, 2, 6, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
@@ -768,6 +768,333 @@ var SharkVerify = (function () {
     S(worst <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: top basis states", Object.keys(top).length + " recorded states, max |Δp| = " + ex(worst));
   }
 
+  // ------------------------------------------------------------ connected circuits: sharkbyte.frontier_mps.v1
+  // Mirrors verify.py 2.3: grammar, circuit summary, error accounting, routing replay, closed forms (GHZ, cluster)
+  // and a dense replay up to 2^12 amplitudes. The MPS replay for larger registers runs only in verify.py.
+  const FMPS = {
+    schema: "sharkbyte.frontier_mps.v1", engine: "sharkbyte.mps.v1", maxSource: 262144, maxQubits: 128, maxGates: 20000,
+    maxQueries: 64, floorRel: 1e-12, denseMax: 12, tol: 1e-9, normIdentityMax: 1e-8,
+    one: ["h", "x", "y", "z", "s", "sdg", "t", "tdg"], rot: ["rx", "ry", "rz"], two: ["cx", "cz", "swap"], twoAngle: ["cp", "rzz"],
+    clifford: ["h", "x", "y", "z", "s", "sdg", "cx", "cz", "swap"],
+    outcomes: {
+      NUMERICAL: [true, "numerical (floating point, no truncation)"],
+      TRUNCATION_BOUNDED_APPROXIMATION: [true, "approximation within declared truncation bound"],
+      UNCERTIFIED_APPROXIMATION: [true, "uncertified approximation (no tolerance declared)"],
+      ACCURACY_BUDGET_EXCEEDED: [false, "stopped: truncation bound exceeded the declared tolerance"],
+      BUDGET_EXHAUSTED: [false, "stopped: resource budget exhausted"],
+      UNSUPPORTED: [false, "unsupported workload"],
+      NUMERICAL_FAILURE: [false, "stopped: numerical failure"],
+      CANCELLED: [false, "cancelled"]
+    },
+    bound: "||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= 2*truncation_bound. Floating-point rounding is not bounded.",
+    contraction: {
+      method: "two-site updates with SVD splits in mixed canonical form",
+      svd: "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F left unrotated, at most 60 sweeps",
+      routing: "SWAP chain toward the first operand; qubit-to-site permutation kept",
+      initial_order: "identity",
+      renormalisation: "none"
+    },
+    memory: "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)"
+  };
+  const FMPS_DECIMAL = /^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/, FMPS_INDEX = /^(?:0|[1-9][0-9]{0,2})$/, FMPS_PAULI = /^([XYZ])(0|[1-9][0-9]{0,2})$/;
+  function fmpsParse(source) {
+    if (utf8(source).length > FMPS.maxSource) throw new Invalid("source exceeds " + FMPS.maxSource + " bytes");
+    const stripped = source.split("\n").map(l => l.split("//")[0]).join("\n");
+    const m = /^\s*quantum\s+([A-Za-z_]\w{0,63})\s*\{([\s\S]*)\}\s*$/.exec(stripped);
+    if (!m) throw new Invalid("source is not a quantum NAME { ... } block");
+    let n = -1; const gates = [], queries = [];
+    for (const raw of m[2].split(";")) {
+      const stmt = raw.trim(); if (!stmt) continue;
+      const p = stmt.split(/\s+/), op = p[0], a = p.slice(1);
+      const q = s => { if (!FMPS_INDEX.test(s) || +s >= n) throw new Invalid("bad qubit '" + s + "' in '" + stmt + "'"); return +s; };
+      const ang = s => { if (!FMPS_DECIMAL.test(s)) throw new Invalid("bad angle '" + s + "'"); const v = parseFloat(s);
+        if (!Number.isFinite(v) || Math.abs(v) > 4 * Math.PI) throw new Invalid("angle outside [-4pi, 4pi] in '" + stmt + "'"); return v; };
+      if (op === "qubits") {
+        if (n >= 0 || a.length !== 1 || !FMPS_INDEX.test(a[0]) || +a[0] < 1 || +a[0] > FMPS.maxQubits) throw new Invalid("bad qubits declaration '" + stmt + "'");
+        n = +a[0]; continue;
+      }
+      if (n < 0) throw new Invalid("statement before qubits: '" + stmt + "'");
+      if (FMPS.one.includes(op) || FMPS.rot.includes(op) || FMPS.two.includes(op) || FMPS.twoAngle.includes(op)) {
+        if (queries.length) throw new Invalid("gate after a query: '" + stmt + "'");
+        if (FMPS.one.includes(op) && a.length === 1) gates.push([op, [q(a[0])], 0]);
+        else if (FMPS.rot.includes(op) && a.length === 2) gates.push([op, [q(a[1])], ang(a[0])]);
+        else if (FMPS.two.includes(op) && a.length === 2) gates.push([op, [q(a[0]), q(a[1])], 0]);
+        else if (FMPS.twoAngle.includes(op) && a.length === 3) gates.push([op, [q(a[1]), q(a[2])], ang(a[0])]);
+        else throw new Invalid("wrong operand count in '" + stmt + "'");
+        const g = gates[gates.length - 1][1];
+        if (g.length === 2 && g[0] === g[1]) throw new Invalid("two-qubit gate on one qubit: '" + stmt + "'");
+      } else if (op === "amplitude") {
+        if (a.length !== 1 || a[0].length !== n || /[^01]/.test(a[0])) throw new Invalid("amplitude needs a " + n + "-bit string");
+        queries.push(["amp", a[0]]);
+      } else if (op === "expect") {
+        if (!a.length) throw new Invalid("expect needs Pauli factors");
+        const ps = a.map(t => { const mm = FMPS_PAULI.exec(t); if (!mm) throw new Invalid("bad Pauli factor '" + t + "'"); return [q(mm[2]), mm[1]]; });
+        if (new Set(ps.map(x => x[0])).size !== ps.length) throw new Invalid("repeated qubit in '" + stmt + "'");
+        ps.sort((x, y) => x[0] - y[0]);
+        queries.push(["exp", ps.map(([qq, pp]) => pp + qq).join(" "), ps]);
+      } else throw new Invalid("unsupported operation '" + op + "'");
+      if (gates.length > FMPS.maxGates || queries.length > FMPS.maxQueries) throw new Invalid("gate or query limit exceeded");
+    }
+    if (n < 0 || !queries.length) throw new Invalid("circuit needs a qubits declaration and at least one query");
+    return { name: m[1], n, gates, queries };
+  }
+  function fmpsStats(c) {
+    const n = c.n, level = new Array(n).fill(0), parent = Array.from({ length: n }, (_, i) => i); let depth = 0;
+    for (const [, qs] of c.gates) { const lv = Math.max(...qs.map(x => level[x])) + 1; qs.forEach(x => { level[x] = lv; }); depth = Math.max(depth, lv); }
+    const find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    for (const [, qs] of c.gates) if (qs.length === 2) parent[find(qs[0])] = find(qs[1]);
+    return { name: c.name, qubits: n, gates: c.gates.length, two_qubit_gates: c.gates.filter(g => g[1].length === 2).length,
+      non_clifford_gates: c.gates.filter(g => !FMPS.clifford.includes(g[0])).length, depth,
+      interaction_graph_connected: new Set(Array.from({ length: n }, (_, i) => find(i))).size === 1, queries: c.queries.length };
+  }
+  function fmpsRouting(c) {
+    const n = c.n, siteOf = Array.from({ length: n }, (_, i) => i), qubitAt = siteOf.slice(), st = { center: 0, updates: 0, swaps: 0 };
+    const twoSite = (k, right) => { st.updates++; st.center = right ? k + 1 : k; };
+    const towards = k => { while (st.center < k) twoSite(st.center, true); while (st.center > k + 1) twoSite(st.center - 1, false); };
+    for (const [, qs] of c.gates) {
+      if (qs.length !== 2) continue;
+      const [a, b] = qs;
+      while (Math.abs(siteOf[a] - siteOf[b]) > 1) {
+        const s = siteOf[b], nxt = siteOf[a] > s ? s + 1 : s - 1, k = Math.min(s, nxt);
+        towards(k); twoSite(k, nxt > s);
+        const qa = qubitAt[k], qb = qubitAt[k + 1]; qubitAt[k] = qb; qubitAt[k + 1] = qa; siteOf[qb] = k; siteOf[qa] = k + 1; st.swaps++;
+      }
+      const k = Math.min(siteOf[a], siteOf[b]); towards(k); twoSite(k, st.center === k);
+    }
+    return [st.swaps, st.updates, qubitAt];
+  }
+  // complex numbers as [re, im]
+  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], cadd = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const cexp = t => [Math.cos(t), Math.sin(t)], cabs = a => Math.hypot(a[0], a[1]);
+  function fmpsOne(op, a) {
+    const r = Math.SQRT1_2, c = Math.cos(a / 2), s = Math.sin(a / 2), t = cexp(Math.PI / 4), O = [0, 0], I = [1, 0];
+    return { h: [[[r, 0], [r, 0]], [[r, 0], [-r, 0]]], x: [[O, I], [I, O]], y: [[O, [0, -1]], [[0, 1], O]], z: [[I, O], [O, [-1, 0]]],
+      s: [[I, O], [O, [0, 1]]], sdg: [[I, O], [O, [0, -1]]], t: [[I, O], [O, t]], tdg: [[I, O], [O, [t[0], -t[1]]]],
+      rx: [[[c, 0], [0, -s]], [[0, -s], [c, 0]]], ry: [[[c, 0], [-s, 0]], [[s, 0], [c, 0]]], rz: [[[c, -s], O], [O, [c, s]]] }[op];
+  }
+  function fmpsTwo(op, a) {
+    const m = Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => [0, 0]));
+    if (op === "cx") [[0, 0], [1, 1], [2, 3], [3, 2]].forEach(([i, j]) => { m[i][j] = [1, 0]; });
+    else if (op === "swap") [[0, 0], [1, 2], [2, 1], [3, 3]].forEach(([i, j]) => { m[i][j] = [1, 0]; });
+    else if (op === "cz" || op === "cp") { for (let i = 0; i < 3; i++) m[i][i] = [1, 0]; m[3][3] = op === "cz" ? [-1, 0] : cexp(a); }
+    else if (op === "rzz") [[0, -1], [1, 1], [2, 1], [3, -1]].forEach(([i, sg]) => { m[i][i] = cexp(sg * a / 2); });
+    return m;
+  }
+  function fmpsDense(c) {
+    const n = c.n, N = 1 << n, re = new Float64Array(N), im = new Float64Array(N); re[0] = 1;
+    for (const [op, qs, a] of c.gates) {
+      if (qs.length === 1) {
+        const g = fmpsOne(op, a), b = 1 << qs[0];
+        for (let i = 0; i < N; i++) if (!(i & b)) {
+          const x = [re[i], im[i]], y = [re[i | b], im[i | b]];
+          const u = cadd(cmul(g[0][0], x), cmul(g[0][1], y)), v = cadd(cmul(g[1][0], x), cmul(g[1][1], y));
+          re[i] = u[0]; im[i] = u[1]; re[i | b] = v[0]; im[i | b] = v[1];
+        }
+      } else {
+        const g = fmpsTwo(op, a), b0 = 1 << qs[0], b1 = 1 << qs[1];
+        for (let i = 0; i < N; i++) if (!(i & (b0 | b1))) {
+          const idx = [i, i | b1, i | b0, i | b0 | b1], v = idx.map(j => [re[j], im[j]]);
+          for (let r = 0; r < 4; r++) { let s = [0, 0]; for (let k = 0; k < 4; k++) s = cadd(s, cmul(g[r][k], v[k])); re[idx[r]] = s[0]; im[idx[r]] = s[1]; }
+        }
+      }
+    }
+    return { re, im };
+  }
+  function fmpsDenseQuery(psi, q) {
+    if (q[0] === "amp") { let i = 0; for (let k = 0; k < q[1].length; k++) if (q[1][k] === "1") i |= 1 << k; return [psi.re[i], psi.im[i]]; }
+    let tot = [0, 0];
+    for (let i = 0; i < psi.re.length; i++) {
+      if (psi.re[i] === 0 && psi.im[i] === 0) continue;
+      let j = i, ph = [1, 0];
+      for (const [qq, p] of q[2]) {
+        const bit = (i >> qq) & 1;
+        if (p === "X") j ^= 1 << qq;
+        else if (p === "Y") { j ^= 1 << qq; ph = cmul(ph, bit === 0 ? [0, 1] : [0, -1]); }
+        else if (bit) ph = [-ph[0], -ph[1]];
+      }
+      tot = cadd(tot, cmul(cmul([psi.re[j], -psi.im[j]], ph), [psi.re[i], psi.im[i]]));
+    }
+    return tot;
+  }
+  const sameGates = (g, want) => g.length === want.length && g.every((x, i) => x[0] === want[i][0] && x[2] === 0 &&
+    x[1].length === want[i][1].length && x[1].every((y, j) => y === want[i][1][j]));
+  function fmpsAnalytic(c) {
+    const n = c.n, g = c.gates, out = [];
+    const chain = [["h", [0]]].concat(Array.from({ length: n - 1 }, (_, k) => ["cx", [k, k + 1]]));
+    const star = [["h", [0]]].concat(Array.from({ length: n - 1 }, (_, k) => ["cx", [0, k + 1]]));
+    const clus = Array.from({ length: n }, (_, k) => ["h", [k]]).concat(Array.from({ length: n - 1 }, (_, k) => ["cz", [k, k + 1]]));
+    if (sameGates(g, chain) || sameGates(g, star)) {
+      for (const q of c.queries) {
+        if (q[0] === "amp") { out.push([q[1] === "0".repeat(n) || q[1] === "1".repeat(n) ? Math.SQRT1_2 : 0, 0]); continue; }
+        const ps = q[2].map(x => x[1]);
+        if (ps.every(p => p === "Z")) out.push([ps.length % 2 === 0 ? 1 : 0, 0]);
+        else if (q[2].length === n) { const ny = ps.filter(p => p === "Y").length; out.push([ny % 2 ? 0 : (ny / 2) % 2 ? -1 : 1, 0]); }
+        else return null;
+      }
+      return ["GHZ", out];
+    }
+    if (sameGates(g, clus)) {
+      for (const q of c.queries) {
+        if (q[0] === "amp") { let s = 0; for (let k = 0; k < n - 1; k++) s += (+q[1][k]) * (+q[1][k + 1]); out.push([(s % 2 ? -1 : 1) * Math.pow(2, -n / 2), 0]); continue; }
+        const ops = new Map(q[2]), xs = q[2].filter(x => x[1] === "X").map(x => x[0]);
+        const nb = xs.length === 1 ? [xs[0] - 1, xs[0], xs[0] + 1].filter(y => y >= 0 && y < n) : null;
+        if (nb && ops.size === nb.length && nb.every(y => ops.has(y)) && [...ops].every(([y, p]) => y === xs[0] || p === "Z")) out.push([1, 0]);
+        else if ([...ops.values()].every(p => p === "Z") || (ops.size === 1 && xs.length === 1)) out.push([0, 0]);
+        else return null;
+      }
+      return ["linear cluster", out];
+    }
+    return null;
+  }
+  const isNum = v => typeof v === "number" && Number.isFinite(v);
+  const isIntIn = (arr, i) => typeof arr[i] === "number" && Number.isInteger(arr[i]) && !isFloatLex(arr, i);
+  function verifyFrontierMps(add, rec, source) {
+    const S = (st, name, detail) => add("state", st, name, detail), N = (st, name, detail) => add("numerical", st, name, detail);
+    const P = (st, name, detail) => add("performance", st, name, detail);
+    exactKeys(rec, ["schema", "timestamp_utc", "producer", "source_sha256", "circuit", "execution", "result", "error", "resources", "assurance", "record_sha256"], [], "");
+    if (!validTimestamp(need(rec, "timestamp_utc", "str", ""))) throw new Invalid("timestamp_utc is not a valid UTC timestamp");
+    const prod = need(rec, "producer", "dict", ""); exactKeys(prod, ["app_version", "engine"], [], "producer."); need(prod, "app_version", "str", "producer.");
+    if (need(prod, "engine", "str", "producer.") !== FMPS.engine) throw new Invalid("producer.engine must be " + FMPS.engine);
+    if (typeof source !== "string") throw new Invalid("source.sb is required for " + FMPS.schema);
+    const c = fmpsParse(source), n = c.n, stats = fmpsStats(c), circ = need(rec, "circuit", "dict", "");
+    exactKeys(circ, Object.keys(stats), [], "circuit.");
+    const diff = Object.keys(stats).filter(k => circ[k] !== stats[k] || (typeof stats[k] === "number" && isFloatLex(circ, k))).sort();
+    if (diff.length) { S("FAIL", "Circuit summary", "receipt disagrees with source.sb on " + diff.join(", ")); return; }
+    S("PASS", "Circuit summary", n + " qubits, " + stats.gates + " gates (" + stats.two_qubit_gates + " two-qubit, " + stats.non_clifford_gates + " non-Clifford), depth " + stats.depth +
+      ", interaction graph " + (stats.interaction_graph_connected ? "connected" : "NOT connected") + "; recomputed from source.sb");
+    const exe = need(rec, "execution", "dict", ""); exactKeys(exe, ["mode", "budget", "contraction"], [], "execution.");
+    if (need(exe, "mode", "str", "execution.") !== "mps_1d") throw new Invalid("execution.mode must be mps_1d");
+    const bud = need(exe, "budget", "dict", "execution.");
+    exactKeys(bud, ["max_bond", "max_memory_bytes", "max_work", "max_wall_millis", "policy", "tolerance"], [], "execution.budget.");
+    for (const k of ["max_bond", "max_memory_bytes", "max_work", "max_wall_millis"]) if (need(bud, k, "int", "execution.budget.") <= 0) throw new Invalid("execution.budget." + k + " must be positive");
+    if (bud.max_bond > 4096) throw new Invalid("execution.budget.max_bond out of range");
+    const policy = need(bud, "policy", "str", "execution.budget.");
+    if (policy !== "NO_TRUNCATION" && policy !== "TRUNCATE_TO_MAX_BOND") throw new Invalid("unknown truncation policy '" + policy + "'");
+    const tol = bud.tolerance;
+    if (tol !== null && !(isNum(tol) && tol >= 0)) throw new Invalid("execution.budget.tolerance must be null or a non-negative number");
+    if (!isObj(exe.contraction) || !sameJson(exe.contraction, FMPS.contraction)) { N("FAIL", "Contraction strategy", "execution.contraction is not the strategy engine " + FMPS.engine + " implements"); return; }
+    const res = need(rec, "result", "dict", "");
+    exactKeys(res, ["outcome", "success", "outcome_label", "reason", "gates_applied", "amplitudes", "expectations", "norm_squared"], [], "result.");
+    const outcome = need(res, "outcome", "str", "result.");
+    if (!Object.prototype.hasOwnProperty.call(FMPS.outcomes, outcome)) throw new Invalid("unknown outcome '" + outcome + "'");
+    const [success, label] = FMPS.outcomes[outcome];
+    if (need(res, "success", "bool", "result.") !== success || need(res, "outcome_label", "str", "result.") !== label) { N("FAIL", "Outcome", "success flag or label does not match outcome " + outcome); return; }
+    const gatesApplied = need(res, "gates_applied", "int", "result.");
+    if (res.reason !== null && typeof res.reason !== "string") throw new Invalid("result.reason must be null or text");
+    const err = need(rec, "error", "dict", "");
+    exactKeys(err, ["floor_rel", "floor_weight", "truncated_weight", "truncation_bound", "truncation_events", "floor_events", "norm_identity_residual", "bound_semantics"], [], "error.");
+    const fw = need(err, "floor_weight", "num", "error."), tw = need(err, "truncated_weight", "num", "error."), bound = need(err, "truncation_bound", "num", "error.");
+    const tev = need(err, "truncation_events", "int", "error."), fev = need(err, "floor_events", "int", "error.");
+    if (need(err, "floor_rel", "num", "error.") !== FMPS.floorRel || need(err, "bound_semantics", "str", "error.") !== FMPS.bound) { N("FAIL", "Error semantics", "floor or bound statement differs from what engine " + FMPS.engine + " does"); return; }
+    const rs = need(rec, "resources", "dict", "");
+    exactKeys(rs, ["representation", "max_bond", "max_rank_before_truncation", "final_bonds", "entropy_bits", "two_site_updates", "swaps", "svd_sweeps_max",
+      "accounted_peak_bytes", "memory_method", "work_complex_madds", "wall_millis", "final_qubit_order", "stored_complex_numbers", "theoretical_state_space"], [], "resources.");
+    const asr = need(rec, "assurance", "dict", "");
+    exactKeys(asr, ["receipt_integrity", "signer_identity", "mathematical_correctness", "numerical_error", "execution_provenance", "performance"], [], "assurance.");
+    if (Object.values(asr).some(v => typeof v !== "string")) throw new Invalid("assurance entries must be text");
+
+    const pr = [], norm = res.norm_squared, amps = need(res, "amplitudes", "list", "result."), exps = need(res, "expectations", "list", "result.");
+    if (Math.min(fw, tw, bound) < 0 || Math.min(tev, fev) < 0) pr.push("negative weight, bound or event count");
+    if (bound < Math.sqrt(fw + tw) * (1 - 1e-12)) pr.push("bound " + ex(bound, 3) + " is below sqrt(total discarded weight) " + ex(Math.sqrt(fw + tw), 3));
+    if (bound > Math.sqrt(Math.max(tev + fev, 0) * (fw + tw)) * (1 + 1e-9) + 1e-300) pr.push("bound exceeds sqrt(events * weight) (Cauchy-Schwarz) for " + (tev + fev) + " events");
+    if ((tev === 0) !== (tw === 0)) pr.push("truncation events and truncated weight disagree");
+    if (policy === "NO_TRUNCATION" && tev) pr.push("truncation recorded under NO_TRUNCATION");
+    if (outcome === "NUMERICAL" && tev) pr.push("NUMERICAL outcome with truncation");
+    if (outcome === "TRUNCATION_BOUNDED_APPROXIMATION" && !(tev && tol !== null && bound <= tol && policy === "TRUNCATE_TO_MAX_BOND")) pr.push("TRUNCATION_BOUNDED_APPROXIMATION needs truncation, a declared tolerance and bound <= tolerance");
+    if (outcome === "UNCERTIFIED_APPROXIMATION" && !(tev && tol === null)) pr.push("UNCERTIFIED_APPROXIMATION is only for truncated runs without a declared tolerance");
+    if (success && tol !== null && bound > tol) pr.push("success reported with bound above the declared tolerance");
+    if (outcome === "ACCURACY_BUDGET_EXCEEDED" && !(tol !== null && bound > tol)) pr.push("ACCURACY_BUDGET_EXCEEDED without a bound above the tolerance");
+    let nres = 0;
+    if (success) {
+      if (gatesApplied !== stats.gates || res.reason !== null) pr.push("successful run must apply every gate and give no stop reason");
+      if (!isNum(norm)) throw new Invalid("result.norm_squared must be a number for a successful run");
+      nres = Math.abs(norm - (1 - fw - tw));
+      const r = err.norm_identity_residual;
+      if (!isNum(r) || Math.abs(r - nres) > 1e-15 + 1e-9 * nres) pr.push("norm_identity_residual is not |norm_squared - (1 - discarded weight)|");
+      if (nres > FMPS.normIdentityMax) pr.push("||psi||^2 = " + norm + " but 1 - discarded weight = " + (1 - fw - tw) + ": off by " + ex(nres) + ", beyond rounding");
+    } else {
+      if (amps.length || exps.length || norm !== null || err.norm_identity_residual !== null) pr.push("a stopped run (" + outcome + ") must not report results");
+      if (gatesApplied < 0 || gatesApplied > stats.gates) pr.push("gates_applied out of range");
+    }
+    N(pr.length ? "FAIL" : "PASS", "Error accounting", pr.length ? pr.join("; ") : "outcome " + outcome + "; discarded weight " + ex(fw + tw, 2) + " over " + (tev + fev) +
+      " event(s); bound " + ex(bound, 2) + " = sum of sqrt(w_k), consistent with sqrt(sum w) and Cauchy-Schwarz" + (success ? "; norm identity residual " + ex(nres) + " (rounding diagnostic)" : ""));
+    if (pr.length) return;
+    if (outcome === "NUMERICAL") N("INFO", "What NUMERICAL means", "floating-point contraction with no truncation beyond the 1e-12 numerical-zero floor (counted in the bound). Not an exact or symbolic result; rounding is not bounded");
+
+    for (const k of ["max_bond", "max_rank_before_truncation", "two_site_updates", "swaps", "svd_sweeps_max", "accounted_peak_bytes", "work_complex_madds", "stored_complex_numbers"])
+      if (need(rs, k, "int", "resources.") < 0) throw new Invalid("resources." + k + " must be non-negative");
+    const fb = need(rs, "final_bonds", "list", "resources."), fo = need(rs, "final_qubit_order", "list", "resources.");
+    if (rs.representation !== "matrix product state, 1D chain, complex double" || rs.memory_method !== FMPS.memory || rs.theoretical_state_space !== "2^" + n)
+      throw new Invalid("resources description fields differ from the engine's");
+    if (fb.length !== n - 1 || fb.some((b, i) => !isIntIn(fb, i) || b < 1) || fo.length !== n || fo.some((x, i) => !isIntIn(fo, i)) || [...fo].sort((x, y) => x - y).some((x, i) => x !== i))
+      throw new Invalid("final_bonds or final_qubit_order is malformed");
+    const cp = [];
+    if (success) {
+      const [sw, up, order] = fmpsRouting(c);
+      if (rs.swaps !== sw || rs.two_site_updates !== up || order.some((x, i) => x !== fo[i])) cp.push("routing replay gives " + sw + " swaps and " + up + " two-site updates; receipt says " + rs.swaps + ", " + rs.two_site_updates + " (or a different final order)");
+    }
+    for (let k = 0; k < fb.length; k++) if (fb[k] > Math.pow(2, Math.min(k + 1, n - k - 1))) { cp.push("bond " + fb[k] + " at cut " + k + " exceeds the Schmidt-rank ceiling"); break; }
+    if (fb.length && Math.max(...fb) > rs.max_bond) cp.push("a final bond exceeds max_bond");
+    if (rs.max_bond > bud.max_bond) cp.push("max_bond " + rs.max_bond + " exceeds the budget " + bud.max_bond);
+    if (policy === "NO_TRUNCATION" && success && rs.max_rank_before_truncation !== rs.max_bond) cp.push("without truncation the kept bond must equal the required rank");
+    if (rs.max_rank_before_truncation < rs.max_bond) cp.push("kept bond larger than the required rank");
+    let stored = 0; for (let k = 0; k < n; k++) stored += 2 * (k === 0 ? 1 : fb[k - 1]) * (k === n - 1 ? 1 : fb[k]);
+    if (rs.stored_complex_numbers !== stored) cp.push("stored_complex_numbers " + rs.stored_complex_numbers + " != " + stored + " from final_bonds");
+    const ent = rs.entropy_bits;
+    if (ent !== null) {
+      if (!Array.isArray(ent) || ent.length !== n - 1 || ent.some(e => !isNum(e))) throw new Invalid("entropy_bits is malformed");
+      if (ent.some((e, i) => e < -1e-9 || e > Math.log2(fb[i]) + 1e-9)) cp.push("an entanglement entropy exceeds log2 of its bond dimension");
+    }
+    N(cp.length ? "FAIL" : "PASS", "Contraction record", cp.length ? cp.join("; ") : "routing replayed here: " + rs.swaps + " SWAPs, " + rs.two_site_updates +
+      " two-site updates, same final order; bonds within Schmidt-rank ceilings and the budget; " + fmt(stored) + " complex numbers stored (state space 2^" + n + ")" +
+      (success ? "" : " (routing counts not compared for a stopped run)"));
+    if (!success) {
+      S("INFO", "Stopped run", outcome + " (" + res.reason + "): no amplitudes or expectations are claimed. The stop reason is self-reported and not replayed here");
+      P(isNum(rs.wall_millis) && rs.wall_millis >= 0 ? "PASS" : "FAIL", "Self-reported resources", "stopped after " + gatesApplied + " of " + stats.gates + " gates");
+      return;
+    }
+    if (cp.length) return;
+    const wall = need(rs, "wall_millis", "num", "resources."), pp = [];
+    if (wall < 0 || wall > bud.max_wall_millis) pp.push("wall time outside the budget");
+    if (rs.work_complex_madds > bud.max_work) pp.push("work above the budget");
+    if (rs.accounted_peak_bytes > bud.max_memory_bytes) pp.push("accounted memory above the budget");
+    P(pp.length ? "FAIL" : "PASS", "Resource budgets", pp.length ? pp.join("; ") : "self-reported: " + wall.toFixed(1) + " ms, " + fmt(rs.work_complex_madds) +
+      " complex multiply-adds, " + fmt(rs.accounted_peak_bytes) + " accounted bytes, within the declared budget (not observed by this page)");
+
+    const qs = c.queries;
+    if (amps.length + exps.length !== qs.length) { S("FAIL", "Queries", "receipt answers " + (amps.length + exps.length) + " queries, source.sb asks " + qs.length); return; }
+    const vals = []; let ai = 0, ei = 0;
+    for (const q of qs) {
+      let a;
+      if (q[0] === "amp") { a = amps[ai++]; if (!isObj(a) || Object.keys(a).sort().join() !== "bits,im,re" || a.bits !== q[1]) { S("FAIL", "Queries", "amplitude answers do not match the source's amplitude queries in order"); return; } }
+      else { a = exps[ei++]; if (!isObj(a) || Object.keys(a).sort().join() !== "im,pauli,re" || a.pauli !== q[1]) { S("FAIL", "Queries", "expectation answers do not match the source's expect queries in order"); return; } }
+      if (!isNum(a.re) || !isNum(a.im)) throw new Invalid("query values must be finite numbers");
+      vals.push([a.re, a.im]);
+    }
+    const sanity = qs.map((q, i) => q[0] === "exp" && (Math.abs(vals[i][1]) > 1e-8 + 2 * bound || Math.abs(vals[i][0]) > norm + 1e-8) ? i : -1).filter(i => i >= 0);
+    if (sanity.length) { S("FAIL", "Hermitian expectations", "Pauli expectation(s) " + sanity.join(", ") + " are not real or exceed ||psi||^2"); return; }
+    const d = (x, y) => cabs([x[0] - y[0], x[1] - y[1]]);
+    let agreed = false;
+    const an = fmpsAnalytic(c);
+    if (an) {
+      const worst = Math.max(...qs.map((q, i) => d(vals[i], an[1][i]) / (q[0] === "exp" ? 2 : 1)));
+      const ok = worst <= FMPS.tol + bound;
+      S(ok ? "PASS" : "FAIL", "Exact algebraic reference", an[0] + " state: every query compared with its closed form; max |difference| " + ex(worst) + (ok ? "" : " exceeds tolerance + bound"));
+      agreed = ok;
+    }
+    if (n > FMPS.denseMax) {
+      S(agreed ? "INFO" : "SKIP", "Independent replay", "more than 2^" + FMPS.denseMax + " amplitudes: this page replays dense circuits only. verify.py runs its own MPS replay. " +
+        (agreed ? "The closed form above stands" : "Mathematical correctness is NOT established by this page"));
+      return;
+    }
+    const t0 = Date.now(), psi = fmpsDense(c), ref = qs.map(q => fmpsDenseQuery(psi, q));
+    let rnorm = 0; for (let i = 0; i < psi.re.length; i++) rnorm += psi.re[i] * psi.re[i] + psi.im[i] * psi.im[i];
+    const wa = Math.max(0, ...qs.map((q, i) => q[0] === "amp" ? d(vals[i], ref[i]) : 0)), we = Math.max(0, ...qs.map((q, i) => q[0] === "exp" ? d(vals[i], ref[i]) : 0));
+    const la = FMPS.tol + bound, le = FMPS.tol + 2 * bound, ok = wa <= la && we <= le && Math.abs(norm - rnorm) <= FMPS.tol + 2 * bound;
+    S(ok ? "PASS" : "FAIL", "Independent replay", "dense state vector (2^" + n + " amplitudes) in " + (Date.now() - t0) + " ms: amplitudes max |diff| " + ex(wa) + " (limit " + ex(la) +
+      "), expectations max |diff| " + ex(we) + " (limit " + ex(le) + "), ||psi||^2 " + norm.toFixed(12) + " vs " + rnorm.toFixed(12) + (ok ? "" : ": the receipt's values or its error bound are wrong"));
+  }
+
   // ------------------------------------------------------------ one embedded receipt
   // entry: { id, receipt (receipt.json text), canonical (sealed bytes as text), source (text or null) }
   // ------------------------------------------------------------ hardware key attestation (mirrors verify.py)
@@ -1071,6 +1398,7 @@ var SharkVerify = (function () {
         if (opts.frontier || entry.forceFrontier) verifyFrontier(add, rec, entry.source);
         else { S("SKIP", "Re-simulation", "tap “Re-simulate” to recompute this circuit here (bounded to " + fmt(SPARSE_CAP) + " amplitudes)"); out.frontierAvailable = true; }
       }
+      else if (schema === FMPS.schema) verifyFrontierMps(add, rec, entry.source);
       else if (schema === "sharkbyte.run.v1" || schema === "sharkbyte.hybrid.v1") S("SKIP", "Re-execution", "no second SharkVM in this page: only the seal and source hash are checked");
       else if (schema.indexOf("lucid") >= 0) S("SKIP", "Re-integration", "the ODE is not re-integrated here: only the seal is checked");
       else S("FAIL", "Schema", "unknown receipt schema '" + schema + "'");
@@ -1089,12 +1417,20 @@ var SharkVerify = (function () {
     const v = cat => {
       const cs = all.filter(c => c.category === cat);
       if (cs.some(c => c.status === "FAIL")) return "FAIL";
-      return cs.some(c => c.status === "PASS") ? "PASS" : "NOT CHECKED";
+      if (!cs.some(c => c.status === "PASS")) return "NOT CHECKED";
+      if (cat === "state") {
+        const un = new Set((results || []).filter(r => r.checks.some(c => c.status === "SKIP" && c.name === "Independent replay")).map(r => r.id));
+        if (un.size) return "PARTIAL (" + un.size + " receipt(s) not independently replayed)";
+      }
+      return "PASS";
     };
     const perf = v("performance");
+    const numerical = v("numerical"), prov = provenanceVerdict(all, results || []);
     return { receipt_integrity: v("integrity"), state_correctness: v("state"),
+      numerical_assurance: numerical,
       performance_claims: perf === "FAIL" ? "INCONSISTENT" : perf === "PASS" ? "SELF-REPORTED, CONSISTENT" : "NOT CHECKED",
-      execution_provenance: provenanceVerdict(all, results || []) };
+      signer_identity: prov,
+      execution_provenance: prov };
   }
   // data: the embedded bundle JSON as text.
   function verifyData(text, opts) {
@@ -1129,8 +1465,10 @@ const fmtN = n => Number(n).toLocaleString("en-US");
 const VERDICT_TEXT = {
   receipt_integrity: ["Receipt integrity", "unkeyed SHA-256: detects edits made without resealing"],
   state_correctness: ["State correctness", "recomputed here from source.sb with this page's own simulators"],
+  numerical_assurance: ["Numerical assurance", "error accounting and contraction record; floating point is not exact"],
   performance_claims: ["Performance claims", "timings are the device's own report, checked only for arithmetic consistency"],
-  execution_provenance: ["Execution provenance", "who signed the receipt (hardware key attestation), never proof of the computation or its timings"]
+  signer_identity: ["Signer identity", "who signed the receipt (hardware key attestation)"],
+  execution_provenance: ["Execution provenance", "not established by a signature: it never proves the computation ran or its timings"]
 };
 function tiles(rec) {
   const t = [], res = (rec && rec.result) || {}, put = (k, v) => { if (v !== undefined && v !== null && v !== "") t.push([k, v]); };
@@ -1146,6 +1484,12 @@ function tiles(rec) {
     put("Qubits", res.qubits); put("Gates", res.gates); put("Shots", fmtN(res.shots)); put("Seed", res.seed);
   } else if (rec.schema === "sharkbyte.frontier30.v1") {
     put("Register", rec.qubits + " qubits"); put("Gates", rec.gates); put("Populated", fmtN(rec.final_populated_states)); put("Cap", fmtN(rec.support_cap));
+  } else if (rec.schema === "sharkbyte.frontier_mps.v1") {
+    const rs = rec.resources || {}, er = rec.error || {}, ci = rec.circuit || {};
+    put("Outcome", res.outcome); put("Register", ci.qubits + " qubits"); put("Gates", ci.gates); put("Non-Clifford", ci.non_clifford_gates);
+    put("Max bond", rs.max_bond); put("Stored", fmtN(rs.stored_complex_numbers) + " of " + rs.theoretical_state_space);
+    if (typeof er.truncation_bound === "number") put("Error bound (exact arithmetic)", er.truncation_bound.toExponential(2));
+    if (typeof rs.wall_millis === "number") put("Wall (self-reported)", rs.wall_millis.toFixed(0) + " ms");
   } else if (rec.schema === "sharkbyte.run.v1") {
     put("Instructions", fmtN(res.vm_instruction_count)); put("Step limit", fmtN(res.vm_step_limit)); put("Wall (self-reported)", res.wall_millis + " ms");
   } else if (rec.schema === "sharkbyte.hybrid.v1") {

@@ -50,7 +50,7 @@ import re
 import sys
 import time
 
-VERIFIER_VERSION = "2.2"
+VERIFIER_VERSION = "2.3"
 DESCRIPTION = "Independently verify a SharkByte Studio proof bundle."
 
 PRUNE = 1e-30                      # |amplitude|^2 at or below this is zero (the app's documented rule)
@@ -191,7 +191,7 @@ def canonical(v):
 
 # ============================================================================ report
 class Report:
-    CATEGORIES = ("integrity", "state", "performance", "provenance")
+    CATEGORIES = ("integrity", "state", "numerical", "performance", "provenance")
 
     def __init__(self, color):
         self.color = color
@@ -874,6 +874,748 @@ def verify_frontier(rep, rid, receipt, source):
     S("PASS" if worst <= 1e-9 else "FAIL", "top states", "%d recorded states, max |dp| %.1e" % (len(top), worst))
 
 
+# ============================================================================ connected circuits (frontier_mps.v1)
+# Receipts from the v0.8.0 matrix-product-state engine. Everything below is written independently of the app:
+# its own parser, its own dense simulator, its own MPS replay (one-sided Jacobi SVD in plain Python) and closed
+# forms for the GHZ and linear-cluster controls. Admission limits apply to what this verifier computes itself.
+FMPS_SCHEMA = "sharkbyte.frontier_mps.v1"
+FMPS_ENGINE = "sharkbyte.mps.v1"
+FMPS_MAX_SOURCE_BYTES = 262144
+FMPS_MAX_QUBITS = 128
+FMPS_MAX_GATES = 20000
+FMPS_MAX_QUERIES = 64
+FMPS_FLOOR_REL = 1e-12                # the engine's numerical-zero floor, required exactly
+FMPS_DENSE_MAX = 12                   # dense replay here up to 2^12 amplitudes
+FMPS_REPLAY_MAX_BOND = 32             # this verifier's own MPS bond cap (--mps-bond raises it, up to 256)
+FMPS_REPLAY_SECONDS = 120.0           # per receipt (--mps-seconds changes it)
+FMPS_HARD_MAX_BOND = 256
+FMPS_TOL = 1e-9                       # agreement tolerance beyond the engine's (and replay's) bounds
+FMPS_NORM_IDENTITY_MAX = 1e-8         # rounding residual of ||psi||^2 = 1 - sum w above this is not credible
+FMPS_ONE_Q = ("h", "x", "y", "z", "s", "sdg", "t", "tdg")
+FMPS_ROT = ("rx", "ry", "rz")
+FMPS_TWO_Q = ("cx", "cz", "swap")
+FMPS_TWO_Q_ANGLE = ("cp", "rzz")
+FMPS_CLIFFORD = ("h", "x", "y", "z", "s", "sdg", "cx", "cz", "swap")
+FMPS_OUTCOMES = {
+    "NUMERICAL": (True, "numerical (floating point, no truncation)"),
+    "TRUNCATION_BOUNDED_APPROXIMATION": (True, "approximation within declared truncation bound"),
+    "UNCERTIFIED_APPROXIMATION": (True, "uncertified approximation (no tolerance declared)"),
+    "ACCURACY_BUDGET_EXCEEDED": (False, "stopped: truncation bound exceeded the declared tolerance"),
+    "BUDGET_EXHAUSTED": (False, "stopped: resource budget exhausted"),
+    "UNSUPPORTED": (False, "unsupported workload"),
+    "NUMERICAL_FAILURE": (False, "stopped: numerical failure"),
+    "CANCELLED": (False, "cancelled"),
+}
+FMPS_BOUND_SEMANTICS = ("||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact "
+                        "state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= "
+                        "2*truncation_bound. Floating-point rounding is not bounded.")
+FMPS_CONTRACTION = {
+    "method": "two-site updates with SVD splits in mixed canonical form",
+    "svd": "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F "
+           "left unrotated, at most 60 sweeps",
+    "routing": "SWAP chain toward the first operand; qubit-to-site permutation kept",
+    "initial_order": "identity",
+    "renormalisation": "none",
+}
+FMPS_MEMORY_METHOD = "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)"
+FMPS_DECIMAL = re.compile(r"^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
+FMPS_INDEX = re.compile(r"^(?:0|[1-9][0-9]{0,2})$")
+FMPS_PAULI = re.compile(r"^([XYZ])(0|[1-9][0-9]{0,2})$")
+
+
+def fmps_parse(source):
+    """The frontier grammar: quantum NAME { qubits N; gates; amplitude BITS; expect P_i ...; }."""
+    if len(source.encode("utf-8")) > FMPS_MAX_SOURCE_BYTES:
+        raise Invalid("source exceeds %d bytes" % FMPS_MAX_SOURCE_BYTES)
+    stripped = "\n".join(line.split("//", 1)[0] for line in source.split("\n"))
+    m = re.match(r"^\s*quantum\s+([A-Za-z_]\w{0,63})\s*\{([\s\S]*)\}\s*$", stripped)
+    if not m:
+        raise Invalid("source is not a quantum NAME { ... } block")
+    n, gates, queries = -1, [], []
+    for raw in m.group(2).split(";"):
+        stmt = raw.strip()
+        if not stmt:
+            continue
+        p = stmt.split()
+        op, a = p[0], p[1:]
+
+        def q(s):
+            if not FMPS_INDEX.match(s) or int(s) >= n:
+                raise Invalid("bad qubit %r in %r" % (s, stmt))
+            return int(s)
+
+        def ang(s):
+            if not FMPS_DECIMAL.match(s):
+                raise Invalid("bad angle %r" % s)
+            v = float(s)
+            if not math.isfinite(v) or abs(v) > 4 * math.pi:
+                raise Invalid("angle outside [-4pi, 4pi] in %r" % stmt)
+            return v
+
+        if op == "qubits":
+            if n >= 0 or len(a) != 1 or not FMPS_INDEX.match(a[0]) or not 1 <= int(a[0]) <= FMPS_MAX_QUBITS:
+                raise Invalid("bad qubits declaration %r" % stmt)
+            n = int(a[0])
+            continue
+        if n < 0:
+            raise Invalid("statement before qubits: %r" % stmt)
+        if op in FMPS_ONE_Q + FMPS_ROT + FMPS_TWO_Q + FMPS_TWO_Q_ANGLE:
+            if queries:
+                raise Invalid("gate after a query: %r" % stmt)
+            if op in FMPS_ONE_Q and len(a) == 1:
+                gates.append((op, (q(a[0]),), 0.0))
+            elif op in FMPS_ROT and len(a) == 2:
+                gates.append((op, (q(a[1]),), ang(a[0])))
+            elif op in FMPS_TWO_Q and len(a) == 2:
+                gates.append((op, (q(a[0]), q(a[1])), 0.0))
+            elif op in FMPS_TWO_Q_ANGLE and len(a) == 3:
+                gates.append((op, (q(a[1]), q(a[2])), ang(a[0])))
+            else:
+                raise Invalid("wrong operand count in %r" % stmt)
+            if len(gates[-1][1]) == 2 and gates[-1][1][0] == gates[-1][1][1]:
+                raise Invalid("two-qubit gate on one qubit: %r" % stmt)
+        elif op == "amplitude":
+            if len(a) != 1 or len(a[0]) != n or set(a[0]) - set("01"):
+                raise Invalid("amplitude needs a %d-bit string" % n)
+            queries.append(("amp", a[0]))
+        elif op == "expect":
+            if not a:
+                raise Invalid("expect needs Pauli factors")
+            ps = []
+            for t in a:
+                mm = FMPS_PAULI.match(t)
+                if not mm:
+                    raise Invalid("bad Pauli factor %r" % t)
+                ps.append((q(mm.group(2)), mm.group(1)))
+            if len(set(x for x, _ in ps)) != len(ps):
+                raise Invalid("repeated qubit in %r" % stmt)
+            ps.sort()
+            queries.append(("exp", " ".join("%s%d" % (pp, qq) for qq, pp in ps), ps))
+        else:
+            raise Invalid("unsupported operation %r" % op)
+        if len(gates) > FMPS_MAX_GATES or len(queries) > FMPS_MAX_QUERIES:
+            raise Invalid("gate or query limit exceeded")
+    if n < 0 or not queries:
+        raise Invalid("circuit needs a qubits declaration and at least one query")
+    return {"name": m.group(1), "n": n, "gates": gates, "queries": queries}
+
+
+def fmps_stats(c):
+    n, gates = c["n"], c["gates"]
+    level, depth = [0] * n, 0
+    for _, qs, _ in gates:
+        lv = max(level[x] for x in qs) + 1
+        for x in qs:
+            level[x] = lv
+        depth = max(depth, lv)
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for _, qs, _ in gates:
+        if len(qs) == 2:
+            parent[find(qs[0])] = find(qs[1])
+    return {"name": c["name"], "qubits": n, "gates": len(gates),
+            "two_qubit_gates": sum(1 for g in gates if len(g[1]) == 2),
+            "non_clifford_gates": sum(1 for g in gates if g[0] not in FMPS_CLIFFORD),
+            "depth": depth, "interaction_graph_connected": len(set(find(x) for x in range(n))) == 1,
+            "queries": len(c["queries"])}
+
+
+def fmps_routing(c):
+    """Replay the engine's deterministic routing and centre moves: swaps, two-site updates, final order."""
+    n = c["n"]
+    site_of, qubit_at = list(range(n)), list(range(n))
+    st = {"center": 0, "updates": 0, "swaps": 0}
+
+    def two_site(k, right):
+        st["updates"] += 1
+        st["center"] = k + 1 if right else k
+
+    def towards(k):
+        while st["center"] < k:
+            two_site(st["center"], True)
+        while st["center"] > k + 1:
+            two_site(st["center"] - 1, False)
+    for _, qs, _ in c["gates"]:
+        if len(qs) != 2:
+            continue
+        a, b = qs
+        while abs(site_of[a] - site_of[b]) > 1:
+            s = site_of[b]
+            nxt = s + 1 if site_of[a] > s else s - 1
+            k = min(s, nxt)
+            towards(k)
+            two_site(k, nxt > s)
+            qa, qb = qubit_at[k], qubit_at[k + 1]
+            qubit_at[k], qubit_at[k + 1] = qb, qa
+            site_of[qb], site_of[qa] = k, k + 1
+            st["swaps"] += 1
+        k = min(site_of[a], site_of[b])
+        towards(k)
+        two_site(k, st["center"] == k)
+    return st["swaps"], st["updates"], qubit_at
+
+
+def fmps_one(op, a):
+    r = 1 / math.sqrt(2)
+    c, s = math.cos(a / 2), math.sin(a / 2)
+    t = cmath.exp(1j * math.pi / 4)
+    return {"h": [[r, r], [r, -r]], "x": [[0, 1], [1, 0]], "y": [[0, -1j], [1j, 0]], "z": [[1, 0], [0, -1]],
+            "s": [[1, 0], [0, 1j]], "sdg": [[1, 0], [0, -1j]], "t": [[1, 0], [0, t]], "tdg": [[1, 0], [0, t.conjugate()]],
+            "rx": [[c, -1j * s], [-1j * s, c]], "ry": [[c, -s], [s, c]],
+            "rz": [[complex(c, -s), 0], [0, complex(c, s)]]}[op]
+
+
+def fmps_two(op, a):
+    """4x4 matrix, basis index = first operand * 2 + second operand."""
+    m = [[0j] * 4 for _ in range(4)]
+    if op == "cx":
+        for i, j in ((0, 0), (1, 1), (2, 3), (3, 2)):
+            m[i][j] = 1
+    elif op == "swap":
+        for i, j in ((0, 0), (1, 2), (2, 1), (3, 3)):
+            m[i][j] = 1
+    elif op in ("cz", "cp"):
+        for i in range(3):
+            m[i][i] = 1
+        m[3][3] = -1 if op == "cz" else cmath.exp(1j * a)
+    elif op == "rzz":
+        for i, sg in ((0, -1), (1, 1), (2, 1), (3, -1)):
+            m[i][i] = cmath.exp(1j * sg * a / 2)
+    return m
+
+
+def fmps_dense(c):
+    n = c["n"]
+    psi = [0j] * (1 << n)
+    psi[0] = 1 + 0j
+    for op, qs, a in c["gates"]:
+        if len(qs) == 1:
+            g, b = fmps_one(op, a), 1 << qs[0]
+            for i in range(1 << n):
+                if not i & b:
+                    x, y = psi[i], psi[i | b]
+                    psi[i], psi[i | b] = g[0][0] * x + g[0][1] * y, g[1][0] * x + g[1][1] * y
+        else:
+            g, b0, b1 = fmps_two(op, a), 1 << qs[0], 1 << qs[1]
+            for i in range(1 << n):
+                if not i & (b0 | b1):
+                    idx = [i, i | b1, i | b0, i | b0 | b1]
+                    v = [psi[j] for j in idx]
+                    for r in range(4):
+                        psi[idx[r]] = sum(g[r][k] * v[k] for k in range(4))
+    return psi
+
+
+def fmps_dense_query(psi, n, q):
+    if q[0] == "amp":
+        return psi[sum(1 << k for k, ch in enumerate(q[1]) if ch == "1")]
+    tot = 0j
+    for i, amp in enumerate(psi):
+        if amp == 0:
+            continue
+        j, ph = i, 1 + 0j
+        for qq, p in q[2]:
+            bit = (i >> qq) & 1
+            if p == "X":
+                j ^= 1 << qq
+            elif p == "Y":
+                j ^= 1 << qq
+                ph *= 1j if bit == 0 else -1j
+            elif bit:
+                ph = -ph
+        tot += psi[j].conjugate() * ph * amp    # <psi| P |i> amp_i with P|i> = ph |j>
+    return tot
+
+
+class FmpsReplayLimit(Exception):
+    pass
+
+
+def fmps_svd(rows, cols, mat, deadline):
+    """One-sided Jacobi SVD of a rows x cols complex matrix given as a list of columns. Returns (U cols, s, V cols)."""
+    if rows < cols:
+        t = [[mat[j][i].conjugate() for j in range(cols)] for i in range(rows)]
+        u, s, v = fmps_svd(cols, rows, t, deadline)
+        return v, s, u
+    w = [col[:] for col in mat]
+    v = [[1 + 0j if i == j else 0j for i in range(cols)] for j in range(cols)]
+    tol = max(1e-15, 4.0 * rows * 2.220446049250313e-16)
+    tiny = 1e-100 * math.sqrt(sum(abs(x) ** 2 for col in w for x in col))
+    n2 = lambda col: math.sqrt(sum(x.real * x.real + x.imag * x.imag for x in col))
+    norms = [n2(col) for col in w]     # kept current: only rotated columns change
+    for _ in range(60):
+        if time.time() > deadline:
+            raise FmpsReplayLimit("time")
+        rotated = False
+        for p in range(cols - 1):
+            for q in range(p + 1, cols):
+                wp, wq = w[p], w[q]
+                na, nb = norms[p], norms[q]
+                if na <= tiny or nb <= tiny:
+                    continue
+                g = sum(x.conjugate() * y for x, y in zip(wp, wq))
+                ag = abs(g)
+                if ag == 0 or na <= tiny or nb <= tiny or ag <= tol * na * nb:
+                    continue
+                rotated = True
+                e = (g / ag).conjugate()
+                zeta = (nb * nb - na * na) / (2 * ag)
+                t = (1.0 if zeta >= 0 else -1.0) / (abs(zeta) + math.sqrt(1 + zeta * zeta))
+                cc = 1 / math.sqrt(1 + t * t)
+                ss = cc * t
+                for arr in (w, v):
+                    x, y = arr[p], arr[q]
+                    yy = [b * e for b in y]
+                    arr[p] = [cc * a - ss * b for a, b in zip(x, yy)]
+                    arr[q] = [ss * a + cc * b for a, b in zip(x, yy)]
+                norms[p], norms[q] = n2(w[p]), n2(w[q])
+        if not rotated:
+            break
+    else:
+        raise FmpsReplayLimit("svd did not converge")
+    norms = [math.sqrt(math.fsum(abs(x) ** 2 for x in col)) for col in w]
+    order = sorted(range(cols), key=lambda j: -norms[j])
+    u = [[x / norms[j] for x in w[j]] if norms[j] > 0 else [0j] * rows for j in order]
+    return u, [norms[j] for j in order], [v[j] for j in order]
+
+
+def fmps_mps_replay(c, deadline):
+    """This verifier's own MPS evaluation, without any truncation beyond its own 1e-12 floor (counted)."""
+    n = c["n"]
+    bond = [1] * (n + 1)
+    A = [[1 + 0j, 0j] for _ in range(n)]
+    site_of, qubit_at = list(range(n)), list(range(n))
+    st = {"center": 0, "bound": 0.0, "maxbond": 1}
+
+    def two_site(k, g, right):
+        dl, dm, dr = bond[k], bond[k + 1], bond[k + 2]
+        rows, cols = 2 * dl, 2 * dr
+        L, R = A[k], A[k + 1]
+        th = [[0j] * rows for _ in range(cols)]          # columns col = s2*dr + r, rows row = l*2 + s1
+        for row in range(rows):
+            for mm in range(dm):
+                x = L[row * dm + mm]
+                if x == 0:
+                    continue
+                for col in range(cols):
+                    s2, r = divmod(col, dr)
+                    th[col][row] += x * R[(mm * 2 + s2) * dr + r]
+        if g is not None:
+            for l in range(dl):
+                for r in range(dr):
+                    vec = [th[s2 * dr + r][l * 2 + s1] for s1 in (0, 1) for s2 in (0, 1)]
+                    for o in range(4):
+                        th[(o % 2) * dr + r][l * 2 + o // 2] = sum(g[o][x] * vec[x] for x in range(4))
+        u, s, v = fmps_svd(rows, cols, th, deadline)
+        if not s or not s[0] > 0:
+            raise FmpsReplayLimit("zero state")
+        keep = sum(1 for x in s if x > FMPS_FLOOR_REL * s[0])
+        if keep > FMPS_REPLAY_MAX_BOND:
+            raise FmpsReplayLimit("needs bond %d > %d" % (keep, FMPS_REPLAY_MAX_BOND))
+        st["bound"] += math.sqrt(math.fsum(x * x for x in s[keep:]))
+        st["maxbond"] = max(st["maxbond"], keep)
+        nl, nr = [0j] * (rows * keep), [0j] * (keep * cols)
+        for j in range(keep):
+            sl, sr = (1.0, s[j]) if right else (s[j], 1.0)
+            for row in range(rows):
+                nl[row * keep + j] = u[j][row] * sl
+            for col in range(cols):
+                s2, r = divmod(col, dr)
+                nr[(j * 2 + s2) * dr + r] = v[j][col].conjugate() * sr
+        A[k], A[k + 1], bond[k + 1] = nl, nr, keep
+        st["center"] = k + 1 if right else k
+
+    def towards(k):
+        while st["center"] < k:
+            two_site(st["center"], None, True)
+        while st["center"] > k + 1:
+            two_site(st["center"] - 1, None, False)
+    swap = fmps_two("swap", 0.0)
+    for op, qs, a in c["gates"]:
+        if time.time() > deadline:
+            raise FmpsReplayLimit("time")
+        if len(qs) == 1:
+            g, k = fmps_one(op, a), site_of[qs[0]]
+            T, dr = A[k], bond[k + 1]
+            for l in range(bond[k]):
+                for r in range(dr):
+                    i0, i1 = (l * 2) * dr + r, (l * 2 + 1) * dr + r
+                    x, y = T[i0], T[i1]
+                    T[i0], T[i1] = g[0][0] * x + g[0][1] * y, g[1][0] * x + g[1][1] * y
+            continue
+        qa, qb = qs
+        while abs(site_of[qa] - site_of[qb]) > 1:
+            s0 = site_of[qb]
+            nxt = s0 + 1 if site_of[qa] > s0 else s0 - 1
+            k = min(s0, nxt)
+            towards(k)
+            two_site(k, swap, nxt > s0)
+            x0, x1 = qubit_at[k], qubit_at[k + 1]
+            qubit_at[k], qubit_at[k + 1] = x1, x0
+            site_of[x1], site_of[x0] = k, k + 1
+        k = min(site_of[qa], site_of[qb])
+        g = fmps_two(op, a)
+        if qubit_at[k] != qa:
+            sw = lambda x: (x % 2) * 2 + x // 2  # noqa: E731
+            g = [[g[sw(o)][sw(x)] for x in range(4)] for o in range(4)]
+        towards(k)
+        two_site(k, g, st["center"] == k)
+
+    def amplitude(bits):
+        vec = [1 + 0j]
+        for k in range(n):
+            b, dl, dr = int(bits[qubit_at[k]]), bond[k], bond[k + 1]
+            vec = [sum(vec[l] * A[k][(l * 2 + b) * dr + r] for l in range(dl)) for r in range(dr)]
+        return vec[0]
+
+    def expectation(ps):
+        ops = dict(ps)
+        L = [[1 + 0j]]
+        for k in range(n):
+            dl, dr, T = bond[k], bond[k + 1], A[k]
+            p = ops.get(qubit_at[k])
+
+            def oa(l, s, r):
+                if p is None:
+                    return T[(l * 2 + s) * dr + r]
+                if p == "Z":
+                    return T[(l * 2 + s) * dr + r] * (1 if s == 0 else -1)
+                o = T[(l * 2 + (1 - s)) * dr + r]
+                return o if p == "X" else o * (-1j if s == 0 else 1j)
+            nL = [[0j] * dr for _ in range(dr)]
+            for l in range(dl):
+                for lp in range(dl):
+                    x = L[l][lp]
+                    if x == 0:
+                        continue
+                    for s in (0, 1):
+                        for r in range(dr):
+                            y = x * oa(l, s, r)
+                            if y == 0:
+                                continue
+                            row = nL[r]
+                            for rp in range(dr):
+                                row[rp] += y * T[(lp * 2 + s) * dr + rp].conjugate()
+            L = nL
+        return L[0][0]
+    vals = [amplitude(q[1]) if q[0] == "amp" else expectation(q[2]) for q in c["queries"]]
+    return vals, expectation([]), st["bound"], st["maxbond"]
+
+
+def fmps_analytic(c):
+    """Exact values for the canonical GHZ (chain or star) and linear-cluster preparations, else None."""
+    n, g = c["n"], c["gates"]
+    chain = [("h", (0,), 0.0)] + [("cx", (k, k + 1), 0.0) for k in range(n - 1)]
+    star = [("h", (0,), 0.0)] + [("cx", (0, k), 0.0) for k in range(1, n)]
+    clus = [("h", (k,), 0.0) for k in range(n)] + [("cz", (k, k + 1), 0.0) for k in range(n - 1)]
+    out = []
+    if g == chain or g == star:
+        for q in c["queries"]:
+            if q[0] == "amp":
+                out.append(complex(2 ** -0.5) if q[1] in ("0" * n, "1" * n) else 0j)
+                continue
+            ops = dict(q[2])
+            if all(p == "Z" for p in ops.values()):
+                out.append(complex(1.0 if len(ops) % 2 == 0 else 0.0))
+            elif set(ops) == set(range(n)):
+                ny = sum(1 for p in ops.values() if p == "Y")
+                out.append(0j if ny % 2 else complex((-1) ** (ny // 2)))
+            else:
+                return None
+        return "GHZ", out
+    if g == clus:
+        for q in c["queries"]:
+            if q[0] == "amp":
+                b = q[1]
+                out.append(complex((-1) ** sum(int(b[k]) * int(b[k + 1]) for k in range(n - 1)) * 2 ** (-n / 2)))
+                continue
+            ops = dict(q[2])
+            xs = [x for x, p in ops.items() if p == "X"]
+            if len(xs) == 1 and set(ops) == set(y for y in (xs[0] - 1, xs[0], xs[0] + 1) if 0 <= y < n) \
+                    and all(ops[y] == "Z" for y in ops if y != xs[0]):
+                out.append(1 + 0j)
+            elif all(p == "Z" for p in ops.values()) or (len(ops) == 1 and "X" in ops.values()):
+                out.append(0j)
+            else:
+                return None
+        return "linear cluster", out
+    return None
+
+
+def verify_frontier_mps(rep, rid, receipt, source):
+    S = lambda st, name, detail="": rep.add("state", st, name, detail, rid)
+    N = lambda st, name, detail="": rep.add("numerical", st, name, detail, rid)
+    P = lambda st, name, detail="": rep.add("performance", st, name, detail, rid)
+    exact_keys(receipt, ["schema", "timestamp_utc", "producer", "source_sha256", "circuit", "execution", "result",
+                         "error", "resources", "assurance", "record_sha256"], [], "")
+    if not TIMESTAMP.match(need(receipt, "timestamp_utc", "str", "")) or not valid_timestamp(receipt["timestamp_utc"]):
+        raise Invalid("timestamp_utc is not a valid UTC timestamp")
+    prod = need(receipt, "producer", "dict", "")
+    exact_keys(prod, ["app_version", "engine"], [], "producer.")
+    need(prod, "app_version", "str", "producer.")
+    if need(prod, "engine", "str", "producer.") != FMPS_ENGINE:
+        raise Invalid("producer.engine must be %s" % FMPS_ENGINE)
+    if source is None:
+        raise Invalid("source.sb is required for %s" % FMPS_SCHEMA)
+    c = fmps_parse(source)
+    n = c["n"]
+    circ = need(receipt, "circuit", "dict", "")
+    exact_keys(circ, list(fmps_stats(c)), [], "circuit.")
+    stats = fmps_stats(c)
+    diff = sorted(k for k in stats if circ.get(k) != stats[k] or type(circ.get(k)) is not type(stats[k]))
+    if diff:
+        S("FAIL", "circuit summary", "receipt disagrees with source.sb on %s (recomputed %s)"
+          % (", ".join(diff), ", ".join("%s=%s" % (k, stats[k]) for k in diff)))
+        return
+    S("PASS", "circuit summary", "%d qubits, %d gates (%d two-qubit, %d non-Clifford), depth %d, interaction graph %s; "
+      "recomputed from source.sb" % (n, stats["gates"], stats["two_qubit_gates"], stats["non_clifford_gates"],
+                                     stats["depth"], "connected" if stats["interaction_graph_connected"] else "NOT connected"))
+
+    ex = need(receipt, "execution", "dict", "")
+    exact_keys(ex, ["mode", "budget", "contraction"], [], "execution.")
+    if need(ex, "mode", "str", "execution.") != "mps_1d":
+        raise Invalid("execution.mode must be mps_1d")
+    bud = need(ex, "budget", "dict", "execution.")
+    exact_keys(bud, ["max_bond", "max_memory_bytes", "max_work", "max_wall_millis", "policy", "tolerance"], [], "execution.budget.")
+    for k in ("max_bond", "max_memory_bytes", "max_work", "max_wall_millis"):
+        if need(bud, k, "int", "execution.budget.") <= 0:
+            raise Invalid("execution.budget.%s must be positive" % k)
+    if not 1 <= bud["max_bond"] <= 4096:
+        raise Invalid("execution.budget.max_bond out of range")
+    policy = need(bud, "policy", "str", "execution.budget.")
+    if policy not in ("NO_TRUNCATION", "TRUNCATE_TO_MAX_BOND"):
+        raise Invalid("unknown truncation policy %r" % policy)
+    tol = bud["tolerance"]
+    if tol is not None and (isinstance(tol, bool) or not isinstance(tol, (int, float)) or not math.isfinite(tol) or tol < 0):
+        raise Invalid("execution.budget.tolerance must be null or a non-negative number")
+    if need(ex, "contraction", "dict", "execution.") != FMPS_CONTRACTION:
+        N("FAIL", "contraction strategy", "execution.contraction is not the strategy engine %s implements" % FMPS_ENGINE)
+        return
+
+    res = need(receipt, "result", "dict", "")
+    exact_keys(res, ["outcome", "success", "outcome_label", "reason", "gates_applied", "amplitudes", "expectations",
+                     "norm_squared"], [], "result.")
+    outcome = need(res, "outcome", "str", "result.")
+    if outcome not in FMPS_OUTCOMES:
+        raise Invalid("unknown outcome %r" % outcome)
+    success, label = FMPS_OUTCOMES[outcome]
+    if need(res, "success", "bool", "result.") != success or need(res, "outcome_label", "str", "result.") != label:
+        N("FAIL", "outcome", "success flag or label does not match outcome %s" % outcome)
+        return
+    gates_applied = need(res, "gates_applied", "int", "result.")
+    if res["reason"] is not None and not isinstance(res["reason"], str):
+        raise Invalid("result.reason must be null or text")
+    err = need(receipt, "error", "dict", "")
+    exact_keys(err, ["floor_rel", "floor_weight", "truncated_weight", "truncation_bound", "truncation_events",
+                     "floor_events", "norm_identity_residual", "bound_semantics"], [], "error.")
+    fw, tw, bound = (need(err, k, "num", "error.") for k in ("floor_weight", "truncated_weight", "truncation_bound"))
+    tev, fev = need(err, "truncation_events", "int", "error."), need(err, "floor_events", "int", "error.")
+    if need(err, "floor_rel", "num", "error.") != FMPS_FLOOR_REL or need(err, "bound_semantics", "str", "error.") != FMPS_BOUND_SEMANTICS:
+        N("FAIL", "error semantics", "floor or bound statement differs from what engine %s does" % FMPS_ENGINE)
+        return
+    rs = need(receipt, "resources", "dict", "")
+    exact_keys(rs, ["representation", "max_bond", "max_rank_before_truncation", "final_bonds", "entropy_bits",
+                    "two_site_updates", "swaps", "svd_sweeps_max", "accounted_peak_bytes", "memory_method",
+                    "work_complex_madds", "wall_millis", "final_qubit_order", "stored_complex_numbers",
+                    "theoretical_state_space"], [], "resources.")
+    asr = need(receipt, "assurance", "dict", "")
+    exact_keys(asr, ["receipt_integrity", "signer_identity", "mathematical_correctness", "numerical_error",
+                     "execution_provenance", "performance"], [], "assurance.")
+    if any(not isinstance(v, str) for v in asr.values()):
+        raise Invalid("assurance entries must be text")
+
+    # ---- numerical assurance: the error accounting must be internally coherent and match the outcome ---------
+    problems = []
+    if min(fw, tw, bound) < 0 or min(tev, fev) < 0:
+        problems.append("negative weight, bound or event count")
+    if bound < math.sqrt(fw + tw) * (1 - 1e-12):
+        problems.append("bound %.3e is below sqrt(total discarded weight) %.3e, which no sum of square roots can be"
+                        % (bound, math.sqrt(fw + tw)))
+    if bound > math.sqrt(max(tev + fev, 0) * (fw + tw)) * (1 + 1e-9) + 1e-300:
+        problems.append("bound %.3e exceeds sqrt(events * weight) (Cauchy-Schwarz) for %d events" % (bound, tev + fev))
+    if (tev == 0) != (tw == 0):
+        problems.append("truncation events and truncated weight disagree")
+    if policy == "NO_TRUNCATION" and tev:
+        problems.append("truncation recorded under NO_TRUNCATION")
+    if outcome == "NUMERICAL" and tev:
+        problems.append("NUMERICAL outcome with truncation")
+    if outcome == "TRUNCATION_BOUNDED_APPROXIMATION" and not (tev and tol is not None and bound <= tol and policy == "TRUNCATE_TO_MAX_BOND"):
+        problems.append("TRUNCATION_BOUNDED_APPROXIMATION needs truncation, a declared tolerance and bound <= tolerance")
+    if outcome == "UNCERTIFIED_APPROXIMATION" and not (tev and tol is None):
+        problems.append("UNCERTIFIED_APPROXIMATION is only for truncated runs without a declared tolerance")
+    if success and tol is not None and bound > tol:
+        problems.append("success reported with bound %.3e above the declared tolerance %.3e" % (bound, tol))
+    if outcome == "ACCURACY_BUDGET_EXCEEDED" and not (tol is not None and bound > tol):
+        problems.append("ACCURACY_BUDGET_EXCEEDED without a bound above the tolerance")
+    norm = res["norm_squared"]
+    amps, exps = need(res, "amplitudes", "list", "result."), need(res, "expectations", "list", "result.")
+    if success:
+        if gates_applied != stats["gates"] or res["reason"] is not None:
+            problems.append("successful run must apply every gate and give no stop reason")
+        if isinstance(norm, bool) or not isinstance(norm, (int, float)) or not math.isfinite(norm):
+            raise Invalid("result.norm_squared must be a number for a successful run")
+        nres = abs(norm - (1.0 - fw - tw))
+        rec = err["norm_identity_residual"]
+        if isinstance(rec, bool) or not isinstance(rec, (int, float)) or abs(rec - nres) > 1e-15 + 1e-9 * nres:
+            problems.append("norm_identity_residual is not |norm_squared - (1 - discarded weight)|")
+        if nres > FMPS_NORM_IDENTITY_MAX:
+            problems.append("||psi||^2 = %.15g but 1 - discarded weight = %.15g: off by %.1e, beyond rounding"
+                            % (norm, 1 - fw - tw, nres))
+    else:
+        if amps or exps or norm is not None or err["norm_identity_residual"] is not None:
+            problems.append("a stopped run (%s) must not report results" % outcome)
+        if not 0 <= gates_applied <= stats["gates"]:
+            problems.append("gates_applied out of range")
+    N("FAIL" if problems else "PASS", "error accounting", "; ".join(problems) if problems else
+      "outcome %s; discarded weight %.2e (floor %.2e, truncation %.2e) over %d event(s); bound %.2e = sum of "
+      "sqrt(w_k), consistent with both sqrt(sum w) and Cauchy-Schwarz%s" % (
+          outcome, fw + tw, fw, tw, tev + fev, bound,
+          "; norm identity residual %.1e (rounding diagnostic)" % abs(norm - (1 - fw - tw)) if success else ""))
+    if problems:
+        return
+    if outcome == "NUMERICAL":
+        N("INFO", "what NUMERICAL means", "floating-point contraction with no truncation beyond the 1e-12 numerical-zero "
+          "floor (counted in the bound). It is not an exact or symbolic result, and rounding is not bounded")
+
+    # ---- contraction information: deterministic quantities recomputed here ---------------------------------
+    for k in ("max_bond", "max_rank_before_truncation", "two_site_updates", "swaps", "svd_sweeps_max",
+              "accounted_peak_bytes", "work_complex_madds", "stored_complex_numbers"):
+        if need(rs, k, "int", "resources.") < 0:
+            raise Invalid("resources.%s must be non-negative" % k)
+    fb, fo = need(rs, "final_bonds", "list", "resources."), need(rs, "final_qubit_order", "list", "resources.")
+    if rs["representation"] != "matrix product state, 1D chain, complex double" or rs["memory_method"] != FMPS_MEMORY_METHOD \
+            or rs["theoretical_state_space"] != "2^%d" % n:
+        raise Invalid("resources description fields differ from the engine's")
+    if len(fb) != n - 1 or any(isinstance(b, bool) or not isinstance(b, int) or b < 1 for b in fb) or sorted(fo) != list(range(n)) \
+            or any(isinstance(x, bool) or not isinstance(x, int) for x in fo):
+        raise Invalid("final_bonds or final_qubit_order is malformed")
+    cprob = []
+    if success:
+        swaps, updates, order = fmps_routing(c)
+        if (rs["swaps"], rs["two_site_updates"], fo) != (swaps, updates, order):
+            cprob.append("routing replay gives %d swaps, %d two-site updates and order %s; receipt says %d, %d, %s"
+                         % (swaps, updates, order[:8], rs["swaps"], rs["two_site_updates"], fo[:8]))
+    for k, b in enumerate(fb):
+        if b > 2 ** min(k + 1, n - k - 1):
+            cprob.append("bond %d at cut %d exceeds the Schmidt-rank ceiling 2^%d" % (b, k, min(k + 1, n - k - 1)))
+            break
+    if fb and max(fb) > rs["max_bond"]:
+        cprob.append("a final bond exceeds max_bond")
+    if rs["max_bond"] > bud["max_bond"]:
+        cprob.append("max_bond %d exceeds the budget %d" % (rs["max_bond"], bud["max_bond"]))
+    if policy == "NO_TRUNCATION" and success and rs["max_rank_before_truncation"] != rs["max_bond"]:
+        cprob.append("without truncation the kept bond must equal the required rank")
+    if rs["max_rank_before_truncation"] < rs["max_bond"]:
+        cprob.append("kept bond larger than the required rank")
+    stored = sum(2 * (1 if k == 0 else fb[k - 1]) * (1 if k == n - 1 else fb[k]) for k in range(n))
+    if rs["stored_complex_numbers"] != stored:
+        cprob.append("stored_complex_numbers %d != %d from final_bonds" % (rs["stored_complex_numbers"], stored))
+    ent = rs["entropy_bits"]
+    if ent is not None:
+        if not isinstance(ent, list) or len(ent) != n - 1 or any(isinstance(e, bool) or not isinstance(e, (int, float)) for e in ent):
+            raise Invalid("entropy_bits is malformed")
+        if any(e < -1e-9 or e > math.log2(b) + 1e-9 for e, b in zip(ent, fb)):
+            cprob.append("an entanglement entropy exceeds log2 of its bond dimension")
+    N("FAIL" if cprob else "PASS", "contraction record", "; ".join(cprob) if cprob else
+      "routing replayed here: %d SWAPs, %d two-site updates, same final qubit order; bonds within Schmidt-rank "
+      "ceilings and the budget; stored size %s complex numbers (state space 2^%d)%s"
+      % (rs["swaps"], rs["two_site_updates"], format(stored, ","), n,
+         "" if success else " (routing counts not compared for a stopped run)"))
+    if not success:
+        S("INFO", "stopped run", "%s (%s): no amplitudes or expectations are claimed. The stop reason is "
+          "self-reported and not replayed here" % (outcome, res["reason"]))
+        P("PASS" if rs["wall_millis"] >= 0 else "FAIL", "self-reported resources", "stopped after %s of %d gates"
+          % (gates_applied, stats["gates"]))
+        return
+    if cprob:
+        return
+
+    # ---- performance claims: self-reported, checked only against the declared budgets ----------------------
+    wall = need(rs, "wall_millis", "num", "resources.")
+    pp = []
+    if wall < 0 or wall > bud["max_wall_millis"]:
+        pp.append("wall time %.0f ms outside the %d ms budget" % (wall, bud["max_wall_millis"]))
+    if rs["work_complex_madds"] > bud["max_work"]:
+        pp.append("work above the budget")
+    if rs["accounted_peak_bytes"] > bud["max_memory_bytes"]:
+        pp.append("accounted memory above the budget")
+    P("FAIL" if pp else "PASS", "resource budgets", "; ".join(pp) if pp else
+      "self-reported: %.1f ms, %s complex multiply-adds, %s accounted bytes, all within the declared budget "
+      "(not observed by this verifier)" % (wall, format(rs["work_complex_madds"], ","), format(rs["accounted_peak_bytes"], ",")))
+
+    # ---- mathematical correctness: replay the queries independently ----------------------------------------
+    qs = c["queries"]
+    if len(amps) + len(exps) != len(qs):
+        S("FAIL", "queries", "receipt answers %d queries, source.sb asks %d" % (len(amps) + len(exps), len(qs)))
+        return
+    vals, ai, ei = [], 0, 0
+    for q in qs:
+        if q[0] == "amp":
+            a = amps[ai]
+            ai += 1
+            if not isinstance(a, dict) or sorted(a) != ["bits", "im", "re"] or a["bits"] != q[1]:
+                S("FAIL", "queries", "amplitude answers do not match the source's amplitude queries in order")
+                return
+        else:
+            a = exps[ei]
+            ei += 1
+            if not isinstance(a, dict) or sorted(a) != ["im", "pauli", "re"] or a["pauli"] != q[1]:
+                S("FAIL", "queries", "expectation answers do not match the source's expect queries in order")
+                return
+        if any(isinstance(a[k], bool) or not isinstance(a[k], (int, float)) or not math.isfinite(a[k]) for k in ("re", "im")):
+            raise Invalid("query values must be finite numbers")
+        vals.append(complex(a["re"], a["im"]))
+    sanity = [i for i, (q, v) in enumerate(zip(qs, vals)) if q[0] == "exp" and (abs(v.imag) > 1e-8 + 2 * bound
+              or abs(v.real) > norm + 1e-8)]
+    if sanity:
+        S("FAIL", "Hermitian expectations", "Pauli expectation(s) %s are not real or exceed ||psi||^2" % sanity)
+        return
+    agreed = []
+    an = fmps_analytic(c)
+    if an is not None:
+        fam, want = an
+        worst = max(abs(v - w) / (2 if q[0] == "exp" else 1) for q, v, w in zip(qs, vals, want))
+        ok = worst <= FMPS_TOL + bound
+        S("PASS" if ok else "FAIL", "exact algebraic reference", "%s state: every query compared with its closed form "
+          "(0, +-1 or +-2^(-k/2)); max |difference| %.1e%s" % (fam, worst, "" if ok else " exceeds tolerance + bound"))
+        agreed.append(ok)
+    t0 = time.time()
+    if n <= FMPS_DENSE_MAX:
+        psi = fmps_dense(c)
+        ref = [fmps_dense_query(psi, n, q) for q in qs]
+        rnorm, rbound, how = math.fsum(abs(x) ** 2 for x in psi), 0.0, "dense state vector (2^%d amplitudes)" % n
+    else:
+        try:
+            # Skipping early on the receipt's own claim can only withhold a PASS, never grant one.
+            if rs["max_rank_before_truncation"] > FMPS_REPLAY_MAX_BOND:
+                raise FmpsReplayLimit("the receipt reports rank %d > %d" % (rs["max_rank_before_truncation"], FMPS_REPLAY_MAX_BOND))
+            ref, rn, rbound, rmax = fmps_mps_replay(c, time.time() + FMPS_REPLAY_SECONDS)
+            rnorm, how = rn.real, "this verifier's own MPS (bond up to %d, its own bound %.1e)" % (rmax, rbound)
+        except FmpsReplayLimit as e:
+            S("SKIP" if not agreed else "INFO", "independent replay", "not feasible within this verifier's limits "
+              "(bond %d, %.0f s): %s. %s" % (FMPS_REPLAY_MAX_BOND, FMPS_REPLAY_SECONDS, e,
+                                              "The closed form above stands" if agreed else
+                                              "Mathematical correctness is NOT established for this receipt"))
+            return
+    worst_a = max([abs(v - r) for q, v, r in zip(qs, vals, ref) if q[0] == "amp"] or [0.0])
+    worst_e = max([abs(v - r) for q, v, r in zip(qs, vals, ref) if q[0] == "exp"] or [0.0])
+    lim_a = FMPS_TOL + bound + rbound
+    lim_e = FMPS_TOL + 2 * (bound + rbound)
+    ok = worst_a <= lim_a and worst_e <= lim_e and abs(norm - rnorm) <= FMPS_TOL + 2 * (bound + rbound)
+    S("PASS" if ok else "FAIL", "independent replay", "%s in %.1f s: %d amplitude(s) max |diff| %.1e (limit %.1e), "
+      "%d expectation(s) max |diff| %.1e (limit %.1e), ||psi||^2 %.12f vs %.12f%s" % (
+          how, time.time() - t0, sum(1 for q in qs if q[0] == "amp"), worst_a, lim_a,
+          sum(1 for q in qs if q[0] == "exp"), worst_e, lim_e, norm, rnorm,
+          "" if ok else ": the receipt's values or its error bound are wrong"))
+    if ok and bound > 0:
+        N("PASS", "reported bound vs replay", "the replay agrees within the receipt's own truncation bound %.2e" % bound)
+
+
 # ============================================================================ bundle
 # ============================================================================ hardware key attestation
 # Android Key Attestation, checked with the standard library only: a DER/X.509 reader, ECDSA (P-256, P-384) and
@@ -1384,7 +2126,7 @@ def verify_receipt_folder(rep, root, entry, brute, brute_max):
     source = None
     if os.path.isfile(src_path):
         try:
-            source = read_bytes(src_path, MAX_SOURCE_BYTES).decode("utf-8")
+            source = read_bytes(src_path, FMPS_MAX_SOURCE_BYTES).decode("utf-8")   # each parser applies its own limit
         except UnicodeDecodeError:
             raise Invalid("source.sb is not valid UTF-8")
     want_src = receipt.get("source_sha256")
@@ -1403,6 +2145,8 @@ def verify_receipt_folder(rep, root, entry, brute, brute_max):
         verify_dense(rep, rid, receipt, source)
     elif schema == "sharkbyte.frontier30.v1":
         verify_frontier(rep, rid, receipt, source)
+    elif schema == FMPS_SCHEMA:
+        verify_frontier_mps(rep, rid, receipt, source)
     elif schema in ("sharkbyte.run.v1", "sharkbyte.hybrid.v1"):
         S("SKIP", "re-execution", "no second SharkVM here: only the seal and source hash are checked")
     elif "lucid" in schema:
@@ -1490,11 +2234,20 @@ def verdicts(rep):
             return "FAIL"
         if not any(c["status"] == "PASS" for c in checks):
             return "NOT CHECKED"
+        if cat == "state":
+            unreplayed = sorted(set(c["receipt"] for c in checks if c["status"] == "SKIP" and c["name"] == "independent replay"))
+            if unreplayed:
+                return "PARTIAL (%d receipt(s) not independently replayed)" % len(unreplayed)
         return "PASS"
+    signer = provenance_verdict(rep)
     out = {"receipt_integrity": v("integrity"), "state_correctness": v("state"),
+           "numerical_assurance": v("numerical"),
            "performance_claims": "INCONSISTENT" if v("performance") == "FAIL" else
            ("SELF-REPORTED, CONSISTENT" if v("performance") == "PASS" else "NOT CHECKED"),
-           "execution_provenance": provenance_verdict(rep)}
+           "signer_identity": signer,
+           # Kept under its historical key: before 2.3 this verdict carried the signer result. Execution itself
+           # is never observed by this verifier, so the value is the signer result, labelled as such.
+           "execution_provenance": signer}
     return out
 
 
@@ -1511,15 +2264,23 @@ def provenance_verdict(rep):
 
 
 def main(argv=None):
+    global FMPS_REPLAY_MAX_BOND, FMPS_REPLAY_SECONDS
     ap = argparse.ArgumentParser(description=DESCRIPTION)
     ap.add_argument("--bundle", default=os.path.dirname(os.path.abspath(__file__)), help="bundle folder (default: this file's folder)")
     ap.add_argument("--brute", action="store_true", help="brute-force re-simulate small runs over the whole register")
     ap.add_argument("--brute-max", type=int, default=DEFAULT_BRUTE_MAX,
                     help="largest independently computed support to brute-force (default 2^20, at most 2^22)")
     ap.add_argument("--json", action="store_true", help="print a JSON summary instead of text")
+    ap.add_argument("--mps-bond", type=int, default=FMPS_REPLAY_MAX_BOND,
+                    help="bond cap of this verifier's own MPS replay for frontier_mps receipts (default %(default)s, at most 256)")
+    ap.add_argument("--mps-seconds", type=float, default=FMPS_REPLAY_SECONDS,
+                    help="time limit per frontier_mps replay in seconds (default %(default)s)")
     ap.add_argument("--attestation-status", metavar="FILE",
                     help="Google's attestation revocation list (https://android.googleapis.com/attestation/status)")
     args = ap.parse_args(argv)
+    if not 2 <= args.mps_bond <= FMPS_HARD_MAX_BOND or not 1 <= args.mps_seconds <= 86400:
+        ap.error("--mps-bond must be 2..256 and --mps-seconds 1..86400")
+    FMPS_REPLAY_MAX_BOND, FMPS_REPLAY_SECONDS = args.mps_bond, args.mps_seconds
     if not 1 <= args.brute_max <= HARD_BRUTE_MAX:
         ap.error("--brute-max must be between 1 and %d" % HARD_BRUTE_MAX)
     color = sys.stdout.isatty() and not os.environ.get("NO_COLOR") and not args.json
@@ -1544,11 +2305,16 @@ def main(argv=None):
         print("\nVerdicts")
         print("  receipt integrity     %s   (unkeyed SHA-256: detects edits made without resealing)" % v["receipt_integrity"])
         print("  state correctness     %s   (recomputed independently from source.sb)" % v["state_correctness"])
+        if v["numerical_assurance"] != "NOT CHECKED":
+            print("  numerical assurance   %s   (error accounting and contraction record; floating point is not exact)"
+                  % v["numerical_assurance"])
         print("  performance claims    %s" % v["performance_claims"])
-        print("  execution provenance  %s   (%s)" % (v["execution_provenance"],
+        print("  signer identity       %s   (%s)" % (v["signer_identity"],
               "no valid hardware attestation; SHA-256 is not proof of execution"
-              if v["execution_provenance"] in ("NOT ESTABLISHED", "FAIL") else
+              if v["signer_identity"] in ("NOT ESTABLISHED", "FAIL") else
               "who signed, not proof of the computation or its timings"))
+        print("  execution provenance  NOT OBSERVED   (no verifier sees the computation run; the line above is about "
+              "who signed)")
         print("\n%s" % ("NO CHECK FAILED" if not failed else "%d CHECK(S) FAILED" % failed))
     return 1 if failed else 0
 

@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "Robolectric",
+    "android": "15",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-2d228ca7",
+      "dir": "receipts/mps-2d228ca7/",
+      "title": "brick20_d12_tolerance_exceeded \u00b7 ACCURACY_BUDGET_EXCEEDED",
+      "workspace": "Frontier Lab",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "bd461f2d8f7cf81933b4ebe9ea51b3333cfad397c8a76418aaa445c1eecd6f7e",
+      "has_source": true,
+      "has_attestation": false
+    }
+  ]
+}

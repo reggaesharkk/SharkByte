@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "Robolectric",
+    "android": "15",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-68a5eb4b",
+      "dir": "receipts/mps-68a5eb4b/",
+      "title": "brick10_d6 \u00b7 NUMERICAL",
+      "workspace": "Frontier Lab",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "c05e2dcfa3c7a05f769172fe2c65d4b3de0408f29ac6d6c77a3ddb8da1db0f91",
+      "has_source": true,
+      "has_attestation": false
+    }
+  ]
+}
