@@ -1,0 +1,169 @@
+{
+  "note": "All timing fields are self-reported by the device; nothing here measured or authenticated them.",
+  "runs": [
+    {
+      "bundle": "sharkbyte-proof-scale-19a32c74",
+      "uploaded_zip_sha256": "509425b41d83c7e92e150865af7a753fd8664eb9d60d00e77ca9d574aa50fed9",
+      "record_sha256": "19a32c747a973e4fbaa8a09a5d9619e5d665fe1070d3e20f6681d297450539c7",
+      "timestamp_utc": "2026-12-15T09:33:59Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.0-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T09:34:06Z"
+      },
+      "mode": "support_scaling",
+      "amplitudes": 1048576,
+      "threads": 8,
+      "enumerate_millis": 3.130461,
+      "total_millis": 555.860615,
+      "states_per_second": 334958972.49638313,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 256,
+        "outer_count": 4096
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "PASS",
+        "states": 1048576,
+        "max_amplitude_delta": 4.599880250050122e-19,
+        "millis": 551.445308
+      },
+      "fingerprint_delta": 3.1775285574562636e-16
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-549e6cc6",
+      "uploaded_zip_sha256": "015076ac5700222a4d4d6fc1cf787b456c2e530e17a52cbdcf0803f3575a437f",
+      "record_sha256": "549e6cc68833eee1dca3e18c1c0d93b5489646e929cc0ba77c9d09d28d32e7c2",
+      "timestamp_utc": "2026-12-15T09:34:12Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.0-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T09:34:16Z"
+      },
+      "mode": "support_scaling",
+      "amplitudes": 1048576,
+      "threads": 8,
+      "enumerate_millis": 10.758539,
+      "total_millis": 13.008538,
+      "states_per_second": 97464534.91501029,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 256,
+        "outer_count": 4096
+      },
+      "cross_check": null,
+      "fingerprint_delta": 3.1775285574562636e-16
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-d57edfd7",
+      "uploaded_zip_sha256": "10869ea8bbe23fdb2dfacfb640ed3c25eabe32a6ae5744294363da6d33fd2f56",
+      "record_sha256": "d57edfd7e3019b346627e20f89d2dc675f91043e63e77e1a7edb48c5b9f39d73",
+      "timestamp_utc": "2026-12-15T09:34:58Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.0-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T09:35:06Z"
+      },
+      "mode": "support_scaling_mobile_extension",
+      "amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 20004.023693,
+      "total_millis": 20005.808924,
+      "states_per_second": 858820677.6625516,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 4194304
+      },
+      "cross_check": null,
+      "fingerprint_delta": 3.891352488241671e-16
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-eb143666",
+      "uploaded_zip_sha256": "bc42bf9031a3f481548a63c7e164b3a6cf217a239212c33049ae85486b4a44a9",
+      "record_sha256": "eb1436665c44776fd3b54e454264a4d88c8ea40c53374e85aafc0a316973d79d",
+      "timestamp_utc": "2026-12-15T09:35:25Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.0-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T09:35:27Z"
+      },
+      "mode": "support_scaling_mobile_extension",
+      "amplitudes": 4294967296,
+      "threads": 8,
+      "enumerate_millis": 5052.357308,
+      "total_millis": 5054.217231,
+      "states_per_second": 850091756.0203563,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 1048576
+      },
+      "cross_check": null,
+      "fingerprint_delta": 5.419449386414209e-17
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-ecc8c2b5",
+      "uploaded_zip_sha256": "e3459f086f0e29869d62cbb7b0a70526a3cfcf2dfdac95313746166e6240f821",
+      "record_sha256": "ecc8c2b50e2f670007911f585b7013de1ec81faf5a16bd406db14175885b2408",
+      "timestamp_utc": "2026-12-15T09:37:21Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.0-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T09:37:24Z"
+      },
+      "mode": "support_scaling_mobile_extension",
+      "amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 19397.084693,
+      "total_millis": 19399.186078,
+      "states_per_second": 885693363.5083758,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 4194304
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
+      },
+      "fingerprint_delta": 3.891352488241671e-16
+    }
+  ]
+}

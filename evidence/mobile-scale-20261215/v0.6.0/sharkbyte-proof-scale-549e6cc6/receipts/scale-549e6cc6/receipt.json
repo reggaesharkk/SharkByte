@@ -1,0 +1,141 @@
+{
+  "schema": "sharkbyte.scale.v2",
+  "producer": {
+    "app": "SharkByte Studio Mobile",
+    "version": "0.6.0-alpha",
+    "engine": "ScaleEngine factored exact streaming"
+  },
+  "mode": "support_scaling",
+  "timestamp_utc": "2026-12-15T09:34:12Z",
+  "backend": "factored_exact_streaming_cpu",
+  "real_quantum_hardware_used": false,
+  "dense_statevector_allocated": false,
+  "source_sha256": "3ad041f11d47376c4ad80e5d56c21d77bf80280928a029029511b4b9a1f51d01",
+  "base_source_sha256": "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316",
+  "added_gates": [
+    [
+      "h",
+      14
+    ],
+    [
+      "h",
+      16
+    ],
+    [
+      "h",
+      18
+    ]
+  ],
+  "result": {
+    "status": "PASS",
+    "qubits": 40,
+    "gates": 52,
+    "final_active_states": 1048576,
+    "enumerated_amplitudes": 1048576,
+    "probability_sum": 0.9999999999999993,
+    "max_uniform_probability_error": 4.129285617864714E-21,
+    "components": [
+      {
+        "qubits": [
+          0,
+          1,
+          12,
+          13,
+          24,
+          30,
+          36
+        ],
+        "support": 16
+      },
+      {
+        "qubits": [
+          4,
+          5,
+          16,
+          17,
+          26,
+          32,
+          38
+        ],
+        "support": 16
+      },
+      {
+        "qubits": [
+          2,
+          3,
+          10,
+          11,
+          25,
+          29,
+          37
+        ],
+        "support": 8
+      },
+      {
+        "qubits": [
+          8,
+          9,
+          20,
+          21,
+          28,
+          34
+        ],
+        "support": 8
+      },
+      {
+        "qubits": [
+          14,
+          15,
+          31
+        ],
+        "support": 4
+      },
+      {
+        "qubits": [
+          18,
+          19,
+          33
+        ],
+        "support": 4
+      },
+      {
+        "qubits": [
+          6,
+          7,
+          27,
+          39
+        ],
+        "support": 2
+      },
+      {
+        "qubits": [
+          22,
+          23,
+          35
+        ],
+        "support": 2
+      }
+    ],
+    "factored_state_sha256": "b51db40b383b05c283f21bc0720d9e4cdfda588d6051b22ff4e3d24cadcf5ac7",
+    "threads": 8,
+    "enumerate_millis": 10.758539,
+    "total_millis": 13.008538,
+    "states_per_second": 9.746453491501029E7,
+    "enumeration_check": {
+      "method": "phase_weighted_sum_v1",
+      "count": 1048576,
+      "sum_re": 0.05141200264812043,
+      "sum_im": -0.1643567212889076,
+      "analytic_re": 0.0514120026481207,
+      "analytic_im": -0.16435672128890744,
+      "tolerance": 1.0E-9,
+      "status": "PASS"
+    },
+    "partition": {
+      "chunks": 256,
+      "inner_size": 256,
+      "outer_count": 4096
+    }
+  },
+  "record_sha256": "549e6cc68833eee1dca3e18c1c0d93b5489646e929cc0ba77c9d09d28d32e7c2"
+}
