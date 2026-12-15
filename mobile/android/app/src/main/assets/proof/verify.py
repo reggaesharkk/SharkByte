@@ -17,7 +17,12 @@
 #                          receipt and reseal it, so integrity alone proves nothing about a run.
 #   2. State correctness   The circuit is rebuilt from source.sb and re-simulated here; every recorded
 #                          mathematical claim (source identity, counts, components, supports, factored
-#                          state digest, uniformity, pass rule, enumeration fingerprint) must match.
+#                          state digest, uniformity, work partition, enumeration fingerprint) must match.
+#                          The device's probability sum and maximum error are its own floating-point
+#                          measurements: they are checked against the thresholds and labelled
+#                          self-reported, and this verifier reports its own exact values beside them.
+#                          The fingerprint detects any single amplitude error but not cancelling ones, and
+#                          its value is computable without enumerating: it is consistency, not execution.
 #   3. Performance claims  Timings and throughput are self-reported by the device. They are only checked
 #                          for internal consistency. This verifier did not observe the run.
 #   4. Provenance          NOT ESTABLISHED. Receipts carry no signature or hardware attestation. Every
@@ -27,7 +32,9 @@
 
 import argparse
 import cmath
+import datetime
 import decimal
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -36,13 +43,17 @@ import re
 import sys
 import time
 
-VERIFIER_VERSION = "2.0"
+VERIFIER_VERSION = "2.1"
 DESCRIPTION = "Independently verify a SharkByte Studio proof bundle."
 
 PRUNE = 1e-30                      # |amplitude|^2 at or below this is zero (the app's documented rule)
 REPO_BASE_SHA256 = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316"
 SCALE_ADDED_SEQUENCE = [14, 16, 18, 20, 22, 2, 6, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
 SCALE_MIN_BITS, SCALE_REPO_MAX_BITS, SCALE_MAX_BITS = 17, 24, 34
+CROSS_CHECK_METHOD = "brute_force_sparse_evolution_full_register"
+FINGERPRINT_TOLERANCE = 1e-9          # ScaleEngine.FINGERPRINT_TOLERANCE, required exactly
+INNER_TABLE_MAX = 1 << 16             # ScaleEngine.INNER_TABLE_MAX
+CHUNKS_PER_THREAD = 32                # ScaleEngine: chunks = min(threads * 32, outer_count)
 CROSS_CHECK_SKIP_NOTE = "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
 
 # Resource admission. Every limit is applied to properties this verifier computes itself, never to a
@@ -58,6 +69,17 @@ SPARSE_CAP = 1 << 20               # bounded sparse re-simulation for frontier r
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def valid_timestamp(text):
+    """YYYY-MM-DDTHH:MM:SSZ naming a real calendar instant (no Feb 30, hour 24 or leap second)."""
+    if not isinstance(text, str) or not TIMESTAMP.match(text):
+        return False
+    try:
+        datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return False
+    return True
 INV_SQRT2 = 1.0 / math.sqrt(2.0)
 PHI = (math.sqrt(5.0) - 1.0) / 2.0
 
@@ -593,21 +615,39 @@ def verify_scale(rep, rid, receipt, source, brute, brute_max):
         return
     S("PASS", "uniform distribution", "every populated amplitude has probability 1/N (worst relative error %.1e)" % worst_rel)
 
+    # Independent, exact: every amplitude is a product of component amplitudes, so the true probabilities of
+    # the recomputed binary64 state are dyadic rationals; their sum and the largest |p - 1/N| follow from the
+    # per-component extremes (all probabilities are positive).
+    exact_sum, hi, lo = Fraction(1), Fraction(1), Fraction(1)
+    for c in comps:
+        ps = [Fraction(c["v"][2 * l]) ** 2 + Fraction(c["v"][2 * l + 1]) ** 2 for l in c["support"]]
+        exact_sum *= sum(ps)
+        hi *= max(ps)
+        lo *= min(ps)
+    exact_err = max(abs(hi - Fraction(1, N)), abs(lo - Fraction(1, N)))
+    S("PASS" if abs(exact_sum - 1) <= Fraction(1, 10 ** 12) and exact_err <= Fraction(1, N) / 10 ** 12 else "FAIL",
+      "independent probability measurement",
+      "exact rational arithmetic over the recomputed amplitudes: |sum p - 1| = %.2e, max |p - 1/N| = %.2e "
+      "(computed here, not taken from the receipt)" % (float(abs(exact_sum - 1)), float(exact_err)))
     psum, perr = float(res["probability_sum"]), float(res["max_uniform_probability_error"])
     rule = abs(psum - 1.0) <= 1e-12 and 0.0 <= perr <= 1e-12 / N
     if res["status"] != "PASS" or not rule:
         S("FAIL", "recorded pass rule", "status %r; |sum p - 1| = %.1e (limit 1e-12); max uniform error %.3e (limit %.3e)"
           % (res["status"], abs(psum - 1), perr, 1e-12 / N))
         return
-    S("PASS", "recorded pass rule", "status PASS; |sum p - 1| = %.1e <= 1e-12; max uniform error %.2e <= 1e-12/N"
-      % (abs(psum - 1), perr))
+    S("PASS", "recorded pass rule", "status PASS; the device's own measurements |sum p - 1| = %.1e and max uniform "
+      "error %.2e comply with the thresholds. These two numbers are self-reported floating-point measurements: "
+      "compliance is checked, the values themselves are not reproducible here" % (abs(psum - 1), perr))
 
     cc = res.get("cross_check")
     if cc is not None:
         if not isinstance(cc, dict):
             raise Invalid("result.cross_check must be an object")
         exact_keys(cc, ["method", "note"], ["states", "max_amplitude_delta", "millis"], "result.cross_check.")
-        need(cc, "method", "str", "result.cross_check.")
+        if need(cc, "method", "str", "result.cross_check.") != CROSS_CHECK_METHOD:
+            raise Invalid("result.cross_check.method must be %r" % CROSS_CHECK_METHOD)
+        if "millis" in cc and not (need(cc, "millis", "num", "result.cross_check.") >= 0):
+            raise Invalid("result.cross_check.millis must be >= 0")
         note = need(cc, "note", "str", "result.cross_check.")
         if bits > 20:
             ok = note == CROSS_CHECK_SKIP_NOTE and set(cc) == {"method", "note"}
@@ -623,7 +663,7 @@ def verify_scale(rep, rid, receipt, source, brute, brute_max):
             S("INFO", "device cross-check claim", "device note: %s" % note)
 
     if v2:
-        verify_enumeration_check(rep, rid, res, comps, N)
+        verify_enumeration_check(rep, rid, res, comps, N, res["threads"])
 
     t_ms = (time.time() - t0) * 1000
     S("INFO", "recompute time", "independent recomputation took %.0f ms here" % t_ms)
@@ -648,7 +688,7 @@ def verify_scale(rep, rid, receipt, source, brute, brute_max):
         problems.append("total_millis %.3f < enumerate_millis %.3f" % (tm, em))
     if em > 0 and abs(sps - N / (em / 1000.0)) > 1e-9 * max(1.0, sps):
         problems.append("states_per_second %.6g != N / enumerate time = %.6g" % (sps, N / (em / 1000.0)))
-    if not TIMESTAMP.match(receipt["timestamp_utc"]):
+    if not valid_timestamp(receipt["timestamp_utc"]):
         problems.append("timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ")
     if problems:
         P("FAIL", "timing consistency", "; ".join(problems))
@@ -658,7 +698,26 @@ def verify_scale(rep, rid, receipt, source, brute, brute_max):
         P("INFO", "observed performance", "self-reported by the device; not measured or authenticated by this verifier")
 
 
-def verify_enumeration_check(rep, rid, res, comps, N):
+def engine_partition(comps, N, threads):
+    """The exact work partition ScaleEngine.run uses for these components and thread count.
+
+    Components are kept in first-qubit order, then stably sorted by support (ascending). The inner table is
+    the largest component, plus the second largest while their product is at most INNER_TABLE_MAX; the other
+    components are decoded from the outer index in that order, least significant first. Chunk c covers
+    outer indices [outer*c//chunks, outer*(c+1)//chunks)."""
+    ordered = sorted(comps, key=lambda c: len(c["support"]))          # stable, like Kotlin sortedBy
+    inner = ordered[-1:]
+    if len(ordered) >= 2 and len(ordered[-1]["support"]) * len(ordered[-2]["support"]) <= INNER_TABLE_MAX:
+        inner = ordered[-2:]
+    inner_size = 1
+    for c in inner:
+        inner_size *= len(c["support"])
+    outer_count = N // inner_size
+    chunks = max(1, min(threads * CHUNKS_PER_THREAD, outer_count))
+    return {"chunks": chunks, "inner_size": inner_size, "outer_count": outer_count}
+
+
+def verify_enumeration_check(rep, rid, res, comps, N, threads):
     S = lambda st, name, detail="": rep.add("state", st, name, detail, rid)
     ec = need(res, "enumeration_check", "dict", "result.")
     exact_keys(ec, ["method", "count", "sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance", "status"], [],
@@ -668,11 +727,24 @@ def verify_enumeration_check(rep, rid, res, comps, N):
     for key in ("sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance"):
         need(ec, key, "num", "result.enumeration_check.")
     need(ec, "count", "int", "result.enumeration_check.")
+    need(ec, "status", "str", "result.enumeration_check.")
     pt = need(res, "partition", "dict", "result.")
     exact_keys(pt, ["chunks", "inner_size", "outer_count"], [], "result.partition.")
     for key in ("chunks", "inner_size", "outer_count"):
         need(pt, key, "int", "result.partition.")
-    # Own analytic value: F = prod_c sum_{x in supp_c} w_c(x) a_c(x), w_c(x) = exp(i sum_{q in c} theta_q bit_q(x)).
+    if ec["tolerance"] != FINGERPRINT_TOLERANCE:
+        S("FAIL", "enumeration fingerprint", "recorded tolerance %r; the engine's tolerance is exactly %r"
+          % (ec["tolerance"], FINGERPRINT_TOLERANCE))
+        return
+    want = engine_partition(comps, N, threads)
+    if ec["count"] != N or dict(pt) != want:
+        S("FAIL", "enumeration coverage", "count %s and partition %s; ScaleEngine's rule for these components on %d "
+          "threads gives count %s and partition %s" % (ec["count"], dict(pt), threads, N, want))
+        return
+    S("PASS", "enumeration coverage", "partition %d chunks x %s outer indices x %d inner amplitudes is exactly "
+      "ScaleEngine's rule for these components on %d threads, and covers N = %s once"
+      % (want["chunks"], format(want["outer_count"], ","), want["inner_size"], threads, format(N, ",")))
+    # Own value: F = prod_c sum_{x in supp_c} w_c(x) a_c(x), w_c(x) = exp(i sum_{q in c} theta_q bit_q(x)).
     F = 1 + 0j
     for c in comps:
         th = [scale_weight_phase(q) for q in c["qubits"]]
@@ -682,24 +754,27 @@ def verify_enumeration_check(rep, rid, res, comps, N):
             s += cmath.exp(1j * ph) * complex(c["v"][2 * l], c["v"][2 * l + 1])
         F *= s
     term = 1.0 / math.sqrt(N)            # magnitude of any single weighted amplitude
-    tol = 1e-9
-    got = complex(ec["sum_re"], ec["sum_im"])
-    delta = abs(got - F)
-    if ec["count"] != N or pt["inner_size"] * pt["outer_count"] != N or not 1 <= pt["chunks"] <= pt["outer_count"]:
-        S("FAIL", "enumeration coverage", "count %s, partition %s x %s, chunks %s do not cover N = %s exactly"
-          % (ec["count"], pt["inner_size"], pt["outer_count"], pt["chunks"], N))
-        return
+    tol = FINGERPRINT_TOLERANCE
     if not tol < term / 4:
         S("FAIL", "enumeration fingerprint", "N too large for this fingerprint to detect a single amplitude")
         return
+    analytic_delta = abs(complex(ec["analytic_re"], ec["analytic_im"]) - F)
+    if analytic_delta > 1e-12:
+        S("FAIL", "enumeration fingerprint", "the device's recorded analytic value differs from the independent "
+          "product formula by %.2e" % analytic_delta)
+        return
+    got = complex(ec["sum_re"], ec["sum_im"])
+    delta = abs(got - F)
     if delta > tol or ec["status"] != "PASS":
-        S("FAIL", "enumeration fingerprint", "device sum %s vs independent %s (|delta| %.2e > %.0e)"
-          % (got, F, delta, tol))
+        S("FAIL", "enumeration fingerprint", "device sum %s vs independent %s (|delta| %.2e > %.0e), status %r"
+          % (got, F, delta, tol, ec["status"]))
         return
     S("PASS", "enumeration fingerprint",
-      "device's phase-weighted sum over all %s enumerated (index, signed complex amplitude) pairs matches the "
-      "independent product formula: |delta| %.1e; one omitted, duplicated, misplaced or sign-flipped amplitude "
-      "would shift it by about %.1e" % (format(N, ","), delta, term))
+      "the device's phase-weighted sum over its %s enumerated (index, signed complex amplitude) pairs equals the "
+      "independent product formula, |delta| %.1e. Any single omitted, duplicated, misplaced or sign-flipped "
+      "amplitude would move it by at least %.1e. Limits: it is one linear functional, so several errors can "
+      "cancel; and its correct value is computable without enumerating, so it shows consistency, not that the "
+      "enumeration ran" % (format(N, ","), delta, term))
 
 
 def brute_force(rep, rid, n, gates, comps, N, cap):

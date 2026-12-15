@@ -269,9 +269,100 @@ def write_evidence():
         shutil.rmtree(tmp)
 
 
+# ---------------------------------------------------------------- 0.6.0-alpha (scale.v2) forgeries
+V060 = EVIDENCE / "v0.6.0"
+V060_BASE = "sharkbyte-proof-scale-ecc8c2b5"     # owner's 2^34 run with a cross_check entry
+
+
+def reseal_bundle(bundle, rid, mutate):
+    """Edit one receipt of a bundle folder, reseal it as the app would, refresh bundle.json and the manifest."""
+    bundle = Path(bundle)
+    rdir = bundle / "receipts" / rid
+    receipt = json.loads((rdir / "receipt.json").read_text(encoding="utf-8"))
+    mutate(receipt)
+    sealed, text = seal(receipt)
+    (rdir / "receipt.json").write_text(json.dumps(sealed, indent=2), encoding="utf-8", newline="\n")
+    (rdir / "receipt.canonical.json").write_text(text, encoding="utf-8", newline="\n")
+    index = json.loads((bundle / "bundle.json").read_text(encoding="utf-8"))
+    for e in index["receipts"]:
+        if e["id"] == rid:
+            e["record_sha256"] = sealed["record_sha256"]
+    (bundle / "bundle.json").write_text(json.dumps(index, indent=2), encoding="utf-8", newline="\n")
+    names = sorted(str(p.relative_to(bundle)).replace(os.sep, "/") for p in bundle.rglob("*")
+                   if p.is_file() and p.name != "MANIFEST.sha256")
+    (bundle / "MANIFEST.sha256").write_text(
+        "".join("%s  %s\n" % (hashlib.sha256((bundle / n).read_bytes()).hexdigest(), n) for n in names),
+        encoding="utf-8", newline="\n")
+    return bundle
+
+
+def _ec(key, f):
+    def m(r):
+        r["result"]["enumeration_check"][key] = f(r["result"]["enumeration_check"][key])
+    return m
+
+
+def _fake_partition(r):
+    p = r["result"]["partition"]
+    p["inner_size"], p["outer_count"] = p["inner_size"] * 2, p["outer_count"] // 2
+
+
+def _fast_run(r):
+    # 20x faster than measured, internally consistent; the fingerprint is already the analytic value.
+    res = r["result"]
+    res["enumerate_millis"] = 1000.0
+    res["total_millis"] = 1002.0
+    res["states_per_second"] = res["final_active_states"] / 1.0
+
+
+V060_CASES = [
+    ("14-analytic-altered", "enumeration_check.analytic_re shifted by 0.01 (the device sum is untouched)",
+     _ec("analytic_re", lambda v: v + 0.01)),
+    ("15-tolerance-negative", "enumeration_check.tolerance set to -1", _ec("tolerance", lambda v: -1.0)),
+    ("16-partition-product-preserved", "partition inner_size doubled and outer_count halved (same product)",
+     _fake_partition),
+    ("17-timestamp-invalid", "timestamp_utc set to 2026-02-30T09:37:21Z (no such day)",
+     _set(["timestamp_utc"], "2026-02-30T09:37:21Z")),
+    ("18-cross-check-method", "cross_check.method set to an unknown identifier",
+     lambda r: r["result"]["cross_check"].__setitem__("method", "trusted_by_device")),
+    ("19-probability-error-zero", "max_uniform_probability_error set to 0.0",
+     _set(["result", "max_uniform_probability_error"], 0.0)),
+    ("20-fabricated-fast-run", "timings rewritten as a 1 s run (1.7e10 amplitudes/s); no enumeration needed",
+     _fast_run),
+]
+ALL_V060_CASES = [c[0] for c in V060_CASES]
+for _c in V060_CASES:
+    DESCRIPTIONS[_c[0]] = _c[1]
+
+
+def build_v060_case(name, dst):
+    dst = Path(dst)
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(V060 / V060_BASE, dst)
+    rid = "scale-" + V060_BASE.rsplit("-", 1)[1]
+    for case, _, mutate in V060_CASES:
+        if case == name:
+            return reseal_bundle(dst, rid, mutate)
+    raise KeyError(name)
+
+
+def write_v060_evidence():
+    out = EVIDENCE / "hostile-v0.6.0"
+    tmp = out / "_tmp"
+    rid = "scale-" + V060_BASE.rsplit("-", 1)[1]
+    for name in ALL_V060_CASES:
+        build_v060_case(name, tmp)
+        case_dir = out / name
+        case_dir.mkdir(parents=True, exist_ok=True)
+        for f in ("receipt.json", "receipt.canonical.json"):
+            shutil.copyfile(tmp / "receipts" / rid / f, case_dir / f)
+        shutil.rmtree(tmp)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Build resealed forged SharkByte mobile proof bundles.")
-    ap.add_argument("--case", choices=ALL_CASES)
+    ap.add_argument("--case", choices=ALL_CASES + ALL_V060_CASES)
     ap.add_argument("--out", help="directory for --case")
     ap.add_argument("--write-evidence", action="store_true")
     ap.add_argument("--check-canonical", action="store_true",
@@ -285,9 +376,10 @@ def main():
         return 0 if text == original else 1
     if args.write_evidence:
         write_evidence()
+        write_v060_evidence()
         return 0
     if args.case and args.out:
-        print(build_case(args.case, args.out))
+        print(build_v060_case(args.case, args.out) if args.case in ALL_V060_CASES else build_case(args.case, args.out))
         return 0
     ap.print_help()
     return 2

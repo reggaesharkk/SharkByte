@@ -4,7 +4,7 @@
   "platform": "Linux",
   "new_verifier": {
     "path": "mobile/android/app/src/main/assets/proof/verify.py",
-    "sha256": "77391f110bd95b5cf94451abfdba57a5e26e6b53eb1853403fa0f124471658f3"
+    "sha256": "83af79da939f01630dc6a675ec837a03b7b8c5e87d151ef032c40e39766bc20b"
   },
   "old_verifier": {
     "path": "evidence/mobile-scale-20261215/original/bundle/verify.py",

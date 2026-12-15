@@ -5,6 +5,7 @@ recorded under evidence/mobile-scale-20261215/hostile/ must be rejected for the 
 normal Python, -O and -OO.  The 0.5.0-alpha verifier that shipped in the bundle is kept to show what
 it wrongly accepted; it is never used to judge a receipt.
 """
+import cmath
 import importlib.util
 import json
 import os
@@ -25,6 +26,17 @@ REPORT = ROOT / "mobile/android/app/src/main/assets/proof/report.html"
 NODE_RUNNER = ROOT / "tools/mobile_report_verify.js"
 NODE = shutil.which("node")
 RECORD = "285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd"
+V060 = EVIDENCE / "v0.6.0"
+V060_BUNDLES = sorted(V060.glob("sharkbyte-proof-scale-*"))
+EXPECTED_V060 = {
+    "14-analytic-altered": ("state", "enumeration fingerprint"),
+    "15-tolerance-negative": ("state", "enumeration fingerprint"),
+    "16-partition-product-preserved": ("state", "enumeration coverage"),
+    "17-timestamp-invalid": ("performance", "timing consistency"),
+    "18-cross-check-method": ("state", "receipt rejected"),
+}
+# Not detectable without authenticated execution: kept as documented limits, not claimed as fixed.
+UNDETECTABLE_V060 = ("19-probability-error-zero", "20-fabricated-fast-run")
 V2 = ROOT / "tests/fixtures/mobile-scale-v2/bundle"
 V2_SMALL = "scale-65c37733"      # 2^20, brute-forceable
 V2_LARGE = "scale-b2d409ba"      # 2^32
@@ -446,6 +458,123 @@ class BrowserVerifier(Workspace):
         self.assertEqual(set(out.values()), {"rejected"}, out)
         self.assertEqual(doubles, [verify.java_double(x) for x in (1.0, 0.001, 1e-4, 1e7, 1234567.0, 1.255781653e9, -0.0,
                                                                    5.820766091346741e-11)])
+
+
+class PhoneReceiptsV060(Workspace):
+    """The owner's five 0.6.0-alpha bundles from the Edge 60 Fusion and the forgeries built from them."""
+
+    def test_five_bundles_preserved_and_passing(self):
+        self.assertEqual(len(V060_BUNDLES), 5)
+        for b in V060_BUNDLES:
+            for opt in ((), ("-O",), ("-OO",)):
+                with self.subTest(bundle=b.name, opt=opt):
+                    code, summary = run_json(b, opt=opt)
+                    self.assertEqual(code, 0, failures(summary))
+                    names = {c["name"] for c in summary["checks"] if c["status"] == "PASS"}
+                    for n in ("seal", "factored state digest", "enumeration coverage", "enumeration fingerprint",
+                              "independent probability measurement"):
+                        self.assertIn(n, names)
+
+    def test_benchmark_table_matches_receipts(self):
+        table = json.loads((V060 / "benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(table["runs"]), 5)
+        for row in table["runs"]:
+            r = json.loads(next((V060 / row["bundle"] / "receipts").glob("*/receipt.json")).read_text(encoding="utf-8"))
+            self.assertEqual(row["record_sha256"], r["record_sha256"])
+            self.assertEqual(row["states_per_second"], r["result"]["states_per_second"])
+        self.assertIn("self-reported", table["note"])
+
+    def test_app_canonical_form_reproduced_for_every_phone_receipt(self):
+        for b in V060_BUNDLES:
+            d = next((b / "receipts").glob("*/"))
+            sealed, text = forge.seal(json.loads((d / "receipt.json").read_text(encoding="utf-8")))
+            self.assertEqual(text.encode("utf-8"), (d / "receipt.canonical.json").read_bytes())
+
+    def test_2_20_full_register_brute_force(self):
+        small = [b for b in V060_BUNDLES if b.name.endswith("19a32c74")][0]
+        code, summary = run_json(small, "--brute")
+        self.assertEqual(code, 0)
+        self.assertIn(("state", "brute force: full register"),
+                      [(c["category"], c["name"]) for c in summary["checks"] if c["status"] == "PASS"])
+
+    def test_recorded_forgeries_match_forge_output(self):
+        for case in list(EXPECTED_V060) + list(UNDETECTABLE_V060):
+            with self.subTest(case=case):
+                b = Path(tempfile.mkdtemp(dir=str(self.tmp))) / case
+                forge.build_v060_case(case, b)
+                d = next((b / "receipts").glob("*/"))
+                for name in ("receipt.json", "receipt.canonical.json"):
+                    self.assertEqual((d / name).read_bytes(),
+                                     (EVIDENCE / "hostile-v0.6.0" / case / name).read_bytes())
+
+    def test_metadata_forgeries_rejected_at_every_level(self):
+        for case, expected in EXPECTED_V060.items():
+            b = Path(tempfile.mkdtemp(dir=str(self.tmp))) / case
+            forge.build_v060_case(case, b)
+            for opt in ((), ("-O",), ("-OO",)):
+                with self.subTest(case=case, opt=opt):
+                    code, summary = run_json(b, opt=opt)
+                    self.assertEqual(code, 1)
+                    self.assertIn(expected, failures(summary))
+
+    def test_undetectable_cases_are_labelled_not_claimed(self):
+        for case in UNDETECTABLE_V060:
+            with self.subTest(case=case):
+                b = Path(tempfile.mkdtemp(dir=str(self.tmp))) / case
+                forge.build_v060_case(case, b)
+                code, summary = run_json(b)
+                self.assertEqual(code, 0)
+                self.assertEqual(summary["verdicts"]["execution_provenance"], "NOT ESTABLISHED")
+                self.assertEqual(summary["verdicts"]["performance_claims"], "SELF-REPORTED, CONSISTENT")
+                detail = {c["name"]: c["detail"] for c in summary["checks"]}
+                self.assertIn("self-reported", detail["recorded pass rule"])
+                self.assertIn("computed here, not taken from the receipt", detail["independent probability measurement"])
+                self.assertIn("not that the enumeration ran", detail["enumeration fingerprint"])
+
+    def test_calendar_timestamps(self):
+        for t, ok in (("2026-12-15T09:37:21Z", True), ("2024-02-29T00:00:00Z", True), ("2026-02-29T00:00:00Z", False),
+                      ("2026-02-30T09:37:21Z", False), ("2026-12-15T24:00:00Z", False), ("2026-12-15T23:59:60Z", False),
+                      ("2026-13-01T00:00:00Z", False), ("2026-12-15 09:37:21Z", False)):
+            self.assertEqual(verify.valid_timestamp(t), ok, t)
+
+    def test_fingerprint_is_not_injective(self):
+        # Two amplitude errors chosen so that w1*e1 + w2*e2 = 0 leave F unchanged: one linear functional
+        # cannot detect cancelling errors. The verifiers therefore claim only single-error detection.
+        lines = forge.load_original()[1].split("\n")
+        mi = lines.index("    measure_all;")
+        base = "\n".join(lines[:mi - 17] + lines[mi:])            # the 2^17 repository circuit
+        self.assertEqual(__import__("hashlib").sha256(base.encode()).hexdigest(), verify.REPO_BASE_SHA256)
+        circuit = verify.parse_circuit(base, 40)
+        psi = verify.sparse_simulate(circuit["n"], circuit["gates"], 1 << 20)
+        def w(k):
+            return cmath.exp(1j * sum(verify.scale_weight_phase(q) for q in range(40) if (k >> q) & 1))
+        F = sum(w(k) * a for k, a in psi.items())
+        k1, k2 = sorted(psi)[:2]
+        e1 = 0.5 * abs(psi[k1])
+        bad = dict(psi)
+        bad[k1] += e1
+        bad[k2] -= e1 * w(k1) / w(k2)
+        G = sum(w(k) * a for k, a in bad.items())
+        self.assertLess(abs(G - F), 1e-12)
+        self.assertGreater(abs(bad[k1] - psi[k1]), 1e-6)
+
+    @unittest.skipUnless(NODE, "node is not installed")
+    def test_browser_core_agrees(self):
+        for b in V060_BUNDLES:
+            page = Path(tempfile.mkdtemp(dir=str(self.tmp))) / "r.html"
+            forge.render_report(str(b), str(REPORT), str(page))
+            p = subprocess.run([NODE, str(NODE_RUNNER), str(page)], capture_output=True, text=True, encoding="utf-8", timeout=300)
+            self.assertEqual(p.returncode, 0, p.stdout[-500:])
+        for case, (category, name) in EXPECTED_V060.items():
+            with self.subTest(case=case):
+                b = Path(tempfile.mkdtemp(dir=str(self.tmp))) / case
+                forge.build_v060_case(case, b)
+                page = b.parent / "r.html"
+                forge.render_report(str(b), str(REPORT), str(page))
+                p = subprocess.run([NODE, str(NODE_RUNNER), str(page)], capture_output=True, text=True, encoding="utf-8", timeout=300)
+                self.assertEqual(p.returncode, 1)
+                got = [(c["category"], c["name"].lower()) for c in json.loads(p.stdout)["checks"] if c["status"] == "FAIL"]
+                self.assertIn((category, name), got)
 
 
 class StrictParsing(unittest.TestCase):

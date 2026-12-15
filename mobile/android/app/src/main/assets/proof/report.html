@@ -130,11 +130,13 @@ python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitu
 // digest, the v2 enumeration fingerprint, and resource admission from independently computed values.
 // Four separate verdicts: receipt integrity, state correctness, performance claims, execution provenance.
 var SharkVerify = (function () {
-  const VERSION = "2.0";
+  const VERSION = "2.1";
   const PRUNE = 1e-30;
   const REPO_BASE_SHA = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316";
   const ADDED_SEQUENCE = [14, 16, 18, 20, 22, 2, 6, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
   const MIN_BITS = 17, REPO_MAX_BITS = 24, MAX_BITS = 34;
+  const CROSS_CHECK_METHOD = "brute_force_sparse_evolution_full_register";
+  const FINGERPRINT_TOLERANCE = 1e-9, INNER_TABLE_MAX = 1 << 16, CHUNKS_PER_THREAD = 32;
   const SKIP_NOTE = "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone.";
   const MAX_TEXT = 8 << 20, MAX_SOURCE = 65536, MAX_GATES = 1024, MAX_QUBITS = 40, MAX_COMPONENT_QUBITS = 16;
   const BRUTE_MAX = 1 << 20, SPARSE_CAP = 1 << 20, MAX_DEPTH = 64;
@@ -143,6 +145,34 @@ var SharkVerify = (function () {
   const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 
   class Invalid extends Error {}
+  // Real calendar instant in YYYY-MM-DDTHH:MM:SSZ (rejects Feb 30, hour 24, leap seconds).
+  function validTimestamp(t) {
+    if (typeof t !== "string" || !TIMESTAMP.test(t)) return false;
+    const [y, mo, d, h, mi, se] = t.match(/\d+/g).map(Number);
+    const dt = new Date(Date.UTC(y, mo - 1, d, h, mi, se));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d &&
+      dt.getUTCHours() === h && dt.getUTCMinutes() === mi && dt.getUTCSeconds() === se;
+  }
+  // Exact dyadic rationals {m: BigInt, e: int} = m * 2^e, for exact probability arithmetic.
+  const F64 = new DataView(new ArrayBuffer(8));
+  function dy(x) {
+    if (x === 0) return { m: 0n, e: 0 };
+    F64.setFloat64(0, x);
+    const hi = F64.getUint32(0), lo = F64.getUint32(4), ex = (hi >>> 20) & 0x7ff;
+    let m = (BigInt(hi & 0xfffff) << 32n) | BigInt(lo), e;
+    if (ex === 0) e = -1074; else { m |= 1n << 52n; e = ex - 1075; }
+    return { m: x < 0 ? -m : m, e };
+  }
+  const dyMul = (a, b) => ({ m: a.m * b.m, e: a.e + b.e });
+  const dyAdd = (a, b) => { const e = Math.min(a.e, b.e); return { m: (a.m << BigInt(a.e - e)) + (b.m << BigInt(b.e - e)), e }; };
+  const dyCmp = (a, b) => { const d = dyAdd(a, { m: -b.m, e: b.e }); return d.m > 0n ? 1 : d.m < 0n ? -1 : 0; };
+  const dyAbs = a => ({ m: a.m < 0n ? -a.m : a.m, e: a.e });
+  function dyToNum(a) {
+    if (a.m === 0n) return 0;
+    const neg = a.m < 0n; let m = neg ? -a.m : a.m, e = a.e;
+    const bits = m.toString(2).length; if (bits > 60) { m >>= BigInt(bits - 60); e += bits - 60; }
+    return (neg ? -1 : 1) * Number(m) * Math.pow(2, e);
+  }
   class CapExceeded extends Error {}
 
   // ------------------------------------------------------------ SHA-256 (FIPS 180-4) over UTF-8
@@ -565,17 +595,35 @@ var SharkVerify = (function () {
     }
     if (worstRel > 1e-9 || Math.abs(totalP - 1) > 1e-12) { S("FAIL", "Uniform distribution", "worst relative error " + ex(worstRel) + ", Σp − 1 = " + ex(totalP - 1)); return null; }
     S("PASS", "Uniform distribution", "every populated amplitude has probability 1/N (worst relative error " + ex(worstRel) + ")");
+    // Independent, exact: probabilities of the recomputed binary64 state are dyadic rationals; the sum and the
+    // largest |p - 1/N| follow from per-component sums and extremes (all probabilities are positive).
+    let xSum = { m: 1n, e: 0 }, xHi = { m: 1n, e: 0 }, xLo = { m: 1n, e: 0 };
+    for (const cp of comps) {
+      let s = { m: 0n, e: 0 }, mx = null, mn = null;
+      for (const l of cp.support) {
+        const a = dy(cp.v[2 * l]), b = dy(cp.v[2 * l + 1]), p = dyAdd(dyMul(a, a), dyMul(b, b));
+        s = dyAdd(s, p); if (!mx || dyCmp(p, mx) > 0) mx = p; if (!mn || dyCmp(p, mn) < 0) mn = p;
+      }
+      xSum = dyMul(xSum, s); xHi = dyMul(xHi, mx); xLo = dyMul(xLo, mn);
+    }
+    const invN = { m: 1n, e: -bits };
+    const eHi = dyAbs(dyAdd(xHi, { m: -1n, e: -bits })), eLo = dyAbs(dyAdd(xLo, { m: -1n, e: -bits }));
+    const xErr = dyCmp(eHi, eLo) >= 0 ? eHi : eLo, xSumDev = dyAbs(dyAdd(xSum, { m: -1n, e: 0 }));
+    S(dyToNum(xSumDev) <= 1e-12 && dyCmp(dyMul(xErr, { m: 1000000000000n, e: 0 }), invN) <= 0 ? "PASS" : "FAIL", "Independent probability measurement",
+      "exact rational arithmetic over the recomputed amplitudes: |Σp − 1| = " + ex(dyToNum(xSumDev), 2) + ", max |p − 1/N| = " + ex(dyToNum(xErr), 2) + " (computed here, not taken from the receipt)");
     const psum = res.probability_sum, perr = res.max_uniform_probability_error;
     if (res.status !== "PASS" || !(Math.abs(psum - 1) <= 1e-12 && perr >= 0 && perr <= 1e-12 / N)) {
       S("FAIL", "Recorded pass rule", "status '" + res.status + "'; |Σp − 1| = " + ex(Math.abs(psum - 1)) + " (limit 1e-12); max uniform error " +
         ex(perr, 3) + " (limit " + ex(1e-12 / N, 3) + ")"); return null;
     }
-    S("PASS", "Recorded pass rule", "status PASS; |Σp − 1| = " + ex(Math.abs(psum - 1)) + " ≤ 1e-12; max uniform error " + ex(perr, 2) + " ≤ 1e-12/N");
+    S("PASS", "Recorded pass rule", "status PASS; the device's own measurements |Σp − 1| = " + ex(Math.abs(psum - 1)) + " and max uniform error " + ex(perr, 2) +
+      " comply with the thresholds. These two numbers are self-reported floating-point measurements: compliance is checked, the values themselves are not reproducible here");
     if (Object.prototype.hasOwnProperty.call(res, "cross_check")) {
       const cc = res.cross_check;
       if (!isObj(cc)) throw new Invalid("result.cross_check must be an object");
       exactKeys(cc, ["method", "note"], ["states", "max_amplitude_delta", "millis"], "result.cross_check.");
-      need(cc, "method", "str", "result.cross_check.");
+      if (need(cc, "method", "str", "result.cross_check.") !== CROSS_CHECK_METHOD) throw new Invalid("result.cross_check.method must be '" + CROSS_CHECK_METHOD + "'");
+      if (Object.prototype.hasOwnProperty.call(cc, "millis") && !(need(cc, "millis", "num", "result.cross_check.") >= 0)) throw new Invalid("result.cross_check.millis must be >= 0");
       const note = need(cc, "note", "str", "result.cross_check.");
       if (bits > 20) {
         const ok = note === SKIP_NOTE && Object.keys(cc).length === 2;
@@ -586,7 +634,7 @@ var SharkVerify = (function () {
         S(st === N && dl >= 0 && dl <= 1e-12 ? "PASS" : "FAIL", "Device cross-check claim", "device reports " + fmt(st) + " amplitudes re-simulated, max |Δ| " + ex(dl) + " (self-reported)");
       } else S("INFO", "Device cross-check claim", "device note: " + note);
     }
-    if (v2) verifyEnumerationCheck(S, res, comps, N);
+    if (v2) verifyEnumerationCheck(S, res, comps, N, res.threads);
     S("INFO", "Recompute time", "independent recomputation took " + (Date.now() - t0) + " ms here");
 
     // performance: self-reported, checked for consistency only
@@ -595,7 +643,7 @@ var SharkVerify = (function () {
     if (!(em > 0)) problems.push("enumerate_millis must be > 0");
     if (!(tm >= em)) problems.push("total_millis " + tm + " < enumerate_millis " + em);
     if (em > 0 && Math.abs(sps - N / (em / 1000)) > 1e-9 * Math.max(1, sps)) problems.push("states_per_second " + ex(sps, 5) + " ≠ N / enumerate time = " + ex(N / (em / 1000), 5));
-    if (!TIMESTAMP.test(rec.timestamp_utc)) problems.push("timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ");
+    if (!validTimestamp(rec.timestamp_utc)) problems.push("timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ");
     if (problems.length) P("FAIL", "Timing consistency", problems.join("; "));
     else {
       P("PASS", "Timing consistency", fmt(N) + " amplitudes in " + (em / 1000).toFixed(3) + " s on " + thr + " threads = " + ex(sps, 3) + " amplitudes/s (arithmetic consistent)");
@@ -603,15 +651,31 @@ var SharkVerify = (function () {
     }
     return { n: c.n, gates: c.gates, comps, N, bits };
   }
-  function verifyEnumerationCheck(S, res, comps, N) {
+  // ScaleEngine.run's exact work partition for these components and thread count (see verify.py).
+  function enginePartition(comps, N, threads) {
+    const ordered = comps.map((c, i) => [c, i]).sort((x, y) => x[0].support.length - y[0].support.length || x[1] - y[1]).map(x => x[0]);
+    const L = ordered.length;
+    const inner = L >= 2 && ordered[L - 1].support.length * ordered[L - 2].support.length <= INNER_TABLE_MAX ? ordered.slice(L - 2) : ordered.slice(L - 1);
+    const innerSize = inner.reduce((a, c) => a * c.support.length, 1), outer = N / innerSize;
+    return { chunks: Math.max(1, Math.min(threads * CHUNKS_PER_THREAD, outer)), inner_size: innerSize, outer_count: outer };
+  }
+  function verifyEnumerationCheck(S, res, comps, N, threads) {
     const ec = need(res, "enumeration_check", "dict", "result.");
     exactKeys(ec, ["method", "count", "sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance", "status"], [], "result.enumeration_check.");
     if (ec.method !== "phase_weighted_sum_v1") throw new Invalid("unknown enumeration_check method");
     ["sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance"].forEach(k => need(ec, k, "num", "result.enumeration_check."));
-    need(ec, "count", "int", "result.enumeration_check.");
+    need(ec, "count", "int", "result.enumeration_check."); need(ec, "status", "str", "result.enumeration_check.");
     const pt = need(res, "partition", "dict", "result.");
     exactKeys(pt, ["chunks", "inner_size", "outer_count"], [], "result.partition.");
     ["chunks", "inner_size", "outer_count"].forEach(k => need(pt, k, "int", "result.partition."));
+    if (ec.tolerance !== FINGERPRINT_TOLERANCE) { S("FAIL", "Enumeration fingerprint", "recorded tolerance " + ec.tolerance + "; the engine's tolerance is exactly 1e-9"); return; }
+    const want = enginePartition(comps, N, threads);
+    if (ec.count !== N || pt.chunks !== want.chunks || pt.inner_size !== want.inner_size || pt.outer_count !== want.outer_count) {
+      S("FAIL", "Enumeration coverage", "count " + ec.count + " and partition " + JSON.stringify(pt) + "; ScaleEngine's rule for these components on " + threads +
+        " threads gives count " + N + " and partition " + JSON.stringify(want)); return;
+    }
+    S("PASS", "Enumeration coverage", "partition " + want.chunks + " chunks × " + fmt(want.outer_count) + " outer indices × " + want.inner_size +
+      " inner amplitudes is exactly ScaleEngine's rule for these components on " + threads + " threads, and covers N = " + fmt(N) + " once");
     // Own value: F = prod_c sum_{x in supp c} w_c(x) a_c(x).
     let Fr = 1, Fi = 0;
     for (const cp of comps) {
@@ -623,16 +687,17 @@ var SharkVerify = (function () {
       }
       const nr = Fr * sr - Fi * si; Fi = Fr * si + Fi * sr; Fr = nr;
     }
-    const term = 1 / Math.sqrt(N), tol = 1e-9, delta = Math.hypot(ec.sum_re - Fr, ec.sum_im - Fi);
-    if (ec.count !== N || pt.inner_size * pt.outer_count !== N || !(pt.chunks >= 1 && pt.chunks <= pt.outer_count)) {
-      S("FAIL", "Enumeration coverage", "count " + ec.count + ", partition " + pt.inner_size + " × " + pt.outer_count + ", chunks " + pt.chunks + " do not cover N = " + N + " exactly"); return;
-    }
+    const term = 1 / Math.sqrt(N), tol = FINGERPRINT_TOLERANCE;
     if (!(tol < term / 4)) { S("FAIL", "Enumeration fingerprint", "N too large for this fingerprint to detect a single amplitude"); return; }
+    const aDelta = Math.hypot(ec.analytic_re - Fr, ec.analytic_im - Fi);
+    if (aDelta > 1e-12) { S("FAIL", "Enumeration fingerprint", "the device's recorded analytic value differs from the independent product formula by " + ex(aDelta, 2)); return; }
+    const delta = Math.hypot(ec.sum_re - Fr, ec.sum_im - Fi);
     if (delta > tol || ec.status !== "PASS") {
-      S("FAIL", "Enumeration fingerprint", "device sum (" + ec.sum_re + ", " + ec.sum_im + ") vs independent (" + Fr + ", " + Fi + "): |Δ| " + ex(delta) + " > 1e-9"); return;
+      S("FAIL", "Enumeration fingerprint", "device sum (" + ec.sum_re + ", " + ec.sum_im + ") vs independent (" + Fr + ", " + Fi + "): |Δ| " + ex(delta) + ", status '" + ec.status + "'"); return;
     }
-    S("PASS", "Enumeration fingerprint", "the device's phase-weighted sum over all " + fmt(N) + " enumerated (index, signed complex amplitude) pairs matches the independent product formula: |Δ| " +
-      ex(delta) + "; one omitted, duplicated, misplaced or sign-flipped amplitude would shift it by about " + ex(term));
+    S("PASS", "Enumeration fingerprint", "the device's phase-weighted sum over its " + fmt(N) + " enumerated (index, signed complex amplitude) pairs equals the independent product formula, |Δ| " +
+      ex(delta) + ". Any single omitted, duplicated, misplaced or sign-flipped amplitude would move it by at least " + ex(term) +
+      ". Limits: it is one linear functional, so several errors can cancel; and its correct value is computable without enumerating, so it shows consistency, not that the enumeration ran");
   }
   // Full-register brute force, admitted only from the independently computed N.
   function bruteForceScale(ctx, cap) {

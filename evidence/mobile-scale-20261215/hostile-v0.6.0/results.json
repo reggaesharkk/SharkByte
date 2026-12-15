@@ -1,0 +1,465 @@
+{
+  "generated_utc": "2026-12-15",
+  "python": "3.13.18",
+  "platform": "Linux",
+  "node": "v22.23.5",
+  "base_receipt": "v0.6.0/sharkbyte-proof-scale-ecc8c2b5",
+  "new_verifier": {
+    "verify.py": "mobile/android/app/src/main/assets/proof/verify.py",
+    "verify.py_sha256": "83af79da939f01630dc6a675ec837a03b7b8c5e87d151ef032c40e39766bc20b",
+    "report.html_sha256": "0e5a2d553b27e12500f1bf67193dd57a7d9a208fb39d1f8d3ea5a44b52570214",
+    "version": "2.1"
+  },
+  "old_verifier": {
+    "version": "2.0",
+    "source": "mobile/android/app/src/main/assets/proof/ at commit 1f556f4dfca2ca67255a8281347251c54bf45e5a",
+    "verify.py_sha256": "77391f110bd95b5cf94451abfdba57a5e26e6b53eb1853403fa0f124471658f3",
+    "report.html_sha256": "e0ed2509d42d9dfa07ab4dd674a1e805809acfbf76e369a6beddf434c89286f6"
+  },
+  "cases": [
+    {
+      "case": "14-analytic-altered",
+      "description": "enumeration_check.analytic_re shifted by 0.01 (the device sum is untouched)",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "the device's recorded analytic value differs from the independent product formula by 1.00e-02"
+          }
+        ]
+      },
+      "new_verify_py-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "the device's recorded analytic value differs from the independent product formula by 1.00e-02"
+          }
+        ]
+      },
+      "new_verify_py-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "the device's recorded analytic value differs from the independent product formula by 1.00e-02"
+          }
+        ]
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 1,
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Enumeration fingerprint"
+          }
+        ]
+      },
+      "detectable_without_authenticated_execution": true
+    },
+    {
+      "case": "15-tolerance-negative",
+      "description": "enumeration_check.tolerance set to -1",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "recorded tolerance -1.0; the engine's tolerance is exactly 1e-09"
+          }
+        ]
+      },
+      "new_verify_py-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "recorded tolerance -1.0; the engine's tolerance is exactly 1e-09"
+          }
+        ]
+      },
+      "new_verify_py-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration fingerprint",
+            "detail": "recorded tolerance -1.0; the engine's tolerance is exactly 1e-09"
+          }
+        ]
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 1,
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Enumeration fingerprint"
+          }
+        ]
+      },
+      "detectable_without_authenticated_execution": true
+    },
+    {
+      "case": "16-partition-product-preserved",
+      "description": "partition inner_size doubled and outer_count halved (same product)",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration coverage",
+            "detail": "count 17179869184 and partition {'chunks': 256, 'inner_size': 8192, 'outer_count': 2097152}; ScaleEngine's rule for these components on 8 threads gives count 17179869184 and partition {'chunks': 256, 'inner_size': 4096, 'outer_count': 4194304}"
+          }
+        ]
+      },
+      "new_verify_py-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration coverage",
+            "detail": "count 17179869184 and partition {'chunks': 256, 'inner_size': 8192, 'outer_count': 2097152}; ScaleEngine's rule for these components on 8 threads gives count 17179869184 and partition {'chunks': 256, 'inner_size': 4096, 'outer_count': 4194304}"
+          }
+        ]
+      },
+      "new_verify_py-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "enumeration coverage",
+            "detail": "count 17179869184 and partition {'chunks': 256, 'inner_size': 8192, 'outer_count': 2097152}; ScaleEngine's rule for these components on 8 threads gives count 17179869184 and partition {'chunks': 256, 'inner_size': 4096, 'outer_count': 4194304}"
+          }
+        ]
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 1,
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Enumeration coverage"
+          }
+        ]
+      },
+      "detectable_without_authenticated_execution": true
+    },
+    {
+      "case": "17-timestamp-invalid",
+      "description": "timestamp_utc set to 2026-02-30T09:37:21Z (no such day)",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ"
+          }
+        ]
+      },
+      "new_verify_py-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ"
+          }
+        ]
+      },
+      "new_verify_py-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ"
+          }
+        ]
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 1,
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "Timing consistency"
+          }
+        ]
+      },
+      "detectable_without_authenticated_execution": true
+    },
+    {
+      "case": "18-cross-check-method",
+      "description": "cross_check.method set to an unknown identifier",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "result.cross_check.method must be 'brute_force_sparse_evolution_full_register'"
+          }
+        ]
+      },
+      "new_verify_py-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "result.cross_check.method must be 'brute_force_sparse_evolution_full_register'"
+          }
+        ]
+      },
+      "new_verify_py-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "result.cross_check.method must be 'brute_force_sparse_evolution_full_register'"
+          }
+        ]
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 1,
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Receipt rejected"
+          }
+        ]
+      },
+      "detectable_without_authenticated_execution": true
+    },
+    {
+      "case": "19-probability-error-zero",
+      "description": "max_uniform_probability_error set to 0.0",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "new_verify_py-O": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "new_verify_py-OO": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "detectable_without_authenticated_execution": false
+    },
+    {
+      "case": "20-fabricated-fast-run",
+      "description": "timings rewritten as a 1 s run (1.7e10 amplitudes/s); no enumeration needed",
+      "old_verify_py": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verify_py": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "new_verify_py-O": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "new_verify_py-OO": {
+        "exit": 0,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "SELF-REPORTED, CONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": []
+      },
+      "old_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "new_report_html": {
+        "exit": 0,
+        "failed_checks": []
+      },
+      "detectable_without_authenticated_execution": false
+    }
+  ]
+}
