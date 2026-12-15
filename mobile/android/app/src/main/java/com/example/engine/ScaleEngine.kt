@@ -312,7 +312,9 @@ object ScaleEngine {
                             val mr = wr * br - wi * bi; wi = wr * bi + wi * br; wr = mr
                         }
                         var local = 0.0; var sr = 0.0; var si = 0.0
-                        for (j in 0 until innerSize) {
+                        // The production loop has no per-amplitude hook (as in 0.6.0, the fastest loop measured on
+                        // a phone); the traced copy below performs the identical arithmetic for tests.
+                        if (trace == null) for (j in 0 until innerSize) {
                             // The signed complex amplitude of basis state (o, j).
                             val xr = pr * innerRe[j] - pi * innerIm[j]
                             val xi = pr * innerIm[j] + pi * innerRe[j]
@@ -322,7 +324,16 @@ object ScaleEngine {
                             if (e > maxErr) maxErr = e
                             sr += innerWr[j] * xr - innerWi[j] * xi
                             si += innerWr[j] * xi + innerWi[j] * xr
-                            if (trace != null) trace.visit(o, j, xr, xi)
+                        } else for (j in 0 until innerSize) {
+                            val xr = pr * innerRe[j] - pi * innerIm[j]
+                            val xi = pr * innerIm[j] + pi * innerRe[j]
+                            val p = xr * xr + xi * xi
+                            local += p
+                            val e = abs(p - expected)
+                            if (e > maxErr) maxErr = e
+                            sr += innerWr[j] * xr - innerWi[j] * xi
+                            si += innerWr[j] * xi + innerWi[j] * xr
+                            trace.visit(o, j, xr, xi)
                         }
                         count += innerSize
                         val t = sum + local

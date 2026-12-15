@@ -104,6 +104,21 @@ class ScaleEnumerationTest {
     }
 
     @Test
+    fun productionLoopIsBitIdenticalToTheTracedLoop() {
+        // The coverage test below observes the traced copy of the loop; this ties the untraced production copy to it.
+        for (bits in listOf(17, 20, 22)) for (threads in listOf(1, 3, 8)) {
+            val plain = ScaleEngine.run(bits, crossCheck = false, threads = threads)
+            val traced = ScaleEngine.run(bits, crossCheck = false, threads = threads,
+                trace = ScaleEngine.AmplitudeTrace { _, _, _, _ -> })
+            assertEquals(traced.probabilitySum.toRawBits(), plain.probabilitySum.toRawBits())
+            assertEquals(traced.maxUniformProbabilityError.toRawBits(), plain.maxUniformProbabilityError.toRawBits())
+            assertEquals(traced.fingerprint.sumRe.toRawBits(), plain.fingerprint.sumRe.toRawBits())
+            assertEquals(traced.fingerprint.sumIm.toRawBits(), plain.fingerprint.sumIm.toRawBits())
+            assertEquals(traced.fingerprint.count, plain.fingerprint.count)
+        }
+    }
+
+    @Test
     fun theRealLoopVisitsEveryBasisIndexOnceWithItsSignedAmplitude() {
         for (bits in listOf(17, 19, 20)) {
             val circuit = QuantumEngine.parseCircuit(ScaleEngine.sourceFor(bits), QuantumEngine.MAX_FRONTIER_QUBITS)
