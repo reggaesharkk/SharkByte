@@ -68,15 +68,17 @@ Integrity only shows that a file was not edited *without* resealing.
 
 ## 4. Execution provenance: not established
 
-There is no signature, no hardware attestation and no trusted clock. A receipt computed off the phone,
-with any device name in `bundle.json`, passes every check above. SHA-256 is not proof of execution.
+None of the receipts in this folder has a signature, a hardware attestation or a trusted clock. A receipt
+computed off the phone, with any device name in `bundle.json`, passes every check above. SHA-256 is not
+proof of execution. From 0.7.0-alpha, receipts can carry an Android Key Attestation; see
+[`mobile/README.md`](../../mobile/README.md) for what that does and does not establish.
 
 ## The verifiers
 
 | Verifier | Where | Status |
 |---|---|---|
-| `verify.py` 2.1 | `mobile/android/app/src/main/assets/proof/verify.py` | rejects all 13 forgeries and cases 14–18; runs under `python`, `-O`, `-OO` |
-| `report.html` core 2.1 | `<script id="sharkbyte-verifier-core">` in `mobile/android/app/src/main/assets/proof/report.html` | rejects the same cases; run it headless with `node tools/mobile_report_verify.js PAGE.html` |
+| `verify.py` 2.2 | `mobile/android/app/src/main/assets/proof/verify.py` | rejects all 13 forgeries and cases 14–18; runs under `python`, `-O`, `-OO` |
+| `report.html` core 2.2 | `<script id="sharkbyte-verifier-core">` in `mobile/android/app/src/main/assets/proof/report.html` | rejects the same cases; run it headless with `node tools/mobile_report_verify.js PAGE.html` |
 | 2.0 (shipped in 0.6.0 bundles) | `v0.6.0/*/` | accepts cases 14–20 (see `hostile-v0.6.0/README.md`) |
 | 0.5.0 `verify.py` / `report.html` | `original/bundle/` | kept for the record only: they accept forgeries (see `hostile/README.md`) |
 

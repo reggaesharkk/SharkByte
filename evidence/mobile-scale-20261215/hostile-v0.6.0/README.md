@@ -11,7 +11,7 @@ python tools/mobile_proof_forge.py --case 16-partition-product-preserved --out /
 Cases 14–18 come from the owner's independent audit of 0.6.0. 19 and 20 record the audit's two
 structural findings as concrete receipts.
 
-| Case | Forgery | Verifiers 2.0 (shipped in 0.6.0) | Verifiers 2.1 |
+| Case | Forgery | Verifiers 2.0 (shipped in 0.6.0) | Verifiers 2.1 and later |
 |---|---|---|---|
 | 14 | `analytic_re` shifted by 0.01 | accepted | rejected: the analytic value must equal the independent product formula (1e-12) |
 | 15 | `tolerance` = -1 | accepted | rejected: the tolerance must be exactly the engine's 1e-9 |

@@ -18,6 +18,35 @@ To keep one signature across rebuilds (so `adb install -r` upgrades an installed
 `debug.keystore` in `mobile/android/`. It is git-ignored and must never be committed. Without it the
 SDK's default debug key is used.
 
+## Hardware-attested receipts (0.7.0-alpha)
+
+After each run the app generates a fresh P-256 key inside the phone's secure hardware (StrongBox when
+available, otherwise the TEE). The key's attestation challenge is the receipt's `record_sha256`, and it signs
+`receipt.canonical.json`. The key is then deleted. The bundle keeps the signature and the certificate chain in
+`receipts/<id>/attestation.json`. Phones that cannot attest simply produce unsigned receipts.
+
+Both verifiers check the chain with their own code (DER, X.509, ECDSA P-256/P-384, RSA, no platform crypto)
+up to one of Google's attestation roots, pinned by public-key hash. They also check:
+
+- the challenge, which ties the key to this exact receipt;
+- the signature over the canonical bytes;
+- that the security level is TEE or StrongBox, and that the key was generated on the device, not imported;
+- the attested app package and signing certificate;
+- the verified-boot state.
+
+`verify.py --attestation-status FILE` also checks Google's revocation list.
+
+What a valid attestation shows: a key generated in secure hardware, for `com.sharkbyte.studio` signed with
+the known certificate, on a device whose attestation chains to Google's root, signed these exact bytes.
+
+What it does not show:
+- that the computation or its timings are honest; they are as trustworthy as that app build;
+- anything at all if the app's signing key leaks;
+- anything beyond the app's own report of the app identity on an unlocked device (reported as a warning).
+
+The synthetic chains in `tools/mobile_attestation_fixture.py` use a TEST root and only exercise the
+verifiers; no real-device attestation has been checked in this repository yet.
+
 ## Scale Lab scope
 
 Scale Lab runs one circuit family: the repository's
@@ -36,7 +65,8 @@ Scale Lab state from `source.sb` instead of trusting receipt fields. They report
 - receipt integrity: unkeyed, so it only detects edits made without resealing;
 - state correctness: recomputed independently;
 - performance claims: self-reported by the device, checked only for consistency;
-- execution provenance: never established.
+- execution provenance: established only as "who signed", and only for receipts with a valid hardware
+  attestation (see below); never for the computation or its timings.
 
 From 0.6.0-alpha, Scale Lab receipts use schema `sharkbyte.scale.v2`, which adds an enumeration
 fingerprint over every signed complex amplitude and the work partition. See
