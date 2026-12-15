@@ -1,0 +1,757 @@
+{
+  "generated_utc": "2026-12-15",
+  "python": "3.13.18",
+  "platform": "Linux",
+  "new_verifier": {
+    "path": "mobile/android/app/src/main/assets/proof/verify.py",
+    "sha256": "e69fcece9e78c1df3973acf937e7bf5983680e74b06aeb7385e9105d7e207704"
+  },
+  "old_verifier": {
+    "path": "evidence/mobile-scale-20261215/original/bundle/verify.py",
+    "sha256": "03b304344ddce6c840c17aa6a320b467843380314d63e70b89af141fa1dad0bc"
+  },
+  "cases": [
+    {
+      "case": "01-enumerated-zero",
+      "description": "enumerated_amplitudes set to 0",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 17,179,869,184, enumerated_amplitudes 0"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 17,179,869,184, enumerated_amplitudes 0"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 17,179,869,184, enumerated_amplitudes 0"
+          }
+        ]
+      }
+    },
+    {
+      "case": "02-timing-inconsistent",
+      "description": "enumerate_millis 1.0 while throughput still claims 1.256e9/s",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "states_per_second 1.25578e+09 != N / enumerate time = 1.71799e+13"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "states_per_second 1.25578e+09 != N / enumerate time = 1.71799e+13"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "INCONSISTENT",
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "timing consistency",
+            "detail": "states_per_second 1.25578e+09 != N / enumerate time = 1.71799e+13"
+          }
+        ]
+      }
+    },
+    {
+      "case": "03-max-uniform-error-one",
+      "description": "max_uniform_probability_error set to 1.0",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "recorded pass rule",
+            "detail": "status 'PASS'; |sum p - 1| = 1.1e-16 (limit 1e-12); max uniform error 1.000e+00 (limit 5.821e-23)"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "recorded pass rule",
+            "detail": "status 'PASS'; |sum p - 1| = 1.1e-16 (limit 1e-12); max uniform error 1.000e+00 (limit 5.821e-23)"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "recorded pass rule",
+            "detail": "status 'PASS'; |sum p - 1| = 1.1e-16 (limit 1e-12); max uniform error 1.000e+00 (limit 5.821e-23)"
+          }
+        ]
+      }
+    },
+    {
+      "case": "04-component-membership",
+      "description": "qubits 0 and 2 swapped between components; supports unchanged",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "components",
+            "detail": "recorded qubit membership or supports differ from the circuit's components"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "components",
+            "detail": "recorded qubit membership or supports differ from the circuit's components"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "components",
+            "detail": "recorded qubit membership or supports differ from the circuit's components"
+          }
+        ]
+      }
+    },
+    {
+      "case": "05-fabricated-factored-sha",
+      "description": "factored_state_sha256 replaced by an unrelated digest",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "factored state digest",
+            "detail": "recomputed befb3a407fcf6e00..., receipt f34368eb2cc63c2d..."
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "factored state digest",
+            "detail": "recomputed befb3a407fcf6e00..., receipt f34368eb2cc63c2d..."
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "factored state digest",
+            "detail": "recomputed befb3a407fcf6e00..., receipt f34368eb2cc63c2d..."
+          }
+        ]
+      }
+    },
+    {
+      "case": "06-gate-qubit-counts",
+      "description": "gates 66 -> 56 and qubits 40 -> 30",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "register and gate count",
+            "detail": "receipt 30 qubits / 56 gates; source has 40 / 66"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "register and gate count",
+            "detail": "receipt 30 qubits / 56 gates; source has 40 / 66"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "register and gate count",
+            "detail": "receipt 30 qubits / 56 gates; source has 40 / 66"
+          }
+        ]
+      }
+    },
+    {
+      "case": "07-missing-field",
+      "description": "result.enumerate_millis removed",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "missing field(s) result.enumerate_millis"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "missing field(s) result.enumerate_millis"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "missing field(s) result.enumerate_millis"
+          }
+        ]
+      }
+    },
+    {
+      "case": "08-repo-family-claim",
+      "description": "mode claims the repository family for a 2^34 mobile-only run",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "workload identity",
+            "detail": "mode 'support_scaling', but 2^34 is 'support_scaling_mobile_extension'"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "workload identity",
+            "detail": "mode 'support_scaling', but 2^34 is 'support_scaling_mobile_extension'"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "workload identity",
+            "detail": "mode 'support_scaling', but 2^34 is 'support_scaling_mobile_extension'"
+          }
+        ]
+      }
+    },
+    {
+      "case": "09-unknown-field",
+      "description": "adds an unverified attestation claim",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "unexpected field(s) attested_by"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "unexpected field(s) attested_by"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "unexpected field(s) attested_by"
+          }
+        ]
+      }
+    },
+    {
+      "case": "10-hardware-claim",
+      "description": "real_quantum_hardware_used set to true",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "backend claims",
+            "detail": "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "backend claims",
+            "detail": "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "backend claims",
+            "detail": "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"
+          }
+        ]
+      }
+    },
+    {
+      "case": "11-small-support-claim",
+      "description": "final_active_states 1024: lures a verifier into a 2^34 brute-force run",
+      "old_verifier": {
+        "exit": 1,
+        "accepted": false,
+        "with_brute": "starts a 2^34-state brute force (MemoryError after 5.8 s under a 768 MB address-space limit, measured separately)"
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 1,024, enumerated_amplitudes 17,179,869,184"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 1,024, enumerated_amplitudes 17,179,869,184"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 1,024, enumerated_amplitudes 17,179,869,184"
+          }
+        ]
+      }
+    },
+    {
+      "case": "12-duplicate-key",
+      "description": "duplicate \"status\" keys in result (FAIL then PASS)",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: duplicate key 'status'"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: duplicate key 'status'"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: duplicate key 'status'"
+          }
+        ]
+      }
+    },
+    {
+      "case": "13-nonfinite",
+      "description": "max_uniform_probability_error written as NaN",
+      "old_verifier": {
+        "exit": 0,
+        "accepted": true
+      },
+      "new_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: non-finite number NaN"
+          }
+        ]
+      },
+      "new_verifier-O": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: non-finite number NaN"
+          }
+        ]
+      },
+      "new_verifier-OO": {
+        "exit": 1,
+        "verdicts": {
+          "execution_provenance": "NOT ESTABLISHED",
+          "performance_claims": "NOT CHECKED",
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "receipt rejected",
+            "detail": "receipt.json: non-finite number NaN"
+          }
+        ]
+      }
+    }
+  ],
+  "original": {
+    "exit": 0,
+    "verdicts": {
+      "execution_provenance": "NOT ESTABLISHED",
+      "performance_claims": "SELF-REPORTED, CONSISTENT",
+      "receipt_integrity": "PASS",
+      "state_correctness": "PASS"
+    }
+  },
+  "old_verifier_under_OO": {
+    "exit": 1,
+    "error": "AttributeError: 'NoneType' object has no attribute 'split'"
+  }
+}

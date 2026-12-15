@@ -1,0 +1,279 @@
+"""Hostile regression tests for the SharkByte Studio Mobile proof-bundle verifier.
+
+The preserved 2^34 receipt from the owner's phone must keep passing, and every resealed forgery
+recorded under evidence/mobile-scale-20261215/hostile/ must be rejected for the right reason, under
+normal Python, -O and -OO.  The 0.5.0-alpha verifier that shipped in the bundle is kept to show what
+it wrongly accepted; it is never used to judge a receipt.
+"""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+VERIFIER = ROOT / "mobile/android/app/src/main/assets/proof/verify.py"
+EVIDENCE = ROOT / "evidence/mobile-scale-20261215"
+ORIGINAL = EVIDENCE / "original/bundle"
+OLD_VERIFIER = ORIGINAL / "verify.py"
+FORGE = ROOT / "tools/mobile_proof_forge.py"
+RECORD = "285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd"
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, str(path))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+forge = load("mobile_proof_forge", FORGE)
+verify = load("sharkbyte_mobile_verify", VERIFIER)
+
+# case -> (category, check name) of the failure that must be reported
+EXPECTED = {
+    "01-enumerated-zero": ("state", "populated amplitudes"),
+    "02-timing-inconsistent": ("performance", "timing consistency"),
+    "03-max-uniform-error-one": ("state", "recorded pass rule"),
+    "04-component-membership": ("state", "components"),
+    "05-fabricated-factored-sha": ("state", "factored state digest"),
+    "06-gate-qubit-counts": ("state", "register and gate count"),
+    "07-missing-field": ("state", "receipt rejected"),
+    "08-repo-family-claim": ("state", "workload identity"),
+    "09-unknown-field": ("state", "receipt rejected"),
+    "10-hardware-claim": ("state", "backend claims"),
+    "11-small-support-claim": ("state", "populated amplitudes"),
+    "12-duplicate-key": ("state", "receipt rejected"),
+    "13-nonfinite": ("state", "receipt rejected"),
+}
+
+
+def run(path, bundle, *extra, opt=()):
+    env = dict(os.environ, NO_COLOR="1", PYTHONIOENCODING="utf-8")
+    where = [] if bundle is None else ["--bundle", str(bundle)]
+    return subprocess.run([sys.executable, *opt, "-I", "-B", str(path), *where, *extra],
+                          capture_output=True, text=True, encoding="utf-8", env=env, timeout=300)
+
+
+def run_json(bundle, *extra, opt=()):
+    p = run(VERIFIER, bundle, "--json", *extra, opt=opt)
+    return p.returncode, json.loads(p.stdout)
+
+
+def failures(summary):
+    return [(c["category"], c["name"]) for c in summary["checks"] if c["status"] == "FAIL"]
+
+
+class Workspace(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def copy_original(self):
+        dst = self.tmp / "bundle"
+        shutil.copytree(ORIGINAL, dst)
+        return dst
+
+    def forged(self, case):
+        dst = self.tmp / case
+        forge.build_case(case, str(dst))
+        return dst
+
+
+class OriginalReceipt(Workspace):
+    def test_preserved_bytes_match_manifest(self):
+        for line in (ORIGINAL / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+            digest, name = line.split(None, 1)
+            data = (ORIGINAL / name.strip().lstrip("*")).read_bytes()
+            self.assertEqual(digest, __import__("hashlib").sha256(data).hexdigest(), name)
+        receipt = json.loads((ORIGINAL / "receipts/scale-285bdb45/receipt.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["record_sha256"], RECORD)
+
+    def test_passes_under_every_optimization_level(self):
+        for opt in ((), ("-O",), ("-OO",)):
+            with self.subTest(opt=opt):
+                code, summary = run_json(ORIGINAL, opt=opt)
+                self.assertEqual(code, 0, failures(summary))
+                self.assertEqual(summary["verdicts"], {
+                    "receipt_integrity": "PASS", "state_correctness": "PASS",
+                    "performance_claims": "SELF-REPORTED, CONSISTENT",
+                    "execution_provenance": "NOT ESTABLISHED"})
+
+    def test_text_output_states_the_four_verdicts(self):
+        p = run(VERIFIER, ORIGINAL, opt=("-OO",))
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        for phrase in ("receipt integrity", "state correctness", "performance claims",
+                       "execution provenance  NOT ESTABLISHED", "SHA-256 is not proof of execution"):
+            self.assertIn(phrase, p.stdout)
+
+    def test_factored_digest_is_recomputed_not_copied(self):
+        code, summary = run_json(ORIGINAL)
+        detail = [c["detail"] for c in summary["checks"] if c["name"] == "factored state digest"]
+        self.assertEqual(len(detail), 1)
+        self.assertIn("befb3a407fcf6e00", detail[0])
+
+    def test_brute_force_is_not_admitted_at_2_34(self):
+        code, summary = run_json(ORIGINAL, "--brute")
+        self.assertEqual(code, 0)
+        brute = [c for c in summary["checks"] if c["name"] == "brute force"]
+        self.assertEqual([c["status"] for c in brute], ["SKIP"])
+        self.assertIn("17,179,869,184", brute[0]["detail"])
+
+    def test_forge_tool_reproduces_canonical_bytes(self):
+        receipt, _ = forge.load_original()
+        body = {k: v for k, v in receipt.items() if k != "record_sha256"}
+        sealed, text = forge.seal(body)
+        self.assertEqual(text.encode("utf-8"),
+                         (ORIGINAL / "receipts/scale-285bdb45/receipt.canonical.json").read_bytes())
+        self.assertEqual(sealed["record_sha256"], RECORD)
+
+
+class ResealedForgeries(Workspace):
+    def test_every_recorded_case_is_built(self):
+        self.assertEqual(sorted(forge.ALL_CASES), sorted(EXPECTED))
+        for case in EXPECTED:
+            self.assertTrue((EVIDENCE / "hostile" / case / "receipt.json").is_file(), case)
+
+    def test_recorded_evidence_matches_forge_output(self):
+        for case in EXPECTED:
+            with self.subTest(case=case):
+                built = self.forged(case) / "receipts/scale-285bdb45"
+                for name in ("receipt.json", "receipt.canonical.json"):
+                    self.assertEqual((built / name).read_bytes(),
+                                     (EVIDENCE / "hostile" / case / name).read_bytes(), name)
+
+    def test_each_forgery_has_a_valid_reseal(self):
+        # Integrity checks pass: the seal is unkeyed, so only recomputation can catch these.
+        for case in EXPECTED:
+            with self.subTest(case=case):
+                code, summary = run_json(self.forged(case))
+                seal = [c["status"] for c in summary["checks"] if c["name"] == "seal"]
+                if case in ("12-duplicate-key", "13-nonfinite"):
+                    continue
+                self.assertEqual(seal, ["PASS"])
+
+    def test_rejected_for_the_right_reason_at_every_optimization_level(self):
+        for case, expected in EXPECTED.items():
+            bundle = self.forged(case)
+            for opt in ((), ("-O",), ("-OO",)):
+                with self.subTest(case=case, opt=opt):
+                    code, summary = run_json(bundle, opt=opt)
+                    self.assertEqual(code, 1)
+                    self.assertIn(expected, failures(summary))
+                    self.assertEqual(summary["verdicts"]["execution_provenance"], "NOT ESTABLISHED")
+
+    def test_small_support_claim_never_starts_brute_force(self):
+        bundle = self.forged("11-small-support-claim")
+        code, summary = run_json(bundle, "--brute", "--brute-max", str(1 << 22))
+        self.assertEqual(code, 1)
+        self.assertFalse([c for c in summary["checks"]
+                          if c["name"] == "brute force" and c["status"] == "PASS"])
+
+    def test_old_verifier_accepted_the_recorded_forgeries(self):
+        # Kept as a record of the weakness; the old verifier must not be used to judge receipts.
+        for case in EXPECTED:
+            if case == "11-small-support-claim":
+                continue   # without --brute it also passes; with --brute it attempts 2^34 states
+            with self.subTest(case=case):
+                bundle = self.forged(case)   # the forged bundle carries the 0.5.0 verify.py unchanged
+                self.assertEqual((bundle / "verify.py").read_bytes(), OLD_VERIFIER.read_bytes())
+                p = run(bundle / "verify.py", None)
+                self.assertEqual(p.returncode, 0, p.stdout[-400:] + p.stderr[-400:])
+                self.assertIn("ALL CHECKS PASSED", p.stdout)
+
+    def test_old_verifier_crashes_under_OO(self):
+        p = run(OLD_VERIFIER, None, opt=("-OO",))
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("AttributeError", p.stderr)
+
+
+class BundleTampering(Workspace):
+    RDIR = "receipts/scale-285bdb45"
+
+    def assert_fails(self, bundle, category, name):
+        code, summary = run_json(bundle)
+        self.assertEqual(code, 1)
+        self.assertIn((category, name), failures(summary))
+
+    def test_edit_without_reseal(self):
+        b = self.copy_original()
+        p = b / self.RDIR / "receipt.json"
+        data = p.read_bytes()
+        self.assertIn(b'"threads": 8', data)
+        p.write_bytes(data.replace(b'"threads": 8', b'"threads": 9'))
+        self.assert_fails(b, "integrity", "MANIFEST.sha256")
+        self.assert_fails(b, "integrity", "seal")
+
+    def test_unlisted_file(self):
+        b = self.copy_original()
+        (b / "extra.txt").write_text("x", encoding="utf-8")
+        self.assert_fails(b, "integrity", "MANIFEST.sha256")
+
+    def test_source_swapped_and_resealed(self):
+        b = self.copy_original()
+        src = (b / self.RDIR / "source.sb").read_text(encoding="utf-8")
+        rd = ORIGINAL / self.RDIR
+        swapped = src.replace("    measure_all;", "    x q[0];\n    measure_all;", 1)
+        self.assertNotEqual(swapped, src)
+        forge.write_bundle(str(b), (rd / "receipt.json").read_text(encoding="utf-8"),
+                           (rd / "receipt.canonical.json").read_text(encoding="utf-8"), RECORD,
+                           source_text=swapped)
+        code, summary = run_json(b)
+        self.assertEqual(code, 1)
+        self.assertNotEqual(summary["verdicts"]["state_correctness"], "PASS")
+
+    def test_receipt_folder_not_in_bundle_json(self):
+        b = self.copy_original()
+        shutil.copytree(b / self.RDIR, b / "receipts/scale-copy")
+        self.assert_fails(b, "integrity", "bundle.json")
+
+    def test_path_traversal_in_bundle_json(self):
+        b = self.copy_original()
+        bj = json.loads((b / "bundle.json").read_text(encoding="utf-8"))
+        bj["receipts"][0]["dir"] = "../../outside/"
+        (b / "bundle.json").write_text(json.dumps(bj), encoding="utf-8")
+        code, summary = run_json(b)
+        self.assertEqual(code, 1)
+
+    def test_deeply_nested_json_is_rejected_not_crashed(self):
+        b = self.copy_original()
+        (b / "bundle.json").write_text("[" * 100000 + "]" * 100000, encoding="utf-8")
+        p = run(VERIFIER, b, "--json")
+        self.assertEqual(p.returncode, 1, p.stderr[-300:])
+        self.assertNotIn("Traceback", p.stderr)
+
+    def test_brute_max_is_bounded(self):
+        p = run(VERIFIER, ORIGINAL, "--brute-max", str((1 << 22) + 1))
+        self.assertEqual(p.returncode, 2)
+
+
+class StrictParsing(unittest.TestCase):
+    def test_duplicates_nonfinite_and_overflow(self):
+        for text in ('{"a":1,"a":1}', '{"a":NaN}', '{"a":Infinity}', '{"a":-Infinity}', '{"a":1e999}'):
+            with self.subTest(text=text):
+                with self.assertRaises(verify.Invalid):
+                    verify.strict_loads(text.encode(), "t")
+
+    def test_invalid_utf8(self):
+        with self.assertRaises(verify.Invalid):
+            verify.strict_loads(b'{"a":"\xff"}', "t")
+
+    def test_java_double_matches_android_formatting(self):
+        cases = {1.0: "1.0", 0.001: "0.001", 1e-4: "1.0E-4", 1e7: "1.0E7", 1234567.0: "1234567.0",
+                 1.255781653e9: "1.255781653E9", -0.0: "-0.0", 5.820766091346741e-11: "5.820766091346741E-11"}
+        for value, text in cases.items():
+            self.assertEqual(verify.java_double(value), text)
+
+    def test_canonical_escapes_slash_like_android(self):
+        self.assertEqual(verify.canonical({"b": "a/b", "a": [1, 2.5]}), '{"a":[1,2.5],"b":"a\\/b"}')
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -14,7 +14,7 @@ python tools/mobile_proof_forge.py --case 04-component-membership --out /tmp/for
 
 ## Results with the 0.5.0-alpha verifier that shipped in the bundle
 
-Measured on 2026-12-15 with `evidence/mobile-scale-20261215/original/verify.py`
+Measured on 2026-12-15 with `evidence/mobile-scale-20261215/original/bundle/verify.py`
 (SHA-256 `03b30434…1dad0bc`), Python 3.13, Linux:
 
 | Case | Forgery | 0.5.0 `verify.py` |

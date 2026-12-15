@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence" / "mobile-scale-20261215"
-ORIGINAL = EVIDENCE / "original"
+ORIGINAL = EVIDENCE / "original" / "bundle"
 RECEIPT_DIR = "receipts/scale-285bdb45"
 
 
