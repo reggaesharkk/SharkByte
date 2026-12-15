@@ -108,4 +108,30 @@ class ProofBundleTest {
         vm.deleteReceipt(victim.id)
         waitFor { ReceiptStore(dir).loadAll().none { it.id == victim.id } }
     }
+
+    @Test
+    fun attestationTravelsWithItsReceipt() {
+        // Robolectric has no AndroidKeyStore: a real device writes this JSON; here a placeholder checks the plumbing.
+        val receipt = HashUtil.sealReceipt(JSONObject().put("schema", "sharkbyte.run.v1").put("x", 1))
+        val sha = receipt.getString("record_sha256")
+        val att = "{\"format\": \"${ReceiptAttestor.FORMAT}\"}"
+        val saved = com.example.ui.SavedReceipt("run-${sha.take(8)}", "2026-12-15T00:00:00Z", "SharkVM", "t", sha,
+            receipt.toString(2), null, att)
+        val dir = File("build/proof-test/att-store").apply { deleteRecursively() }
+        ReceiptStore(dir).save(saved)
+        assertEquals(att, ReceiptStore(dir).loadAll().single().attestationJson)
+        val env = BundleEnv("test", "Robolectric", "15", 4, "2026-12-15T00:00:00Z")
+        val zip = ProofBundle.build(listOf(saved), env, "__SHARKBYTE_BUNDLE_DATA__", "")
+        val entries = LinkedHashMap<String, ByteArray>()
+        ZipInputStream(ByteArrayInputStream(zip)).use { z ->
+            while (true) { val e = z.nextEntry ?: break; entries[e.name.substringAfter('/')] = z.readBytes() }
+        }
+        val dirName = "receipts/run-${sha.take(8)}/"
+        assertEquals(att, String(entries.getValue(dirName + "attestation.json")))
+        assertTrue(String(entries.getValue("MANIFEST.sha256")).contains("  ${dirName}attestation.json\n"))
+        val index = JSONObject(String(entries.getValue("bundle.json"))).getJSONArray("receipts").getJSONObject(0)
+        assertTrue(index.getBoolean("has_attestation"))
+        val data = JSONObject(String(entries.getValue("report.html")))
+        assertEquals(att, data.getJSONArray("receipts").getJSONObject(0).getString("attestation"))
+    }
 }

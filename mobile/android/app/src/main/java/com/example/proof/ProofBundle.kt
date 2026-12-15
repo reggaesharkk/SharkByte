@@ -27,6 +27,7 @@ data class BundleEnv(
  *   receipts/<id>/receipt.json      the receipt exactly as stored
  *   receipts/<id>/receipt.canonical.json   the exact bytes whose SHA-256 is record_sha256
  *   receipts/<id>/source.sb         the program that produced it (when there is one)
+ *   receipts/<id>/attestation.json  hardware key attestation over the canonical bytes (when the device made one)
  *   MANIFEST.sha256                 SHA-256 of every file above (`sha256sum -c MANIFEST.sha256`)
  */
 object ProofBundle {
@@ -61,6 +62,7 @@ object ProofBundle {
             files[base + "receipt.json"] = r.receiptJson.toByteArray(Charsets.UTF_8)
             files[base + "receipt.canonical.json"] = canonical.toByteArray(Charsets.UTF_8)
             r.sourceText?.let { files[base + "source.sb"] = it.toByteArray(Charsets.UTF_8) }
+            r.attestationJson?.let { files[base + "attestation.json"] = it.toByteArray(Charsets.UTF_8) }
 
             index.put(JSONObject().apply {
                 put("id", r.id)
@@ -71,6 +73,7 @@ object ProofBundle {
                 put("schema", receipt.optString("schema"))
                 put("record_sha256", r.recordSha256)
                 put("has_source", r.sourceText != null)
+                put("has_attestation", r.attestationJson != null)
             })
             embedded.put(JSONObject().apply {
                 put("id", r.id)
@@ -80,6 +83,7 @@ object ProofBundle {
                 put("receipt", r.receiptJson)
                 put("canonical", canonical)
                 put("source", r.sourceText ?: JSONObject.NULL)
+                put("attestation", r.attestationJson ?: JSONObject.NULL)
             })
         }
 
@@ -159,11 +163,18 @@ What is in each receipts/<id>/ folder
   receipt.json             the receipt as the app stored it
   receipt.canonical.json   the exact bytes that were hashed into record_sha256
   source.sb                the SharkByte program that produced it (if any)
+  attestation.json         a signature over receipt.canonical.json by a key made
+                           inside this phone's secure hardware, with its Android
+                           Key Attestation certificate chain (if the phone made one)
 
 Scope
   - A seal shows the receipt was not changed after it was made. It is an
-    integrity check, not a signature: it does not prove who made it, which
-    device ran it, or the recorded timings.
+    integrity check, not a signature.
+  - attestation.json, when present, shows that a key generated in secure
+    hardware, for this app's package and signing certificate, on a device
+    whose attestation chains to Google's root, signed this exact receipt. It
+    does not authenticate the computation or its timings, and offline it
+    cannot check revocation (verify.py --attestation-status FILE can).
   - Everything is CPU simulation. No quantum hardware is used.
   - Scale Lab sources are the SharkByte repo file
     examples/frontier_sparse_40_131072.sb plus the listed extra h gates.

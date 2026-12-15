@@ -19,7 +19,8 @@ class ReceiptStore(private val dir: File, private val maxReceipts: Int = 300) {
                     title = o.getString("title"),
                     recordSha256 = o.getString("record_sha256"),
                     receiptJson = o.getString("receipt"),
-                    sourceText = if (o.isNull("source")) null else o.optString("source")
+                    sourceText = if (o.isNull("source")) null else o.optString("source"),
+                    attestationJson = if (o.isNull("attestation")) null else o.optString("attestation").ifEmpty { null }
                 )
             } catch (_: Exception) {
                 null
@@ -37,6 +38,7 @@ class ReceiptStore(private val dir: File, private val maxReceipts: Int = 300) {
             put("record_sha256", r.recordSha256)
             put("receipt", r.receiptJson)
             put("source", r.sourceText ?: JSONObject.NULL)
+            put("attestation", r.attestationJson ?: JSONObject.NULL)
         }
         val target = File(dir, fileFor(r.id))
         val tmp = File(dir, target.name + ".tmp")

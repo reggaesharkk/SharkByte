@@ -155,13 +155,28 @@ fun ReceiptsScreen(
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
-                                Text(
-                                    text = "sha256 ${receipt.recordSha256.take(16)}…",
-                                    maxLines = 1,
-                                    fontFamily = JetBrainsMonoFont,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = SharkColors.TextMuted
-                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = "sha256 ${receipt.recordSha256.take(16)}…",
+                                        maxLines = 1,
+                                        fontFamily = JetBrainsMonoFont,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = SharkColors.TextMuted
+                                    )
+                                    receipt.attestationJson?.let { att ->
+                                        // Signed by a fresh key in the phone's secure hardware (Android Key Attestation).
+                                        val where = if (att.contains("\"strongbox_requested\": true")) "StrongBox" else "TEE"
+                                        Spacer(Modifier.width(6.dp))
+                                        Icon(Icons.Filled.VerifiedUser, contentDescription = null,
+                                            tint = SharkColors.Lime, modifier = Modifier.size(12.dp))
+                                        Text(
+                                            text = " $where-signed",
+                                            maxLines = 1,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = SharkColors.Lime
+                                        )
+                                    }
+                                }
                             }
                             Column(horizontalAlignment = Alignment.End) {
                                 Text(

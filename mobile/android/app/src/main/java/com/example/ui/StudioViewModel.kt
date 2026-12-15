@@ -13,6 +13,8 @@ import com.example.engine.LucidPreset
 import com.example.engine.LucidSimulationResult
 import com.example.engine.QuantumEngine
 import com.example.engine.ScaleEngine
+import com.example.proof.ProofBundle
+import com.example.proof.ReceiptAttestor
 import com.example.proof.ReceiptStore
 import com.example.engine.ReceiptVerificationResult
 import com.example.engine.SharkByteExamples
@@ -71,7 +73,9 @@ data class SavedReceipt(
     val recordSha256: String,
     val receiptJson: String,
     /** The program that produced this receipt (hashed into source_sha256), when there is one. */
-    val sourceText: String? = null
+    val sourceText: String? = null,
+    /** Hardware key attestation over this receipt (ReceiptAttestor), when the device produced one. */
+    val attestationJson: String? = null
 )
 
 data class StudioUiState(
@@ -637,12 +641,20 @@ class StudioViewModel : ViewModel() {
     }
 
     private fun persist(receipt: SavedReceipt) {
-        val s = store
-        if (s == null) {
-            synchronized(pendingSaves) { pendingSaves.add(receipt) }
-            return
+        viewModelScope.launch(Dispatchers.IO) {
+            // Sign with a fresh hardware-attested key first (about a second; longer with StrongBox). A device that
+            // cannot attest keeps the receipt unsigned, exactly as before.
+            val attested = if (receipt.attestationJson != null) receipt else runCatching {
+                val canonical = ProofBundle.canonicalBytesOf(JSONObject(receipt.receiptJson)).toByteArray(Charsets.UTF_8)
+                ReceiptAttestor.attest(receipt.recordSha256, canonical)
+            }.getOrNull()?.let { receipt.copy(attestationJson = it) } ?: receipt
+            if (attested !== receipt) _uiState.update { current ->
+                current.copy(receipts = current.receipts.map { if (it.id == attested.id) attested else it })
+            }
+            val s = store
+            if (s == null) synchronized(pendingSaves) { pendingSaves.add(attested) }
+            else runCatching { s.save(attested) }
         }
-        viewModelScope.launch(Dispatchers.IO) { runCatching { s.save(receipt) } }
     }
 
     fun deleteReceipt(id: String) {

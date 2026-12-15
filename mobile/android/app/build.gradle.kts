@@ -12,8 +12,8 @@ android {
         applicationId = "com.sharkbyte.studio"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.6.1-alpha"
+        versionCode = 7
+        versionName = "0.7.0-alpha"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
