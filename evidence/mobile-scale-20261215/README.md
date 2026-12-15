@@ -10,6 +10,7 @@ verifiers. The four kinds of claim below are separate: passing one says nothing 
 | [`original/`](original/) | the exported bundle, byte for byte (`original/bundle/`), and its [provenance note](original/PROVENANCE.md) |
 | [`hostile/`](hostile/) | 13 resealed forgeries, what each verifier did with them, and [`results.json`](hostile/results.json) |
 | [`v0.6.0/`](v0.6.0/) | five later 0.6.0-alpha phone bundles (2^20, 2^20, 2^32, 2^34, 2^34), byte for byte, and [`benchmarks.json`](v0.6.0/benchmarks.json) |
+| [`v0.6.1/`](v0.6.1/) | two 0.6.1-alpha phone bundles (2^20 with cross-check, 2^34) and [`benchmarks.json`](v0.6.1/benchmarks.json) |
 | [`hostile-v0.6.0/`](hostile-v0.6.0/) | seven forgeries from the owner's audit of 0.6.0: five now rejected, two documented as undetectable |
 
 ## The run

@@ -1,0 +1,110 @@
+{
+  "note": "All timing fields are self-reported by the device; nothing here measured or authenticated them. The second export of 039b54b2 holds the same receipt as the first; only the export time differs.",
+  "runs": [
+    {
+      "bundle": "sharkbyte-proof-scale-1051110a",
+      "uploaded_zip_sha256": "77f3c906511b454bc8687335c2d1cec9804547985c39b1250947cd1dc0aea9e3",
+      "record_sha256": "1051110aadfbfdd75d72154b0f1fd77c8214b70bb0a22a8163703760040c19b0",
+      "timestamp_utc": "2026-12-15T10:23:50Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.1-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:23:57Z"
+      },
+      "mode": "support_scaling",
+      "amplitudes": 1048576,
+      "threads": 8,
+      "enumerate_millis": 4.815385,
+      "total_millis": 776.192308,
+      "states_per_second": 217755381.96841997,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 256,
+        "outer_count": 4096
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "PASS",
+        "states": 1048576,
+        "max_amplitude_delta": 4.599880250050122e-19,
+        "millis": 769.700077
+      },
+      "fingerprint_delta": 3.1775285574562636e-16
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-039b54b2",
+      "uploaded_zip_sha256": "26463eb862b1bcf5414a5f3926aa05a1b712cbb4630a5548d6f5b7307d784e62",
+      "record_sha256": "039b54b24b5c3001b4e8e41ae321858b553fd91a830074e7c5169bf88ee251dc",
+      "timestamp_utc": "2026-12-15T10:19:44Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.1-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:19:47Z"
+      },
+      "mode": "support_scaling_mobile_extension",
+      "amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 23296.185001,
+      "total_millis": 23299.236694,
+      "states_per_second": 737454187.5960611,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 4194304
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
+      },
+      "fingerprint_delta": 3.891352488241671e-16
+    },
+    {
+      "bundle": "second-export-039b54b2/sharkbyte-proof-scale-039b54b2",
+      "uploaded_zip_sha256": "31947c35304e9f8a7f08e74346b1a77e4808507238856496ba5991ff63aed7ea",
+      "record_sha256": "039b54b24b5c3001b4e8e41ae321858b553fd91a830074e7c5169bf88ee251dc",
+      "timestamp_utc": "2026-12-15T10:19:44Z",
+      "producer": {
+        "app": "SharkByte Studio Mobile",
+        "version": "0.6.1-alpha",
+        "engine": "ScaleEngine factored exact streaming"
+      },
+      "device_reported": {
+        "app_version": "0.6.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:23:56Z"
+      },
+      "mode": "support_scaling_mobile_extension",
+      "amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 23296.185001,
+      "total_millis": 23299.236694,
+      "states_per_second": 737454187.5960611,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 4194304
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
+      },
+      "fingerprint_delta": 3.891352488241671e-16
+    }
+  ]
+}
