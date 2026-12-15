@@ -1,0 +1,171 @@
+{
+  "schema": "sharkbyte.frontier_mps.v1",
+  "timestamp_utc": "2026-12-15T14:52:51Z",
+  "producer": {
+    "app_version": "0.8.0-alpha",
+    "engine": "sharkbyte.mps.v1"
+  },
+  "source_sha256": "bf76422d121c9d7cc7f9c41caf263c7725f1609c94271ca05dc2ca01036cb2e6",
+  "circuit": {
+    "name": "ghz_20",
+    "qubits": 20,
+    "gates": 20,
+    "two_qubit_gates": 19,
+    "non_clifford_gates": 0,
+    "depth": 20,
+    "interaction_graph_connected": true,
+    "queries": 5
+  },
+  "execution": {
+    "mode": "mps_1d",
+    "budget": {
+      "max_bond": 128,
+      "max_memory_bytes": 536870912,
+      "max_work": 20000000000,
+      "max_wall_millis": 120000,
+      "policy": "NO_TRUNCATION",
+      "tolerance": null
+    },
+    "contraction": {
+      "method": "two-site updates with SVD splits in mixed canonical form",
+      "svd": "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F left unrotated, at most 60 sweeps",
+      "routing": "SWAP chain toward the first operand; qubit-to-site permutation kept",
+      "initial_order": "identity",
+      "renormalisation": "none"
+    }
+  },
+  "result": {
+    "outcome": "NUMERICAL",
+    "success": true,
+    "outcome_label": "numerical (floating point, no truncation)",
+    "reason": null,
+    "gates_applied": 20,
+    "amplitudes": [
+      {
+        "bits": "00000000000000000000",
+        "re": 0.7071067811865475,
+        "im": 0
+      },
+      {
+        "bits": "11111111111111111111",
+        "re": 0.7071067811865475,
+        "im": 0
+      },
+      {
+        "bits": "00000000000000000001",
+        "re": 0,
+        "im": 0
+      }
+    ],
+    "expectations": [
+      {
+        "pauli": "Z0 Z19",
+        "re": 0.9999999999999998,
+        "im": 0
+      },
+      {
+        "pauli": "X0 X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14 X15 X16 X17 X18 X19",
+        "re": 0.9999999999999998,
+        "im": 0
+      }
+    ],
+    "norm_squared": 0.9999999999999998
+  },
+  "error": {
+    "floor_rel": 1.0E-12,
+    "floor_weight": 0,
+    "truncated_weight": 0,
+    "truncation_bound": 0,
+    "truncation_events": 0,
+    "floor_events": 0,
+    "norm_identity_residual": 2.220446049250313E-16,
+    "bound_semantics": "||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= 2*truncation_bound. Floating-point rounding is not bounded."
+  },
+  "resources": {
+    "representation": "matrix product state, 1D chain, complex double",
+    "max_bond": 2,
+    "max_rank_before_truncation": 2,
+    "final_bonds": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "entropy_bits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "two_site_updates": 19,
+    "swaps": 0,
+    "svd_sweeps_max": 1,
+    "accounted_peak_bytes": 3232,
+    "memory_method": "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)",
+    "work_complex_madds": 4106,
+    "wall_millis": 0.259924,
+    "final_qubit_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "stored_complex_numbers": 152,
+    "theoretical_state_space": "2^20"
+  },
+  "assurance": {
+    "receipt_integrity": "SHA-256 seal over the canonical receipt",
+    "signer_identity": "hardware key attestation when attestation.json is present",
+    "mathematical_correctness": "not established by the app; see the verifier's independent replay",
+    "numerical_error": "floating point; truncation bound holds in exact arithmetic only",
+    "execution_provenance": "self-reported by the app",
+    "performance": "self-reported timings, not verifiable"
+  },
+  "record_sha256": "8cc247bf9ac09e6e716d5da962137b750ef2ac8026289e65d4cad8119279f121"
+}

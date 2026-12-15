@@ -1,0 +1,309 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "development container (JVM, Robolectric)",
+    "android": "n\/a",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-e983ec0b",
+      "dir": "receipts\/mps-e983ec0b\/",
+      "title": "bench · ghz_20 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "e983ec0b9af552b9bdf3164bdb0079cdd264a2bc3b7c25c8cb6fa5a6fef82b7d",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-62d68f10",
+      "dir": "receipts\/mps-62d68f10\/",
+      "title": "bench · ghz_30 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "62d68f108ecd82485c937dbc0b439888b2f6b7d5091284eea8bd902d557c8259",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-23b2f9c1",
+      "dir": "receipts\/mps-23b2f9c1\/",
+      "title": "bench · ghz_40 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "23b2f9c1c513b11f6d59504086c8eb1e4cc54a842c3b98cc953279cdb21034da",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-eeb2e166",
+      "dir": "receipts\/mps-eeb2e166\/",
+      "title": "bench · ghz_50 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "eeb2e166aa3909a7db82809428afcf672a7ff9a6858e789178a0b1aa71e6985f",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-34204bd4",
+      "dir": "receipts\/mps-34204bd4\/",
+      "title": "bench · ghz_60 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "34204bd484a3314fb781821dffbeac8a72187c50dc30ab5aa51eb4aaca8894cd",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-70cf2cea",
+      "dir": "receipts\/mps-70cf2cea\/",
+      "title": "bench · ghz_100 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "70cf2cea25f235db839fb285488135e16919e39026c09c6f597e132d885c8d80",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-6a70cfb9",
+      "dir": "receipts\/mps-6a70cfb9\/",
+      "title": "bench · cluster_20 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "6a70cfb9321ad273eaeeb6056d7e189367ca805ceef4548964013f73d37dce8c",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-b0610af6",
+      "dir": "receipts\/mps-b0610af6\/",
+      "title": "bench · cluster_30 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "b0610af63abe373b360bc38f8b013250ccdf61a2cbd81b055ca716193dd63715",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-fa7da115",
+      "dir": "receipts\/mps-fa7da115\/",
+      "title": "bench · cluster_40 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "fa7da115c157a8e94a5cd086176163a59478dd41040b77a275d2816be1b9d66b",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-e548abff",
+      "dir": "receipts\/mps-e548abff\/",
+      "title": "bench · cluster_50 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "e548abffc8dba1e996bab61274718a3fcb2ef37a87dea323482b35034c810cee",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-351298d6",
+      "dir": "receipts\/mps-351298d6\/",
+      "title": "bench · cluster_60 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "351298d6227e5e954d93a5226f6cc24d6657939a113b296752440f0988f22a70",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-a73013e7",
+      "dir": "receipts\/mps-a73013e7\/",
+      "title": "bench · cluster_100 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "a73013e7c9e1f72d988acb58c6633a20ccf72cb622caca7e969c3f0b767e1d5e",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-b1f14eb6",
+      "dir": "receipts\/mps-b1f14eb6\/",
+      "title": "bench · brick_20_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "b1f14eb61a76de7d39ed6fc82934fac22f62528e25ff11155077405a837d018a",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-50c1d05e",
+      "dir": "receipts\/mps-50c1d05e\/",
+      "title": "bench · brick_30_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "50c1d05e92216d4da3d073c31926bc2b9d0502cbf0e93c2af3b8ea34f7928703",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-5eb07e0b",
+      "dir": "receipts\/mps-5eb07e0b\/",
+      "title": "bench · brick_40_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "5eb07e0bdfe4edfa4d8bba2bfdd02db088c4a4dc114d7e57d5053fa49bc1a7dd",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-bca5eb39",
+      "dir": "receipts\/mps-bca5eb39\/",
+      "title": "bench · brick_50_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "bca5eb39442b12d9ba138310b3c29f622f917ce0e06793bd925405c463b9023b",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-a8211841",
+      "dir": "receipts\/mps-a8211841\/",
+      "title": "bench · brick_60_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "a82118419e6cdb8f175eec9c838f523fce0a7648fad9bc51a8868fe46f935b0a",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-8892e2a4",
+      "dir": "receipts\/mps-8892e2a4\/",
+      "title": "bench · brick_100_d4 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "8892e2a4c66ddc62fce358e0fb40e49308c21f4ef9fb65f4ec381fbffca718ee",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-3fdd96f1",
+      "dir": "receipts\/mps-3fdd96f1\/",
+      "title": "bench · brick_30_d6 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "3fdd96f1a8677b55c82962beacfbca3871b750f0575f5c58ffc9cc830c0f360f",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-0c6f814d",
+      "dir": "receipts\/mps-0c6f814d\/",
+      "title": "bench · brick_30_d8 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "0c6f814df9300201a90d989fdcd1741c512aaefed6d100ddd9f6174123620faa",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-4362b9dd",
+      "dir": "receipts\/mps-4362b9dd\/",
+      "title": "bench · brick_30_d10 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "4362b9dda4d82fd67f149a9e96cd49ee20a4a37a1f7615fef1e4adbe73198839",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-bd73d8a6",
+      "dir": "receipts\/mps-bd73d8a6\/",
+      "title": "bench · brick_30_d12 · NUMERICAL",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "bd73d8a6fc18232785f78b06ff9d7da8186b988c7b8d24e768376dfa60f989f7",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-d3f28a44",
+      "dir": "receipts\/mps-d3f28a44\/",
+      "title": "bench · brick_30_d14_bounded · ACCURACY_BUDGET_EXCEEDED",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "d3f28a44d5c776f3418efb5eb17a5555515cfaf6d5c75575d4ce10f33ff06ae3",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-f9099819",
+      "dir": "receipts\/mps-f9099819\/",
+      "title": "bench · brick_30_d14_explore · UNCERTIFIED_APPROXIMATION",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "f9099819c5a95accbdeb891c1876a536edbeb638fd4236803aea8b8971a5e239",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-c879f2e2",
+      "dir": "receipts\/mps-c879f2e2\/",
+      "title": "bench · adversarial_20 · BUDGET_EXHAUSTED",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "c879f2e2fa51a703e2a6ecf368c327733f2e4fc7d950b69ecd7264b83508c21f",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-c353ffaf",
+      "dir": "receipts\/mps-c353ffaf\/",
+      "title": "bench · adversarial_30 · BUDGET_EXHAUSTED",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "c353ffafa3e1ab127ece4fa9d1f3640e0cff9284a8c98f0e211009bc142fcad3",
+      "has_source": true,
+      "has_attestation": false
+    },
+    {
+      "id": "mps-d1ac6c8a",
+      "dir": "receipts\/mps-d1ac6c8a\/",
+      "title": "bench · adversarial_40 · BUDGET_EXHAUSTED",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T00:00:00Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "d1ac6c8acce3fde96e4d2e18a8ffd4b1a8eea349d5ad53976347f137f74d2156",
+      "has_source": true,
+      "has_attestation": false
+    }
+  ]
+}

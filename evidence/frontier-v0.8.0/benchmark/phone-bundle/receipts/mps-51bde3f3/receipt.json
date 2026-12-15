@@ -1,0 +1,206 @@
+{
+  "schema": "sharkbyte.frontier_mps.v1",
+  "timestamp_utc": "2026-12-15T14:52:51Z",
+  "producer": {
+    "app_version": "0.8.0-alpha",
+    "engine": "sharkbyte.mps.v1"
+  },
+  "source_sha256": "cc589c50a0c7eeecf50a723144b0f21642c2c2dba3fe225330dd7b5ed1b3c01d",
+  "circuit": {
+    "name": "cluster_30",
+    "qubits": 30,
+    "gates": 59,
+    "two_qubit_gates": 29,
+    "non_clifford_gates": 0,
+    "depth": 30,
+    "interaction_graph_connected": true,
+    "queries": 6
+  },
+  "execution": {
+    "mode": "mps_1d",
+    "budget": {
+      "max_bond": 128,
+      "max_memory_bytes": 536870912,
+      "max_work": 20000000000,
+      "max_wall_millis": 120000,
+      "policy": "NO_TRUNCATION",
+      "tolerance": null
+    },
+    "contraction": {
+      "method": "two-site updates with SVD splits in mixed canonical form",
+      "svd": "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F left unrotated, at most 60 sweeps",
+      "routing": "SWAP chain toward the first operand; qubit-to-site permutation kept",
+      "initial_order": "identity",
+      "renormalisation": "none"
+    }
+  },
+  "result": {
+    "outcome": "NUMERICAL",
+    "success": true,
+    "outcome_label": "numerical (floating point, no truncation)",
+    "reason": null,
+    "gates_applied": 59,
+    "amplitudes": [
+      {
+        "bits": "100101000101000001101001010110",
+        "re": 3.051757812499993E-5,
+        "im": 0
+      },
+      {
+        "bits": "000101000010100101110010001101",
+        "re": -3.051757812499993E-5,
+        "im": 0
+      },
+      {
+        "bits": "110110011101011011010011100001",
+        "re": 3.051757812499993E-5,
+        "im": 0
+      }
+    ],
+    "expectations": [
+      {
+        "pauli": "X0 Z1",
+        "re": 0.9999999999999951,
+        "im": 0
+      },
+      {
+        "pauli": "Z14 X15 Z16",
+        "re": 0.9999999999999951,
+        "im": 0
+      },
+      {
+        "pauli": "Z0",
+        "re": 0,
+        "im": 0
+      }
+    ],
+    "norm_squared": 0.9999999999999951
+  },
+  "error": {
+    "floor_rel": 1.0E-12,
+    "floor_weight": 0,
+    "truncated_weight": 0,
+    "truncation_bound": 0,
+    "truncation_events": 0,
+    "floor_events": 0,
+    "norm_identity_residual": 4.884981308350689E-15,
+    "bound_semantics": "||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= 2*truncation_bound. Floating-point rounding is not bounded."
+  },
+  "resources": {
+    "representation": "matrix product state, 1D chain, complex double",
+    "max_bond": 2,
+    "max_rank_before_truncation": 2,
+    "final_bonds": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "entropy_bits": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "two_site_updates": 29,
+    "swaps": 0,
+    "svd_sweeps_max": 1,
+    "accounted_peak_bytes": 4512,
+    "memory_method": "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)",
+    "work_complex_madds": 7342,
+    "wall_millis": 0.316616,
+    "final_qubit_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "stored_complex_numbers": 232,
+    "theoretical_state_space": "2^30"
+  },
+  "assurance": {
+    "receipt_integrity": "SHA-256 seal over the canonical receipt",
+    "signer_identity": "hardware key attestation when attestation.json is present",
+    "mathematical_correctness": "not established by the app; see the verifier's independent replay",
+    "numerical_error": "floating point; truncation bound holds in exact arithmetic only",
+    "execution_provenance": "self-reported by the app",
+    "performance": "self-reported timings, not verifiable"
+  },
+  "record_sha256": "51bde3f3376ceb29b14f9af474b642320401b1efaab692498da8a22c0e2db890"
+}

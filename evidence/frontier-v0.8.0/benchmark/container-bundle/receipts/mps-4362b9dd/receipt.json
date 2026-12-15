@@ -1,0 +1,211 @@
+{
+  "schema": "sharkbyte.frontier_mps.v1",
+  "timestamp_utc": "2026-12-15T00:00:00Z",
+  "producer": {
+    "app_version": "0.8.0-alpha",
+    "engine": "sharkbyte.mps.v1"
+  },
+  "source_sha256": "a1e763b99edf9eb24a7c84bef3e81a48f5f7b002bf9f39d59c473f0c7868b6df",
+  "circuit": {
+    "name": "brick_30_d10",
+    "qubits": 30,
+    "gates": 845,
+    "two_qubit_gates": 145,
+    "non_clifford_gates": 700,
+    "depth": 36,
+    "interaction_graph_connected": true,
+    "queries": 7
+  },
+  "execution": {
+    "mode": "mps_1d",
+    "budget": {
+      "max_bond": 128,
+      "max_memory_bytes": 536870912,
+      "max_work": 20000000000,
+      "max_wall_millis": 120000,
+      "policy": "NO_TRUNCATION",
+      "tolerance": null
+    },
+    "contraction": {
+      "method": "two-site updates with SVD splits in mixed canonical form",
+      "svd": "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F left unrotated, at most 60 sweeps",
+      "routing": "SWAP chain toward the first operand; qubit-to-site permutation kept",
+      "initial_order": "identity",
+      "renormalisation": "none"
+    }
+  },
+  "result": {
+    "outcome": "NUMERICAL",
+    "success": true,
+    "outcome_label": "numerical (floating point, no truncation)",
+    "reason": null,
+    "gates_applied": 845,
+    "amplitudes": [
+      {
+        "bits": "000000000000000000000000000000",
+        "re": -6.669771376668249E-6,
+        "im": 3.435648809845238E-6
+      },
+      {
+        "bits": "011010100100101110110001011010",
+        "re": -2.0561664944746595E-5,
+        "im": 2.858128802030609E-6
+      },
+      {
+        "bits": "100010001110100001000000000001",
+        "re": 4.111168662809718E-6,
+        "im": 6.005487884840558E-5
+      },
+      {
+        "bits": "000011100101010111101100110001",
+        "re": -1.3746778738685048E-5,
+        "im": -9.395514078977201E-7
+      }
+    ],
+    "expectations": [
+      {
+        "pauli": "Z0",
+        "re": -0.1508819234739372,
+        "im": -1.4657083462200556E-17
+      },
+      {
+        "pauli": "Z15 Z16",
+        "re": 0.011447127466055005,
+        "im": -5.532946266407178E-17
+      },
+      {
+        "pauli": "X15",
+        "re": 0.024457765678488164,
+        "im": 2.820275607221998E-17
+      }
+    ],
+    "norm_squared": 1.0000000000022713
+  },
+  "error": {
+    "floor_rel": 1.0E-12,
+    "floor_weight": 4.254355204427957E-31,
+    "truncated_weight": 0,
+    "truncation_bound": 7.456921426508174E-15,
+    "truncation_events": 0,
+    "floor_events": 277,
+    "norm_identity_residual": 2.2712942637781453E-12,
+    "bound_semantics": "||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= 2*truncation_bound. Floating-point rounding is not bounded."
+  },
+  "resources": {
+    "representation": "matrix product state, 1D chain, complex double",
+    "max_bond": 32,
+    "max_rank_before_truncation": 32,
+    "final_bonds": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      16,
+      8,
+      4,
+      2
+    ],
+    "entropy_bits": [
+      0.8483797404275076,
+      1.6054458296939518,
+      1.9023214485417659,
+      2.4199214909460407,
+      2.2271851661745536,
+      2.4270037979219885,
+      2.3084562461988987,
+      2.3089373829267923,
+      1.9664024277365628,
+      2.226027817730268,
+      1.9703327264184578,
+      2.6179580271829748,
+      2.5986592425151747,
+      2.921445152195467,
+      2.761847631559699,
+      2.9327851967533505,
+      2.358515963942166,
+      2.502476774225162,
+      1.789887204660419,
+      1.9269963660772982,
+      2.003412362896525,
+      2.3199453375828676,
+      2.1644311646819294,
+      2.640894296690947,
+      2.0861451797258024,
+      2.253030742958274,
+      1.9861280550722635,
+      1.4597896163465616,
+      0.8113010128963689
+    ],
+    "two_site_updates": 532,
+    "swaps": 0,
+    "svd_sweeps_max": 26,
+    "accounted_peak_bytes": 1059456,
+    "memory_method": "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)",
+    "work_complex_madds": 446878324,
+    "wall_millis": 345.340574,
+    "final_qubit_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "stored_complex_numbers": 43688,
+    "theoretical_state_space": "2^30"
+  },
+  "assurance": {
+    "receipt_integrity": "SHA-256 seal over the canonical receipt",
+    "signer_identity": "hardware key attestation when attestation.json is present",
+    "mathematical_correctness": "not established by the app; see the verifier's independent replay",
+    "numerical_error": "floating point; truncation bound holds in exact arithmetic only",
+    "execution_provenance": "self-reported by the app",
+    "performance": "self-reported timings, not verifiable"
+  },
+  "record_sha256": "4362b9dda4d82fd67f149a9e96cd49ee20a4a37a1f7615fef1e4adbe73198839"
+}

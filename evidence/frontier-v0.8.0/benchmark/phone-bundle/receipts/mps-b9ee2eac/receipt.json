@@ -1,0 +1,124 @@
+{
+  "schema": "sharkbyte.frontier_mps.v1",
+  "timestamp_utc": "2026-12-15T14:48:18Z",
+  "producer": {
+    "app_version": "0.8.0-alpha",
+    "engine": "sharkbyte.mps.v1"
+  },
+  "source_sha256": "7540c007bc4c9a974bf9e119457a0aec11fbf87d44a8444118f42ad26c3c4e0d",
+  "circuit": {
+    "name": "adversarial_20",
+    "qubits": 20,
+    "gates": 300,
+    "two_qubit_gates": 100,
+    "non_clifford_gates": 200,
+    "depth": 20,
+    "interaction_graph_connected": true,
+    "queries": 2
+  },
+  "execution": {
+    "mode": "mps_1d",
+    "budget": {
+      "max_bond": 128,
+      "max_memory_bytes": 536870912,
+      "max_work": 20000000000,
+      "max_wall_millis": 120000,
+      "policy": "NO_TRUNCATION",
+      "tolerance": null
+    },
+    "contraction": {
+      "method": "two-site updates with SVD splits in mixed canonical form",
+      "svd": "complex one-sided Jacobi, orthogonality tolerance max(1e-15, 4 m eps), columns below 1e-100 ||A||_F left unrotated, at most 60 sweeps",
+      "routing": "SWAP chain toward the first operand; qubit-to-site permutation kept",
+      "initial_order": "identity",
+      "renormalisation": "none"
+    }
+  },
+  "result": {
+    "outcome": "BUDGET_EXHAUSTED",
+    "success": false,
+    "outcome_label": "stopped: resource budget exhausted",
+    "reason": "bond (needs 256 > 128)",
+    "gates_applied": 87,
+    "amplitudes": [],
+    "expectations": [],
+    "norm_squared": null
+  },
+  "error": {
+    "floor_rel": 1.0E-12,
+    "floor_weight": 1.1727194273217977E-31,
+    "truncated_weight": 0,
+    "truncation_bound": 2.244254861937157E-15,
+    "truncation_events": 0,
+    "floor_events": 141,
+    "norm_identity_residual": null,
+    "bound_semantics": "||psi - phi|| <= truncation_bound in exact arithmetic (psi unnormalised result, phi exact state); |amplitude error| <= truncation_bound; |Pauli expectation error| <= 2*truncation_bound. Floating-point rounding is not bounded."
+  },
+  "resources": {
+    "representation": "matrix product state, 1D chain, complex double",
+    "max_bond": 128,
+    "max_rank_before_truncation": 128,
+    "final_bonds": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      64,
+      128,
+      64,
+      128,
+      128,
+      64,
+      64,
+      64,
+      32,
+      16,
+      8,
+      4,
+      2
+    ],
+    "entropy_bits": null,
+    "two_site_updates": 366,
+    "swaps": 159,
+    "svd_sweeps_max": 30,
+    "accounted_peak_bytes": 8432256,
+    "memory_method": "engine-accounted: live tensor bytes + predicted SVD workspace at each split (not a heap measurement)",
+    "work_complex_madds": 1525223748,
+    "wall_millis": 2608.650769,
+    "final_qubit_order": [
+      1,
+      7,
+      12,
+      14,
+      18,
+      3,
+      5,
+      9,
+      0,
+      17,
+      11,
+      2,
+      15,
+      4,
+      10,
+      13,
+      16,
+      8,
+      19,
+      6
+    ],
+    "stored_complex_numbers": 133800,
+    "theoretical_state_space": "2^20"
+  },
+  "assurance": {
+    "receipt_integrity": "SHA-256 seal over the canonical receipt",
+    "signer_identity": "hardware key attestation when attestation.json is present",
+    "mathematical_correctness": "not established by the app; see the verifier's independent replay",
+    "numerical_error": "floating point; truncation bound holds in exact arithmetic only",
+    "execution_provenance": "self-reported by the app",
+    "performance": "self-reported timings, not verifiable"
+  },
+  "record_sha256": "b9ee2eac4236e308390866cf42aa70177c6db905360509c404894c185992a2c6"
+}
