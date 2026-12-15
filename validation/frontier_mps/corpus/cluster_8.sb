@@ -1,0 +1,30 @@
+// {"family": "cluster", "n": 8, "seed": 81093216}
+quantum cluster_8 {
+  qubits 8;
+  h 0;
+  h 1;
+  h 2;
+  h 3;
+  h 4;
+  h 5;
+  h 6;
+  h 7;
+  cz 0 1;
+  cz 1 2;
+  cz 2 3;
+  cz 3 4;
+  cz 4 5;
+  cz 5 6;
+  cz 6 7;
+  amplitude 00000000;
+  amplitude 11111111;
+  amplitude 10010110;
+  amplitude 00110100;
+  amplitude 10000000;
+  amplitude 11111011;
+  expect X0 Z1;
+  expect Z3 X4 Z5;
+  expect Z6 X7;
+  expect Z0;
+  expect X4;
+}

@@ -1,0 +1,30 @@
+// {"angle_scale": 1.0, "depth_layers": 2, "family": "brick", "n": 3, "seed": 450600738, "t_gates": true}
+quantum brick_3_d2_s1p0_738 {
+  qubits 3;
+  ry -2.5501260987293 0;
+  rz -0.7819710670914612 0;
+  ry -0.3532476180820643 1;
+  rz 2.552471956963978 1;
+  ry -1.0249783092256277 2;
+  rz -0.9664060827659413 2;
+  t 0;
+  cz 0 1;
+  ry -2.58725476823967 0;
+  rz 0.9361969879037808 0;
+  ry -0.17599382532237806 1;
+  rz 1.9029823916588642 1;
+  ry -0.8984996192776662 2;
+  rz 1.9415263818572086 2;
+  t 1;
+  cx 1 2;
+  amplitude 000;
+  amplitude 001;
+  amplitude 011;
+  amplitude 101;
+  amplitude 111;
+  expect Z0;
+  expect Z1;
+  expect Z1 Z2;
+  expect X1;
+  expect Y2;
+}

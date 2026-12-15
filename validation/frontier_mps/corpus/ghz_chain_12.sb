@@ -1,0 +1,24 @@
+// {"family": "ghz_chain", "n": 12, "seed": 1904696130}
+quantum ghz_chain_12 {
+  qubits 12;
+  h 0;
+  cx 0 1;
+  cx 1 2;
+  cx 2 3;
+  cx 3 4;
+  cx 4 5;
+  cx 5 6;
+  cx 6 7;
+  cx 7 8;
+  cx 8 9;
+  cx 9 10;
+  cx 10 11;
+  amplitude 000000000000;
+  amplitude 111111111111;
+  amplitude 000000000001;
+  amplitude 000111101111;
+  expect Z0 Z11;
+  expect Z0;
+  expect X0 X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11;
+  expect Y0 Y1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11;
+}

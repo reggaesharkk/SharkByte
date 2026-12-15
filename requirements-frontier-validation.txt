@@ -1,0 +1,5 @@
+# Development-container references for tools/frontier_crosscheck.py (not needed by the app or verify.py).
+numpy==2.5.3
+qiskit==2.6.3
+qiskit-aer==0.18.4
+cirq-core==1.8.0
