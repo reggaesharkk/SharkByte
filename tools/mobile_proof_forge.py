@@ -139,6 +139,32 @@ def write_bundle(dst, receipt_text, canonical_text, record_sha256, source_text=N
     return dst
 
 
+def report_data(bundle_dir):
+    """The JSON a bundle's report.html embeds, built from the bundle's files the way ProofBundle.kt does."""
+    root = Path(bundle_dir)
+    index = json.loads((root / "bundle.json").read_text(encoding="utf-8"))
+    entries = []
+    for e in index["receipts"]:
+        d = root / e["dir"]
+        src = d / "source.sb"
+        entries.append({
+            "id": e["id"], "title": e.get("title", e["id"]), "workspace": e.get("workspace", ""),
+            "timestamp": e.get("timestamp_utc", ""),
+            "receipt": (d / "receipt.json").read_text(encoding="utf-8"),
+            "canonical": (d / "receipt.canonical.json").read_text(encoding="utf-8"),
+            "source": src.read_text(encoding="utf-8") if src.is_file() else None,
+        })
+    return {"env": index.get("env", {}), "receipts": entries}
+
+
+def render_report(bundle_dir, template_path, out_path):
+    """Write report.html for a bundle folder from a report template (the current one by default)."""
+    data = json.dumps(report_data(bundle_dir), separators=(",", ":")).replace("<", "\\u003c")
+    html = Path(template_path).read_text(encoding="utf-8").replace("__SHARKBYTE_BUNDLE_DATA__", data)
+    Path(out_path).write_text(html, encoding="utf-8", newline="\n")
+    return out_path
+
+
 def resealed(mutate):
     receipt, _ = load_original()
     forged = copy.deepcopy(receipt)

@@ -21,6 +21,9 @@ EVIDENCE = ROOT / "evidence/mobile-scale-20261215"
 ORIGINAL = EVIDENCE / "original/bundle"
 OLD_VERIFIER = ORIGINAL / "verify.py"
 FORGE = ROOT / "tools/mobile_proof_forge.py"
+REPORT = ROOT / "mobile/android/app/src/main/assets/proof/report.html"
+NODE_RUNNER = ROOT / "tools/mobile_report_verify.js"
+NODE = shutil.which("node")
 RECORD = "285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd"
 V2 = ROOT / "tests/fixtures/mobile-scale-v2/bundle"
 V2_SMALL = "scale-65c37733"      # 2^20, brute-forceable
@@ -358,6 +361,91 @@ class SchemaV2(Workspace):
         for name, m in mutations.items():
             with self.subTest(case=name):
                 self.assertIn(("state", "receipt rejected"), self.forged_v2(V2_SMALL, m))
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class BrowserVerifier(Workspace):
+    """The report.html verifier core, run under Node exactly as shipped in the page."""
+
+    def page(self, bundle, name="report.html"):
+        out = Path(tempfile.mkdtemp(dir=str(self.tmp))) / name
+        forge.render_report(str(bundle), str(REPORT), str(out))
+        return out
+
+    def node(self, *args):
+        p = subprocess.run([NODE, str(NODE_RUNNER), *map(str, args)], capture_output=True, text=True,
+                           encoding="utf-8", timeout=300)
+        return p.returncode, json.loads(p.stdout)
+
+    def test_original_passes_and_reproduces_the_phone_digest(self):
+        code, out = self.node(self.page(ORIGINAL))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out["verdicts"], {
+            "receipt_integrity": "PASS", "state_correctness": "PASS",
+            "performance_claims": "SELF-REPORTED, CONSISTENT", "execution_provenance": "NOT ESTABLISHED"})
+        digest = [c["detail"] for c in out["checks"] if c["name"] == "Factored state digest"]
+        self.assertIn("befb3a407fcf6e00", digest[0])
+
+    def test_every_forgery_is_rejected_for_the_same_reason_as_python(self):
+        for case, (category, name) in EXPECTED.items():
+            with self.subTest(case=case):
+                code, out = self.node(self.page(self.forged(case)))
+                self.assertEqual(code, 1)
+                got = [(c["category"], c["name"].lower()) for c in out["checks"] if c["status"] == "FAIL"]
+                self.assertIn((category, name), got)
+
+    def test_old_page_accepted_most_forgeries(self):
+        old = ORIGINAL / "report.html"
+        accepted = []
+        for case in EXPECTED:
+            code, _ = self.node("--legacy", old, self.page(self.forged(case)))
+            if code == 0:
+                accepted.append(case)
+        self.assertEqual(sorted(set(EXPECTED) - set(accepted)), ["11-small-support-claim", "13-nonfinite"])
+
+    def test_v2_fingerprint_and_brute_force(self):
+        code, out = self.node(self.page(V2), "--brute")
+        self.assertEqual(code, 0, [c for c in out["checks"] if c["status"] == "FAIL"])
+        by = {(c["receipt"], c["name"]): c["status"] for c in out["checks"]}
+        self.assertEqual(by[(V2_SMALL, "Brute force: full register")], "PASS")
+        self.assertEqual(by[(V2_LARGE, "Brute force: full register")], "SKIP")
+        self.assertEqual(by[(V2_LARGE, "Enumeration fingerprint")], "PASS")
+
+    def test_v2_resealed_forgeries(self):
+        def drop_one(r):
+            r["result"]["enumeration_check"]["sum_re"] -= 1.0 / (r["result"]["final_active_states"] ** 0.5)
+        def partition(r):
+            r["result"]["partition"]["outer_count"] -= 1
+        def producer(r):
+            r["producer"]["signed"] = True
+        for mutate, expect in ((drop_one, "enumeration fingerprint"), (partition, "enumeration coverage"),
+                               (producer, "receipt rejected")):
+            with self.subTest(expect=expect):
+                b = Path(tempfile.mkdtemp(dir=str(self.tmp))) / "v2"
+                shutil.copytree(V2, b)
+                reseal(b, V2_LARGE, mutate)
+                code, out = self.node(self.page(b))
+                self.assertEqual(code, 1)
+                self.assertIn(("state", expect), [(c["category"], c["name"].lower()) for c in out["checks"]
+                                                  if c["status"] == "FAIL"])
+
+    def test_strict_json_and_formatting_match_python(self):
+        script = (
+            "const v=require(process.argv[1]);const out={};"
+            "for(const t of ['{\"a\":1,\"a\":2}','{\"a\":NaN}','{\"a\":1e999}','['.repeat(100)+']'.repeat(100),'{\"a\":1} x']){"
+            "try{v.strictParse(t,'t');out[t.slice(0,12)]='accepted'}catch(e){out[t.slice(0,12)]=e instanceof v.Invalid?'rejected':'crash'}}"
+            "out.doubles=[1,0.001,1e-4,1e7,1234567,1.255781653e9,-0,5.820766091346741e-11].map(v.javaDouble);"
+            "console.log(JSON.stringify(out))")
+        core = Path(tempfile.mkdtemp(dir=str(self.tmp))) / "core.js"
+        html = REPORT.read_text(encoding="utf-8")
+        start = html.index('<script id="sharkbyte-verifier-core">') + len('<script id="sharkbyte-verifier-core">')
+        core.write_text(html[start:html.index("</script>", start)], encoding="utf-8")
+        p = subprocess.run([NODE, "-e", script, str(core)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        out = json.loads(p.stdout)
+        doubles = out.pop("doubles")
+        self.assertEqual(set(out.values()), {"rejected"}, out)
+        self.assertEqual(doubles, [verify.java_double(x) for x in (1.0, 0.001, 1e-4, 1e7, 1234567.0, 1.255781653e9, -0.0,
+                                                                   5.820766091346741e-11)])
 
 
 class StrictParsing(unittest.TestCase):

@@ -10,6 +10,7 @@
     "path": "evidence/mobile-scale-20261215/original/bundle/verify.py",
     "sha256": "03b304344ddce6c840c17aa6a320b467843380314d63e70b89af141fa1dad0bc"
   },
+  "browser_runner": "node tools/mobile_report_verify.js (Node v22.23.5); --legacy runs the 0.5.0 page's checkReceipt()",
   "cases": [
     {
       "case": "01-enumerated-zero",
@@ -65,6 +66,26 @@
             "detail": "recomputed N = 17,179,869,184; receipt final_active_states 17,179,869,184, enumerated_amplitudes 0"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 17,179,869,184, enumerated_amplitudes 0"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -121,6 +142,26 @@
             "detail": "states_per_second 1.25578e+09 != N / enumerate time = 1.71799e+13"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "PASS",
+          "performance_claims": "INCONSISTENT",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "performance",
+            "name": "Timing consistency",
+            "detail": "states_per_second 1.25578e+9 \u2260 N / enumerate time = 1.71799e+13"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -177,6 +218,26 @@
             "detail": "status 'PASS'; |sum p - 1| = 1.1e-16 (limit 1e-12); max uniform error 1.000e+00 (limit 5.821e-23)"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Recorded pass rule",
+            "detail": "status 'PASS'; |\u03a3p \u2212 1| = 1.1e-16 (limit 1e-12); max uniform error 1.000e+0 (limit 5.821e-23)"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -233,6 +294,26 @@
             "detail": "recorded qubit membership or supports differ from the circuit's components"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Components",
+            "detail": "recorded qubit membership or supports differ from the circuit's components"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -289,6 +370,26 @@
             "detail": "recomputed befb3a407fcf6e00..., receipt f34368eb2cc63c2d..."
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Factored state digest",
+            "detail": "recomputed befb3a407fcf6e00\u2026, receipt f34368eb2cc63c2d\u2026"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -345,6 +446,26 @@
             "detail": "receipt 30 qubits / 56 gates; source has 40 / 66"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Register and gate count",
+            "detail": "receipt 30 qubits / 56 gates; source has 40 / 66"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -401,6 +522,26 @@
             "detail": "missing field(s) result.enumerate_millis"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Receipt rejected",
+            "detail": "missing field(s) result.enumerate_millis"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -457,6 +598,26 @@
             "detail": "mode 'support_scaling', but 2^34 is 'support_scaling_mobile_extension'"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Workload identity",
+            "detail": "mode 'support_scaling', but 2^34 is 'support_scaling_mobile_extension'"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -513,6 +674,26 @@
             "detail": "unexpected field(s) attested_by"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Receipt rejected",
+            "detail": "unexpected field(s) attested_by"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -569,6 +750,26 @@
             "detail": "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Backend claims",
+            "detail": "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -626,6 +827,26 @@
             "detail": "recomputed N = 17,179,869,184; receipt final_active_states 1,024, enumerated_amplitudes 17,179,869,184"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "PASS",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Populated amplitudes",
+            "detail": "recomputed N = 17,179,869,184; receipt final_active_states 1,024, enumerated_amplitudes 17,179,869,184"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 1,
+        "accepted": false
       }
     },
     {
@@ -682,6 +903,26 @@
             "detail": "receipt.json: duplicate key 'status'"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "NOT CHECKED",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Receipt rejected",
+            "detail": "receipt.json: duplicate key 'status' at offset 1270"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 0,
+        "accepted": true
       }
     },
     {
@@ -738,6 +979,26 @@
             "detail": "receipt.json: non-finite number NaN"
           }
         ]
+      },
+      "new_browser_verifier": {
+        "exit": 1,
+        "verdicts": {
+          "receipt_integrity": "NOT CHECKED",
+          "state_correctness": "FAIL",
+          "performance_claims": "NOT CHECKED",
+          "execution_provenance": "NOT ESTABLISHED"
+        },
+        "failed_checks": [
+          {
+            "category": "state",
+            "name": "Receipt rejected",
+            "detail": "receipt.json: non-finite number at offset 1134"
+          }
+        ]
+      },
+      "old_browser_verifier": {
+        "exit": 1,
+        "accepted": false
       }
     }
   ],
