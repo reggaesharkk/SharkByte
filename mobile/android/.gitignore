@@ -1,0 +1,9 @@
+# Local-only: never commit signing keys or machine paths.
+debug.keystore
+*.jks
+*.keystore
+local.properties
+.gradle/
+.kotlin/
+build/
+captures/

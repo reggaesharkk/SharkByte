@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">SharkByte Studio</string>
+    <string name="tab_studio">Compute</string>
+    <string name="tab_scale">Scale</string>
+    <string name="tab_lucid">Lucid ODE</string>
+    <string name="tab_receipts">Receipts</string>
+    <string name="mode_classical">Classical VM</string>
+    <string name="mode_quantum">Quantum (1–6q)</string>
+    <string name="mode_hybrid">Hybrid (2–6q)</string>
+    <string name="mode_frontier">Frontier30 Sparse</string>
+    <string name="run_program">Run</string>
+    <string name="load_example">Example</string>
+    <string name="verify_receipt">Verify SHA-256</string>
+    <string name="copy_receipt">Copy JSON</string>
+    <string name="run_dynamics">Run Dynamics</string>
+    <string name="studio_subtitle">Bounded SharkVM · CPU quantum · Lucid ODE</string>
+    <string name="phase_sweep_title">Phase-Flip Noise Sweep</string>
+    <string name="phase_sweep_caption">Exact analytical channel model comparing an unencoded qubit (1 − 0.75p) against the 3-qubit repetition code with ideal syndrome recovery (1 − 0.75(3p² − 2p³)).</string>
+    <string name="lucid_hero_title">Where memory meets recurrence.</string>
+    <string name="lucid_hero_subtitle">Dimensionless 4-state soft-wall ODE from Theory of Bounded Existence (Appendix B). Numerical trajectory replay, not a physiological dream model.</string>
+    <string name="claim_boundaries_title">Claim Boundaries &amp; Scope</string>
+</resources>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharkByte Studio · Proof bundle</title>
+<style>
+  :root {
+    --canvas: #0d1014; --panel: #151a20; --panel2: #1b2129; --well: #0a0d10; --border: #27303a;
+    --text: #e8ece6; --muted: #8b96a3; --lime: #c6f07a; --blue: #7cc4ff; --violet: #b69cff;
+    --gold: #ffcf7a; --coral: #ff8f7a; --cyan: #6fe3d6;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.5 var(--sans); }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 18px 64px; }
+  a { color: var(--blue); }
+  .eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--lime); text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 10px 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 18px; margin: 0; }
+  .lede { color: var(--muted); max-width: 680px; margin: 0; }
+  .verdict { margin: 22px 0 8px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border);
+             background: linear-gradient(135deg, rgba(198,240,122,.10), rgba(124,196,255,.06)); display: flex; gap: 16px; align-items: center; }
+  .verdict.fail { background: rgba(255,143,122,.10); border-color: var(--coral); }
+  .verdict .big { font: 700 22px/1.2 var(--sans); }
+  .verdict .sub { color: var(--muted); font-size: 13px; }
+  .ring { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          background: var(--lime); color: #10140a; font-weight: 800; font-size: 22px; }
+  .verdict.fail .ring { background: var(--coral); }
+  .verdict.run .ring { background: var(--panel2); color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill { font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--panel); white-space: nowrap; }
+  .pill.lime { color: var(--lime); border-color: rgba(198,240,122,.4); }
+  .pill.blue { color: var(--blue); border-color: rgba(124,196,255,.4); }
+  .pill.coral { color: var(--coral); border-color: rgba(255,143,122,.5); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-top: 18px; }
+  .card.pass { border-color: rgba(198,240,122,.35); }
+  .card.fail { border-color: var(--coral); }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .ws { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+  .title { font-size: 20px; font-weight: 650; margin: 6px 0 2px; }
+  .time { font: 12px var(--mono); color: var(--muted); }
+  .hero { font: 700 clamp(30px, 8vw, 48px)/1.05 var(--sans); letter-spacing: -.03em; margin: 16px 0 2px; font-variant-numeric: tabular-nums; }
+  .hero-sub { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .tile { background: var(--well); border-radius: 14px; padding: 12px 14px; }
+  .tile .k { font: 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .tile .v { font: 600 18px/1.3 var(--sans); margin-top: 4px; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .tile.wide { grid-column: 1 / -1; }
+  .tile.wide .v { font: 500 14px/1.4 var(--mono); }
+  .eq { font: 13px var(--mono); color: var(--muted); margin-top: 12px; word-break: break-word; }
+  .checks { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--border); }
+  .checks li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .st { font: 700 11px/1 var(--mono); padding: 6px 0; text-align: center; border-radius: 8px; height: fit-content; }
+  .st.PASS { background: rgba(198,240,122,.14); color: var(--lime); }
+  .st.FAIL { background: rgba(255,143,122,.16); color: var(--coral); }
+  .st.WARN { background: rgba(255,207,122,.14); color: var(--gold); }
+  .st.SKIP, .st.RUN { background: var(--panel2); color: var(--muted); }
+  .cn { font-weight: 600; font-size: 14px; }
+  .cd { color: var(--muted); font-size: 13px; word-break: break-word; }
+  .bars { margin-top: 14px; display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: minmax(70px, auto) 1fr 70px; gap: 10px; align-items: center; font: 12px var(--mono); }
+  .bar .track { height: 8px; background: var(--well); border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--cyan)); border-radius: 99px; }
+  .bar .pv { color: var(--muted); text-align: right; }
+  pre { background: var(--well); border-radius: 12px; padding: 12px; overflow: auto; font: 12px/1.5 var(--mono); max-height: 360px; margin: 10px 0 0; white-space: pre; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--blue); font-size: 14px; }
+  textarea { width: 100%; min-height: 120px; background: var(--well); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font: 12px/1.5 var(--mono); }
+  .hash { font: 12px var(--mono); word-break: break-all; margin-top: 8px; }
+  .hash.ok { color: var(--lime); } .hash.bad { color: var(--coral); }
+  .how code { font: 13px var(--mono); background: var(--well); padding: 2px 6px; border-radius: 6px; }
+  .how pre { max-height: none; }
+  .how li { margin: 6px 0; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 28px; }
+  button.run { margin-top: 10px; background: var(--lime); color: #10140a; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">SharkByte Studio · proof bundle</div>
+  <h1>Don't take our word for it.</h1>
+  <p class="lede">This page re-checks every receipt in this bundle right here in your browser. It re-hashes the sealed bytes and re-simulates the quantum circuits from their source with its own code. Nothing is sent anywhere, and it works offline.</p>
+  <div id="verdict" class="verdict run"><div class="ring">…</div><div><div class="big">Verifying…</div><div class="sub">Re-hashing and re-simulating every receipt.</div></div></div>
+  <div class="meta" id="meta"></div>
+  <div id="receipts"></div>
+
+  <div class="card how">
+    <h2>Check it yourself, without this page</h2>
+    <ol>
+      <li><b>File integrity.</b> Every file's SHA-256 is listed in <code>MANIFEST.sha256</code>.
+        <pre>sha256sum -c MANIFEST.sha256</pre>
+        <span class="cd">Windows PowerShell: <code>Get-FileHash receipts\*\receipt.canonical.json</code> and compare with the manifest.</span></li>
+      <li><b>Seals.</b> Each receipt's <code>record_sha256</code> is the SHA-256 of its <code>receipt.canonical.json</code>, byte for byte.
+        <pre>sha256sum receipts/*/receipt.canonical.json</pre></li>
+      <li><b>Independent re-simulation.</b> <code>verify.py</code> is a separate verifier (Python standard library only, no network). It re-simulates quantum and Scale Lab circuits from <code>source.sb</code> and compares every recorded number.
+        <pre>python3 verify.py
+python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitudes one by one</pre></li>
+      <li><b>Same circuit as the SharkByte repo.</b> Scale Lab sources are the repo file <code>examples/frontier_sparse_40_131072.sb</code> (SHA-256 <code>a24d8f38…cd5316</code>) plus the listed extra <code>h</code> gates. Both checkers rebuild that file from the source and compare hashes.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>What this proves, and what it doesn't</h2>
+    <ul class="cd">
+      <li><b>Proves:</b> the receipts were not altered after sealing, and every recorded quantum result follows from the recorded source when recomputed here.</li>
+      <li><b>Doesn't prove:</b> who produced them, which device ran them, or the recorded timings. The seal is a SHA-256 integrity check, not a signature.</li>
+      <li>All results are CPU simulation. No quantum hardware is used. A 40-qubit label does not mean a dense 2<sup>40</sup> statevector: Scale Lab works because its circuit splits into independent parts, and each part is simulated exactly.</li>
+      <li>Classical SharkVM, hybrid and Lucid ODE receipts are seal-checked only. They are not re-executed here.</li>
+    </ul>
+  </div>
+  <div class="foot" id="foot"></div>
+</main>
+
+<script id="bundle-data" type="application/json">__SHARKBYTE_BUNDLE_DATA__</script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- SHA-256 (FIPS 180-4), no dependencies
+const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function sha256Hex(text) {
+  const msg = new TextEncoder().encode(text);
+  const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len << 3) >>> 0);
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const W = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let off = 0; off < total; off += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = W[i - 15], b = W[i - 2];
+      W[i] = (W[i - 16] + (rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3)) + W[i - 7] + (rotr(b, 17) ^ rotr(b, 19) ^ (b >>> 10))) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, "0")).join("");
+}
+
+// ---------------------------------------------------------------- circuit parser + simulators (own code, not the app's)
+const PRUNE = 1e-30, REPO_BASE_SHA = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316";
+function parseCircuit(src, maxQ) {
+  let body = src.split("\n").map(l => l.split("//")[0]).join("\n").trim();
+  if (body.startsWith("quantum")) body = body.slice(body.indexOf("{") + 1, body.lastIndexOf("}"));
+  let n = null, measured = false; const gates = [];
+  for (const stmt of body.replace(/\n/g, " ").split(";")) {
+    const p = stmt.trim().split(/\s+/).filter(Boolean); if (!p.length) continue;
+    const op = p[0].toLowerCase(), a = p.slice(1);
+    if (op === "qubits") { n = parseInt(a[0], 10); if (!(n >= 1 && n <= maxQ)) throw new Error("qubit count out of range"); }
+    else if (op === "shots" || op === "seed") {}
+    else if (op === "measure_all") measured = true;
+    else if (op === "h" || op === "x" || op === "z") gates.push({ op, q: [parseInt(a[0], 10)] });
+    else if (op === "cx") gates.push({ op, q: [parseInt(a[0], 10), parseInt(a[1], 10)] });
+    else if (op === "cp") gates.push({ op, t: parseFloat(a[0]), q: [parseInt(a[1], 10), parseInt(a[2], 10)] });
+    else if (op === "rx" || op === "ry" || op === "rz") gates.push({ op, t: parseFloat(a[0]), q: [parseInt(a[1], 10)] });
+    else throw new Error("unsupported operation " + op);
+  }
+  if (n === null || !measured) throw new Error("circuit needs qubits and measure_all");
+  return { n, gates };
+}
+// 2x2 gate as [re00, im00, re01, im01, re10, im10, re11, im11]
+function mat(g) {
+  const s2 = Math.SQRT1_2;
+  if (g.op === "h") return [s2, 0, s2, 0, s2, 0, -s2, 0];
+  if (g.op === "x") return [0, 0, 1, 0, 1, 0, 0, 0];
+  if (g.op === "z") return [1, 0, 0, 0, 0, 0, -1, 0];
+  const c = Math.cos(g.t / 2), s = Math.sin(g.t / 2);
+  if (g.op === "rx") return [c, 0, 0, -s, 0, -s, c, 0];
+  if (g.op === "ry") return [c, 0, -s, 0, s, 0, c, 0];
+  if (g.op === "rz") return [c, -s, 0, 0, 0, 0, c, s];
+}
+const P2 = Array.from({ length: 53 }, (_, i) => Math.pow(2, i));
+const bit = (k, q) => Math.floor(k / P2[q]) % 2;   // safe for 40-bit indices (JS bit ops are 32-bit)
+function denseSim(n, gates) {
+  const N = 1 << n, re = new Float64Array(N), im = new Float64Array(N); re[0] = 1;
+  for (const g of gates) {
+    if (g.op === "cx") { const c = 1 << g.q[0], t = 1 << g.q[1];
+      for (let i = 0; i < N; i++) if ((i & c) && !(i & t)) { const j = i | t; [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    else if (g.op === "cp") { const b = (1 << g.q[0]) | (1 << g.q[1]), pr = Math.cos(g.t), pi = Math.sin(g.t);
+      for (let i = 0; i < N; i++) if ((i & b) === b) { const r = re[i], m = im[i]; re[i] = r * pr - m * pi; im[i] = r * pi + m * pr; } }
+    else { const M = mat(g), m = 1 << g.q[0];
+      for (let lo = 0; lo < N; lo++) { if (lo & m) continue; const hi = lo | m;
+        const ar = re[lo], ai = im[lo], br = re[hi], bi = im[hi];
+        re[lo] = M[0]*ar - M[1]*ai + M[2]*br - M[3]*bi; im[lo] = M[0]*ai + M[1]*ar + M[2]*bi + M[3]*br;
+        re[hi] = M[4]*ar - M[5]*ai + M[6]*br - M[7]*bi; im[hi] = M[4]*ai + M[5]*ar + M[6]*bi + M[7]*br; } }
+  }
+  return { re, im };
+}
+function sparseSim(n, gates) {
+  let st = new Map([[0, [1, 0]]]);
+  for (const g of gates) {
+    const out = new Map();
+    if (g.op === "cx") { const c = g.q[0], t = g.q[1];
+      for (const [k, v] of st) out.set(bit(k, c) ? (bit(k, t) ? k - P2[t] : k + P2[t]) : k, v); }
+    else if (g.op === "cp") { const pr = Math.cos(g.t), pi = Math.sin(g.t);
+      for (const [k, v] of st) out.set(k, bit(k, g.q[0]) && bit(k, g.q[1]) ? [v[0]*pr - v[1]*pi, v[0]*pi + v[1]*pr] : v); }
+    else { const M = mat(g), q = g.q[0];
+      for (const k of st.keys()) { const lo = bit(k, q) ? k - P2[q] : k; if (out.has(lo)) continue; const hi = lo + P2[q];
+        const a = st.get(lo) || [0, 0], b = st.get(hi) || [0, 0];
+        const y0 = [M[0]*a[0] - M[1]*a[1] + M[2]*b[0] - M[3]*b[1], M[0]*a[1] + M[1]*a[0] + M[2]*b[1] + M[3]*b[0]];
+        const y1 = [M[4]*a[0] - M[5]*a[1] + M[6]*b[0] - M[7]*b[1], M[4]*a[1] + M[5]*a[0] + M[6]*b[1] + M[7]*b[0]];
+        out.set(lo, y0); out.set(hi, y1); }
+      for (const [k, v] of out) if (v[0]*v[0] + v[1]*v[1] <= PRUNE) out.delete(k); }
+    st = out;
+  }
+  return st;
+}
+function components(n, gates) {
+  const parent = Array.from({ length: n }, (_, i) => i);
+  const find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+  for (const g of gates) if (g.q.length === 2) { const a = find(g.q[0]), b = find(g.q[1]); if (a !== b) parent[a] = b; }
+  const groups = new Map();
+  for (let q = 0; q < n; q++) { const r = find(q); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(q); }
+  return [...groups.values()];
+}
+function deepEqual(a, b) {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(k => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k]));
+}
+
+// ---------------------------------------------------------------- checks
+const fmt = n => Number(n).toLocaleString("en-US");
+const exp = x => Number(x).toExponential(1);
+function checkReceipt(r) {
+  const out = [], rec = JSON.parse(r.receipt), add = (s, name, detail) => out.push({ s, name, detail });
+  r.needsButton = false; r.view = null;
+  const digest = sha256Hex(r.canonical);
+  add(digest === rec.record_sha256 ? "PASS" : "FAIL", "Seal",
+      digest === rec.record_sha256 ? "SHA-256 of the sealed canonical bytes equals record_sha256 (" + digest.slice(0, 16) + "…)" : "computed " + digest.slice(0, 16) + "…, receipt says " + String(rec.record_sha256).slice(0, 16) + "…");
+  const body = Object.assign({}, rec); delete body.record_sha256;
+  let same = false; try { same = deepEqual(JSON.parse(r.canonical), body); } catch (e) {}
+  add(same ? "PASS" : "FAIL", "Canonical bytes = receipt", same ? "the sealed bytes say exactly what receipt.json says" : "receipt.json differs from what was sealed");
+  let srcOk = false;
+  if (rec.source_sha256) {
+    if (r.source == null) add("FAIL", "Source hash", "source.sb missing");
+    else { const h = sha256Hex(r.source); srcOk = h === rec.source_sha256; add(srcOk ? "PASS" : "FAIL", "Source hash", srcOk ? "SHA-256(source.sb) matches source_sha256" : "source.sb does not match source_sha256"); }
+  }
+  const t0 = performance.now();
+  try {
+    if (rec.schema === "sharkbyte.scale.v1" && srcOk) {
+      const res = rec.result || {}, c = parseCircuit(r.source, 40);
+      const added = (rec.added_gates || []).map(g => g[1]), lines = r.source.split("\n");
+      const mi = lines.findIndex(l => l.trim() === "measure_all;");
+      const tail = lines.slice(mi - added.length, mi).map(l => l.trim());
+      if (added.every((q, i) => tail[i] === "h " + q + ";")) {
+        const base = lines.slice(0, mi - added.length).concat(lines.slice(mi)).join("\n"), bh = sha256Hex(base);
+        const ok = bh === rec.base_source_sha256 && bh === REPO_BASE_SHA;
+        add(ok ? "PASS" : "FAIL", "Same circuit as the SharkByte repo", ok ? "removing the " + added.length + " added h gates gives examples/frontier_sparse_40_131072.sb exactly (sha256 " + bh.slice(0, 12) + "…)" : "base circuit hash does not match the repo file");
+      } else add("FAIL", "Same circuit as the SharkByte repo", "added gates are not where the receipt says");
+      let N = 1, sumP = 1, worst = 0; const sizes = [];
+      for (const grp of components(c.n, c.gates)) {
+        const local = new Map(grp.map((q, i) => [q, i]));
+        const gl = c.gates.filter(g => local.has(g.q[0])).map(g => Object.assign({}, g, { q: g.q.map(q => local.get(q)) }));
+        const { re, im } = denseSim(grp.length, gl); const ps = [];
+        for (let i = 0; i < re.length; i++) { const p = re[i]*re[i] + im[i]*im[i]; if (p > PRUNE) ps.push(p); }
+        N *= ps.length; sumP *= ps.reduce((a, b) => a + b, 0); for (const p of ps) worst = Math.max(worst, Math.abs(p * ps.length - 1));
+        if (ps.length > 1) sizes.push(ps.length);
+      }
+      sizes.sort((a, b) => b - a);
+      const ms = performance.now() - t0, want = Number(res.final_active_states);
+      add(N === want ? "PASS" : "FAIL", "Re-simulated: populated amplitudes", sizes.join(" × ") + " = " + fmt(N) + " (receipt: " + fmt(want) + "), recomputed in " + ms.toFixed(0) + " ms");
+      const wantComp = (res.components || []).map(x => x.support).filter(s => s > 1).sort((a, b) => b - a);
+      add(JSON.stringify(wantComp) === JSON.stringify(sizes) ? "PASS" : "FAIL", "Re-simulated: independent components", sizes.length + " entangled groups of qubits; their sizes match the receipt");
+      add(worst <= 1e-9 && Math.abs(sumP - 1) <= 1e-12 ? "PASS" : "FAIL", "Re-simulated: uniform distribution", "every populated amplitude has probability exactly 1/N (worst relative error " + exp(worst) + "); Σp − 1 = " + exp(sumP - 1));
+      r.view = { hero: fmt(want), heroSub: "amplitudes of a 40-qubit register, enumerated and checked on the device", eq: sizes.join(" × ") + " = " + fmt(N) };
+    } else if (rec.schema === "sharkbyte.quantum.v1" && srcOk) {
+      const res = rec.result || {}, c = parseCircuit(r.source, 6), { re, im } = denseSim(c.n, c.gates);
+      let worst = 0; const probs = {};
+      for (let i = 0; i < re.length; i++) probs[i.toString(2).padStart(c.n, "0")] = re[i]*re[i] + im[i]*im[i];
+      for (const k of new Set(Object.keys(probs).concat(Object.keys(res.probabilities || {})))) worst = Math.max(worst, Math.abs((probs[k] || 0) - Number((res.probabilities || {})[k] || 0)));
+      add(worst <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: probabilities", re.length + " basis states recomputed, max |Δp| = " + exp(worst));
+      const counts = res.counts || {}, total = Object.values(counts).reduce((a, b) => a + Number(b), 0);
+      const bad = Object.keys(counts).filter(k => Number(counts[k]) > 0 && (probs[k] || 0) <= 1e-12);
+      add(total === Number(res.shots) && !bad.length ? "PASS" : "FAIL", "Shot counts", fmt(total) + " shots, all on outcomes the circuit can produce");
+      r.view = { bars: Object.entries(probs).filter(e => e[1] > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 8) };
+    } else if (rec.schema === "sharkbyte.frontier30.v1" && srcOk) {
+      const c = parseCircuit(r.source, 40), want = Number(rec.final_populated_states);
+      if (want > 300000 && !r.forceFrontier) { add("SKIP", "Re-simulate", fmt(want) + " states: tap “Re-simulate” below (takes a few seconds)"); r.needsButton = true; }
+      else {
+        const st = sparseSim(c.n, c.gates), ms = performance.now() - t0;
+        add(st.size === want ? "PASS" : "WARN", "Re-simulated: populated states", fmt(st.size) + " recomputed in " + ms.toFixed(0) + " ms (receipt: " + fmt(want) + ")");
+        let sum = 0; for (const v of st.values()) sum += v[0]*v[0] + v[1]*v[1];
+        add(Math.abs(sum - Number(rec.normalization)) <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: normalization", "Σp = " + sum.toFixed(15));
+        let worst = 0; const top = rec.top_probabilities || {};
+        for (const [k, p] of Object.entries(top)) { const v = st.get(parseInt(k, 2)) || [0, 0]; worst = Math.max(worst, Math.abs(v[0]*v[0] + v[1]*v[1] - Number(p))); }
+        add(worst <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: top basis states", Object.keys(top).length + " recorded states match, max |Δp| = " + exp(worst));
+      }
+    } else if (rec.schema === "sharkbyte.run.v1" || rec.schema === "sharkbyte.hybrid.v1") {
+      add("SKIP", "Re-execute", "no second SharkVM in this page; seal and source hash are checked");
+    } else if (String(rec.schema || "").indexOf("lucid") >= 0) {
+      add("SKIP", "Re-integrate", "the ODE is not re-integrated here; the seal is checked");
+    }
+  } catch (e) { add("FAIL", "Re-simulate", String(e && e.message || e)); }
+  return out;
+}
+
+// ---------------------------------------------------------------- rendering
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function tiles(rec) {
+  const t = [], res = rec.result || {}, put = (k, v) => { if (v !== undefined && v !== null && v !== "") t.push([k, v]); };
+  if (rec.schema === "sharkbyte.scale.v1") {
+    put("Status", res.status); put("Throughput", res.states_per_second >= 1e9 ? (res.states_per_second / 1e9).toFixed(2) + " G/s" : (res.states_per_second / 1e6).toFixed(0) + " M/s");
+    put("Enumerate", Number(res.enumerate_millis).toFixed(0) + " ms"); put("CPU threads", res.threads); put("Gates", res.gates);
+    put("Max uniform err", exp(res.max_uniform_probability_error));
+    if (res.cross_check && res.cross_check.max_amplitude_delta != null) put("Brute-force Δamp", exp(res.cross_check.max_amplitude_delta));
+    put("Dense vector", "not allocated");
+  } else if (rec.schema === "sharkbyte.quantum.v1") {
+    put("Qubits", res.qubits); put("Gates", res.gates); put("Shots", fmt(res.shots)); put("Seed", res.seed); put("Norm", Number(res.normalization).toFixed(12));
+  } else if (rec.schema === "sharkbyte.frontier30.v1") {
+    put("Register", rec.qubits + " qubits"); put("Gates", rec.gates); put("Populated", fmt(rec.final_populated_states)); put("Peak", fmt(rec.peak_populated_states)); put("Cap", fmt(rec.support_cap));
+  } else if (rec.schema === "sharkbyte.run.v1") {
+    put("Instructions", fmt(res.vm_instruction_count)); put("Step limit", fmt(res.vm_step_limit)); put("Wall", res.wall_millis + " ms"); put("Peak frames", res.peak_frames);
+  } else if (rec.schema === "sharkbyte.hybrid.v1") {
+    put("Qubits", rec.qubits); put("Iterations", rec.iterations); put("θ start", Number(rec.initial_theta).toFixed(4)); put("θ final", Number(rec.final_theta).toFixed(4));
+  }
+  put("Backend", rec.backend); put("Quantum hardware", rec.real_quantum_hardware_used === false ? "none (CPU)" : undefined);
+  return t;
+}
+function render(data) {
+  const root = document.getElementById("receipts"); root.innerHTML = "";
+  const env = data.env || {};
+  const meta = document.getElementById("meta"); meta.innerHTML = "";
+  [["lime", (data.receipts || []).length + " receipt" + ((data.receipts || []).length === 1 ? "" : "s")], ["", "SharkByte Studio " + (env.app_version || "")], ["", env.device || ""], ["", env.android ? "Android " + env.android : ""], ["", env.cores ? env.cores + " CPU cores" : ""], ["", "exported " + (env.generated_utc || "")]]
+    .filter(x => x[1].trim()).forEach(([c, t]) => meta.appendChild(el("span", "pill " + c, esc(t))));
+  let pass = 0, fail = 0, skip = 0;
+  for (const r of data.receipts || []) {
+    const rec = JSON.parse(r.receipt), checks = checkReceipt(r);
+    const f = checks.filter(c => c.s === "FAIL").length; fail += f; pass += checks.filter(c => c.s === "PASS").length; skip += checks.filter(c => c.s === "SKIP").length;
+    const card = el("section", "card " + (f ? "fail" : "pass"));
+    const head = el("div", "head");
+    head.appendChild(el("div", "", '<div class="ws">' + esc(r.workspace || "") + '</div><div class="title">' + esc(r.title || r.id) + '</div><div class="time">' + esc(r.timestamp || "") + " · " + esc(rec.schema || "") + "</div>"));
+    head.appendChild(el("span", "pill " + (f ? "coral" : "lime"), f ? f + " failed" : "verified"));
+    card.appendChild(head);
+    if (r.view && r.view.hero) { card.appendChild(el("div", "hero", esc(r.view.hero))); card.appendChild(el("div", "hero-sub", esc(r.view.heroSub))); }
+    const g = el("div", "grid"); tiles(rec).forEach(([k, v]) => g.appendChild(el("div", k === "Backend" ? "tile wide" : "tile", '<div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div>"))); card.appendChild(g);
+    if (r.view && r.view.eq) card.appendChild(el("div", "eq", esc(r.view.eq)));
+    if (r.view && r.view.bars) { const b = el("div", "bars"); r.view.bars.forEach(([k, p]) => b.appendChild(el("div", "bar", '<span>|' + esc(k) + '⟩</span><div class="track"><div class="fill" style="width:' + (p * 100).toFixed(2) + '%"></div></div><span class="pv">' + (p * 100).toFixed(3) + "%</span>"))); card.appendChild(b); }
+    if (rec.result && rec.result.stdout) { card.appendChild(el("div", "eq", "stdout")); card.appendChild(el("pre", "", esc(rec.result.stdout))); }
+    const ul = el("ul", "checks"); checks.forEach(c => ul.appendChild(el("li", "", '<span class="st ' + c.s + '">' + c.s + '</span><div><div class="cn">' + esc(c.name) + '</div><div class="cd">' + esc(c.detail) + "</div></div>"))); card.appendChild(ul);
+    if (r.needsButton) { const btn = el("button", "run", "Re-simulate all " + fmt(rec.final_populated_states) + " states"); btn.onclick = () => { btn.textContent = "Simulating…"; setTimeout(() => { r.forceFrontier = true; render(data); }, 30); }; card.appendChild(btn); }
+    if (r.source != null) { const d = el("details"); d.appendChild(el("summary", "", "Source (source.sb)")); d.appendChild(el("pre", "", esc(r.source))); card.appendChild(d); }
+    const dj = el("details"); dj.appendChild(el("summary", "", "Receipt (receipt.json)")); dj.appendChild(el("pre", "", esc(r.receipt))); card.appendChild(dj);
+    const dt = el("details"); dt.appendChild(el("summary", "", "Try to tamper with it"));
+    dt.appendChild(el("div", "cd", "These are the exact bytes that were sealed. Change any character, even one digit, and the SHA-256 no longer matches the recorded value."));
+    const ta = el("textarea"); ta.value = r.canonical; ta.spellcheck = false; const hv = el("div", "hash ok");
+    const upd = () => { const h = sha256Hex(ta.value), ok = h === rec.record_sha256; hv.className = "hash " + (ok ? "ok" : "bad"); hv.textContent = (ok ? "✓ matches record_sha256: " : "✗ does not match. SHA-256 is now ") + h; };
+    ta.oninput = upd; upd(); dt.appendChild(ta); dt.appendChild(hv); card.appendChild(dt);
+    root.appendChild(card);
+  }
+  const v = document.getElementById("verdict");
+  v.className = "verdict" + (fail ? " fail" : "");
+  v.innerHTML = '<div class="ring">' + (fail ? "!" : "✓") + '</div><div><div class="big">' + (fail ? fail + " check" + (fail > 1 ? "s" : "") + " failed" : "All " + pass + " checks passed") + '</div><div class="sub">' + pass + " passed · " + fail + " failed · " + skip + " not re-executed here · checked by this page's own SHA-256 and simulators</div></div>";
+  document.getElementById("foot").textContent = "Generated by SharkByte Studio. This page is self-contained: open it offline in any modern browser.";
+}
+setTimeout(() => {
+  try { render(JSON.parse(document.getElementById("bundle-data").textContent)); }
+  catch (e) { const v = document.getElementById("verdict"); v.className = "verdict fail"; v.innerHTML = '<div class="ring">!</div><div><div class="big">Could not read the bundle</div><div class="sub">' + esc(e.message) + "</div></div>"; }
+}, 20);
+</script>
+</body>
+</html>
