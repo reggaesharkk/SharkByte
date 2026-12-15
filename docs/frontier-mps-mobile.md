@@ -170,6 +170,36 @@ circuits only.
 Verification cost: under 0.5 s per receipt except where the Python MPS replay runs at bond 16–32 (4–46 s);
 receipts needing more than its cap are not replayed and stay PARTIAL.
 
+## 8b. Benchmark on a phone
+
+Four complete runs of the same 27 workloads on a motorola edge 60 fusion (Android 17, 8 cores; the engine uses
+one), app 0.8.0-alpha, all four exported in one Evidence bundle. Tables: `evidence/frontier-v0.8.0/benchmark/phone.md`
+and `phone-vs-container.md`; receipts: `benchmark/phone-bundle/`. Times are the phone's own report.
+
+| Family | n | max bond | phone median wall (ms) | container (ms) | disagreement vs Qiskit Aer |
+|---|---|---|---|---|---|
+| GHZ, cluster (controls) | 20–100 | 2 | 0.4–2.3 | 0.6–1.6 | AGREE |
+| brickwork depth 4 | 20–100 | 4 | 3.5–11.0 | 1.6–7.1 | AGREE |
+| brickwork n = 30, depth 6 / 8 / 10 / 12 | 30 | 8 / 16 / 32 / 64 | 19 / 113 / 899 / 7313 | 7 / 44 / 345 / 2766 | AGREE |
+| depth 14, bond 32, tolerance 1e−2 | 30 | 32 | 2890 | 1109 | stopped: B = 0.0123 > 0.01 |
+| depth 14, bond 16, no tolerance | 30 | 16 | 781 | 311 | AGREE within its reported bound (uncertified) |
+| adversarial | 20–40 | 128 | 431–2609 | 167–1082 | stopped: needs bond 256 |
+
+- **Repeatability:** the four phone runs are byte-identical in results, error records, final bonds and work
+  counts; on the workloads above 100 ms, per-workload wall time varies by at most 12% across the four runs (depth 8), and
+  by under 7% on the rest.
+- **Speed:** on the heavier workloads the phone takes 2.4–2.7× the container's time per workload.
+- **Platform agreement:** every outcome and final bond matches the container. Clifford-only workloads are
+  bit-identical; workloads with rotations differ by at most 2.7e−17 in amplitudes and 9.4e−15 in expectations, so
+  receipts are not reproducible bit for bit across platforms.
+- **Reference:** 92 phone receipts compared with Qiskit Aer, all AGREE; 16 were stops with nothing to compare.
+- **Verification:** `verify.py` on all 150 receipts of the phone export (benchmark and earlier runs) fails no
+  check under `python`, `-O` and `-OO`. At its default replay cap (bond 32) the eight depth-12 and depth-14
+  explore receipts stay PARTIAL; replayed at bond 64, a depth-12 receipt agrees (amplitudes within 2.6e-18, 496 s); the
+  depth-14 explore replay at bond 64 had not finished when this was written.
+  The browser core (`report.html`) also fails no check; it replays only up to 12 qubits, so 44 receipts stay
+  PARTIAL there.
+
 ## 9. Limitations and unresolved obligations
 
 1. **Floating point is not bounded.** No certified error bound covers rounding; a rigorous floating-point
@@ -185,8 +215,8 @@ receipts needing more than its cap are not replayed and stay PARTIAL.
    optimisation, tree tensor networks or 2D methods.
 7. **Memory** is engine-accounted on the phone; no heap measurement is taken there.
 8. **One engine thread.** The engine is single-threaded; Scale Lab's multi-core streaming does not apply here.
-9. **Phone results are partial.** Nothing in §8 was measured on a phone. Three phone spot checks (ghz_100,
-   adversarial_40, Scale 2^34) are in `evidence/frontier-v0.8.0/phone-spot/`; the full 27-workload phone run is pending.
+9. **One phone model.** §8b covers a single device; other phones, thermal states and Android versions are untested.
+   Memory there is engine-accounted only, and timings are self-reported.
 
 ## 10. Reproducing
 

@@ -3,8 +3,7 @@
 Three receipts exported one at a time from SharkByte Studio 0.8.0-alpha on a motorola edge 60 fusion
 (Android 17, 8 cores) on 2026-12-15. They are **not** the 27-workload benchmark result: the owner ran
 "Run all 27 on this phone", but exported only the last receipt of that suite, plus one Frontier Lab preset and
-one Scale Lab run. The full suite belongs in `../benchmark/phone.*` once the Evidence → Download all bundle
-arrives; nothing here is written there.
+one Scale Lab run. The full suite, from a later Evidence → Download all export, is in `../benchmark/phone.*`.
 
 | Folder | Run | Outcome | Phone report |
 |---|---|---|---|
