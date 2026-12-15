@@ -139,6 +139,8 @@ data class StudioUiState(
     val frontierRunSeq: Int = 0,
     val frontierBenchmarkDone: Int = 0,
     val frontierBenchmarkTotal: Int = 0,
+    /** Receipt ids of the latest benchmark run, in suite order. */
+    val frontierBenchmarkReceiptIds: List<String> = emptyList(),
 
     // Receipts & Verification workspace
     val receipts: List<SavedReceipt> = emptyList(),
@@ -824,11 +826,15 @@ class StudioViewModel : ViewModel() {
         if (_uiState.value.isFrontierRunning) return
         val suite = FrontierPresets.BENCHMARK
         viewModelScope.launch {
-            _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierBenchmarkDone = 0, frontierBenchmarkTotal = suite.size) }
+            _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierBenchmarkDone = 0, frontierBenchmarkTotal = suite.size, frontierBenchmarkReceiptIds = emptyList()) }
             try {
                 for ((i, w) in suite.withIndex()) {
                     val res = executeFrontier(w.source, FrontierCircuit.parse(w.source), w.budget, "Frontier Benchmark", "bench ${i + 1}/${suite.size} · ${w.id} · ")
-                    _uiState.update { it.copy(frontierBenchmarkDone = i + 1) }
+                    _uiState.update { s ->
+                        val id = if (res != null) s.receipts.firstOrNull()?.id else null
+                        s.copy(frontierBenchmarkDone = i + 1,
+                            frontierBenchmarkReceiptIds = if (id != null) s.frontierBenchmarkReceiptIds + id else s.frontierBenchmarkReceiptIds)
+                    }
                     if (res == null || res.outcome == MpsEngine.Outcome.CANCELLED) break
                 }
             } finally {

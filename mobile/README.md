@@ -66,7 +66,8 @@ that would exceed its budget or tolerance stops with no answer. Every outcome, s
 
 GHZ and cluster states are controls with closed forms, not evidence of general simulation. Cost follows
 entanglement: 100-qubit shallow circuits are cheap, 30-qubit brickwork reaches bond 64 at depth 12, and random
-long-range circuits exhaust the budget. **Run all** executes the 27-workload benchmark suite on the phone.
+long-range circuits exhaust the budget. **Run all** executes the 27-workload benchmark suite on the phone; from 0.8.1-alpha a **Download all 27** button
+under it exports exactly that run as one proof bundle.
 Mathematics, cross-check, hostile cases and container benchmark: [`docs/frontier-mps-mobile.md`](../docs/frontier-mps-mobile.md)
 and [`evidence/frontier-v0.8.0/`](../evidence/frontier-v0.8.0/README.md).
 

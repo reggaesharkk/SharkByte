@@ -106,6 +106,19 @@ class StudioScreenshotTest {
     }
 
     @Test
+    fun benchmarkRunCanBeDownloadedAsOneBundle() {
+        compose.onNodeWithTag("nav_frontier").performClick()
+        compose.onNodeWithTag("frontier_list").performScrollToNode(hasTestTag("frontier_benchmark_run"))
+        compose.onNodeWithTag("frontier_benchmark_run").performClick()
+        compose.waitUntil(timeoutMillis = 600_000) {
+            compose.onAllNodesWithTag("frontier_bench_proof_download").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Download all 27", substring = true, useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("frontier_bench_proof_download").performScrollTo()
+        shot("21_frontier_benchmark_done")
+    }
+
+    @Test
     fun scaleLab() {
         compose.onNodeWithTag("nav_frontier").performClick()
         compose.onNodeWithTag("frontier_tab_1").performClick()

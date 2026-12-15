@@ -312,12 +312,13 @@ private fun EntropyBars(ent: DoubleArray) {
 
 @Composable
 private fun BenchmarkCard(uiState: StudioUiState, onRunBenchmark: () -> Unit) {
+    val exporter = rememberProofExportController()
     val total = FrontierPresets.BENCHMARK.size
     Card(SharkColors.Border, tag = "frontier_benchmark") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Label("Benchmark suite · $total workloads")
             Text("GHZ and cluster controls and brickwork at 20–100 qubits, a depth sweep, truncated runs and adversarial " +
-                "circuits that should stop. Each workload gets its own receipt; export them from Evidence. " +
+                "circuits that should stop. Each workload gets its own receipt; download the whole run below or from Evidence. " +
                 "The same list runs in the development container, so phone and container numbers stay separate but comparable.",
                 color = SharkColors.TextMuted, style = MaterialTheme.typography.bodySmall)
             if (uiState.frontierBenchmarkTotal > 0) {
@@ -326,6 +327,15 @@ private fun BenchmarkCard(uiState: StudioUiState, onRunBenchmark: () -> Unit) {
             }
             OutlinedButton(onClick = onRunBenchmark, enabled = !uiState.isFrontierRunning, modifier = Modifier.testTag("frontier_benchmark_run")) {
                 Text("Run all $total on this phone", color = if (uiState.isFrontierRunning) SharkColors.TextMuted else SharkColors.Lime)
+            }
+            val runIds = uiState.frontierBenchmarkReceiptIds
+            if (!uiState.isFrontierRunning && runIds.isNotEmpty()) {
+                val byId = uiState.receipts.associateBy { it.id }
+                val runReceipts = runIds.mapNotNull { byId[it] }
+                if (runReceipts.isNotEmpty()) {
+                    ProofExportButtons(exporter, runReceipts,
+                        label = "Download all ${runReceipts.size}", testTagPrefix = "frontier_bench_proof")
+                }
             }
         }
     }

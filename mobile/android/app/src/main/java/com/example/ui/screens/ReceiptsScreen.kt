@@ -451,7 +451,7 @@ private fun ProofBundleCard(receipts: List<SavedReceipt>, controller: ProofExpor
                     Text("Don't take our word for it", style = MaterialTheme.typography.labelSmall, color = SharkColors.Lime)
                 }
             }
-            ProofLine("report.html", "Open in any browser. Re-hashes every seal and re-simulates every circuit, offline.")
+            ProofLine("report.html", "Open in any browser, offline. Re-hashes every seal and re-simulates small circuits; verify.py replays larger ones within its limits.")
             ProofLine("verify.py", "Independent Python checker, standard library only. Re-simulates from source.")
             ProofLine("MANIFEST.sha256", "Every file's hash. Works with sha256sum -c.")
             ProofExportButtons(
