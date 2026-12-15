@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.8.0-alpha",
+    "device": "motorola edge 60 fusion",
+    "android": "17",
+    "cores": 8,
+    "generated_utc": "2026-12-15T14:48:26Z"
+  },
+  "receipts": [
+    {
+      "id": "mps-fc7e8665",
+      "dir": "receipts\/mps-fc7e8665\/",
+      "title": "bench 27\/27 · adversarial_40 · adversarial_40 · 40q · budget exhausted",
+      "workspace": "Frontier Benchmark",
+      "timestamp_utc": "2026-12-15T14:48:21Z",
+      "schema": "sharkbyte.frontier_mps.v1",
+      "record_sha256": "fc7e86652725836360cd3fe2fa7c622da730b81a561e5dd999c74ae1166201a4",
+      "has_source": true,
+      "has_attestation": true
+    }
+  ]
+}

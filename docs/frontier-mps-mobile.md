@@ -185,7 +185,8 @@ receipts needing more than its cap are not replayed and stay PARTIAL.
    optimisation, tree tensor networks or 2D methods.
 7. **Memory** is engine-accounted on the phone; no heap measurement is taken there.
 8. **One engine thread.** The engine is single-threaded; Scale Lab's multi-core streaming does not apply here.
-9. **Phone results are pending.** Nothing in §8 was measured on a phone.
+9. **Phone results are partial.** Nothing in §8 was measured on a phone. Three phone spot checks (ghz_100,
+   adversarial_40, Scale 2^34) are in `evidence/frontier-v0.8.0/phone-spot/`; the full 27-workload phone run is pending.
 
 ## 10. Reproducing
 

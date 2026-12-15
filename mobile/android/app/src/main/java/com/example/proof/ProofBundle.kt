@@ -146,8 +146,10 @@ on ${env.device} (Android ${env.android}, ${env.cores} CPU cores).
 Don't take our word for it. Check it yourself in any of three ways:
 
 1. Open report.html in any browser (phone or computer, works offline).
-   It re-computes every seal with its own SHA-256 and re-simulates the
-   quantum circuits from their source with its own simulator.
+   It re-computes every seal with its own SHA-256 and re-simulates quantum
+   Compute circuits, Scale Lab components and connected (MPS) circuits of up to
+   12 qubits with its own simulator. Larger MPS circuits are replayed only
+   by verify.py.
 
 2. Run the independent Python verifier (standard library only, no network):
 
