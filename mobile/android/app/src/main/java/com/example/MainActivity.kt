@@ -238,6 +238,7 @@ fun SharkByteApp(studioViewModel: StudioViewModel = viewModel()) {
                             onRun = studioViewModel::runFrontier,
                             onCancel = studioViewModel::cancelFrontier,
                             onOpenEvidence = { navigateTo(ReceiptsRoute) },
+                            onRunBenchmark = studioViewModel::runFrontierBenchmark,
                             factored = {
                                 ScaleScreen(
                                     uiState = uiState,

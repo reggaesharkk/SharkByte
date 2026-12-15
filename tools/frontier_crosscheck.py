@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import platform
 import sys
 import time
@@ -103,8 +104,16 @@ def check(name: str, src: str, run: dict) -> dict:
             row["checks"]["reference_vs_analytic_max_abs_diff"] = max(
                 [abs(x - y) for x, y in zip(ref_amps, aa)] + [abs(x - y) for x, y in zip(ref_exps, ae)] or [0.0])
         limit = TOL + 2 * run["error"]["truncation_bound"]
+        # A complex number known to within e has its phase known to within asin(e/|z|) <= (pi/2) e/|z|: the
+        # relative phase of two amplitudes is held to that, not to the absolute limit (tiny amplitudes at n >= 30).
+        phase_limit = None
+        if "relative_phase_diff" in row["checks"]:
+            small = min(abs(nz[0][1]), abs(nz[1][1]))
+            phase_limit = math.pi / 2 * 2 * limit / small
+            row["checks_phase_limit"] = phase_limit
         bad = [k for k, v in row["checks"].items()
-               if k not in ("norm_squared_minus_1",) and v > (ENTROPY_TOL if "entropy" in k else limit)]
+               if k not in ("norm_squared_minus_1",)
+               and v > (ENTROPY_TOL if "entropy" in k else phase_limit if k == "relative_phase_diff" else limit)]
         row["verdict"] = "AGREE" if not bad else "DISAGREE: " + ", ".join(bad)
     else:
         row["verdict"] = "ENGINE STOPPED (no result to compare)"

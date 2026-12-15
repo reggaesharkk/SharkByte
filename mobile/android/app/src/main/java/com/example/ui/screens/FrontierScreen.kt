@@ -85,6 +85,7 @@ fun FrontierScreen(
     onCancel: () -> Unit,
     onOpenEvidence: () -> Unit,
     factored: @Composable () -> Unit,
+    onRunBenchmark: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var tab by rememberSaveable { mutableStateOf(0) }
@@ -104,7 +105,7 @@ fun FrontierScreen(
                 ) { Text(label, maxLines = 1, softWrap = false) }
             }
         }
-        if (tab == 1) factored() else ConnectedLab(uiState, onSelectPreset, onSourceChange, onSelectBudget, onRun, onCancel, onOpenEvidence)
+        if (tab == 1) factored() else ConnectedLab(uiState, onSelectPreset, onSourceChange, onSelectBudget, onRun, onCancel, onOpenEvidence, onRunBenchmark)
     }
 }
 
@@ -117,6 +118,7 @@ private fun ConnectedLab(
     onRun: () -> Unit,
     onCancel: () -> Unit,
     onOpenEvidence: () -> Unit,
+    onRunBenchmark: () -> Unit,
 ) {
     val listState = rememberLazyListState()
     val handled = remember { intArrayOf(uiState.frontierRunSeq) }
@@ -148,6 +150,7 @@ private fun ConnectedLab(
                     }
                 }
             }
+            item(key = "bench") { BenchmarkCard(uiState, onRunBenchmark) }
             item(key = "method") { MethodCard() }
         }
     }
@@ -305,6 +308,27 @@ private fun EntropyBars(ent: DoubleArray) {
         }
     }
     Text("max %.2f bits".format(Locale.US, ent.maxOrNull() ?: 0.0), fontFamily = JetBrainsMonoFont, fontSize = 10.sp, color = SharkColors.TextMuted)
+}
+
+@Composable
+private fun BenchmarkCard(uiState: StudioUiState, onRunBenchmark: () -> Unit) {
+    val total = FrontierPresets.BENCHMARK.size
+    Card(SharkColors.Border, tag = "frontier_benchmark") {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Label("Benchmark suite · $total workloads")
+            Text("GHZ and cluster controls and brickwork at 20–100 qubits, a depth sweep, truncated runs and adversarial " +
+                "circuits that should stop. Each workload gets its own receipt; export them from Evidence. " +
+                "The same list runs in the development container, so phone and container numbers stay separate but comparable.",
+                color = SharkColors.TextMuted, style = MaterialTheme.typography.bodySmall)
+            if (uiState.frontierBenchmarkTotal > 0) {
+                Text("${uiState.frontierBenchmarkDone} of ${uiState.frontierBenchmarkTotal} workloads done" +
+                    if (uiState.isFrontierRunning) " · running" else "", fontFamily = JetBrainsMonoFont, fontSize = 11.sp, color = SharkColors.Lime)
+            }
+            OutlinedButton(onClick = onRunBenchmark, enabled = !uiState.isFrontierRunning, modifier = Modifier.testTag("frontier_benchmark_run")) {
+                Text("Run all $total on this phone", color = if (uiState.isFrontierRunning) SharkColors.TextMuted else SharkColors.Lime)
+            }
+        }
+    }
 }
 
 @Composable

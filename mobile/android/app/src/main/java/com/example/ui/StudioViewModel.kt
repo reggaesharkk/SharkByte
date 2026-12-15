@@ -137,6 +137,8 @@ data class StudioUiState(
     val frontierError: String? = null,
     val latestFrontier: FrontierRun? = null,
     val frontierRunSeq: Int = 0,
+    val frontierBenchmarkDone: Int = 0,
+    val frontierBenchmarkTotal: Int = 0,
 
     // Receipts & Verification workspace
     val receipts: List<SavedReceipt> = emptyList(),
@@ -804,43 +806,79 @@ class StudioViewModel : ViewModel() {
             _uiState.update { it.copy(frontierError = "UNSUPPORTED: ${e.message}", frontierRunSeq = it.frontierRunSeq + 1) }
             return
         }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierBenchmarkDone = 0, frontierBenchmarkTotal = 0) }
+            try {
+                executeFrontier(source, circuit, budgetPreset, "Frontier Lab", "")
+            } finally {
+                _uiState.update { it.copy(isFrontierRunning = false) }
+            }
+        }
+    }
+
+    /**
+     * Runs FrontierPresets.BENCHMARK one workload after another on this device, each with its own sealed receipt
+     * (workspace "Frontier Benchmark"). Cancel stops the current workload and the rest of the suite.
+     */
+    fun runFrontierBenchmark() {
+        if (_uiState.value.isFrontierRunning) return
+        val suite = FrontierPresets.BENCHMARK
+        viewModelScope.launch {
+            _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierBenchmarkDone = 0, frontierBenchmarkTotal = suite.size) }
+            try {
+                for ((i, w) in suite.withIndex()) {
+                    val res = executeFrontier(w.source, FrontierCircuit.parse(w.source), w.budget, "Frontier Benchmark", "bench ${i + 1}/${suite.size} · ${w.id} · ")
+                    _uiState.update { it.copy(frontierBenchmarkDone = i + 1) }
+                    if (res == null || res.outcome == MpsEngine.Outcome.CANCELLED) break
+                }
+            } finally {
+                _uiState.update { it.copy(isFrontierRunning = false) }
+            }
+        }
+    }
+
+    /** One engine run on a worker thread, receipted whatever the outcome. Returns null if the app itself failed. */
+    private suspend fun executeFrontier(source: String, circuit: FrontierCircuit, budgetPreset: FrontierPresets.BudgetPreset,
+                                        workspace: String, titlePrefix: String): MpsEngine.Result? {
         val monitor = MpsEngine.Monitor().also { frontierMonitor = it }
-        _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierGatesDone = 0, frontierGatesTotal = circuit.gates.size) }
+        _uiState.update { it.copy(frontierGatesDone = 0, frontierGatesTotal = circuit.gates.size) }
         val poller = viewModelScope.launch {
             while (isActive) { _uiState.update { it.copy(frontierGatesDone = monitor.gatesDone) }; delay(50) }
         }
-        viewModelScope.launch {
-            try {
-                val started = utcNow()
-                val res = withContext(Dispatchers.Default) { MpsEngine.run(circuit, budgetPreset.budget, monitor) }
-                // Every outcome is receipted, stops included: a receipt that says "stopped" is evidence too.
-                val receipt = HashUtil.sealReceipt(FrontierJson.receipt(source, circuit, budgetPreset.budget, res, BuildConfig.VERSION_NAME, started))
-                val sha = receipt.getString("record_sha256")
-                val entry = SavedReceipt(
-                    id = "mps-${sha.take(8)}", timestampUtc = started, workspace = "Frontier Lab",
-                    title = "${circuit.name} · ${circuit.qubits}q · ${res.outcome.name.lowercase().replace('_', ' ')}",
-                    recordSha256 = sha, receiptJson = receipt.toString(2), sourceText = source,
-                )
-                persist(entry)
-                _uiState.update { current ->
-                    current.copy(
-                        isFrontierRunning = false,
-                        latestFrontier = FrontierRun(circuit, res, sha, budgetPreset),
-                        frontierGatesDone = res.gatesApplied,
-                        frontierRunSeq = current.frontierRunSeq + 1,
-                        receipts = (listOf(entry) + current.receipts).take(MAX_RECEIPTS),
-                        selectedReceiptId = current.selectedReceiptId ?: entry.id,
-                        editableReceiptJson = if (current.selectedReceiptId == null) entry.receiptJson else current.editableReceiptJson
-                    )
-                }
-            } catch (e: OutOfMemoryError) {
-                _uiState.update { it.copy(isFrontierRunning = false, frontierError = "RESOURCE_STOP: the device ran out of memory before the declared budget.") }
-            } catch (e: Exception) {
-                _uiState.update { it.copy(isFrontierRunning = false, frontierError = e.message ?: "Frontier run failed") }
-            } finally {
-                poller.cancel()
-                frontierMonitor = null
+        return try {
+            val started = utcNow()
+            val res = withContext(Dispatchers.Default) { MpsEngine.run(circuit, budgetPreset.budget, monitor) }
+            // Every outcome is receipted, stops included: a receipt that says "stopped" is evidence too.
+            val receipt = withContext(Dispatchers.Default) {
+                HashUtil.sealReceipt(FrontierJson.receipt(source, circuit, budgetPreset.budget, res, BuildConfig.VERSION_NAME, started))
             }
+            val sha = receipt.getString("record_sha256")
+            val entry = SavedReceipt(
+                id = "mps-${sha.take(8)}", timestampUtc = started, workspace = workspace,
+                title = "$titlePrefix${circuit.name} · ${circuit.qubits}q · ${res.outcome.name.lowercase().replace('_', ' ')}",
+                recordSha256 = sha, receiptJson = receipt.toString(2), sourceText = source,
+            )
+            persist(entry)
+            _uiState.update { current ->
+                current.copy(
+                    latestFrontier = FrontierRun(circuit, res, sha, budgetPreset),
+                    frontierGatesDone = res.gatesApplied,
+                    frontierRunSeq = current.frontierRunSeq + 1,
+                    receipts = (listOf(entry) + current.receipts).take(MAX_RECEIPTS),
+                    selectedReceiptId = current.selectedReceiptId ?: entry.id,
+                    editableReceiptJson = if (current.selectedReceiptId == null) entry.receiptJson else current.editableReceiptJson
+                )
+            }
+            res
+        } catch (e: OutOfMemoryError) {
+            _uiState.update { it.copy(frontierError = "RESOURCE_STOP: the device ran out of memory before the declared budget.") }
+            null
+        } catch (e: Exception) {
+            _uiState.update { it.copy(frontierError = e.message ?: "Frontier run failed") }
+            null
+        } finally {
+            poller.cancel()
+            frontierMonitor = null
         }
     }
 

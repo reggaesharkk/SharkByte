@@ -70,7 +70,25 @@ object FrontierPresets {
         Preset("cluster60", "Cluster · 60 qubits", "Control with a closed form", cluster(60), BudgetPreset.NUMERICAL_128),
         Preset("brick50", "Brickwork · 50q · depth 4", "Connected non-Clifford", brick(50, 4, 50_4), BudgetPreset.NUMERICAL_128),
         Preset("brick30d10", "Brickwork · 30q · depth 10", "Entanglement grows with depth", brick(30, 10, 30_10), BudgetPreset.NUMERICAL_128),
-        Preset("brick30d14", "Brickwork · 30q · depth 14", "Bounded approximation", brick(30, 14, 30_14), BudgetPreset.BOUNDED_32),
+        Preset("brick30d14", "Brickwork · 30q · depth 14", "Truncated to bond 32; stops if the bound passes 1e-2", brick(30, 14, 30_14), BudgetPreset.BOUNDED_32),
         Preset("adv30", "Adversarial · 30 qubits", "Expected to exceed the budget", adversarial(30, 10, 30), BudgetPreset.NUMERICAL_128),
     )
+
+    /** One workload of the benchmark suite: the same list runs in the development container and on the phone. */
+    class Workload(val id: String, val family: String, val source: String, val budget: BudgetPreset)
+
+    /**
+     * The WP8 benchmark suite: analytic controls (GHZ, cluster) and connected brickwork at 20..100 qubits, a depth
+     * sweep where bond dimension grows, truncated runs, and adversarial circuits expected to exhaust the budget.
+     */
+    val BENCHMARK: List<Workload> = buildList {
+        val sizes = listOf(20, 30, 40, 50, 60, 100)
+        for (n in sizes) add(Workload("ghz_$n", "ghz (control)", ghz(n), BudgetPreset.NUMERICAL_128))
+        for (n in sizes) add(Workload("cluster_$n", "cluster (control)", cluster(n), BudgetPreset.NUMERICAL_128))
+        for (n in sizes) add(Workload("brick_${n}_d4", "brickwork depth 4", brick(n, 4, n * 10 + 4), BudgetPreset.NUMERICAL_128))
+        for (d in listOf(6, 8, 10, 12)) add(Workload("brick_30_d$d", "brickwork depth sweep", brick(30, d, 300 + d), BudgetPreset.NUMERICAL_128))
+        add(Workload("brick_30_d14_bounded", "truncated, tolerance 1e-2", brick(30, 14, 314), BudgetPreset.BOUNDED_32))
+        add(Workload("brick_30_d14_explore", "truncated, no tolerance", brick(30, 14, 314), BudgetPreset.EXPLORE_16))
+        for (n in listOf(20, 30, 40)) add(Workload("adversarial_$n", "adversarial", adversarial(n, 10, n), BudgetPreset.NUMERICAL_128))
+    }
 }
