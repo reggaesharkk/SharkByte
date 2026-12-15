@@ -280,6 +280,8 @@ object ScaleEngine {
         // Chunk c covers outer indices [outerCount*c/chunks, outerCount*(c+1)/chunks): consecutive, disjoint,
         // and together exactly [0, outerCount). Each outer index covers innerSize amplitudes.
         val chunks = (threads * 32).toLong().coerceAtMost(outerCount).coerceAtLeast(1)
+        val plan = Plan(outerSizes, outerAmps.toTypedArray(), outerW.toTypedArray(), innerRe, innerIm, innerWr, innerWi,
+            innerSize, expected)
         Math.multiplyExact(outerCount, chunks)   // the chunk bounds below cannot overflow
         val pool = pool(threads)
         val partials: List<DoubleArray>
@@ -295,58 +297,9 @@ object ScaleEngine {
                     if (stopped.get()) throw Cancelled()
                     val from = outerCount * c / chunks
                     val to = outerCount * (c + 1) / chunks
-                    var sum = 0.0; var comp = 0.0; var maxErr = 0.0; var count = 0L
-                    var fr = 0.0; var frC = 0.0; var fi = 0.0; var fiC = 0.0
-                    var o = from
-                    var pending = 0L
-                    while (o < to) {
-                        if (monitor.cancelled || Thread.currentThread().isInterrupted) throw Cancelled()
-                        // Decode o into one support index per outer component; prefix amplitude and weight.
-                        var r = o; var pr = 1.0; var pi = 0.0; var wr = 1.0; var wi = 0.0
-                        for (k in outerSizes.indices) {
-                            val sz = outerSizes[k]
-                            val idx = (r % sz).toInt(); r /= sz
-                            val ar = outerAmps[k][2 * idx]; val ai = outerAmps[k][2 * idx + 1]
-                            val nr = pr * ar - pi * ai; pi = pr * ai + pi * ar; pr = nr
-                            val br = outerW[k][2 * idx]; val bi = outerW[k][2 * idx + 1]
-                            val mr = wr * br - wi * bi; wi = wr * bi + wi * br; wr = mr
-                        }
-                        var local = 0.0; var sr = 0.0; var si = 0.0
-                        // The production loop has no per-amplitude hook (as in 0.6.0, the fastest loop measured on
-                        // a phone); the traced copy below performs the identical arithmetic for tests.
-                        if (trace == null) for (j in 0 until innerSize) {
-                            // The signed complex amplitude of basis state (o, j).
-                            val xr = pr * innerRe[j] - pi * innerIm[j]
-                            val xi = pr * innerIm[j] + pi * innerRe[j]
-                            val p = xr * xr + xi * xi
-                            local += p
-                            val e = abs(p - expected)
-                            if (e > maxErr) maxErr = e
-                            sr += innerWr[j] * xr - innerWi[j] * xi
-                            si += innerWr[j] * xi + innerWi[j] * xr
-                        } else for (j in 0 until innerSize) {
-                            val xr = pr * innerRe[j] - pi * innerIm[j]
-                            val xi = pr * innerIm[j] + pi * innerRe[j]
-                            val p = xr * xr + xi * xi
-                            local += p
-                            val e = abs(p - expected)
-                            if (e > maxErr) maxErr = e
-                            sr += innerWr[j] * xr - innerWi[j] * xi
-                            si += innerWr[j] * xi + innerWi[j] * xr
-                            trace.visit(o, j, xr, xi)
-                        }
-                        count += innerSize
-                        val t = sum + local
-                        comp += if (abs(sum) >= abs(local)) (sum - t) + local else (local - t) + sum
-                        sum = t
-                        val gr = wr * sr - wi * si; val gi = wr * si + wi * sr
-                        val tr = fr + gr; frC += if (abs(fr) >= abs(gr)) (fr - tr) + gr else (gr - tr) + fr; fr = tr
-                        val ti = fi + gi; fiC += if (abs(fi) >= abs(gi)) (fi - ti) + gi else (gi - ti) + fi; fi = ti
-                        o++
-                        if (++pending == 1024L) { monitor.done.addAndGet(pending * innerSize); pending = 0L }
-                    }
-                    monitor.done.addAndGet(pending * innerSize)
-                    doubleArrayOf(sum, comp, maxErr, count.toDouble(), fr + frC, fi + fiC, (to - from).toDouble())
+                    // Separate methods: a normal run compiles only the hook-free loop (the shape of 0.6.0's).
+                    if (trace == null) enumerateChunk(plan, from, to, monitor)
+                    else enumerateChunkTraced(plan, from, to, monitor, trace)
                 } finally { active.decrementAndGet() }
                 })
             partials = futures.map { it.get() }
@@ -448,6 +401,108 @@ object ScaleEngine {
     // Persistent daemon worker pool: no thread start-up cost per run.
     @Volatile private var sharedPool: java.util.concurrent.ExecutorService? = null
     @Volatile private var sharedPoolSize = 0
+    /** Everything one chunk of the enumeration reads. */
+    private class Plan(val outerSizes: IntArray, val outerAmps: Array<DoubleArray>, val outerW: Array<DoubleArray>,
+                       val innerRe: DoubleArray, val innerIm: DoubleArray, val innerWr: DoubleArray, val innerWi: DoubleArray,
+                       val innerSize: Int, val expected: Double)
+
+    /**
+     * Enumerates outer indices [from, to): every signed complex amplitude, its probability, its deviation from
+     * uniform, and the enumeration fingerprint. Returns {sum, compensation, maxErr, count, fpRe, fpIm, outer count}.
+     */
+    private fun enumerateChunk(plan: Plan, from: Long, to: Long, monitor: Monitor): DoubleArray {
+        val outerSizes = plan.outerSizes; val outerAmps = plan.outerAmps; val outerW = plan.outerW
+        val innerRe = plan.innerRe; val innerIm = plan.innerIm; val innerWr = plan.innerWr; val innerWi = plan.innerWi
+        val innerSize = plan.innerSize; val expected = plan.expected
+        var sum = 0.0; var comp = 0.0; var maxErr = 0.0; var count = 0L
+        var fr = 0.0; var frC = 0.0; var fi = 0.0; var fiC = 0.0
+        var o = from
+        var pending = 0L
+        while (o < to) {
+            if (monitor.cancelled || Thread.currentThread().isInterrupted) throw Cancelled()
+            // Decode o into one support index per outer component; prefix amplitude and weight.
+            var r = o; var pr = 1.0; var pi = 0.0; var wr = 1.0; var wi = 0.0
+            for (k in outerSizes.indices) {
+                val sz = outerSizes[k]
+                val idx = (r % sz).toInt(); r /= sz
+                val ar = outerAmps[k][2 * idx]; val ai = outerAmps[k][2 * idx + 1]
+                val nr = pr * ar - pi * ai; pi = pr * ai + pi * ar; pr = nr
+                val br = outerW[k][2 * idx]; val bi = outerW[k][2 * idx + 1]
+                val mr = wr * br - wi * bi; wi = wr * bi + wi * br; wr = mr
+            }
+            var local = 0.0; var sr = 0.0; var si = 0.0
+            for (j in 0 until innerSize) {
+                // The signed complex amplitude of basis state (o, j).
+                val xr = pr * innerRe[j] - pi * innerIm[j]
+                val xi = pr * innerIm[j] + pi * innerRe[j]
+                val p = xr * xr + xi * xi
+                local += p
+                val e = abs(p - expected)
+                if (e > maxErr) maxErr = e
+                sr += innerWr[j] * xr - innerWi[j] * xi
+                si += innerWr[j] * xi + innerWi[j] * xr
+            }
+            count += innerSize
+            val t = sum + local
+            comp += if (abs(sum) >= abs(local)) (sum - t) + local else (local - t) + sum
+            sum = t
+            val gr = wr * sr - wi * si; val gi = wr * si + wi * sr
+            val tr = fr + gr; frC += if (abs(fr) >= abs(gr)) (fr - tr) + gr else (gr - tr) + fr; fr = tr
+            val ti = fi + gi; fiC += if (abs(fi) >= abs(gi)) (fi - ti) + gi else (gi - ti) + fi; fi = ti
+            o++
+            if (++pending == 1024L) { monitor.done.addAndGet(pending * innerSize); pending = 0L }
+        }
+        monitor.done.addAndGet(pending * innerSize)
+        return doubleArrayOf(sum, comp, maxErr, count.toDouble(), fr + frC, fi + fiC, (to - from).toDouble())
+    }
+
+    /** [enumerateChunk] with every amplitude reported to [trace] (tests only); identical arithmetic. */
+    private fun enumerateChunkTraced(plan: Plan, from: Long, to: Long, monitor: Monitor, trace: AmplitudeTrace): DoubleArray {
+        val outerSizes = plan.outerSizes; val outerAmps = plan.outerAmps; val outerW = plan.outerW
+        val innerRe = plan.innerRe; val innerIm = plan.innerIm; val innerWr = plan.innerWr; val innerWi = plan.innerWi
+        val innerSize = plan.innerSize; val expected = plan.expected
+        var sum = 0.0; var comp = 0.0; var maxErr = 0.0; var count = 0L
+        var fr = 0.0; var frC = 0.0; var fi = 0.0; var fiC = 0.0
+        var o = from
+        var pending = 0L
+        while (o < to) {
+            if (monitor.cancelled || Thread.currentThread().isInterrupted) throw Cancelled()
+            // Decode o into one support index per outer component; prefix amplitude and weight.
+            var r = o; var pr = 1.0; var pi = 0.0; var wr = 1.0; var wi = 0.0
+            for (k in outerSizes.indices) {
+                val sz = outerSizes[k]
+                val idx = (r % sz).toInt(); r /= sz
+                val ar = outerAmps[k][2 * idx]; val ai = outerAmps[k][2 * idx + 1]
+                val nr = pr * ar - pi * ai; pi = pr * ai + pi * ar; pr = nr
+                val br = outerW[k][2 * idx]; val bi = outerW[k][2 * idx + 1]
+                val mr = wr * br - wi * bi; wi = wr * bi + wi * br; wr = mr
+            }
+            var local = 0.0; var sr = 0.0; var si = 0.0
+            for (j in 0 until innerSize) {
+                val xr = pr * innerRe[j] - pi * innerIm[j]
+                val xi = pr * innerIm[j] + pi * innerRe[j]
+                val p = xr * xr + xi * xi
+                local += p
+                val e = abs(p - expected)
+                if (e > maxErr) maxErr = e
+                sr += innerWr[j] * xr - innerWi[j] * xi
+                si += innerWr[j] * xi + innerWi[j] * xr
+                trace.visit(o, j, xr, xi)
+            }
+            count += innerSize
+            val t = sum + local
+            comp += if (abs(sum) >= abs(local)) (sum - t) + local else (local - t) + sum
+            sum = t
+            val gr = wr * sr - wi * si; val gi = wr * si + wi * sr
+            val tr = fr + gr; frC += if (abs(fr) >= abs(gr)) (fr - tr) + gr else (gr - tr) + fr; fr = tr
+            val ti = fi + gi; fiC += if (abs(fi) >= abs(gi)) (fi - ti) + gi else (gi - ti) + fi; fi = ti
+            o++
+            if (++pending == 1024L) { monitor.done.addAndGet(pending * innerSize); pending = 0L }
+        }
+        monitor.done.addAndGet(pending * innerSize)
+        return doubleArrayOf(sum, comp, maxErr, count.toDouble(), fr + frC, fi + fiC, (to - from).toDouble())
+    }
+
     @Synchronized private fun pool(threads: Int): java.util.concurrent.ExecutorService {
         val existing = sharedPool
         if (existing != null && sharedPoolSize == threads) return existing

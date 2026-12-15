@@ -58,6 +58,16 @@ The circuit splits into independent components, so each component is simulated a
 statevector and the full state is streamed as their tensor product. A 40-qubit register label does not
 mean a dense 2^40 simulation, and this method does not apply to general circuits.
 
+### Engine benchmark (0.7.1-alpha)
+
+Phone timings for 2^34 rose from about 19–20 s (0.6.0) to about 23 s (0.6.1 and 0.7.0), one run each, so
+code and device conditions cannot be told apart. Scale Lab's **Engine benchmark** card runs three engines
+back to back at 2^32 in rotating order: A, a frozen copy of the 0.6.0 engine; B, a frozen copy of the
+0.7.0 engine; and C, the current engine, whose hook-free loop now sits in its own method. It records the
+battery temperature and thermal status around every run and checks that all runs give bit-identical
+probability sums and fingerprints. Its timings are self-reported, make no receipt, and are not a claim
+until phone results are recorded in `evidence/`.
+
 ## Receipts and proof bundles
 
 Each run produces a receipt sealed with an unkeyed SHA-256. A proof bundle (Receipts → Download) holds

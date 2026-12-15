@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -58,6 +59,23 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.os.Build
+import android.os.PowerManager
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.AnnotatedString
+import com.example.BuildConfig
+import com.example.engine.bench.EngineBenchmark
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -162,6 +180,7 @@ fun ScaleScreen(
                 item(key = "history") { HistoryCard(uiState.scaleHistory) }
             }
             item(key = "method") { MethodCard() }
+            item(key = "benchmark") { EngineBenchmarkCard(scaleBusy = uiState.isScaleRunning) }
         }
     }
 }
@@ -734,4 +753,81 @@ private fun bytes(b: Long): String = when {
     b >= 1L shl 20 -> "%.1f MiB".format(Locale.US, b / (1L shl 20).toDouble())
     b >= 1L shl 10 -> "%.1f KiB".format(Locale.US, b / 1024.0)
     else -> "$b B"
+}
+
+
+// ------------------------------------------------------------------ engine benchmark (diagnostic)
+
+@Composable
+private fun EngineBenchmarkCard(scaleBusy: Boolean) {
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val scope = rememberCoroutineScope()
+    var running by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf("") }
+    var report by remember { mutableStateOf<EngineBenchmark.Report?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var copied by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { EngineBenchmark.cancel() } }
+    val probe = {
+        val pm = context.getSystemService(PowerManager::class.java)
+        val thermal = if (Build.VERSION.SDK_INT >= 29 && pm != null) pm.currentThermalStatus else -1
+        val battery = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val temp = battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE) ?: Int.MIN_VALUE
+        EngineBenchmark.Probe(thermal, if (temp == Int.MIN_VALUE) Double.NaN else temp / 10.0)
+    }
+    GlowCard(accent = SharkColors.Border) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Engine benchmark", style = MaterialTheme.typography.titleMedium, color = SharkColors.TextPrimary)
+            Text("Runs the 0.6.0 engine, the 0.7.0 engine and the current one on 2^32 amplitudes, three rounds each, " +
+                "in rotating order so a warming phone penalises all three equally. About a minute. Keep the screen on " +
+                "and close other apps. Makes no receipt.",
+                style = MaterialTheme.typography.bodySmall, color = SharkColors.TextMuted)
+            if (running) {
+                Text(status, style = MaterialTheme.typography.bodyMedium, color = SharkColors.Lime)
+                OutlinedButton(onClick = { EngineBenchmark.cancel() }) { Text("Cancel") }
+            } else {
+                Button(
+                    onClick = {
+                        running = true; error = null; report = null; copied = false
+                        scope.launch {
+                            try {
+                                report = withContext(Dispatchers.Default) {
+                                    EngineBenchmark.run(probe = probe) { msg -> scope.launch { status = msg } }
+                                }
+                            } catch (e: Throwable) {
+                                error = if (e is InterruptedException || e.javaClass.simpleName == "Cancelled") "Cancelled."
+                                    else e.message ?: e.javaClass.simpleName
+                            } finally { running = false }
+                        }
+                    },
+                    enabled = !scaleBusy,
+                    colors = ButtonDefaults.buttonColors(containerColor = SharkColors.Lime, contentColor = SharkColors.OnLime)
+                ) { Text(if (scaleBusy) "Wait for the Scale run to finish" else "Run engine benchmark") }
+            }
+            error?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = SharkColors.ErrorCoral) }
+            report?.let { r ->
+                val base = r.median("A")
+                EngineBenchmark.VARIANTS.forEach { v ->
+                    val m = r.median(v)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("$v · ${EngineBenchmark.LABELS[v]}", style = MaterialTheme.typography.bodyMedium, color = SharkColors.TextPrimary)
+                        Text("%.2f s  (%+.1f%%)".format(Locale.US, m / 1000, (m / base - 1) * 100),
+                            style = MaterialTheme.typography.bodyMedium, color = SharkColors.TextPrimary)
+                    }
+                }
+                val temps = r.runs.flatMap { listOf(it.before.batteryTempC, it.after.batteryTempC) }.filter { !it.isNaN() }
+                val thermal = r.runs.maxOf { maxOf(it.before.thermalStatus, it.after.thermalStatus) }
+                Text("Median of ${r.runs.size / 3} runs each · ${r.threads} threads · arithmetic " +
+                    (if (r.identicalArithmetic) "bit-identical" else "DIFFERENT") +
+                    (if (temps.isNotEmpty()) " · battery %.1f–%.1f °C".format(Locale.US, temps.min(), temps.max()) else "") +
+                    " · max thermal status $thermal",
+                    style = MaterialTheme.typography.bodySmall, color = SharkColors.TextMuted)
+                OutlinedButton(onClick = {
+                    clipboard.setText(AnnotatedString(r.toJson(BuildConfig.VERSION_NAME, Build.MANUFACTURER + " " + Build.MODEL)))
+                    copied = true
+                }) { Text(if (copied) "Copied" else "Copy results") }
+            }
+        }
+    }
 }
