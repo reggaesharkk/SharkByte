@@ -1,0 +1,271 @@
+"""Build resealed, forged SharkByte Studio Mobile proof bundles for hostile verifier testing.
+
+A receipt seal is an unkeyed SHA-256 of canonical JSON, so anyone can edit a receipt and reseal it.
+This tool does exactly that, the way the app seals (sorted keys, compact separators, Java/Android
+number and string formatting), to show which edits a verifier fails to catch.
+
+    python tools/mobile_proof_forge.py --write-evidence   # regenerate evidence/.../hostile/
+"""
+import argparse
+import copy
+import decimal
+import hashlib
+import json
+import math
+import os
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "evidence" / "mobile-scale-20261215"
+ORIGINAL = EVIDENCE / "original"
+RECEIPT_DIR = "receipts/scale-285bdb45"
+
+
+# ----------------------------------------------------------------- Android/Java canonical JSON
+def java_double(x):
+    """Format a float like java.lang.Double.toString (shortest round-trip digits)."""
+    if math.isnan(x) or math.isinf(x):
+        raise ValueError("non-finite number")
+    if x == 0.0:
+        return "-0.0" if math.copysign(1.0, x) < 0 else "0.0"
+    sign = "-" if x < 0 else ""
+    d = decimal.Decimal(repr(abs(x)))
+    digits = "".join(str(t) for t in d.as_tuple().digits).rstrip("0") or "0"
+    exp10 = d.adjusted()  # position of the leading digit
+    if 1e-3 <= abs(x) < 1e7:
+        if exp10 >= 0:
+            int_part = digits[:exp10 + 1].ljust(exp10 + 1, "0")
+            frac = digits[exp10 + 1:] or "0"
+        else:
+            int_part = "0"
+            frac = "0" * (-exp10 - 1) + digits
+        return "%s%s.%s" % (sign, int_part, frac)
+    mant = digits[0] + "." + (digits[1:] or "0")
+    return "%s%sE%d" % (sign, mant, exp10)
+
+
+def java_quote(s):
+    out = ['"']
+    for ch in s:
+        o = ord(ch)
+        if ch == '"':
+            out.append('\\"')
+        elif ch == "\\":
+            out.append("\\\\")
+        elif ch == "/":
+            out.append("\\/")
+        elif ch == "\t":
+            out.append("\\t")
+        elif ch == "\b":
+            out.append("\\b")
+        elif ch == "\n":
+            out.append("\\n")
+        elif ch == "\r":
+            out.append("\\r")
+        elif ch == "\f":
+            out.append("\\f")
+        elif o <= 0x1F or o in (0x2028, 0x2029):
+            out.append("\\u%04x" % o)
+        else:
+            out.append(ch)
+    out.append('"')
+    return "".join(out)
+
+
+def canonical(value):
+    if value is None:
+        return "null"
+    if value is True:
+        return "true"
+    if value is False:
+        return "false"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        return java_double(value)
+    if isinstance(value, str):
+        return java_quote(value)
+    if isinstance(value, list):
+        return "[" + ",".join(canonical(v) for v in value) + "]"
+    if isinstance(value, dict):
+        return "{" + ",".join(java_quote(k) + ":" + canonical(value[k]) for k in sorted(value)) + "}"
+    raise TypeError(type(value).__name__)
+
+
+def seal(receipt):
+    """Return (receipt with record_sha256, canonical text) exactly as the app would seal it."""
+    body = {k: v for k, v in receipt.items() if k != "record_sha256"}
+    text = canonical(body)
+    sealed = dict(body)
+    sealed["record_sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return sealed, text
+
+
+# ----------------------------------------------------------------- bundles
+def load_original():
+    base = ORIGINAL / RECEIPT_DIR
+    receipt = json.loads((base / "receipt.json").read_text(encoding="utf-8"))
+    source = (base / "source.sb").read_text(encoding="utf-8")
+    return receipt, source
+
+
+def write_bundle(dst, receipt_text, canonical_text, record_sha256, source_text=None, include_tools=True):
+    """Write a complete bundle (fresh MANIFEST.sha256 and bundle.json) around a receipt."""
+    dst = Path(dst)
+    if dst.exists():
+        shutil.rmtree(dst)
+    rdir = dst / RECEIPT_DIR
+    rdir.mkdir(parents=True)
+    _, original_source = load_original()
+    files = {
+        RECEIPT_DIR + "/receipt.json": receipt_text.encode("utf-8"),
+        RECEIPT_DIR + "/receipt.canonical.json": canonical_text.encode("utf-8"),
+        RECEIPT_DIR + "/source.sb": (original_source if source_text is None else source_text).encode("utf-8"),
+        "README.txt": (ORIGINAL / "README.txt").read_bytes(),
+    }
+    bundle = json.loads((ORIGINAL / "bundle.json").read_text(encoding="utf-8"))
+    bundle["receipts"][0]["record_sha256"] = record_sha256
+    files["bundle.json"] = json.dumps(bundle, indent=2).encode("utf-8")
+    if include_tools:
+        files["verify.py"] = (ORIGINAL / "verify.py").read_bytes()
+        files["report.html"] = (ORIGINAL / "report.html").read_bytes()
+    for name, data in files.items():
+        p = dst / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    manifest = "".join("%s  %s\n" % (hashlib.sha256(files[n]).hexdigest(), n) for n in sorted(files))
+    (dst / "MANIFEST.sha256").write_text(manifest, encoding="utf-8", newline="\n")
+    return dst
+
+
+def resealed(mutate):
+    receipt, _ = load_original()
+    forged = copy.deepcopy(receipt)
+    mutate(forged)
+    sealed, text = seal(forged)
+    return sealed, json.dumps(sealed, indent=2), text
+
+
+def _set(path, value):
+    def m(r):
+        node = r
+        for k in path[:-1]:
+            node = node[k]
+        node[path[-1]] = value
+    return m
+
+
+def _swap_membership(r):
+    a, b = r["result"]["components"][0]["qubits"], r["result"]["components"][1]["qubits"]
+    a[0], b[0] = b[0], a[0]
+    a.sort()
+    b.sort()
+
+
+def _counts(r):
+    r["result"]["gates"] = 56
+    r["result"]["qubits"] = 30
+
+
+def _drop(path):
+    def m(r):
+        node = r
+        for k in path[:-1]:
+            node = node[k]
+        del node[path[-1]]
+    return m
+
+
+# The six forgeries reported by the owner's hostile verification, then further hostile cases found
+# while hardening. Each is resealed: its record_sha256 and MANIFEST.sha256 are internally valid.
+CASES = [
+    ("01-enumerated-zero", "enumerated_amplitudes set to 0", _set(["result", "enumerated_amplitudes"], 0)),
+    ("02-timing-inconsistent", "enumerate_millis 1.0 while throughput still claims 1.256e9/s",
+     _set(["result", "enumerate_millis"], 1.0)),
+    ("03-max-uniform-error-one", "max_uniform_probability_error set to 1.0",
+     _set(["result", "max_uniform_probability_error"], 1.0)),
+    ("04-component-membership", "qubits 0 and 2 swapped between components; supports unchanged", _swap_membership),
+    ("05-fabricated-factored-sha", "factored_state_sha256 replaced by an unrelated digest",
+     _set(["result", "factored_state_sha256"], hashlib.sha256(b"fabricated").hexdigest())),
+    ("06-gate-qubit-counts", "gates 66 -> 56 and qubits 40 -> 30", _counts),
+    ("07-missing-field", "result.enumerate_millis removed", _drop(["result", "enumerate_millis"])),
+    ("08-repo-family-claim", "mode claims the repository family for a 2^34 mobile-only run",
+     _set(["mode"], "support_scaling")),
+    ("09-unknown-field", "adds an unverified attestation claim",
+     _set(["attested_by"], "motorola-secure-element")),
+    ("10-hardware-claim", "real_quantum_hardware_used set to true", _set(["real_quantum_hardware_used"], True)),
+    ("11-small-support-claim", "final_active_states 1024: lures a verifier into a 2^34 brute-force run",
+     _set(["result", "final_active_states"], 1024)),
+]
+
+
+def build_case(name, dst):
+    for case, _, mutate in CASES:
+        if case == name:
+            sealed, text, canon = resealed(mutate)
+            return write_bundle(dst, text, canon, sealed["record_sha256"])
+    if name == "12-duplicate-key":
+        receipt, _ = load_original()
+        sealed, canon = seal(receipt)
+        # Two "status" keys: first-wins parsers read FAIL, last-wins parsers (Python, JS) read PASS.
+        canon = canon.replace('"result":{', '"result":{"status":"FAIL",', 1)
+        record = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+        text = canon[:-1] + ',"record_sha256":"%s"}' % record
+        return write_bundle(dst, text, canon, record)
+    if name == "13-nonfinite":
+        receipt, _ = load_original()
+        sealed, canon = seal(receipt)
+        old = '"max_uniform_probability_error":' + java_double(receipt["result"]["max_uniform_probability_error"])
+        canon = canon.replace(old, '"max_uniform_probability_error":NaN', 1)
+        record = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+        text = canon[:-1] + ',"record_sha256":"%s"}' % record
+        return write_bundle(dst, text, canon, record)
+    raise KeyError(name)
+
+
+ALL_CASES = [c[0] for c in CASES] + ["12-duplicate-key", "13-nonfinite"]
+DESCRIPTIONS = dict((c[0], c[1]) for c in CASES)
+DESCRIPTIONS["12-duplicate-key"] = 'duplicate "status" keys in result (FAIL then PASS)'
+DESCRIPTIONS["13-nonfinite"] = "max_uniform_probability_error written as NaN"
+
+
+def write_evidence():
+    """Store each forged receipt (receipt.json + canonical bytes) under evidence/.../hostile/."""
+    out = EVIDENCE / "hostile"
+    tmp = out / "_tmp"
+    for name in ALL_CASES:
+        build_case(name, tmp)
+        case_dir = out / name
+        case_dir.mkdir(parents=True, exist_ok=True)
+        for f in ("receipt.json", "receipt.canonical.json"):
+            shutil.copyfile(tmp / RECEIPT_DIR / f, case_dir / f)
+        shutil.rmtree(tmp)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Build resealed forged SharkByte mobile proof bundles.")
+    ap.add_argument("--case", choices=ALL_CASES)
+    ap.add_argument("--out", help="directory for --case")
+    ap.add_argument("--write-evidence", action="store_true")
+    ap.add_argument("--check-canonical", action="store_true",
+                    help="confirm this emulation reproduces the original receipt's canonical bytes")
+    args = ap.parse_args()
+    if args.check_canonical:
+        receipt, _ = load_original()
+        _, text = seal(receipt)
+        original = (ORIGINAL / RECEIPT_DIR / "receipt.canonical.json").read_text(encoding="utf-8")
+        print("canonical emulation matches original:", text == original)
+        return 0 if text == original else 1
+    if args.write_evidence:
+        write_evidence()
+        return 0
+    if args.case and args.out:
+        print(build_case(args.case, args.out))
+        return 0
+    ap.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
