@@ -1,8 +1,13 @@
 # SharkByte Studio Mobile (Android, alpha)
 
 `android/` is a Kotlin / Jetpack Compose app with four workspaces: Compute (classical SharkVM, dense
-1–6 qubit simulation, bounded hybrid loop, sparse Frontier30), Scale Lab, Lucid ODE and Receipts.
-Everything runs on the phone's CPU. No quantum hardware is used.
+1–6 qubit simulation, bounded hybrid loop, sparse Frontier30), Frontier Lab (connected circuits on a
+matrix-product-state engine, with the factored Scale Lab workload beside it), Certify (what a receipt does and
+does not establish) and Evidence (receipts and proof bundles). Everything runs on the phone's CPU. No quantum
+hardware is used.
+
+From 0.8.0-alpha Lucid ODE is no longer in the mobile navigation and no longer runs at startup. Its engine,
+its desktop Studio integration, historical Lucid receipts and their verification are unchanged.
 
 ## Build
 
@@ -49,6 +54,22 @@ verifiers. Real attestations from the owner's phone (TEE, chained to Google's Ke
 cross-checked with OpenSSL) are in
 [`evidence/mobile-scale-20261215/v0.7.0/`](../evidence/mobile-scale-20261215/v0.7.0/README.md).
 
+## Frontier Lab: connected circuits (0.8.0-alpha)
+
+Connected circuits do not factor, so Scale Lab's method does not apply to them. Frontier Lab runs them on a
+1D matrix-product-state engine under a declared budget (bond dimension, memory, work, wall time, truncation
+policy and tolerance) and answers selected amplitudes and Pauli expectations; it never enumerates the state.
+Every run ends in one named outcome. `NUMERICAL` means floating point with no truncation beyond a counted
+1e-12 floor, not an exact result; truncated runs report a bound that holds in exact arithmetic only; a run
+that would exceed its budget or tolerance stops with no answer. Every outcome, stops included, gets a receipt
+(`sharkbyte.frontier_mps.v1`).
+
+GHZ and cluster states are controls with closed forms, not evidence of general simulation. Cost follows
+entanglement: 100-qubit shallow circuits are cheap, 30-qubit brickwork reaches bond 64 at depth 12, and random
+long-range circuits exhaust the budget. **Run all** executes the 27-workload benchmark suite on the phone.
+Mathematics, cross-check, hostile cases and container benchmark: [`docs/frontier-mps-mobile.md`](../docs/frontier-mps-mobile.md)
+and [`evidence/frontier-v0.8.0/`](../evidence/frontier-v0.8.0/README.md).
+
 ## Scale Lab scope
 
 Scale Lab runs one circuit family: the repository's
@@ -77,13 +98,16 @@ slowdown came from the 0.6.1/0.7.0 code, and the current engine recovers it. See
 
 Each run produces a receipt sealed with an unkeyed SHA-256. A proof bundle (Receipts → Download) holds
 the receipts, their sources, `verify.py` and an offline `report.html`. Both verifiers recompute the
-Scale Lab state from `source.sb` instead of trusting receipt fields. They report four separate verdicts:
+Scale Lab state from `source.sb` instead of trusting receipt fields. From verifier 2.3 they report:
 
 - receipt integrity: unkeyed, so it only detects edits made without resealing;
-- state correctness: recomputed independently;
+- state correctness: recomputed independently; **PARTIAL** when a connected-circuit receipt is beyond the
+  verifier's replay;
+- numerical assurance: error accounting and contraction record of connected-circuit receipts;
 - performance claims: self-reported by the device, checked only for consistency;
-- execution provenance: established only as "who signed", and only for receipts with a valid hardware
-  attestation (see below); never for the computation or its timings.
+- signer identity: "who signed", only for receipts with a valid hardware attestation (see below);
+- execution provenance: never observed. The JSON key `execution_provenance` keeps its pre-2.3 meaning
+  (the signer result) for compatibility.
 
 From 0.6.0-alpha, Scale Lab receipts use schema `sharkbyte.scale.v2`, which adds an enumeration
 fingerprint over every signed complex amplitude and the work partition. See
