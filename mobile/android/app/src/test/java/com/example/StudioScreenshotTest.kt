@@ -70,15 +70,45 @@ class StudioScreenshotTest {
 
     @Test
     fun otherScreens() {
-        compose.onNodeWithText("Lucid ODE").performClick()
-        shot("08_lucid")
-        compose.onNodeWithText("Receipts").performClick()
-        shot("09_receipts")
+        compose.onNodeWithTag("nav_certify").performClick()
+        shot("08_certify")
+        compose.onNodeWithTag("nav_evidence").performClick()
+        shot("09_evidence")
+    }
+
+    @Test
+    fun frontierLab() {
+        compose.onNodeWithTag("nav_frontier").performClick()
+        shot("16_frontier_idle")
+        compose.onNodeWithTag("frontier_preset_brick50").performClick()
+        compose.onNodeWithTag("frontier_run").performClick()
+        compose.waitUntil(timeoutMillis = 120_000) {
+            compose.onAllNodesWithTag("frontier_result").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.mainClock.advanceTimeBy(2_000)
+        compose.onNodeWithTag("frontier_result").performScrollTo()
+        shot("17_frontier_result")
+        compose.onNodeWithTag("frontier_list").performScrollToIndex(0)
+        compose.waitForIdle()
+        compose.onNodeWithTag("frontier_presets").performScrollToNode(hasTestTag("frontier_preset_adv30"))
+        compose.onNodeWithTag("frontier_preset_adv30").performClick()
+        compose.onNodeWithTag("frontier_run").performClick()
+        compose.waitUntil(timeoutMillis = 180_000) {
+            compose.onAllNodesWithText("BUDGET EXHAUSTED", substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("frontier_result").performScrollTo()
+        shot("18_frontier_budget_stop")
+        compose.onNodeWithTag("nav_certify").performClick()
+        shot("19_certify_frontier")
+        compose.onNodeWithTag("nav_frontier").performClick()
+        compose.onNodeWithTag("frontier_tab_1").performClick()
+        shot("20_frontier_factored")
     }
 
     @Test
     fun scaleLab() {
-        compose.onNodeWithText("Scale").performClick()
+        compose.onNodeWithTag("nav_frontier").performClick()
+        compose.onNodeWithTag("frontier_tab_1").performClick()
         shot("10_scale_idle")
         compose.onNodeWithTag("scale_preset_20").performClick()
         compose.onNodeWithTag("scale_run_button").performClick()
@@ -100,7 +130,7 @@ class StudioScreenshotTest {
         shot("13_scale_result_detail")
         compose.onNodeWithTag("scale_proof_download").performScrollTo()
         shot("14_scale_proof_buttons")
-        compose.onNodeWithText("Receipts").performClick()
+        compose.onNodeWithTag("nav_evidence").performClick()
         compose.waitForIdle()
         shot("15_receipts_proof_card")
     }

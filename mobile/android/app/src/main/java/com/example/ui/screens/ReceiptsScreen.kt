@@ -95,7 +95,7 @@ fun ReceiptsScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Receipts & Integrity Verifier",
+                        text = "Evidence · Receipts",
                         style = MaterialTheme.typography.headlineSmall,
                         color = SharkColors.TextPrimary
                     )

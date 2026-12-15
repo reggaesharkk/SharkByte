@@ -1,9 +1,9 @@
 <resources>
     <string name="app_name">SharkByte Studio</string>
     <string name="tab_studio">Compute</string>
-    <string name="tab_scale">Scale</string>
-    <string name="tab_lucid">Lucid ODE</string>
-    <string name="tab_receipts">Receipts</string>
+    <string name="tab_frontier">Frontier Lab</string>
+    <string name="tab_certify">Certify</string>
+    <string name="tab_evidence">Evidence</string>
     <string name="mode_classical">Classical VM</string>
     <string name="mode_quantum">Quantum (1–6q)</string>
     <string name="mode_hybrid">Hybrid (2–6q)</string>

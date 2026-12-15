@@ -13,6 +13,11 @@ import com.example.engine.LucidPreset
 import com.example.engine.LucidSimulationResult
 import com.example.engine.QuantumEngine
 import com.example.engine.ScaleEngine
+import com.example.engine.frontier.FrontierCircuit
+import com.example.engine.frontier.FrontierJson
+import com.example.engine.frontier.FrontierParseException
+import com.example.engine.frontier.FrontierPresets
+import com.example.engine.frontier.MpsEngine
 import com.example.proof.ProofBundle
 import com.example.proof.ReceiptAttestor
 import com.example.proof.ReceiptStore
@@ -78,6 +83,10 @@ data class SavedReceipt(
     val attestationJson: String? = null
 )
 
+/** One finished Frontier Lab run: the parsed circuit, the engine result and the sealed receipt hash. */
+data class FrontierRun(val circuit: FrontierCircuit, val result: MpsEngine.Result, val recordSha256: String,
+                       val budget: FrontierPresets.BudgetPreset)
+
 data class StudioUiState(
     // Compute workspace
     val mode: ComputeMode = ComputeMode.QUANTUM,
@@ -118,6 +127,17 @@ data class StudioUiState(
     val scaleHistory: List<ScaleEngine.Result> = emptyList(),
     val scaleRunSeq: Int = 0,
 
+    // Frontier Lab: connected circuits (MPS engine)
+    val frontierPresetId: String = FrontierPresets.ALL.first().id,
+    val frontierSource: String = FrontierPresets.ALL.first().source,
+    val frontierBudget: FrontierPresets.BudgetPreset = FrontierPresets.ALL.first().budget,
+    val isFrontierRunning: Boolean = false,
+    val frontierGatesDone: Int = 0,
+    val frontierGatesTotal: Int = 0,
+    val frontierError: String? = null,
+    val latestFrontier: FrontierRun? = null,
+    val frontierRunSeq: Int = 0,
+
     // Receipts & Verification workspace
     val receipts: List<SavedReceipt> = emptyList(),
     val selectedReceiptId: String? = null,
@@ -134,9 +154,9 @@ class StudioViewModel : ViewModel() {
     val uiState: StateFlow<StudioUiState> = _uiState.asStateFlow()
 
     init {
-        // Run initial Bell circuit and IVb Lucid ODE on startup so Studio opens populated with live data
+        // Run the initial Bell circuit on startup so Compute opens populated. Lucid ODE is no longer on the mobile
+        // navigation (v0.8.0); its engine, receipts and verification remain.
         runComputeInternal(userInitiated = false)
-        runLucidInternal(userInitiated = false)
     }
 
     fun selectMode(mode: ComputeMode) {
@@ -752,6 +772,74 @@ class StudioViewModel : ViewModel() {
             } finally {
                 poller.cancel()
                 scaleMonitor = null
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- Frontier Lab (connected circuits)
+    private var frontierMonitor: MpsEngine.Monitor? = null
+
+    fun selectFrontierPreset(id: String) {
+        if (_uiState.value.isFrontierRunning) return
+        val p = FrontierPresets.ALL.firstOrNull { it.id == id } ?: return
+        _uiState.update { it.copy(frontierPresetId = p.id, frontierSource = p.source, frontierBudget = p.budget, frontierError = null) }
+    }
+
+    fun updateFrontierSource(text: String) {
+        _uiState.update { it.copy(frontierSource = text, frontierPresetId = "custom") }
+    }
+
+    fun selectFrontierBudget(b: FrontierPresets.BudgetPreset) {
+        if (!_uiState.value.isFrontierRunning) _uiState.update { it.copy(frontierBudget = b) }
+    }
+
+    fun cancelFrontier() { frontierMonitor?.cancelled = true }
+
+    fun runFrontier() {
+        val state = _uiState.value
+        if (state.isFrontierRunning) return
+        val source = state.frontierSource
+        val budgetPreset = state.frontierBudget
+        val circuit = try { FrontierCircuit.parse(source) } catch (e: FrontierParseException) {
+            _uiState.update { it.copy(frontierError = "UNSUPPORTED: ${e.message}", frontierRunSeq = it.frontierRunSeq + 1) }
+            return
+        }
+        val monitor = MpsEngine.Monitor().also { frontierMonitor = it }
+        _uiState.update { it.copy(isFrontierRunning = true, frontierError = null, frontierGatesDone = 0, frontierGatesTotal = circuit.gates.size) }
+        val poller = viewModelScope.launch {
+            while (isActive) { _uiState.update { it.copy(frontierGatesDone = monitor.gatesDone) }; delay(50) }
+        }
+        viewModelScope.launch {
+            try {
+                val started = utcNow()
+                val res = withContext(Dispatchers.Default) { MpsEngine.run(circuit, budgetPreset.budget, monitor) }
+                // Every outcome is receipted, stops included: a receipt that says "stopped" is evidence too.
+                val receipt = HashUtil.sealReceipt(FrontierJson.receipt(source, circuit, budgetPreset.budget, res, BuildConfig.VERSION_NAME, started))
+                val sha = receipt.getString("record_sha256")
+                val entry = SavedReceipt(
+                    id = "mps-${sha.take(8)}", timestampUtc = started, workspace = "Frontier Lab",
+                    title = "${circuit.name} · ${circuit.qubits}q · ${res.outcome.name.lowercase().replace('_', ' ')}",
+                    recordSha256 = sha, receiptJson = receipt.toString(2), sourceText = source,
+                )
+                persist(entry)
+                _uiState.update { current ->
+                    current.copy(
+                        isFrontierRunning = false,
+                        latestFrontier = FrontierRun(circuit, res, sha, budgetPreset),
+                        frontierGatesDone = res.gatesApplied,
+                        frontierRunSeq = current.frontierRunSeq + 1,
+                        receipts = (listOf(entry) + current.receipts).take(MAX_RECEIPTS),
+                        selectedReceiptId = current.selectedReceiptId ?: entry.id,
+                        editableReceiptJson = if (current.selectedReceiptId == null) entry.receiptJson else current.editableReceiptJson
+                    )
+                }
+            } catch (e: OutOfMemoryError) {
+                _uiState.update { it.copy(isFrontierRunning = false, frontierError = "RESOURCE_STOP: the device ran out of memory before the declared budget.") }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(isFrontierRunning = false, frontierError = e.message ?: "Frontier run failed") }
+            } finally {
+                poller.cancel()
+                frontierMonitor = null
             }
         }
     }

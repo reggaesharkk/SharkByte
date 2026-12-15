@@ -13,13 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoGraph
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Memory
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.VerifiedUser
-import androidx.compose.material.icons.outlined.AutoGraph
+import androidx.compose.material.icons.outlined.Hub
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +53,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.ui.StudioViewModel
 import com.example.ui.screens.ComputeScreen
-import com.example.ui.screens.LucidScreen
+import com.example.ui.screens.CertifyScreen
+import com.example.ui.screens.FrontierScreen
 import com.example.ui.screens.ReceiptsScreen
 import com.example.ui.screens.ScaleScreen
 import com.example.ui.theme.SharkByteStudioTheme
@@ -64,10 +65,10 @@ import kotlinx.serialization.Serializable
 data object ComputeRoute
 
 @Serializable
-data object ScaleRoute
+data object FrontierRoute
 
 @Serializable
-data object LucidRoute
+data object CertifyRoute
 
 @Serializable
 data object ReceiptsRoute
@@ -108,9 +109,9 @@ fun SharkByteApp(studioViewModel: StudioViewModel = viewModel()) {
 
     val tabs = listOf(
         NavTabItem(ComputeRoute, R.string.tab_studio, Icons.Filled.Memory, Icons.Outlined.Memory, "nav_compute"),
-        NavTabItem(ScaleRoute, R.string.tab_scale, Icons.Filled.Speed, Icons.Outlined.Speed, "nav_scale"),
-        NavTabItem(LucidRoute, R.string.tab_lucid, Icons.Filled.AutoGraph, Icons.Outlined.AutoGraph, "nav_lucid"),
-        NavTabItem(ReceiptsRoute, R.string.tab_receipts, Icons.Filled.VerifiedUser, Icons.Outlined.VerifiedUser, "nav_receipts")
+        NavTabItem(FrontierRoute, R.string.tab_frontier, Icons.Filled.Hub, Icons.Outlined.Hub, "nav_frontier"),
+        NavTabItem(CertifyRoute, R.string.tab_certify, Icons.Filled.Shield, Icons.Outlined.Shield, "nav_certify"),
+        NavTabItem(ReceiptsRoute, R.string.tab_evidence, Icons.Filled.VerifiedUser, Icons.Outlined.VerifiedUser, "nav_evidence")
     )
 
     fun navigateTo(route: Any) {
@@ -228,24 +229,29 @@ fun SharkByteApp(studioViewModel: StudioViewModel = viewModel()) {
                             onOpenReceipts = { navigateTo(ReceiptsRoute) }
                         )
                     }
-                    composable<ScaleRoute> {
-                        ScaleScreen(
+                    composable<FrontierRoute> {
+                        FrontierScreen(
                             uiState = uiState,
-                            onSelectBits = studioViewModel::selectScaleBits,
-                            onToggleCrossCheck = studioViewModel::setScaleCrossCheck,
-                            onRun = studioViewModel::runScale,
-                            onCancel = studioViewModel::cancelScale,
-                            onOpenReceipts = { navigateTo(ReceiptsRoute) }
+                            onSelectPreset = studioViewModel::selectFrontierPreset,
+                            onSourceChange = studioViewModel::updateFrontierSource,
+                            onSelectBudget = studioViewModel::selectFrontierBudget,
+                            onRun = studioViewModel::runFrontier,
+                            onCancel = studioViewModel::cancelFrontier,
+                            onOpenEvidence = { navigateTo(ReceiptsRoute) },
+                            factored = {
+                                ScaleScreen(
+                                    uiState = uiState,
+                                    onSelectBits = studioViewModel::selectScaleBits,
+                                    onToggleCrossCheck = studioViewModel::setScaleCrossCheck,
+                                    onRun = studioViewModel::runScale,
+                                    onCancel = studioViewModel::cancelScale,
+                                    onOpenReceipts = { navigateTo(ReceiptsRoute) }
+                                )
+                            }
                         )
                     }
-                    composable<LucidRoute> {
-                        LucidScreen(
-                            uiState = uiState,
-                            isCustomParameters = studioViewModel.isLucidCustom(),
-                            onSelectPreset = studioViewModel::selectLucidPreset,
-                            onUpdateParams = studioViewModel::updateLucidParams,
-                            onRunDynamics = studioViewModel::runLucidDynamics
-                        )
+                    composable<CertifyRoute> {
+                        CertifyScreen(uiState = uiState, onOpenEvidence = { navigateTo(ReceiptsRoute) })
                     }
                     composable<ReceiptsRoute> {
                         ReceiptsScreen(

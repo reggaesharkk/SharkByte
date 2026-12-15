@@ -39,7 +39,7 @@ class ProofBundleTest {
         val vm = StudioViewModel()
         val dir = File("build/proof-test/store").apply { deleteRecursively() }
         vm.attachStore(ReceiptStore(dir))
-        waitFor { !vm.uiState.value.isComputeRunning && !vm.uiState.value.isLucidRunning }
+        waitFor { !vm.uiState.value.isComputeRunning }
 
         for (id in listOf("bell", "phase_rec", "hello", "sparse40", "million")) {
             val before = vm.uiState.value.receipts.size
@@ -56,8 +56,8 @@ class ProofBundleTest {
             waitFor(240_000) { vm.uiState.value.receipts.size > before && !vm.uiState.value.isScaleRunning }
         }
         val receipts = vm.uiState.value.receipts
-        // 5 compute + 2 scale runs by the user, plus the startup Bell and Lucid runs.
-        assertEquals(9, receipts.size)
+        // 5 compute + 2 scale runs by the user, plus the startup Bell run (Lucid no longer runs at startup).
+        assertEquals(8, receipts.size)
 
         // Persistence: user runs are saved, startup runs are not.
         waitFor { ReceiptStore(dir).loadAll().size == 7 }
