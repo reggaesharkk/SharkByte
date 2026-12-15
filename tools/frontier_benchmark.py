@@ -61,6 +61,25 @@ def one_receipt_bundle(src: Path, index: dict, entry: dict, dst: Path) -> Path:
     return dst
 
 
+def bench_index(e: dict) -> int:
+    t = e.get("title") or ""
+    if t.startswith("bench ") and "/" in t.split(" ")[1]:
+        return int(t.split(" ")[1].split("/")[0])
+    return 0
+
+
+def run_numbers(entries: list) -> dict:
+    """Benchmark suites are run back to back; a new run starts when the bench index stops increasing."""
+    out, run, last = {}, 0, None
+    for e in sorted(entries, key=lambda e: (e["timestamp_utc"], bench_index(e))):
+        i = bench_index(e)
+        if last is None or i <= last or i == 0:
+            run += 1
+        out[e["id"]] = run
+        last = i if i else None
+    return out
+
+
 def verification_cost(bundle: Path) -> dict:
     t0 = time.perf_counter()
     p = subprocess.run([sys.executable, "-I", str(VERIFIER), "--bundle", str(bundle), "--json"],
@@ -80,6 +99,7 @@ def main() -> int:
     ap.add_argument("--label", required=True, help="container or phone (kept in separate files)")
     ap.add_argument("--jvm", help="jvm.json from FrontierBenchmarkTest (container only)")
     ap.add_argument("--no-reference", action="store_true", help="skip the Qiskit Aer references")
+    ap.add_argument("--workspace", help="only receipts from this app workspace, e.g. 'Frontier Benchmark'")
     a = ap.parse_args()
     import frontier_crosscheck as cc  # needs numpy, qiskit, qiskit-aer, cirq (requirements-frontier-validation.txt)
 
@@ -89,7 +109,10 @@ def main() -> int:
         index = json.loads((src / "bundle.json").read_text(encoding="utf-8"))
         jvm = {r["record_sha256"]: r for r in json.loads(Path(a.jvm).read_text())["runs"]} if a.jvm else {}
         rows = []
-        for e in index["receipts"]:
+        entries = [e for e in index["receipts"] if not a.workspace or e.get("workspace") == a.workspace]
+        run_of = run_numbers(entries)
+        ref_cache = {}
+        for e in sorted(entries, key=lambda e: (run_of[e["id"]], bench_index(e))):
             rec = json.loads((src / e["dir"] / "receipt.json").read_text(encoding="utf-8"))
             if rec.get("schema") != SCHEMA:
                 continue
@@ -107,7 +130,10 @@ def main() -> int:
                 "amplitudes_queried": len(r["amplitudes"]), "expectations_queried": len(r["expectations"]),
                 "engine_accounted_peak_bytes": rs["accounted_peak_bytes"], "work_complex_madds": rs["work_complex_madds"],
                 "wall_millis_self_reported": rs["wall_millis"], "truncation_bound": er["truncation_bound"],
-                "producer": rec["producer"]["app_version"],
+                "producer": rec["producer"]["app_version"], "run": run_of[e["id"]],
+                "timestamp_utc": rec["timestamp_utc"], "source_sha256": rec["source_sha256"],
+                "result_sha256": hashlib.sha256(json.dumps([rec["result"], rec["error"], rs["final_bonds"],
+                                                           rs["work_complex_madds"]], sort_keys=True).encode()).hexdigest(),
             }
             if rec["record_sha256"] in jvm:
                 j = jvm[rec["record_sha256"]]
@@ -115,7 +141,10 @@ def main() -> int:
                 row["wall_millis_measured_by_test"] = j["wall_millis_measured_by_test"]
             if not a.no_reference:
                 t0 = time.perf_counter()
-                ref = cc.check(e["id"], source, rec)
+                key = (row["source_sha256"], row["result_sha256"])
+                if key not in ref_cache:
+                    ref_cache[key] = cc.check(e["id"], source, rec)
+                ref = ref_cache[key]
                 row["reference"] = ref.get("reference")
                 row["reference_verdict"] = ref.get("verdict")
                 row["reference_disagreement"] = ref.get("checks")
@@ -140,6 +169,7 @@ def main() -> int:
                 "verification": "verify.py --json on a one-receipt bundle in this environment, default replay limits",
             },
             "analysis_environment": {"python": platform.python_version(), "machine": platform.machine()},
+            "runs": max(run_of.values(), default=0), "workspace_filter": a.workspace,
             "jvm": {k: v for k, v in json.loads(Path(a.jvm).read_text()).items() if k != "runs"} if a.jvm else None,
             "rows": rows,
         }
@@ -167,6 +197,8 @@ def markdown(out: dict) -> str:
              "amplitudes and expectations; verification is `verify.py` on that one receipt.", "",
              "| Workload | n | depth | gates (2q / non-Clifford) | outcome | max bond | stored / 2^n | accounted MiB | wall ms | disagreement | verify s | verifier state verdict |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    if out.get("runs", 1) > 1:
+        lines[-2:-2] = summary_lines(out) + ["## Every receipt", ""]
     for r in out["rows"]:
         t = r.get("title") or ""
         name = t.split(" · ")[1] if t.startswith(("bench · ", "bench ")) and len(t.split(" · ")) > 2 else r["circuit"]
@@ -179,6 +211,30 @@ def markdown(out: dict) -> str:
             format(r["stored_complex_numbers"], ","), r["qubits"], mib(r["engine_accounted_peak_bytes"]),
             r["wall_millis_self_reported"], dis(r), r["verification"]["seconds"], verdict))
     return "\n".join(lines) + "\n"
+
+
+def summary_lines(out: dict) -> list:
+    import statistics
+    by = {}
+    for r in out["rows"]:
+        t = r.get("title") or ""
+        name = t.split(" · ")[1] if t.startswith("bench ") and len(t.split(" · ")) > 2 else r["circuit"]
+        by.setdefault(name, []).append(r)
+    runs = out["runs"]
+    lines = ["## Repeat runs", "",
+             "%d runs of the suite. \"Identical\" means every run produced byte-identical results, error record, final "
+             "bonds and work count (timings excluded). Wall times are the engine's own report, in run order." % runs, "",
+             "| Workload | n | outcome | max bond | identical across runs | wall ms per run | median ms |",
+             "|---|---|---|---|---|---|---|"]
+    for name, rs in by.items():
+        rs = sorted(rs, key=lambda r: r["run"])
+        walls = [r["wall_millis_self_reported"] for r in rs]
+        same = len({r["result_sha256"] for r in rs}) == 1
+        outcomes = sorted({r["outcome"] for r in rs})
+        lines.append("| %s | %d | %s | %s | %s | %s | %.1f |" % (
+            name, rs[0]["qubits"], " / ".join(outcomes), "/".join(sorted({str(r["max_bond"]) for r in rs})),
+            "yes (%d)" % len(rs) if same else "**no**", ", ".join("%.1f" % w for w in walls), statistics.median(walls)))
+    return lines + [""]
 
 
 if __name__ == "__main__":

@@ -50,7 +50,8 @@ The sample receipts used by the tests are in `tests/fixtures/frontier-mps-v1/bun
 2. Let the phone cool, close other apps, keep the screen on.
 3. **Frontier Lab → Run all 27 on this phone.** Each workload produces a sealed, hardware-attested receipt. The
    whole suite took about 6 s of engine time in the container; expect longer on a phone. Cancel stops it.
-4. **Evidence → Download all**, and send the zip.
+4. **Evidence → Download all**, and send the zip. (From 0.8.1-alpha, **Download all 27** on the benchmark card exports
+   just that run.)
 5. Analysis (container):
 
    ```bash
