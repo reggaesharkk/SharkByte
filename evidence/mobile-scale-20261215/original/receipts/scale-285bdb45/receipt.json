@@ -1,0 +1,181 @@
+{
+  "schema": "sharkbyte.scale.v1",
+  "mode": "support_scaling_mobile_extension",
+  "timestamp_utc": "2026-12-15T08:48:07Z",
+  "backend": "factored_exact_streaming_cpu",
+  "real_quantum_hardware_used": false,
+  "dense_statevector_allocated": false,
+  "source_sha256": "58a9f851c321f9f026993878a58f5ec0a93f11ace3b1ebef4cb1adf57bc4ad94",
+  "base_source_sha256": "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316",
+  "added_gates": [
+    [
+      "h",
+      14
+    ],
+    [
+      "h",
+      16
+    ],
+    [
+      "h",
+      18
+    ],
+    [
+      "h",
+      20
+    ],
+    [
+      "h",
+      22
+    ],
+    [
+      "h",
+      2
+    ],
+    [
+      "h",
+      6
+    ],
+    [
+      "h",
+      1
+    ],
+    [
+      "h",
+      3
+    ],
+    [
+      "h",
+      5
+    ],
+    [
+      "h",
+      7
+    ],
+    [
+      "h",
+      9
+    ],
+    [
+      "h",
+      11
+    ],
+    [
+      "h",
+      13
+    ],
+    [
+      "h",
+      15
+    ],
+    [
+      "h",
+      17
+    ],
+    [
+      "h",
+      19
+    ]
+  ],
+  "result": {
+    "status": "PASS",
+    "qubits": 40,
+    "gates": 66,
+    "final_active_states": 17179869184,
+    "enumerated_amplitudes": 17179869184,
+    "probability_sum": 0.9999999999999999,
+    "max_uniform_probability_error": 3.618915179919496E-25,
+    "components": [
+      {
+        "qubits": [
+          0,
+          1,
+          12,
+          13,
+          24,
+          30,
+          36
+        ],
+        "support": 64
+      },
+      {
+        "qubits": [
+          2,
+          3,
+          10,
+          11,
+          25,
+          29,
+          37
+        ],
+        "support": 64
+      },
+      {
+        "qubits": [
+          4,
+          5,
+          16,
+          17,
+          26,
+          32,
+          38
+        ],
+        "support": 64
+      },
+      {
+        "qubits": [
+          8,
+          9,
+          20,
+          21,
+          28,
+          34
+        ],
+        "support": 32
+      },
+      {
+        "qubits": [
+          6,
+          7,
+          27,
+          39
+        ],
+        "support": 8
+      },
+      {
+        "qubits": [
+          14,
+          15,
+          31
+        ],
+        "support": 8
+      },
+      {
+        "qubits": [
+          18,
+          19,
+          33
+        ],
+        "support": 8
+      },
+      {
+        "qubits": [
+          22,
+          23,
+          35
+        ],
+        "support": 4
+      }
+    ],
+    "factored_state_sha256": "befb3a407fcf6e004a1809f3692ba740abb9c8f6f331823803d527fb3c4d7dec",
+    "threads": 8,
+    "enumerate_millis": 13680.618078,
+    "total_millis": 13683.062232,
+    "states_per_second": 1.2557816529961607E9,
+    "cross_check": {
+      "method": "brute_force_sparse_evolution_full_register",
+      "note": "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
+    }
+  },
+  "record_sha256": "285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd"
+}
