@@ -1,0 +1,20 @@
+{
+  "schema": "sharkbyte.run.v1",
+  "execution_id": "sb-ea4afee0",
+  "timestamp_utc": "2026-12-15T11:20:06Z",
+  "mode": "classical",
+  "backend": "sharkvm_v2_kotlin",
+  "compiler_version": "0.5-dev-hardening-kt",
+  "source_sha256": "60ccf8d34d9371804f835c0660e7bd870fbf74f77a27923e1277aaec832d3a95",
+  "bytecode_sha256": "7e805dc8252d2f33164f255f66216b0eb6f7220bd759e7b47d88502dd2eb2a45",
+  "result": {
+    "stdout": "1066898250\n749246520\n",
+    "vm_instruction_count": 34500017,
+    "vm_step_limit": 50000000,
+    "peak_frames": 1,
+    "heap_arrays": 0,
+    "heap_elements": 0,
+    "wall_millis": 1914
+  },
+  "record_sha256": "03cd123430f1452921fe1ea172b8dcf9a94363beb56671ad673e9c85dedeee06"
+}

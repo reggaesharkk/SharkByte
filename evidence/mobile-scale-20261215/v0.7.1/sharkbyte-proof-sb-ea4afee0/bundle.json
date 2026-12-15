@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.7.1-alpha",
+    "device": "motorola edge 60 fusion",
+    "android": "17",
+    "cores": 8,
+    "generated_utc": "2026-12-15T11:21:20Z"
+  },
+  "receipts": [
+    {
+      "id": "sb-ea4afee0",
+      "dir": "receipts\/sb-ea4afee0\/",
+      "title": "SharkVM v2 · sb-ea4af",
+      "workspace": "Classical VM",
+      "timestamp_utc": "2026-12-15T11:20:08Z",
+      "schema": "sharkbyte.run.v1",
+      "record_sha256": "03cd123430f1452921fe1ea172b8dcf9a94363beb56671ad673e9c85dedeee06",
+      "has_source": true,
+      "has_attestation": true
+    }
+  ]
+}

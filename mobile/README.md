@@ -70,7 +70,8 @@ until phone results are recorded in `evidence/`.
 
 First result (motorola edge 60 fusion, 2^32 medians): A 4.78 s, B 5.50 s, C 4.60 s, with no heating. The
 slowdown came from the 0.6.1/0.7.0 code, and the current engine recovers it. See
-`evidence/mobile-scale-20261215/engine-benchmark-v0.7.1/`.
+`evidence/mobile-scale-20261215/engine-benchmark-v0.7.1/`. Two hardware-attested 2^34 runs on 0.7.1 then took
+20.18 s and 19.31 s, against 22.8 s on 0.7.0 (`evidence/mobile-scale-20261215/v0.7.1/`).
 
 ## Receipts and proof bundles
 

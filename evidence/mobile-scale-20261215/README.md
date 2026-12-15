@@ -12,6 +12,7 @@ verifiers. The four kinds of claim below are separate: passing one says nothing 
 | [`v0.6.0/`](v0.6.0/) | five later 0.6.0-alpha phone bundles (2^20, 2^20, 2^32, 2^34, 2^34), byte for byte, and [`benchmarks.json`](v0.6.0/benchmarks.json) |
 | [`v0.6.1/`](v0.6.1/) | two 0.6.1-alpha phone bundles (2^20 with cross-check, 2^34) and [`benchmarks.json`](v0.6.1/benchmarks.json) |
 | [`v0.7.0/`](v0.7.0/) | three 0.7.0-alpha bundles with real Android Key Attestation (hardware-attested signer) |
+| [`v0.7.1/`](v0.7.1/) | four 0.7.1-alpha bundles, all hardware-attested; two 2^34 runs at 20.18 s and 19.31 s after the engine fix |
 | [`engine-benchmark-v0.7.1/`](engine-benchmark-v0.7.1/) | on-device A/B/C engine benchmark at 2^32: the 0.7.0 engine was 15% slower than 0.6.0; the current engine recovers it (self-reported, unsigned) |
 | [`hostile-v0.6.0/`](hostile-v0.6.0/) | seven forgeries from the owner's audit of 0.6.0: five now rejected, two documented as undetectable |
 

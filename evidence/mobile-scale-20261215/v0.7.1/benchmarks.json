@@ -1,0 +1,85 @@
+{
+  "note": "All timing fields are self-reported by the device. The attestation shows which app build and kind of device signed each receipt; it does not authenticate the timings.",
+  "runs": [
+    {
+      "bundle": "sharkbyte-proof-scale-845cf46c",
+      "uploaded_zip_sha256": "5a43e910e445cccb1acfbdfb75cfd478fc65858e30ff750f648dcc76fc832098",
+      "record_sha256": "845cf46c677c99776685e2f07abb205dc0ebb254abf37b5b35edb8b91938e59c",
+      "schema": "sharkbyte.scale.v2",
+      "timestamp_utc": "2026-12-15T11:19:14Z",
+      "device_reported": {
+        "app_version": "0.7.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T11:21:16Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      },
+      "enumerated_amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 20180.888617,
+      "amplitudes_per_second": 851293990
+    },
+    {
+      "bundle": "sharkbyte-proof-sb-aab68c7d",
+      "uploaded_zip_sha256": "332e285d5fe0437976dd726c08d67598e7ebcac358c6c51f706dd777e0e5a977",
+      "record_sha256": "f375098b25c32b229cbd3f934d45e4a67c4f17bd0f98bb512473983de11aca6f",
+      "schema": "sharkbyte.frontier30.v1",
+      "timestamp_utc": "2026-12-15T11:19:53Z",
+      "device_reported": {
+        "app_version": "0.7.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T11:21:20Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      }
+    },
+    {
+      "bundle": "sharkbyte-proof-sb-ea4afee0",
+      "uploaded_zip_sha256": "daea1bff393e19e93ec81fe2da3c3a2a60d14d68a57486ae815e60d7e9190e44",
+      "record_sha256": "03cd123430f1452921fe1ea172b8dcf9a94363beb56671ad673e9c85dedeee06",
+      "schema": "sharkbyte.run.v1",
+      "timestamp_utc": "2026-12-15T11:20:06Z",
+      "device_reported": {
+        "app_version": "0.7.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T11:21:20Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      }
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-b46905ab",
+      "uploaded_zip_sha256": "51ca26c7d62326a4437f66801e9fe17ba03cd6707b661b4d5a339d6bcc1021e4",
+      "record_sha256": "b46905ab3acf457cb0f4ddff5b930f1ae080b52488fc9743288b12379dcb2379",
+      "schema": "sharkbyte.scale.v2",
+      "timestamp_utc": "2026-12-15T11:21:08Z",
+      "device_reported": {
+        "app_version": "0.7.1-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T11:21:17Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      },
+      "enumerated_amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 19310.929232,
+      "amplitudes_per_second": 889644873
+    }
+  ]
+}

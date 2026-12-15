@@ -704,9 +704,9 @@ class HardwareAttestation(Workspace):
         self.assertEqual(json.loads(p.stdout), [[True, True, False]] * len(roots), p.stderr)
 
     def test_real_phone_attestations_pass_and_break_when_touched(self):
-        # 0.7.0-alpha bundles from the owner's phone: real Google chains, checked at the receipts' own time.
-        bundles = sorted((EVIDENCE / "v0.7.0").glob("sharkbyte-proof-*"))
-        self.assertEqual(len(bundles), 3)
+        # 0.7.0- and 0.7.1-alpha bundles from the owner's phone: real Google chains, checked at the receipts' own time.
+        bundles = sorted((EVIDENCE / "v0.7.0").glob("sharkbyte-proof-*")) + sorted((EVIDENCE / "v0.7.1").glob("sharkbyte-proof-*"))
+        self.assertEqual(len(bundles), 7)
         for b in bundles:
             for opt in ((), ("-O",), ("-OO",)):
                 code, out = run_json(b, opt=opt)
