@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Run the browser verifier embedded in a SharkByte proof-bundle report.html under Node, with no DOM:
 // it extracts the page's own verifier core and bundle data, so tests exercise the exact shipped code.
-//   node tools/mobile_report_verify.js REPORT.html [--brute] [--frontier]
+//   node tools/mobile_report_verify.js REPORT.html [--brute] [--frontier] [--trust-test-root SHA256]
 //   node tools/mobile_report_verify.js --legacy OLD_REPORT.html DATA_FROM.html
 // --legacy runs the 0.5.0-alpha page's own checkReceipt() (kept only to record what it accepted) on the
 // receipts embedded in DATA_FROM.html.
@@ -10,7 +10,7 @@ const fs = require("fs");
 const vm = require("vm");
 
 const args = process.argv.slice(2);
-const file = args.find(a => !a.startsWith("--"));
+const file = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--trust-test-root");
 if (!file) { console.error("usage: mobile_report_verify.js REPORT.html [--brute] [--frontier]"); process.exit(2); }
 if (args.includes("--legacy")) {
   const [oldPage, dataPage] = args.filter(a => !a.startsWith("--"));
@@ -41,7 +41,10 @@ vm.createContext(ctx);
 vm.runInContext(core + "\n;this.SharkVerify = SharkVerify;", ctx, { filename: "sharkbyte-verifier-core" });
 let out;
 try {
-  out = ctx.SharkVerify.verifyData(data, { brute: args.includes("--brute"), frontier: args.includes("--frontier") });
+  // --trust-test-root SHA256: tests only; adds a synthetic attestation root's key to the pinned roots.
+  const tr = args.indexOf("--trust-test-root"), testRoots = {};
+  if (tr >= 0) testRoots[args[tr + 1]] = "SharkByte TEST root";
+  out = ctx.SharkVerify.verifyData(data, { brute: args.includes("--brute"), frontier: args.includes("--frontier"), testRoots });
 } catch (e) {
   console.log(JSON.stringify({ error: String(e && e.message || e), failed: 1 }));
   process.exit(1);

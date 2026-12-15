@@ -114,7 +114,7 @@ python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitu
       <li><b>State correctness (recomputed):</b> for Scale Lab and quantum receipts, this page and <code>verify.py</code> rebuild the circuit from <code>source.sb</code>, check it is the repository circuit plus exactly the listed gates, re-simulate it with their own code, and compare every recorded count, component, amplitude digest and (schema v2) the enumeration fingerprint. Receipt claims are never used to decide how much work to admit.</li>
       <li><b>Receipt integrity (unkeyed):</b> the seal is a plain SHA-256 of the canonical bytes. It detects edits made without resealing. Anyone can compute a new seal for edited bytes, so the seal alone proves nothing about a result.</li>
       <li><b>Performance (self-reported):</b> timings, throughput and thread counts come from the device. They are checked only for arithmetic consistency, not measured or authenticated.</li>
-      <li><b>Execution provenance (not established):</b> nothing here proves who ran a receipt, on which device, or that the app ran it at all. A receipt computed off-device would pass the same checks.</li>
+      <li><b>Execution provenance:</b> a receipt without a hardware attestation proves nothing about who made it: a receipt computed off-device would pass the same checks. From 0.7.0 the app signs each receipt with a fresh key generated in the phone's secure hardware (Android Key Attestation). A valid attestation shows that key, for the SharkByte Studio app and signing certificate, on a device whose attestation chains to Google's root, signed these exact bytes. It still does not authenticate the computation or the timings.</li>
       <li>All results are CPU simulation. No quantum hardware is used. A 40-qubit label does not mean a dense 2<sup>40</sup> statevector: Scale Lab works because its circuit splits into independent parts, each simulated exactly.</li>
       <li>Classical SharkVM, hybrid and Lucid ODE receipts are seal-checked only. They are not re-executed here.</li>
     </ul>
@@ -125,12 +125,12 @@ python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitu
 <script id="bundle-data" type="application/json">__SHARKBYTE_BUNDLE_DATA__</script>
 <script id="sharkbyte-verifier-core">
 "use strict";
-// SharkByte proof-bundle verifier core for the browser (no DOM, no network). It mirrors verify.py 2.0:
+// SharkByte proof-bundle verifier core for the browser (no DOM, no network). It mirrors verify.py 2.2:
 // strict JSON, closed schemas, exact source and component correspondence, a bit-for-bit factored-state
 // digest, the v2 enumeration fingerprint, and resource admission from independently computed values.
 // Four separate verdicts: receipt integrity, state correctness, performance claims, execution provenance.
 var SharkVerify = (function () {
-  const VERSION = "2.1";
+  const VERSION = "2.2";
   const PRUNE = 1e-30;
   const REPO_BASE_SHA = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316";
   const ADDED_SEQUENCE = [14, 16, 18, 20, 22, 2, 6, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
@@ -770,9 +770,270 @@ var SharkVerify = (function () {
 
   // ------------------------------------------------------------ one embedded receipt
   // entry: { id, receipt (receipt.json text), canonical (sealed bytes as text), source (text or null) }
+  // ------------------------------------------------------------ hardware key attestation (mirrors verify.py)
+  // Android Key Attestation with no platform crypto: DER/X.509, ECDSA P-256/P-384 and RSA PKCS#1 v1.5 in BigInt,
+  // and Google's attestation roots pinned by SHA-256 of their public key.
+  const GOOGLE_ROOTS = {
+    "feb2ea7551ee316ed4bb443c8293b884dbfdea40b603ee3e4f4a897e4580fbae": "Google hardware attestation root (RSA-4096, 2022)",
+    "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec": "Google Key Attestation CA1 (ECDSA P-384, 2025)"
+  };
+  const APP_PACKAGE = "com.sharkbyte.studio";
+  const APP_SIGNING_CERT_SHA256 = ["a5b8cbdd30ce009befaf2b9538a7e4caacd6f2c4d0b113a29e2020b19d2f5b37"];
+  const ATTESTATION_FORMAT = "sharkbyte.android_key_attestation.v1";
+  const KEY_DESCRIPTION_OID = "1.3.6.1.4.1.11129.2.1.17";
+  const LEVELS = { 0: "Software", 1: "TrustedEnvironment", 2: "StrongBox" };
+  const BOOT = { 0: "Verified", 1: "SelfSigned", 2: "Unverified", 3: "Failed" };
+  const utf8 = s => new TextEncoder().encode(s);
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  const eqBytes = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const bigOf = b => b.length ? BigInt("0x" + hex(b)) : 0n;
+  function bytesOf(n, len) { let h = n.toString(16); if (h.length > 2 * len) throw new Invalid("integer too large"); h = h.padStart(2 * len, "0"); const o = new Uint8Array(len); for (let i = 0; i < len; i++) o[i] = parseInt(h.substr(2 * i, 2), 16); return o; }
+  function b64(s) {
+    if (typeof s !== "string" || s.length % 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s)) throw new Invalid("attestation.json: invalid base64");
+    const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", out = [];
+    for (let i = 0; i < s.length; i += 4) {
+      const c = [0, 1, 2, 3].map(j => s[i + j] === "=" ? 0 : A.indexOf(s[i + j]));
+      const v = (c[0] << 18) | (c[1] << 12) | (c[2] << 6) | c[3];
+      out.push((v >> 16) & 255); if (s[i + 2] !== "=") out.push((v >> 8) & 255); if (s[i + 3] !== "=") out.push(v & 255);
+    }
+    return new Uint8Array(out);
+  }
+  function sha256Bytes(msg) {
+    const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len << 3) >>> 0);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < total; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+      for (let i = 16; i < 64; i++) { const a = W[i - 15], b = W[i - 2]; W[i] = (W[i - 16] + (rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3)) + W[i - 7] + (rotr(b, 17) ^ rotr(b, 19) ^ (b >>> 10))) >>> 0; }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+        const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    const o = new Uint8Array(32); const ov = new DataView(o.buffer); H.forEach((x, i) => ov.setUint32(4 * i, x)); return o;
+  }
+  // SHA-384 / SHA-512 (FIPS 180-4) in BigInt: only certificates are hashed with them, so speed does not matter.
+  const K512 = ["428a2f98d728ae22","7137449123ef65cd","b5c0fbcfec4d3b2f","e9b5dba58189dbbc","3956c25bf348b538","59f111f1b605d019","923f82a4af194f9b","ab1c5ed5da6d8118","d807aa98a3030242","12835b0145706fbe","243185be4ee4b28c","550c7dc3d5ffb4e2","72be5d74f27b896f","80deb1fe3b1696b1","9bdc06a725c71235","c19bf174cf692694","e49b69c19ef14ad2","efbe4786384f25e3","0fc19dc68b8cd5b5","240ca1cc77ac9c65","2de92c6f592b0275","4a7484aa6ea6e483","5cb0a9dcbd41fbd4","76f988da831153b5","983e5152ee66dfab","a831c66d2db43210","b00327c898fb213f","bf597fc7beef0ee4","c6e00bf33da88fc2","d5a79147930aa725","06ca6351e003826f","142929670a0e6e70","27b70a8546d22ffc","2e1b21385c26c926","4d2c6dfc5ac42aed","53380d139d95b3df","650a73548baf63de","766a0abb3c77b2a8","81c2c92e47edaee6","92722c851482353b","a2bfe8a14cf10364","a81a664bbc423001","c24b8b70d0f89791","c76c51a30654be30","d192e819d6ef5218","d69906245565a910","f40e35855771202a","106aa07032bbd1b8","19a4c116b8d2d0c8","1e376c085141ab53","2748774cdf8eeb99","34b0bcb5e19b48a8","391c0cb3c5c95a63","4ed8aa4ae3418acb","5b9cca4f7763e373","682e6ff3d6b2b8a3","748f82ee5defb2fc","78a5636f43172f60","84c87814a1f0ab72","8cc702081a6439ec","90befffa23631e28","a4506cebde82bde9","bef9a3f7b2c67915","c67178f2e372532b","ca273eceea26619c","d186b8c721c0c207","eada7dd6cde0eb1e","f57d4f7fee6ed178","06f067aa72176fba","0a637dc5a2c898a6","113f9804bef90dae","1b710b35131c471b","28db77f523047d84","32caab7b40c72493","3c9ebe0a15c9bebc","431d67c49c100d4c","4cc5d4becb3e42b6","597f299cfc657e2a","5fcb6fab3ad6faec","6c44198c4a475817"].map(x => BigInt("0x" + x));
+  function sha512Family(msg, iv, outLen) {
+    const M = (1n << 64n) - 1n, rotr = (x, n) => ((x >> n) | (x << (64n - n))) & M;
+    const len = msg.length, total = Math.ceil((len + 17) / 128) * 128;
+    const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+    const bitLen = BigInt(len) * 8n; for (let i = 0; i < 16; i++) buf[total - 1 - i] = Number((bitLen >> BigInt(8 * i)) & 255n);
+    const H = iv.map(x => BigInt("0x" + x)), W = new Array(80);
+    for (let off = 0; off < total; off += 128) {
+      for (let i = 0; i < 16; i++) W[i] = bigOf(buf.subarray(off + 8 * i, off + 8 * i + 8));
+      for (let i = 16; i < 80; i++) {
+        const a = W[i - 15], b = W[i - 2];
+        W[i] = (W[i - 16] + (rotr(a, 1n) ^ rotr(a, 8n) ^ (a >> 7n)) + W[i - 7] + (rotr(b, 19n) ^ rotr(b, 61n) ^ (b >> 6n))) & M;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 80; i++) {
+        const t1 = (h + (rotr(e, 14n) ^ rotr(e, 18n) ^ rotr(e, 41n)) + ((e & f) ^ (~e & M & g)) + K512[i] + W[i]) & M;
+        const t2 = ((rotr(a, 28n) ^ rotr(a, 34n) ^ rotr(a, 39n)) + ((a & b) ^ (a & c) ^ (b & c))) & M;
+        h = g; g = f; f = e; e = (d + t1) & M; d = c; c = b; b = a; a = (t1 + t2) & M;
+      }
+      [a, b, c, d, e, f, g, h].forEach((x, i) => { H[i] = (H[i] + x) & M; });
+    }
+    const out = new Uint8Array(64); H.forEach((x, i) => out.set(bytesOf(x, 8), 8 * i)); return out.slice(0, outLen);
+  }
+  const HASH = {
+    sha256: m => sha256Bytes(m),
+    sha384: m => sha512Family(m, ["cbbb9d5dc1059ed8","629a292a367cd507","9159015a3070dd17","152fecd8f70e5939","67332667ffc00b31","8eb44a8768581511","db0c2e0d64f98fa7","47b5481dbefa4fa4"], 48),
+    sha512: m => sha512Family(m, ["6a09e667f3bcc908","bb67ae8584caa73b","3c6ef372fe94f82b","a54ff53a5f1d36f1","510e527fade682d1","9b05688c2b3e6c1f","1f83d9abfb41bd6b","5be0cd19137e2179"], 64)
+  };
+
+  function derOne(d, pos) {
+    const start = pos;
+    if (pos + 2 > d.length) throw new Invalid("DER: truncated");
+    const b = d[pos++]; const cls = b >> 6, cons = !!(b & 0x20); let num = b & 0x1f;
+    if (num === 0x1f) { num = 0; let i = 0; for (;; i++) { if (i >= 5 || pos >= d.length) throw new Invalid("DER: bad tag"); const c = d[pos++]; num = num * 128 + (c & 0x7f); if (!(c & 0x80)) break; } }
+    if (pos >= d.length) throw new Invalid("DER: truncated length");
+    let n = d[pos++];
+    if (n & 0x80) {
+      const k = n & 0x7f;
+      if (k === 0 || k > 4 || pos + k > d.length || d[pos] === 0) throw new Invalid("DER: bad length");
+      n = 0; for (let i = 0; i < k; i++) n = n * 256 + d[pos++];
+      if (n < 0x80) throw new Invalid("DER: non-minimal length");
+    }
+    const end = pos + n; if (end > d.length) throw new Invalid("DER: element runs past its container");
+    return [{ cls, cons, num, body: d.subarray(pos, end), raw: d.subarray(start, end) }, end];
+  }
+  function derAll(d) { const out = []; let p = 0; while (p < d.length) { const [e, q] = derOne(d, p); out.push(e); p = q; } return out; }
+  function derExact(d) { const [e, end] = derOne(d, 0); if (end !== d.length) throw new Invalid("DER: trailing bytes"); return e; }
+  const kids = e => { if (!e.cons) throw new Invalid("DER: expected a constructed element"); return derAll(e.body); };
+  function derInt(e) {
+    if (e.cls !== 0 || (e.num !== 2 && e.num !== 10) || !e.body.length) throw new Invalid("DER: expected INTEGER");
+    let v = bigOf(e.body); if (e.body[0] & 0x80) v -= 1n << BigInt(8 * e.body.length); return v;
+  }
+  function derOid(e) {
+    if (e.cls !== 0 || e.num !== 6 || !e.body.length) throw new Invalid("DER: expected OBJECT IDENTIFIER");
+    const parts = []; let v = 0;
+    for (const b of e.body) { v = v * 128 + (b & 0x7f); if (!(b & 0x80)) { parts.push(v); v = 0; } }
+    const first = parts[0] < 40 ? 0 : parts[0] < 80 ? 1 : 2;
+    return [first, parts[0] - 40 * first].concat(parts.slice(1)).join(".");
+  }
+  function derBits(e) { if (e.cls !== 0 || e.num !== 3 || !e.body.length || e.body[0] !== 0) throw new Invalid("DER: expected BIT STRING with no unused bits"); return e.body.subarray(1); }
+  function derOctets(e) { if (e.cls !== 0 || e.num !== 4) throw new Invalid("DER: expected OCTET STRING"); return e.body; }
+  function derTime(e) {   // as YYYYMMDDHHMMSS, comparable as a string
+    let s = String.fromCharCode.apply(null, e.body);
+    if (e.num === 23 && /^\d{12}Z$/.test(s)) s = (Number(s.slice(0, 2)) >= 50 ? "19" : "20") + s;
+    else if (!(e.num === 24 && /^\d{14}Z$/.test(s))) throw new Invalid("X.509: bad time " + s);
+    return s.slice(0, 14);
+  }
+  function parseCert(der) {
+    const cert = kids(derExact(der)); if (cert.length !== 3) throw new Invalid("X.509: certificate must have 3 parts");
+    const tbs = kids(cert[0]); const i = tbs.length && tbs[0].cls === 2 && tbs[0].num === 0 ? 1 : 0;
+    const validity = kids(tbs[i + 3]), spki = tbs[i + 5], alg = kids(kids(spki)[0]), keyOid = derOid(alg[0]), pub = derBits(kids(spki)[1]);
+    let key;
+    if (keyOid === "1.2.840.10045.2.1") key = { kind: "ec", curve: derOid(alg[1]), pub };
+    else if (keyOid === "1.2.840.113549.1.1.1") { const ne = kids(derExact(pub)); key = { kind: "rsa", n: derInt(ne[0]), e: derInt(ne[1]) }; }
+    else key = { kind: "unsupported", oid: keyOid };
+    const ext = {};
+    for (const t of tbs.slice(i + 6)) if (t.cls === 2 && t.num === 3) for (const x of kids(derExact(t.body))) {
+      const p = kids(x), id = derOid(p[0]); if (ext[id]) throw new Invalid("X.509: extension " + id + " repeated"); ext[id] = derOctets(p[p.length - 1]);
+    }
+    return { tbs: cert[0].raw, sigAlg: derOid(kids(cert[1])[0]), sig: derBits(cert[2]), serial: derInt(tbs[i]),
+      issuer: hex(tbs[i + 2].raw), subject: hex(tbs[i + 4].raw), notBefore: derTime(validity[0]), notAfter: derTime(validity[1]),
+      key, spki: spki.raw, ext };
+  }
+  const CURVES = {
+    "1.2.840.10045.3.1.7": { name: "P-256", p: 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn, a: -3n,
+      b: 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn,
+      gx: 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, gy: 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n,
+      n: 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n },
+    "1.3.132.0.34": { name: "P-384", p: 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffffn, a: -3n,
+      b: 0xb3312fa7e23ee7e4988e056be3f82d19181d9c6efe8141120314088f5013875ac656398d8a2ed19d2a85c8edd3ec2aefn,
+      gx: 0xaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7n,
+      gy: 0x3617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5fn,
+      n: 0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973n }
+  };
+  const SIG_ALGS = { "1.2.840.10045.4.3.2": ["ec", "sha256"], "1.2.840.10045.4.3.3": ["ec", "sha384"], "1.2.840.10045.4.3.4": ["ec", "sha512"],
+    "1.2.840.113549.1.1.11": ["rsa", "sha256"], "1.2.840.113549.1.1.12": ["rsa", "sha384"], "1.2.840.113549.1.1.13": ["rsa", "sha512"] };
+  const DIGEST_INFO = { sha256: "3031300d060960864801650304020105000420", sha384: "3041300d060960864801650304020205000430", sha512: "3051300d060960864801650304020305000440" };
+  const mod = (a, m) => { const r = a % m; return r < 0n ? r + m : r; };
+  function modPow(b, e, m) { let r = 1n; b = mod(b, m); while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  const modInv = (a, p) => modPow(a, p - 2n, p);   // p prime
+  function jDouble(P, c) {
+    const [X, Y, Z] = P, p = c.p; if (Y === 0n || Z === 0n) return [0n, 1n, 0n];
+    const S = 4n * X * Y * Y % p, M = mod(3n * X * X + c.a * modPow(Z, 4n, p), p), X2 = mod(M * M - 2n * S, p);
+    return [X2, mod(M * (S - X2) - 8n * modPow(Y, 4n, p), p), 2n * Y * Z % p];
+  }
+  function jAdd(P, Q, c) {
+    const p = c.p; if (P[2] === 0n) return Q; if (Q[2] === 0n) return P;
+    const Z1s = P[2] * P[2] % p, Z2s = Q[2] * Q[2] % p, U1 = P[0] * Z2s % p, U2 = Q[0] * Z1s % p;
+    const S1 = P[1] * Z2s % p * Q[2] % p, S2 = Q[1] * Z1s % p * P[2] % p;
+    if (U1 === U2) return S1 === S2 ? jDouble(P, c) : [0n, 1n, 0n];
+    const H = mod(U2 - U1, p), R = mod(S2 - S1, p), H2 = H * H % p, H3 = H * H2 % p, U1H2 = U1 * H2 % p;
+    const X3 = mod(R * R - H3 - 2n * U1H2, p);
+    return [X3, mod(R * (U1H2 - X3) - S1 * H3, p), H * P[2] % p * Q[2] % p];
+  }
+  function ecPoint(c, d) {
+    const size = (c.p.toString(2).length + 7) >> 3; let x, y;
+    if (d.length === 2 * size + 1 && d[0] === 4) { x = bigOf(d.subarray(1, 1 + size)); y = bigOf(d.subarray(1 + size)); }
+    else if (d.length === size + 1 && (d[0] === 2 || d[0] === 3)) {
+      x = bigOf(d.subarray(1)); y = modPow(mod(x * x * x + c.a * x + c.b, c.p), (c.p + 1n) / 4n, c.p);
+      if (Number(y & 1n) !== d[0] - 2) y = c.p - y;
+    } else throw new Invalid("ECDSA: bad public key encoding");
+    if (x >= c.p || y >= c.p || mod(y * y - (x * x * x + c.a * x + c.b), c.p) !== 0n) throw new Invalid("ECDSA: public key is not on " + c.name);
+    return [x, y, 1n];
+  }
+  function ecdsaVerify(c, pub, digest, sigDer) {
+    const parts = kids(derExact(sigDer)); if (parts.length !== 2) return false;
+    const r = derInt(parts[0]), s = derInt(parts[1]); if (!(r > 0n && r < c.n && s > 0n && s < c.n)) return false;
+    let e = bigOf(digest); const nb = c.n.toString(2).length; if (digest.length * 8 > nb) e >>= BigInt(digest.length * 8 - nb);
+    const w = modInv(s, c.n), u1 = e * w % c.n, u2 = r * w % c.n;
+    const G = [c.gx, c.gy, 1n], Q = ecPoint(c, pub), GQ = jAdd(G, Q, c), tbl = [null, G, Q, GQ];
+    let R = [0n, 1n, 0n];
+    for (let i = Math.max(u1.toString(2).length, u2.toString(2).length) - 1; i >= 0; i--) {
+      R = jDouble(R, c); const bi = BigInt(i), bit = Number((u1 >> bi) & 1n) | (Number((u2 >> bi) & 1n) << 1);
+      if (bit) R = jAdd(R, tbl[bit], c);
+    }
+    if (R[2] === 0n) return false;
+    return R[0] * modInv(R[2] * R[2] % c.p, c.p) % c.p % c.n === r;
+  }
+  function rsaVerify(key, hname, digest, sig) {
+    const k = (key.n.toString(2).length + 7) >> 3;
+    if (sig.length !== k || key.n.toString(2).length < 2048) return false;
+    const s = bigOf(sig); if (s >= key.n) return false;
+    const t = DIGEST_INFO[hname] + hex(digest);
+    return hex(bytesOf(modPow(s, key.e, key.n), k)) === "0001" + "ff".repeat(k - 3 - t.length / 2) + "00" + t;
+  }
+  function signatureOk(key, algOid, msg, sig) {
+    const a = SIG_ALGS[algOid]; if (!a) throw new Invalid("unsupported signature algorithm " + algOid);
+    const digest = HASH[a[1]](msg);
+    if (a[0] === "ec" && key.kind === "ec") { if (!CURVES[key.curve]) throw new Invalid("unsupported curve " + key.curve); return ecdsaVerify(CURVES[key.curve], key.pub, digest, sig); }
+    if (a[0] === "rsa" && key.kind === "rsa") return rsaVerify(key, a[1], digest, sig);
+    throw new Invalid("signature algorithm " + algOid + " does not match a " + key.kind + " key");
+  }
+  function authList(e) {
+    const out = {};
+    for (const it of kids(e)) { if (it.cls !== 2 || !it.cons) throw new Invalid("KeyDescription: malformed authorization list"); if (out[it.num]) throw new Invalid("KeyDescription: tag " + it.num + " repeated"); out[it.num] = derExact(it.body); }
+    return out;
+  }
+  // Returns "google", "weak", "fail" or null (no attestation), adding provenance checks through P.
+  function verifyAttestation(P, entry, rec, record, roots) {
+    if (entry.attestation === null || entry.attestation === undefined) return null;
+    try {
+      if (typeof entry.attestation !== "string") throw new Invalid("attestation must be text");
+      const att = strictParse(entry.attestation, "attestation.json");
+      if (!isObj(att)) throw new Invalid("attestation.json must be an object");
+      exactKeys(att, ["format", "record_sha256", "signed_file", "signature_algorithm", "signature_der_base64", "strongbox_requested", "certificate_chain_der_base64"], [], "attestation.");
+      if (att.format !== ATTESTATION_FORMAT || att.signed_file !== "receipt.canonical.json" || att.signature_algorithm !== "SHA256withECDSA") throw new Invalid("attestation.json: unknown format, signed file or algorithm");
+      if (att.record_sha256 !== record) throw new Invalid("attestation.json names a different record_sha256");
+      const chainB64 = need(att, "certificate_chain_der_base64", "list", "attestation.");
+      if (chainB64.length < 2 || chainB64.length > 10) throw new Invalid("attestation.json: the certificate chain must hold 2 to 10 certificates");
+      const certs = chainB64.map(b => parseCert(b64(b))), sig = b64(need(att, "signature_der_base64", "str", "attestation."));
+      for (let k = 0; k < certs.length - 1; k++) {
+        if (certs[k].issuer !== certs[k + 1].subject) throw new Invalid("certificate " + k + " is not issued by certificate " + (k + 1));
+        if (!signatureOk(certs[k + 1].key, certs[k].sigAlg, certs[k].tbs, certs[k].sig)) throw new Invalid("certificate " + k + ": signature by certificate " + (k + 1) + " does not verify");
+      }
+      const root = certs[certs.length - 1], rootId = hex(sha256Bytes(root.spki));
+      if (!Object.prototype.hasOwnProperty.call(roots, rootId)) throw new Invalid("the chain ends at a root that is not a pinned attestation root (public key " + rootId.slice(0, 16) + "...)");
+      if (root.issuer !== root.subject || !signatureOk(root.key, root.sigAlg, root.tbs, root.sig)) throw new Invalid("the root certificate is not validly self-signed");
+      if (!validTimestamp(rec.timestamp_utc)) throw new Invalid("the receipt has no valid timestamp to check certificate validity against");
+      const when = rec.timestamp_utc.replace(/[-:TZ]/g, "");
+      certs.slice(1).forEach((c, k) => { if (!(c.notBefore <= when && when <= c.notAfter)) throw new Invalid("certificate " + (k + 1) + " was not valid at the receipt's time " + rec.timestamp_utc); });
+      P("PASS", "attestation chain", certs.length + " certificates, each signature verified here, ending at " + roots[rootId] + "; issuing certificates valid at the receipt's time");
+      const leaf = certs[0];
+      if (!leaf.ext[KEY_DESCRIPTION_OID]) throw new Invalid("the leaf certificate has no key attestation extension");
+      if (certs.slice(1).some(c => c.ext[KEY_DESCRIPTION_OID])) throw new Invalid("a certificate above the leaf carries a key attestation extension");
+      const kd = kids(derExact(leaf.ext[KEY_DESCRIPTION_OID])); if (kd.length < 8) throw new Invalid("KeyDescription: too few fields");
+      const level = Number(derInt(kd[1])), sw = authList(kd[6]), hw = authList(kd[7]);
+      if (hex(derOctets(kd[4])) !== record) throw new Invalid("the attestation challenge is not this receipt's record_sha256");
+      if ((level !== 1 && level !== 2) || Number(derInt(kd[3])) !== level) throw new Invalid("the key is not attested by secure hardware (level " + (LEVELS[level] || level) + ")");
+      if (!hw[702] || derInt(hw[702]) !== 0n) throw new Invalid("the key was not generated inside the secure hardware (origin is not GENERATED)");
+      if (!hw[2] || derInt(hw[2]) !== 3n) throw new Invalid("the attested key is not an EC key");
+      if (leaf.key.kind !== "ec" || leaf.key.curve !== "1.2.840.10045.3.1.7") throw new Invalid("the attested key is not P-256");
+      if (!ecdsaVerify(CURVES[leaf.key.curve], leaf.key.pub, sha256Bytes(utf8(entry.canonical)), sig)) throw new Invalid("the signature over receipt.canonical.json does not verify with the attested key");
+      P("PASS", "hardware-attested signature", "the attested key signed receipt.canonical.json (verified here); the key was generated inside " + LEVELS[level] + " for exactly this receipt (attestation challenge = record_sha256)");
+      const weak = [], app = sw[709] || hw[709];
+      if (!app) throw new Invalid("the attestation does not name the app");
+      const ai = kids(derExact(derOctets(app))); if (ai.length !== 2) throw new Invalid("attestationApplicationId: expected package infos and signature digests");
+      const names = Array.from(new Set(kids(ai[0]).map(x => String.fromCharCode.apply(null, derOctets(kids(x)[0]))))).sort();
+      const digests = Array.from(new Set(kids(ai[1]).map(x => hex(derOctets(x)))));
+      if (names.length !== 1 || names[0] !== APP_PACKAGE) throw new Invalid("the attested app is " + (names.join(", ") || "unnamed") + ", not " + APP_PACKAGE);
+      if (digests.length === 1 && APP_SIGNING_CERT_SHA256.indexOf(digests[0]) >= 0) P("PASS", "attested app", APP_PACKAGE + ", signed with the SharkByte Studio signing certificate " + digests[0].slice(0, 16) + "...");
+      else { weak.push("signer"); P("WARN", "attested app", APP_PACKAGE + ", but signed with certificate(s) " + digests.map(d => d.slice(0, 16) + "...").join(", ") + ", not the known SharkByte Studio signing certificate: a different build of the app"); }
+      if (hw[704]) {
+        const rot = kids(hw[704]), locked = rot[1].body.length === 1 && rot[1].body[0] === 0xff, state = BOOT[Number(derInt(rot[2]))] || "unknown";
+        if (locked && state === "Verified") P("PASS", "device boot state", "bootloader locked, verified boot state Verified (attested by " + LEVELS[level] + ")");
+        else { weak.push("boot"); P("WARN", "device boot state", "bootloader " + (locked ? "locked" : "UNLOCKED") + ", verified boot state " + state + ": the operating system that reported the app identity is not verified"); }
+      } else { weak.push("rot"); P("WARN", "device boot state", "the attestation carries no root of trust"); }
+      return weak.length ? "weak" : "google";
+    } catch (e) {
+      P("FAIL", "attestation", (e instanceof Invalid ? "" : "malformed attestation: " + (e && e.name ? e.name + ": " : "")) + String(e && e.message || e));
+      return "fail";
+    }
+  }
   function verifyEntry(entry, opts) {
     opts = opts || {};
-    const checks = [], out = { id: entry.id, checks, rec: null, view: null, scale: null };
+    const checks = [], out = { id: entry.id, checks, rec: null, view: null, scale: null, attested: null };
     const add = (category, status, name, detail) => checks.push({ category, status, name, detail: detail || "" });
     try {
       const rec = strictParse(entry.receipt, "receipt.json");
@@ -787,6 +1048,8 @@ var SharkVerify = (function () {
         add("integrity", "FAIL", "Seal", "receipt.json says something other than the sealed canonical bytes"); return out;
       }
       add("integrity", "PASS", "Seal", "SHA-256(canonical bytes) = record_sha256 = " + record.slice(0, 16) + "…. Unkeyed: shows the receipt was not edited without resealing, nothing more");
+      out.attested = verifyAttestation((st, name, detail) => add("provenance", st, name, detail), entry, rec, record,
+        Object.assign({}, GOOGLE_ROOTS, opts.testRoots || {}));
       const S = (st, name, detail) => add("state", st, name, detail);
       if (Object.prototype.hasOwnProperty.call(rec, "source_sha256")) {
         need(rec, "source_sha256", "hex", "");
@@ -816,7 +1079,13 @@ var SharkVerify = (function () {
     }
     return out;
   }
-  function verdicts(all) {
+  function provenanceVerdict(all, results) {
+    if (all.some(c => c.category === "provenance" && c.status === "FAIL")) return "FAIL";
+    const states = results.map(r => r.attested), good = states.filter(v => v === "google").length, weak = states.filter(v => v === "weak").length;
+    if (!states.length || good + weak === 0) return "NOT ESTABLISHED";
+    return (weak ? "ATTESTED SIGNER WITH WARNINGS" : "HARDWARE-ATTESTED SIGNER") + " (" + (good + weak) + " of " + states.length + " receipts)";
+  }
+  function verdicts(all, results) {
     const v = cat => {
       const cs = all.filter(c => c.category === cat);
       if (cs.some(c => c.status === "FAIL")) return "FAIL";
@@ -825,7 +1094,7 @@ var SharkVerify = (function () {
     const perf = v("performance");
     return { receipt_integrity: v("integrity"), state_correctness: v("state"),
       performance_claims: perf === "FAIL" ? "INCONSISTENT" : perf === "PASS" ? "SELF-REPORTED, CONSISTENT" : "NOT CHECKED",
-      execution_provenance: "NOT ESTABLISHED" };
+      execution_provenance: provenanceVerdict(all, results || []) };
   }
   // data: the embedded bundle JSON as text.
   function verifyData(text, opts) {
@@ -841,10 +1110,13 @@ var SharkVerify = (function () {
     const all = [];
     results.forEach(r => r.checks.forEach(c => all.push(c)));
     all.push({ category: "integrity", status: "INFO", name: "Files", detail: "this page checks the receipts embedded in it; MANIFEST.sha256 and the files beside it are checked by verify.py or sha256sum -c" });
-    all.push({ category: "provenance", status: "INFO", name: "Authenticated execution", detail: "NOT ESTABLISHED: receipts carry no signature or hardware attestation, and every check here can be satisfied by a receipt computed without running the app" });
-    return { version: VERSION, data, results, verdicts: verdicts(all), failed: all.filter(c => c.status === "FAIL").length };
+    const attested = results.filter(r => r.attested === "google" || r.attested === "weak").length;
+    if (attested) all.push({ category: "provenance", status: "INFO", name: "What the attestation shows", detail: "a key generated in the phone's secure hardware, for the app named above, signed these exact receipt bytes. It does not authenticate the computation or the timings: those are as trustworthy as that app build and the device it ran on, and the signing certificate is only as safe as its key. Certificate revocation is checked by verify.py --attestation-status, not by this page" });
+    if (attested < results.length || !results.length) all.push({ category: "provenance", status: "INFO", name: "Authenticated execution", detail: "NOT ESTABLISHED for receipts without a valid attestation: every check here can be satisfied by a receipt computed without running the app" });
+    return { version: VERSION, data, results, verdicts: verdicts(all, results), failed: all.filter(c => c.status === "FAIL").length };
   }
-  return { VERSION, Invalid, strictParse, javaDouble, sha256Hex, parseCircuit, verifyEntry, verifyData, verdicts, bruteForceScale, BRUTE_MAX };
+  return { VERSION, Invalid, strictParse, javaDouble, sha256Hex, parseCircuit, verifyEntry, verifyData, verdicts, bruteForceScale, BRUTE_MAX,
+    parseCert, signatureOk, sha256Bytes, HASH, GOOGLE_ROOTS };
 })();
 if (typeof module !== "undefined") module.exports = SharkVerify;
 </script>
@@ -858,7 +1130,7 @@ const VERDICT_TEXT = {
   receipt_integrity: ["Receipt integrity", "unkeyed SHA-256: detects edits made without resealing"],
   state_correctness: ["State correctness", "recomputed here from source.sb with this page's own simulators"],
   performance_claims: ["Performance claims", "timings are the device's own report, checked only for arithmetic consistency"],
-  execution_provenance: ["Execution provenance", "no signature or attestation: SHA-256 is not proof of execution"]
+  execution_provenance: ["Execution provenance", "who signed the receipt (hardware key attestation), never proof of the computation or its timings"]
 };
 function tiles(rec) {
   const t = [], res = (rec && rec.result) || {}, put = (k, v) => { if (v !== undefined && v !== null && v !== "") t.push([k, v]); };
@@ -932,7 +1204,7 @@ function render(text) {
   const v = document.getElementById("verdict"), failed = out.failed;
   v.className = "verdict" + (failed ? " fail" : "");
   v.innerHTML = '<div class="ring">' + (failed ? "!" : "✓") + '</div><div><div class="big">' + (failed ? failed + " check" + (failed > 1 ? "s" : "") + " failed" : "No check failed") +
-    '</div><div class="vgrid">' + Object.keys(VERDICT_TEXT).map(k => '<div class="vk">' + esc(VERDICT_TEXT[k][0]) + '</div><div class="vv ' + (out.verdicts[k] === "FAIL" || out.verdicts[k] === "INCONSISTENT" ? "bad" : out.verdicts[k] === "PASS" ? "ok" : "") + '">' +
+    '</div><div class="vgrid">' + Object.keys(VERDICT_TEXT).map(k => '<div class="vk">' + esc(VERDICT_TEXT[k][0]) + '</div><div class="vv ' + (out.verdicts[k] === "FAIL" || out.verdicts[k] === "INCONSISTENT" ? "bad" : out.verdicts[k] === "PASS" || /^HARDWARE-ATTESTED/.test(out.verdicts[k]) ? "ok" : "") + '">' +
       esc(out.verdicts[k]) + '</div><div class="vd">' + esc(VERDICT_TEXT[k][1]) + "</div>").join("") + "</div></div>";
   document.getElementById("foot").textContent = "Generated by SharkByte Studio. This page is self-contained: open it offline in any modern browser.";
 }

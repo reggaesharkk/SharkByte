@@ -6,9 +6,9 @@
   "base_receipt": "v0.6.0/sharkbyte-proof-scale-ecc8c2b5",
   "new_verifier": {
     "verify.py": "mobile/android/app/src/main/assets/proof/verify.py",
-    "verify.py_sha256": "83af79da939f01630dc6a675ec837a03b7b8c5e87d151ef032c40e39766bc20b",
-    "report.html_sha256": "0e5a2d553b27e12500f1bf67193dd57a7d9a208fb39d1f8d3ea5a44b52570214",
-    "version": "2.1"
+    "verify.py_sha256": "e9bf2498c10eb33520481d120744ae9b0f37815c4da2d12abd8eee2f976dde5f",
+    "report.html_sha256": "1da94f6ccf6f072898e3a007cdc31d1df8bc43c8aa07e517c3c5d2b2054842c6",
+    "version": "2.2"
   },
   "old_verifier": {
     "version": "2.0",

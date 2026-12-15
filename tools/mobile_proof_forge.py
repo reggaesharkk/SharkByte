@@ -153,6 +153,8 @@ def report_data(bundle_dir):
             "receipt": (d / "receipt.json").read_text(encoding="utf-8"),
             "canonical": (d / "receipt.canonical.json").read_text(encoding="utf-8"),
             "source": src.read_text(encoding="utf-8") if src.is_file() else None,
+            "attestation": (d / "attestation.json").read_text(encoding="utf-8")
+            if (d / "attestation.json").is_file() else None,
         })
     return {"env": index.get("env", {}), "receipts": entries}
 

@@ -25,17 +25,24 @@
 #                          its value is computable without enumerating: it is consistency, not execution.
 #   3. Performance claims  Timings and throughput are self-reported by the device. They are only checked
 #                          for internal consistency. This verifier did not observe the run.
-#   4. Provenance          NOT ESTABLISHED. Receipts carry no signature or hardware attestation. Every
-#                          check above can be satisfied by a receipt computed without running the app.
+#   4. Provenance          Who signed, at most. A receipt with attestation.json (app 0.7.0+) is checked as an
+#                          Android Key Attestation: chain to a pinned Google root, challenge = record_sha256,
+#                          secure-hardware key generated on the device, signature over the canonical bytes,
+#                          app package and signing certificate, verified-boot state. That identifies the
+#                          signing app build and device class; it does not authenticate the computation or
+#                          its timings. Receipts without one: NOT ESTABLISHED, since every check above can
+#                          be satisfied by a receipt computed without running the app.
 #
 # Exit status: 0 when nothing FAILED, 1 when any check failed, 2 for usage errors.
 
 import argparse
+import base64
 import cmath
 import datetime
 import decimal
 from fractions import Fraction
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -43,7 +50,7 @@ import re
 import sys
 import time
 
-VERIFIER_VERSION = "2.1"
+VERIFIER_VERSION = "2.2"
 DESCRIPTION = "Independently verify a SharkByte Studio proof bundle."
 
 PRUNE = 1e-30                      # |amplitude|^2 at or below this is zero (the app's documented rule)
@@ -189,6 +196,8 @@ class Report:
     def __init__(self, color):
         self.color = color
         self.checks = []
+        self.attestation_serials = []
+        self.attested = {}          # receipt id -> "google" | "weak" | "fail" | None
 
     def add(self, category, status, name, detail="", receipt=None):
         self.checks.append({"category": category, "status": status, "name": name, "detail": detail,
@@ -866,6 +875,428 @@ def verify_frontier(rep, rid, receipt, source):
 
 
 # ============================================================================ bundle
+# ============================================================================ hardware key attestation
+# Android Key Attestation, checked with the standard library only: a DER/X.509 reader, ECDSA (P-256, P-384) and
+# RSA PKCS#1 v1.5 signature checks, and Google's attestation roots pinned by SHA-256 of their public key
+# (https://android.googleapis.com/attestation/root, fetched 2026-12-15).
+GOOGLE_ROOT_SPKI_SHA256 = {
+    "feb2ea7551ee316ed4bb443c8293b884dbfdea40b603ee3e4f4a897e4580fbae": "Google hardware attestation root (RSA-4096, 2022)",
+    "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec": "Google Key Attestation CA1 (ECDSA P-384, 2025)",
+}
+APP_PACKAGE = "com.sharkbyte.studio"
+# SHA-256 of the certificate that signs SharkByte Studio Mobile APKs (the owner holds this key).
+APP_SIGNING_CERT_SHA256 = {"a5b8cbdd30ce009befaf2b9538a7e4caacd6f2c4d0b113a29e2020b19d2f5b37"}
+ATTESTATION_FORMAT = "sharkbyte.android_key_attestation.v1"
+KEY_DESCRIPTION_OID = "1.3.6.1.4.1.11129.2.1.17"
+MAX_CHAIN = 10
+SECURITY_LEVELS = {0: "Software", 1: "TrustedEnvironment", 2: "StrongBox"}
+BOOT_STATES = {0: "Verified", 1: "SelfSigned", 2: "Unverified", 3: "Failed"}
+
+
+class Der:
+    """One DER element: tag class, constructed flag, tag number, content bytes and the full encoding."""
+    __slots__ = ("cls", "cons", "num", "body", "raw")
+
+    def __init__(self, cls, cons, num, body, raw):
+        self.cls, self.cons, self.num, self.body, self.raw = cls, cons, num, body, raw
+
+    def kids(self):
+        if not self.cons:
+            raise Invalid("DER: expected a constructed element")
+        return der_all(self.body)
+
+
+def der_one(data, pos=0):
+    start = pos
+    if pos + 2 > len(data):
+        raise Invalid("DER: truncated")
+    b = data[pos]; pos += 1
+    cls, cons, num = b >> 6, bool(b & 0x20), b & 0x1F
+    if num == 0x1F:
+        num = 0
+        for i in range(5):
+            if pos >= len(data):
+                raise Invalid("DER: truncated tag")
+            c = data[pos]; pos += 1
+            num = (num << 7) | (c & 0x7F)
+            if not c & 0x80:
+                break
+        else:
+            raise Invalid("DER: tag number too long")
+    if pos >= len(data):
+        raise Invalid("DER: truncated length")
+    n = data[pos]; pos += 1
+    if n & 0x80:
+        k = n & 0x7F
+        if k == 0 or k > 4 or pos + k > len(data) or data[pos] == 0:
+            raise Invalid("DER: bad length")
+        n = int.from_bytes(data[pos:pos + k], "big"); pos += k
+        if n < 0x80:
+            raise Invalid("DER: non-minimal length")
+    end = pos + n
+    if end > len(data):
+        raise Invalid("DER: element runs past its container")
+    return Der(cls, cons, num, bytes(data[pos:end]), bytes(data[start:end])), end
+
+
+def der_all(data):
+    out, pos = [], 0
+    while pos < len(data):
+        e, pos = der_one(data, pos)
+        out.append(e)
+    return out
+
+
+def der_exact(data):
+    e, end = der_one(data, 0)
+    if end != len(data):
+        raise Invalid("DER: trailing bytes")
+    return e
+
+
+def der_int(e):
+    if e.cls != 0 or e.num not in (2, 10) or not e.body:
+        raise Invalid("DER: expected INTEGER")
+    return int.from_bytes(e.body, "big", signed=True)
+
+
+def der_oid(e):
+    if e.cls != 0 or e.num != 6 or not e.body:
+        raise Invalid("DER: expected OBJECT IDENTIFIER")
+    parts, v = [], 0
+    for b in e.body:
+        v = (v << 7) | (b & 0x7F)
+        if not b & 0x80:
+            parts.append(v); v = 0
+    first = 0 if parts[0] < 40 else (1 if parts[0] < 80 else 2)
+    return ".".join(str(x) for x in [first, parts[0] - 40 * first] + parts[1:])
+
+
+def der_bits(e):
+    if e.cls != 0 or e.num != 3 or not e.body or e.body[0] != 0:
+        raise Invalid("DER: expected BIT STRING with no unused bits")
+    return e.body[1:]
+
+
+def der_octets(e):
+    if e.cls != 0 or e.num != 4:
+        raise Invalid("DER: expected OCTET STRING")
+    return e.body
+
+
+def der_time(e):
+    s = e.body.decode("ascii", "replace")
+    if e.num == 23 and re.match(r"^\d{12}Z$", s):
+        y = int(s[:2]); s = ("19" if y >= 50 else "20") + s
+    elif not (e.num == 24 and re.match(r"^\d{14}Z$", s)):
+        raise Invalid("X.509: bad time %r" % s)
+    return datetime.datetime(int(s[:4]), int(s[4:6]), int(s[6:8]), int(s[8:10]), int(s[10:12]), int(s[12:14]))
+
+
+def parse_cert(der):
+    cert = der_exact(der).kids()
+    if len(cert) != 3:
+        raise Invalid("X.509: certificate must have 3 parts")
+    tbs = cert[0].kids()
+    i = 1 if tbs and tbs[0].cls == 2 and tbs[0].num == 0 else 0
+    serial = der_int(tbs[i]); issuer = tbs[i + 2].raw; validity = tbs[i + 3].kids(); subject = tbs[i + 4].raw
+    spki = tbs[i + 5]
+    alg = spki.kids()[0].kids()
+    key_oid = der_oid(alg[0])
+    pub = der_bits(spki.kids()[1])
+    if key_oid == "1.2.840.10045.2.1":
+        key = ("ec", der_oid(alg[1]), pub)
+    elif key_oid == "1.2.840.113549.1.1.1":
+        n, e = (der_int(x) for x in der_exact(pub).kids())
+        key = ("rsa", n, e)
+    else:
+        key = ("unsupported", key_oid, pub)
+    exts = {}
+    for t in tbs[i + 6:]:
+        if t.cls == 2 and t.num == 3:
+            for x in der_exact(t.body).kids():
+                parts = x.kids()
+                oid = der_oid(parts[0])
+                if oid in exts:
+                    raise Invalid("X.509: extension %s repeated" % oid)
+                exts[oid] = der_octets(parts[-1])
+    return {"tbs": cert[0].raw, "sig_alg": der_oid(cert[1].kids()[0]), "sig": der_bits(cert[2]),
+            "serial": serial, "issuer": issuer, "subject": subject, "not_before": der_time(validity[0]),
+            "not_after": der_time(validity[1]), "key": key, "spki": spki.raw, "ext": exts}
+
+
+# Curve parameters (SEC 2 / FIPS 186-4): p, a, b, Gx, Gy, n.
+CURVES = {
+    "1.2.840.10045.3.1.7": ("P-256",
+        0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff,
+        -3, 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b,
+        0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296,
+        0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5,
+        0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551),
+    "1.3.132.0.34": ("P-384",
+        0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff,
+        -3, 0xb3312fa7e23ee7e4988e056be3f82d19181d9c6efe8141120314088f5013875ac656398d8a2ed19d2a85c8edd3ec2aef,
+        0xaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7,
+        0x3617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5f,
+        0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973),
+}
+HASHES = {"1.2.840.10045.4.3.2": ("ec", "sha256"), "1.2.840.10045.4.3.3": ("ec", "sha384"),
+          "1.2.840.10045.4.3.4": ("ec", "sha512"), "1.2.840.113549.1.1.11": ("rsa", "sha256"),
+          "1.2.840.113549.1.1.12": ("rsa", "sha384"), "1.2.840.113549.1.1.13": ("rsa", "sha512")}
+DIGEST_INFO = {"sha256": bytes.fromhex("3031300d060960864801650304020105000420"),
+               "sha384": bytes.fromhex("3041300d060960864801650304020205000430"),
+               "sha512": bytes.fromhex("3051300d060960864801650304020305000440")}
+
+
+def _jac_double(P, p, a):
+    X, Y, Z = P
+    if Y == 0 or Z == 0:
+        return (0, 1, 0)
+    S = 4 * X * Y * Y % p
+    M = (3 * X * X + a * pow(Z, 4, p)) % p
+    X2 = (M * M - 2 * S) % p
+    return (X2, (M * (S - X2) - 8 * pow(Y, 4, p)) % p, 2 * Y * Z % p)
+
+
+def _jac_add(P, Q, p, a):
+    if P[2] == 0:
+        return Q
+    if Q[2] == 0:
+        return P
+    Z1s, Z2s = P[2] * P[2] % p, Q[2] * Q[2] % p
+    U1, U2 = P[0] * Z2s % p, Q[0] * Z1s % p
+    S1, S2 = P[1] * Z2s * Q[2] % p, Q[1] * Z1s * P[2] % p
+    if U1 == U2:
+        return _jac_double(P, p, a) if S1 == S2 else (0, 1, 0)
+    H, R = (U2 - U1) % p, (S2 - S1) % p
+    H2 = H * H % p; H3 = H * H2 % p; U1H2 = U1 * H2 % p
+    X3 = (R * R - H3 - 2 * U1H2) % p
+    return (X3, (R * (U1H2 - X3) - S1 * H3) % p, H * P[2] * Q[2] % p)
+
+
+def ec_point(curve, data):
+    name, p, a, b, gx, gy, n = curve
+    size = (p.bit_length() + 7) // 8
+    if len(data) == 2 * size + 1 and data[0] == 4:
+        x, y = int.from_bytes(data[1:1 + size], "big"), int.from_bytes(data[1 + size:], "big")
+    elif len(data) == size + 1 and data[0] in (2, 3):
+        x = int.from_bytes(data[1:], "big")
+        y = pow((x * x * x + a * x + b) % p, (p + 1) // 4, p)
+        if y % 2 != data[0] - 2:
+            y = p - y
+    else:
+        raise Invalid("ECDSA: bad public key encoding")
+    if not (0 <= x < p and 0 <= y < p) or (y * y - (x * x * x + a * x + b)) % p:
+        raise Invalid("ECDSA: public key is not on %s" % name)
+    return (x, y, 1)
+
+
+def ecdsa_verify(curve, pub, digest, sig_der):
+    name, p, a, b, gx, gy, n = curve
+    parts = der_exact(sig_der).kids()
+    if len(parts) != 2:
+        return False
+    r, s = der_int(parts[0]), der_int(parts[1])
+    if not (0 < r < n and 0 < s < n):
+        return False
+    e = int.from_bytes(digest, "big")
+    if len(digest) * 8 > n.bit_length():
+        e >>= len(digest) * 8 - n.bit_length()
+    w = pow(s, -1, n)
+    u1, u2 = e * w % n, r * w % n
+    G, Q = (gx, gy, 1), ec_point(curve, pub)
+    GQ = _jac_add(G, Q, p, a)
+    R = (0, 1, 0)
+    for i in range(max(u1.bit_length(), u2.bit_length()) - 1, -1, -1):
+        R = _jac_double(R, p, a)
+        bit = ((u1 >> i) & 1) | (((u2 >> i) & 1) << 1)
+        if bit:
+            R = _jac_add(R, (G, Q, GQ)[bit - 1], p, a)
+    if R[2] == 0:
+        return False
+    x = R[0] * pow(R[2] * R[2] % p, -1, p) % p
+    return x % n == r
+
+
+def rsa_verify(n, e, hash_name, digest, sig):
+    k = (n.bit_length() + 7) // 8
+    if len(sig) != k or n.bit_length() < 2048:
+        return False
+    s = int.from_bytes(sig, "big")
+    if s >= n:
+        return False
+    t = DIGEST_INFO[hash_name] + digest
+    want = b"\x00\x01" + b"\xff" * (k - 3 - len(t)) + b"\x00" + t
+    return hmac.compare_digest(pow(s, e, n).to_bytes(k, "big"), want)
+
+
+def signature_ok(key, alg_oid, message, sig):
+    if alg_oid not in HASHES:
+        raise Invalid("unsupported signature algorithm %s" % alg_oid)
+    kind, hname = HASHES[alg_oid]
+    digest = hashlib.new(hname, message).digest()
+    if kind == "ec" and key[0] == "ec":
+        if key[1] not in CURVES:
+            raise Invalid("unsupported curve %s" % key[1])
+        return ecdsa_verify(CURVES[key[1]], key[2], digest, sig)
+    if kind == "rsa" and key[0] == "rsa":
+        return rsa_verify(key[1], key[2], hname, digest, sig)
+    raise Invalid("signature algorithm %s does not match a %s key" % (alg_oid, key[0]))
+
+
+def auth_list(e):
+    out = {}
+    for item in e.kids():
+        if item.cls != 2 or not item.cons:
+            raise Invalid("KeyDescription: malformed authorization list")
+        if item.num in out:
+            raise Invalid("KeyDescription: tag %d repeated" % item.num)
+        out[item.num] = der_exact(item.body)
+    return out
+
+
+def parse_key_description(data):
+    kd = der_exact(data).kids()
+    if len(kd) < 8:
+        raise Invalid("KeyDescription: too few fields")
+    sw, hw = auth_list(kd[6]), auth_list(kd[7])
+    return {"version": der_int(kd[0]), "attestation_level": der_int(kd[1]), "keymint_level": der_int(kd[3]),
+            "challenge": der_octets(kd[4]), "sw": sw, "hw": hw}
+
+
+def parse_app_id(data):
+    parts = der_exact(data).kids()
+    if len(parts) != 2:
+        raise Invalid("attestationApplicationId: expected package infos and signature digests")
+    pkgs = [(der_octets(x.kids()[0]).decode("utf-8", "replace"), der_int(x.kids()[1])) for x in parts[0].kids()]
+    digests = [der_octets(x).hex() for x in parts[1].kids()]
+    return pkgs, digests
+
+
+def verify_attestation(rep, rid, folder, receipt, canon_bytes, record, trusted_roots):
+    """Checks attestation.json. Returns "google" (valid, Google root, verified device), "weak" (valid but with a
+    reported limitation), None (absent) or "fail"."""
+    path = os.path.join(folder, "attestation.json")
+    P = lambda st, name, detail="": rep.add("provenance", st, name, detail, rid)
+    if not os.path.isfile(path):
+        return None
+    try:
+        att = strict_loads(read_bytes(path, 256 << 10), "attestation.json")
+        if not isinstance(att, dict):
+            raise Invalid("attestation.json must be an object")
+        exact_keys(att, ["format", "record_sha256", "signed_file", "signature_algorithm", "signature_der_base64",
+                         "strongbox_requested", "certificate_chain_der_base64"], [], "attestation.")
+        if att["format"] != ATTESTATION_FORMAT or att["signed_file"] != "receipt.canonical.json" \
+                or att["signature_algorithm"] != "SHA256withECDSA":
+            raise Invalid("attestation.json: unknown format, signed file or algorithm")
+        if att["record_sha256"] != record:
+            raise Invalid("attestation.json names a different record_sha256")
+        chain_b64 = need(att, "certificate_chain_der_base64", "list", "attestation.")
+        if not 2 <= len(chain_b64) <= MAX_CHAIN or not all(isinstance(c, str) for c in chain_b64):
+            raise Invalid("attestation.json: the certificate chain must hold 2 to %d certificates" % MAX_CHAIN)
+        try:
+            chain_der = [base64.b64decode(c, validate=True) for c in chain_b64]
+            sig = base64.b64decode(need(att, "signature_der_base64", "str", "attestation."), validate=True)
+        except (ValueError, TypeError):
+            raise Invalid("attestation.json: invalid base64")
+        certs = [parse_cert(c) for c in chain_der]
+
+        # 1. The chain: every certificate signed by the next, ending at a pinned root.
+        for k in range(len(certs) - 1):
+            if certs[k]["issuer"] != certs[k + 1]["subject"]:
+                raise Invalid("certificate %d is not issued by certificate %d" % (k, k + 1))
+            if not signature_ok(certs[k + 1]["key"], certs[k]["sig_alg"], certs[k]["tbs"], certs[k]["sig"]):
+                raise Invalid("certificate %d: signature by certificate %d does not verify" % (k, k + 1))
+        root = certs[-1]
+        root_id = hashlib.sha256(root["spki"]).hexdigest()
+        if root_id not in trusted_roots:
+            raise Invalid("the chain ends at a root that is not a pinned attestation root (public key %s...)"
+                          % root_id[:16])
+        if root["issuer"] != root["subject"] or not signature_ok(root["key"], root["sig_alg"], root["tbs"], root["sig"]):
+            raise Invalid("the root certificate is not validly self-signed")
+        when = datetime.datetime.strptime(receipt.get("timestamp_utc", ""), "%Y-%m-%dT%H:%M:%SZ") \
+            if valid_timestamp(receipt.get("timestamp_utc")) else None
+        if when is None:
+            raise Invalid("the receipt has no valid timestamp to check certificate validity against")
+        for k, c in enumerate(certs[1:], 1):
+            if not c["not_before"] <= when <= c["not_after"]:
+                raise Invalid("certificate %d was not valid at the receipt's time %s" % (k, receipt["timestamp_utc"]))
+        P("PASS", "attestation chain", "%d certificates, each signature verified here, ending at %s; issuing "
+          "certificates valid at the receipt's time" % (len(certs), trusted_roots[root_id]))
+
+        # 2. The attested key and what the secure hardware says about it.
+        leaf = certs[0]
+        if KEY_DESCRIPTION_OID not in leaf["ext"]:
+            raise Invalid("the leaf certificate has no key attestation extension")
+        if any(KEY_DESCRIPTION_OID in c["ext"] for c in certs[1:]):
+            raise Invalid("a certificate above the leaf carries a key attestation extension")
+        kd = parse_key_description(leaf["ext"][KEY_DESCRIPTION_OID])
+        if kd["challenge"] != bytes.fromhex(record):
+            raise Invalid("the attestation challenge is not this receipt's record_sha256")
+        level = kd["attestation_level"]
+        if level not in (1, 2) or kd["keymint_level"] != level:
+            raise Invalid("the key is not attested by secure hardware (level %s)"
+                          % SECURITY_LEVELS.get(level, level))
+        hw = kd["hw"]
+        if 702 not in hw or der_int(hw[702]) != 0:
+            raise Invalid("the key was not generated inside the secure hardware (origin is not GENERATED)")
+        if 2 not in hw or der_int(hw[2]) != 3:
+            raise Invalid("the attested key is not an EC key")
+        if leaf["key"][0] != "ec" or leaf["key"][1] != "1.2.840.10045.3.1.7":
+            raise Invalid("the attested key is not P-256")
+        if not ecdsa_verify(CURVES[leaf["key"][1]], leaf["key"][2], hashlib.sha256(canon_bytes).digest(), sig):
+            raise Invalid("the signature over receipt.canonical.json does not verify with the attested key")
+        P("PASS", "hardware-attested signature", "the attested key signed receipt.canonical.json (verified here); "
+          "the key was generated inside %s for exactly this receipt (attestation challenge = record_sha256)"
+          % SECURITY_LEVELS[level])
+
+        # 3. Which app, and the device's boot state (both reported by the attestation; see the limits).
+        weak = []
+        app = kd["sw"].get(709) or hw.get(709)
+        if app is None:
+            raise Invalid("the attestation does not name the app")
+        pkgs, digests = parse_app_id(der_octets(app))
+        names = sorted(set(n for n, _ in pkgs))
+        if names != [APP_PACKAGE]:
+            raise Invalid("the attested app is %s, not %s" % (", ".join(names) or "unnamed", APP_PACKAGE))
+        if set(digests) & APP_SIGNING_CERT_SHA256 and len(set(digests)) == 1:
+            P("PASS", "attested app", "%s, signed with the SharkByte Studio signing certificate %s..."
+              % (APP_PACKAGE, digests[0][:16]))
+        else:
+            weak.append("unrecognised signer")
+            P("WARN", "attested app", "%s, but signed with certificate(s) %s, not the known SharkByte Studio "
+              "signing certificate: a different build of the app" % (APP_PACKAGE, ", ".join(d[:16] + "..." for d in digests)))
+        if 704 in hw:
+            rot = hw[704].kids()
+            locked = rot[1].body == b"\xff"
+            state = BOOT_STATES.get(der_int(rot[2]), "unknown")
+            if locked and state == "Verified":
+                P("PASS", "device boot state", "bootloader locked, verified boot state Verified (attested by %s)"
+                  % SECURITY_LEVELS[level])
+            else:
+                weak.append("device not verified")
+                P("WARN", "device boot state", "bootloader %s, verified boot state %s: the operating system that "
+                  "reported the app identity is not verified" % ("locked" if locked else "UNLOCKED", state))
+        else:
+            weak.append("no root of trust")
+            P("WARN", "device boot state", "the attestation carries no root of trust")
+        if 701 in kd["sw"]:
+            created = datetime.datetime(1970, 1, 1) + datetime.timedelta(milliseconds=der_int(kd["sw"][701]))
+            P("INFO", "key created", "%sZ by the device clock (receipt time %s)"
+              % (created.replace(microsecond=0).isoformat(), receipt.get("timestamp_utc")))
+        serials = [format(c["serial"], "x") for c in certs]
+        rep.attestation_serials.extend(serials)
+        if root_id not in GOOGLE_ROOT_SPKI_SHA256:
+            weak.append("non-Google root")
+        return "weak" if weak else "google"
+    except Invalid as e:
+        P("FAIL", "attestation", str(e))
+        return "fail"
+    except (ValueError, IndexError, KeyError, TypeError, OSError) as e:
+        P("FAIL", "attestation", "malformed attestation: %s: %s" % (type(e).__name__, e))
+        return "fail"
+
+
 def safe_path(root, rel):
     if not rel or rel.startswith(("/", "\\")) or "\\" in rel or ":" in rel or any(p in ("", ".", "..") for p in rel.split("/")):
         raise Invalid("unsafe path in manifest: %r" % rel)
@@ -943,6 +1374,11 @@ def verify_receipt_folder(rep, root, entry, brute, brute_max):
         return
     I("PASS", "seal", "SHA-256(canonical bytes) = record_sha256 = %s...; canonical form reproduced byte for byte. "
       "Unkeyed: shows the receipt was not edited without resealing, nothing more" % record[:16])
+    rep.attested[rid] = verify_attestation(rep, rid, folder, receipt, canon_bytes, record, rep.trusted_roots)
+    if entry.get("has_attestation") is True and rep.attested[rid] is None:
+        rep.add("provenance", "FAIL", "attestation", "bundle.json says this receipt is attested but "
+                "attestation.json is missing", rid)
+        rep.attested[rid] = "fail"
 
     src_path = os.path.join(folder, "source.sb")
     source = None
@@ -975,9 +1411,11 @@ def verify_receipt_folder(rep, root, entry, brute, brute_max):
         S("FAIL", "schema", "unknown receipt schema %r" % schema)
 
 
-def verify_bundle(root, brute=False, brute_max=DEFAULT_BRUTE_MAX, color=False, quiet=False):
+def verify_bundle(root, brute=False, brute_max=DEFAULT_BRUTE_MAX, color=False, quiet=False,
+                  attestation_status=None, trusted_roots=None):
     rep = Report(color)
     rep.quiet = quiet
+    rep.trusted_roots = dict(GOOGLE_ROOT_SPKI_SHA256 if trusted_roots is None else trusted_roots)
     check_manifest(rep, root)
     receipts = []
     try:
@@ -1017,9 +1455,31 @@ def verify_bundle(root, brute=False, brute_max=DEFAULT_BRUTE_MAX, color=False, q
             rep.add("state", "FAIL", "receipt rejected", str(err), e["id"])
         except (OSError, CapExceeded, MemoryError, RecursionError) as err:
             rep.add("state", "FAIL", "receipt rejected", "%s: %s" % (type(err).__name__, err), e["id"])
-    rep.add("provenance", "INFO", "authenticated execution",
-            "NOT ESTABLISHED: receipts carry no signature or hardware attestation, and every check above can "
-            "be satisfied by a receipt computed without running the app")
+    if rep.attestation_serials:
+        if attestation_status is None:
+            rep.add("provenance", "INFO", "certificate revocation", "not checked offline: rerun with "
+                    "--attestation-status FILE (from https://android.googleapis.com/attestation/status)")
+        else:
+            entries = attestation_status.get("entries") if isinstance(attestation_status, dict) else None
+            if not isinstance(entries, dict):
+                rep.add("provenance", "FAIL", "certificate revocation", "the status file has no 'entries' object")
+            else:
+                hit = sorted(set(x for x in rep.attestation_serials if x in entries))
+                if hit:
+                    rep.add("provenance", "FAIL", "certificate revocation", "revoked certificate(s): " + ", ".join(hit))
+                else:
+                    rep.add("provenance", "PASS", "certificate revocation", "no certificate in any chain is on the "
+                            "status list (%d entries)" % len(entries))
+    attested = [r for r, v in rep.attested.items() if v in ("google", "weak")]
+    if attested:
+        rep.add("provenance", "INFO", "what the attestation shows",
+                "a key generated in the phone's secure hardware, for the app named above, signed these exact "
+                "receipt bytes. It does not authenticate the computation or the timings: those are as trustworthy "
+                "as that app build and the device it ran on, and the signing certificate is only as safe as its key")
+    if len(attested) < len(rep.attested) or not rep.attested:
+        rep.add("provenance", "INFO", "authenticated execution",
+                "NOT ESTABLISHED for receipts without a valid attestation: every check above can be satisfied by "
+                "a receipt computed without running the app")
     return rep
 
 
@@ -1034,8 +1494,20 @@ def verdicts(rep):
     out = {"receipt_integrity": v("integrity"), "state_correctness": v("state"),
            "performance_claims": "INCONSISTENT" if v("performance") == "FAIL" else
            ("SELF-REPORTED, CONSISTENT" if v("performance") == "PASS" else "NOT CHECKED"),
-           "execution_provenance": "NOT ESTABLISHED"}
+           "execution_provenance": provenance_verdict(rep)}
     return out
+
+
+def provenance_verdict(rep):
+    states = list(rep.attested.values())
+    if any(c["category"] == "provenance" and c["status"] == "FAIL" for c in rep.checks):
+        return "FAIL"
+    good = sum(1 for v in states if v == "google")
+    weak = sum(1 for v in states if v == "weak")
+    if not states or good + weak == 0:
+        return "NOT ESTABLISHED"
+    label = "HARDWARE-ATTESTED SIGNER" if weak == 0 else "ATTESTED SIGNER WITH WARNINGS"
+    return "%s (%d of %d receipts)" % (label, good + weak, len(states))
 
 
 def main(argv=None):
@@ -1045,6 +1517,8 @@ def main(argv=None):
     ap.add_argument("--brute-max", type=int, default=DEFAULT_BRUTE_MAX,
                     help="largest independently computed support to brute-force (default 2^20, at most 2^22)")
     ap.add_argument("--json", action="store_true", help="print a JSON summary instead of text")
+    ap.add_argument("--attestation-status", metavar="FILE",
+                    help="Google's attestation revocation list (https://android.googleapis.com/attestation/status)")
     args = ap.parse_args(argv)
     if not 1 <= args.brute_max <= HARD_BRUTE_MAX:
         ap.error("--brute-max must be between 1 and %d" % HARD_BRUTE_MAX)
@@ -1053,7 +1527,14 @@ def main(argv=None):
         print("%sSharkByte proof bundle verifier %s%s  (independent Python %s, stdlib only)"
               % (BOLD if color else "", VERIFIER_VERSION, RESET if color else "", sys.version.split()[0]))
         print("\nbundle")
-    rep = verify_bundle(os.path.abspath(args.bundle), args.brute, args.brute_max, color, quiet=args.json)
+    status = None
+    if args.attestation_status:
+        try:
+            status = strict_loads(read_bytes(args.attestation_status, 64 << 20), "attestation status")
+        except (Invalid, OSError) as e:
+            ap.error("cannot read --attestation-status: %s" % e)
+    rep = verify_bundle(os.path.abspath(args.bundle), args.brute, args.brute_max, color, quiet=args.json,
+                        attestation_status=status)
     v = verdicts(rep)
     failed = len(rep.failed())
     if args.json:
@@ -1064,8 +1545,10 @@ def main(argv=None):
         print("  receipt integrity     %s   (unkeyed SHA-256: detects edits made without resealing)" % v["receipt_integrity"])
         print("  state correctness     %s   (recomputed independently from source.sb)" % v["state_correctness"])
         print("  performance claims    %s" % v["performance_claims"])
-        print("  execution provenance  %s   (no signature or attestation; SHA-256 is not proof of execution)"
-              % v["execution_provenance"])
+        print("  execution provenance  %s   (%s)" % (v["execution_provenance"],
+              "no valid hardware attestation; SHA-256 is not proof of execution"
+              if v["execution_provenance"] in ("NOT ESTABLISHED", "FAIL") else
+              "who signed, not proof of the computation or its timings"))
         print("\n%s" % ("NO CHECK FAILED" if not failed else "%d CHECK(S) FAILED" % failed))
     return 1 if failed else 0
 

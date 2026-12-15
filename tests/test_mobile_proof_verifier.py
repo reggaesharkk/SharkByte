@@ -50,6 +50,7 @@ def load(name, path):
 
 
 forge = load("mobile_proof_forge", FORGE)
+attest = load("mobile_attestation_fixture", ROOT / "tools/mobile_attestation_fixture.py")
 verify = load("sharkbyte_mobile_verify", VERIFIER)
 
 # case -> (category, check name) of the failure that must be reported
@@ -575,6 +576,138 @@ class PhoneReceiptsV060(Workspace):
                 self.assertEqual(p.returncode, 1)
                 got = [(c["category"], c["name"].lower()) for c in json.loads(p.stdout)["checks"] if c["status"] == "FAIL"]
                 self.assertIn((category, name), got)
+
+
+# Verifies with the synthetic TEST root added to the pinned roots, as a separate interpreter at each -O level.
+TEST_ROOT_RUNNER = (
+    "import importlib.util, sys\n"
+    "verify, root, *args = sys.argv[1:]\n"
+    "spec = importlib.util.spec_from_file_location('v', verify)\n"
+    "v = importlib.util.module_from_spec(spec); spec.loader.exec_module(v)\n"
+    "v.GOOGLE_ROOT_SPKI_SHA256[root] = 'SharkByte TEST root'\n"
+    "sys.exit(v.main(args))\n")
+ATTESTATION_REJECTED = {
+    "wrong-challenge": "the attestation challenge is not this receipt's record_sha256",
+    "signature-other-bytes": "the signature over receipt.canonical.json does not verify",
+    "receipt-edited": "attestation.json names a different record_sha256",
+    "software-level": "not attested by secure hardware",
+    "imported-key": "origin is not GENERATED",
+    "wrong-package": "the attested app is com.example.other",
+    "broken-chain": "certificate 1: signature by certificate 2 does not verify",
+    "expired-intermediate": "certificate 1 was not valid at the receipt's time",
+    "attestation-removed": "attestation.json is missing",
+}
+
+
+class HardwareAttestation(Workspace):
+    """Android Key Attestation over a receipt: synthetic chains to a TEST root (never Google's)."""
+
+    def fixture(self, case):
+        dst = self.tmp / case
+        attest.build(case, dst)
+        return dst
+
+    def run_trusting_test_root(self, bundle, *extra, opt=()):
+        p = subprocess.run([sys.executable, *opt, "-I", "-B", "-c", TEST_ROOT_RUNNER, str(VERIFIER),
+                            attest.TEST_ROOT_SPKI_SHA256, "--bundle", str(bundle), "--json", *map(str, extra)],
+                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+        return p.returncode, json.loads(p.stdout)
+
+    def test_valid_chain_is_a_hardware_attested_signer_at_every_optimization_level(self):
+        for case, level in (("valid", "TrustedEnvironment"), ("strongbox", "StrongBox")):
+            b = self.fixture(case)
+            for opt in ((), ("-O",), ("-OO",)):
+                code, out = self.run_trusting_test_root(b, opt=opt)
+                self.assertEqual(code, 0, (case, opt, failures(out)))
+                self.assertEqual(out["verdicts"]["execution_provenance"], "HARDWARE-ATTESTED SIGNER (1 of 1 receipts)")
+                self.assertEqual(out["verdicts"]["state_correctness"], "PASS")
+                sig = [c["detail"] for c in out["checks"] if c["name"] == "hardware-attested signature"]
+                self.assertIn(level, sig[0])
+                limits = [c["detail"] for c in out["checks"] if c["name"] == "what the attestation shows"]
+                self.assertIn("does not authenticate the computation or the timings", limits[0])
+
+    def test_a_root_that_is_not_pinned_is_rejected(self):
+        code, out = run_json(self.fixture("valid"))
+        self.assertEqual(code, 1)
+        self.assertEqual(out["verdicts"]["execution_provenance"], "FAIL")
+        self.assertIn("not a pinned attestation root", [c["detail"] for c in out["checks"] if c["status"] == "FAIL"][0])
+
+    def test_hostile_attestations_are_rejected(self):
+        for case, reason in ATTESTATION_REJECTED.items():
+            b = self.fixture(case)
+            for opt in ((), ("-OO",)):
+                code, out = self.run_trusting_test_root(b, opt=opt)
+                self.assertEqual(code, 1, (case, opt))
+                self.assertEqual(out["verdicts"]["execution_provenance"], "FAIL", case)
+                details = " | ".join(c["detail"] for c in out["checks"] if c["status"] == "FAIL")
+                self.assertIn(reason, details, case)
+
+    def test_weak_attestations_pass_with_warnings_not_as_attested_signers(self):
+        for case, warning in (("unknown-signer", "not the known SharkByte Studio signing certificate"),
+                              ("unlocked-device", "bootloader UNLOCKED")):
+            code, out = self.run_trusting_test_root(self.fixture(case))
+            self.assertEqual(code, 0, case)
+            self.assertEqual(out["verdicts"]["execution_provenance"], "ATTESTED SIGNER WITH WARNINGS (1 of 1 receipts)")
+            self.assertIn(warning, " | ".join(c["detail"] for c in out["checks"] if c["status"] == "WARN"))
+
+    def test_revocation_list(self):
+        b = self.fixture("valid")
+        revoked = self.tmp / "revoked.json"
+        revoked.write_text(json.dumps({"entries": {"5eed": {"status": "REVOKED", "reason": "KEY_COMPROMISE"}}}))
+        code, out = self.run_trusting_test_root(b, "--attestation-status", revoked)
+        self.assertEqual(code, 1)
+        self.assertIn(("provenance", "certificate revocation"), failures(out))
+        clean = self.tmp / "clean.json"
+        clean.write_text(json.dumps({"entries": {"abcdef": {"status": "REVOKED"}}}))
+        code, out = self.run_trusting_test_root(b, "--attestation-status", clean)
+        self.assertEqual(code, 0, failures(out))
+
+    def test_crypto_against_googles_real_roots(self):
+        # Both pinned roots verify their own self-signatures with this verifier's RSA and P-384 code.
+        for der in (ROOT / "tests/fixtures/android-attestation-roots").glob("*.der"):
+            c = verify.parse_cert(der.read_bytes())
+            self.assertIn(__import__("hashlib").sha256(c["spki"]).hexdigest(), verify.GOOGLE_ROOT_SPKI_SHA256)
+            self.assertTrue(verify.signature_ok(c["key"], c["sig_alg"], c["tbs"], c["sig"]))
+            bad = c["tbs"][:-1] + bytes([c["tbs"][-1] ^ 1])
+            self.assertFalse(verify.signature_ok(c["key"], c["sig_alg"], bad, c["sig"]))
+
+    @unittest.skipUnless(NODE, "node is not installed")
+    def test_browser_core_agrees_on_every_case(self):
+        for case in ["valid", "strongbox", "unknown-signer", "unlocked-device"] + sorted(ATTESTATION_REJECTED):
+            b = self.fixture(case)
+            _, py = self.run_trusting_test_root(b)
+            p = subprocess.run([NODE, str(NODE_RUNNER), str(b / "report.html"), "--trust-test-root",
+                                attest.TEST_ROOT_SPKI_SHA256], capture_output=True, text=True, encoding="utf-8", timeout=300)
+            js = json.loads(p.stdout)
+            want = py["verdicts"]["execution_provenance"]
+            if case == "attestation-removed":
+                want = "NOT ESTABLISHED"     # the page sees only the embedded data, not bundle.json: a downgrade, never a claim
+            self.assertEqual(js["verdicts"]["execution_provenance"], want, case)
+        p = subprocess.run([NODE, str(NODE_RUNNER), str(self.fixture("valid") / "report.html")],
+                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+        self.assertEqual(json.loads(p.stdout)["verdicts"]["execution_provenance"], "FAIL")
+
+    @unittest.skipUnless(NODE, "node is not installed")
+    def test_browser_crypto_against_googles_real_roots(self):
+        script = (
+            "const fs=require('fs'),vm=require('vm');const h=fs.readFileSync(process.argv[1],'utf8');"
+            "const core=/<script id=\"sharkbyte-verifier-core\">([\\s\\S]*?)<\\/script>/.exec(h)[1];"
+            "const ctx={TextEncoder,console};vm.createContext(ctx);vm.runInContext(core+';this.V=SharkVerify;',ctx);"
+            "const out=process.argv.slice(2).map(f=>{const d=new Uint8Array(fs.readFileSync(f));const c=ctx.V.parseCert(d);"
+            "const id=Array.from(ctx.V.sha256Bytes(c.spki),x=>x.toString(16).padStart(2,'0')).join('');"
+            "const bad=c.tbs.slice();bad[bad.length-1]^=1;"
+            "return [id in ctx.V.GOOGLE_ROOTS, ctx.V.signatureOk(c.key,c.sigAlg,c.tbs,c.sig), ctx.V.signatureOk(c.key,c.sigAlg,bad,c.sig)];});"
+            "console.log(JSON.stringify(out));")
+        roots = sorted((ROOT / "tests/fixtures/android-attestation-roots").glob("*.der"))
+        p = subprocess.run([NODE, "-e", script, str(REPORT), *map(str, roots)], capture_output=True, text=True,
+                           encoding="utf-8", timeout=120)
+        self.assertEqual(json.loads(p.stdout), [[True, True, False]] * len(roots), p.stderr)
+
+    def test_unattested_receipts_keep_provenance_not_established(self):
+        for b in [ORIGINAL] + V060_BUNDLES:
+            code, out = run_json(b)
+            self.assertEqual(code, 0)
+            self.assertEqual(out["verdicts"]["execution_provenance"], "NOT ESTABLISHED")
 
 
 class StrictParsing(unittest.TestCase):
