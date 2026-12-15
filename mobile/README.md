@@ -41,7 +41,10 @@ Scale Lab state from `source.sb` instead of trusting receipt fields. They report
 From 0.6.0-alpha, Scale Lab receipts use schema `sharkbyte.scale.v2`, which adds an enumeration
 fingerprint over every signed complex amplitude and the work partition. See
 [`evidence/mobile-scale-20261215/README.md`](../evidence/mobile-scale-20261215/README.md) for the 2^34
-phone receipt and the forgeries the 0.5.0 verifiers accepted.
+phone receipt and the forgeries the 0.5.0 verifiers accepted, and
+[`v0.6.0/`](../evidence/mobile-scale-20261215/v0.6.0/README.md) for five 0.6.0 phone receipts. The
+fingerprint catches any single wrong amplitude, but errors can cancel and the value can be computed
+without enumerating: it is a consistency check, not proof that the enumeration ran.
 
 ```bash
 python3 app/src/main/assets/proof/verify.py --bundle PATH/TO/UNZIPPED/BUNDLE [--brute] [--json]

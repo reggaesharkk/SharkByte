@@ -9,6 +9,8 @@ verifiers. The four kinds of claim below are separate: passing one says nothing 
 |---|---|
 | [`original/`](original/) | the exported bundle, byte for byte (`original/bundle/`), and its [provenance note](original/PROVENANCE.md) |
 | [`hostile/`](hostile/) | 13 resealed forgeries, what each verifier did with them, and [`results.json`](hostile/results.json) |
+| [`v0.6.0/`](v0.6.0/) | five later 0.6.0-alpha phone bundles (2^20, 2^20, 2^32, 2^34, 2^34), byte for byte, and [`benchmarks.json`](v0.6.0/benchmarks.json) |
+| [`hostile-v0.6.0/`](hostile-v0.6.0/) | seven forgeries from the owner's audit of 0.6.0: five now rejected, two documented as undetectable |
 
 ## The run
 
@@ -36,8 +38,15 @@ establish that the phone enumerated all 2^34 amplitudes: a v1 receipt has no per
 Receipts from 0.6.0-alpha (schema `sharkbyte.scale.v2`) add an enumeration fingerprint. It is a
 phase-weighted sum over every enumerated (index, signed complex amplitude) pair, which a verifier
 recomputes as a product over components. One omitted, duplicated, misplaced or sign-flipped amplitude
-moves it by about 1/√N, far above the 1e-9 tolerance. A verifier can still only check that the reported
-sum is correct; it cannot see how the device produced it.
+moves it by at least 1/√N, far above the 1e-9 tolerance. It is one linear functional, though: several
+errors can cancel exactly, and its correct value can be computed without enumerating. It shows that a
+reported enumeration is consistent with the exact state, not that one ran (see
+[`hostile-v0.6.0/`](hostile-v0.6.0/), cases 19–20).
+
+Verifiers 2.1 also recompute the work partition from ScaleEngine's rule for the recomputed components
+and the reported thread count, and require the receipt's partition to match exactly. The device's own
+probability sum and maximum error are labelled self-reported threshold compliance. The verifiers report
+their own exact values (rational arithmetic) beside them.
 
 ## 2. Observed performance: self-reported, consistent
 
@@ -65,8 +74,9 @@ with any device name in `bundle.json`, passes every check above. SHA-256 is not 
 
 | Verifier | Where | Status |
 |---|---|---|
-| `verify.py` 2.0 | `mobile/android/app/src/main/assets/proof/verify.py` (shipped in 0.6.0 bundles) | rejects all 13 forgeries; runs under `python`, `-O`, `-OO` |
-| `report.html` core 2.0 | `<script id="sharkbyte-verifier-core">` in `mobile/android/app/src/main/assets/proof/report.html` | rejects all 13; run it headless with `node tools/mobile_report_verify.js PAGE.html` |
+| `verify.py` 2.1 | `mobile/android/app/src/main/assets/proof/verify.py` | rejects all 13 forgeries and cases 14–18; runs under `python`, `-O`, `-OO` |
+| `report.html` core 2.1 | `<script id="sharkbyte-verifier-core">` in `mobile/android/app/src/main/assets/proof/report.html` | rejects the same cases; run it headless with `node tools/mobile_report_verify.js PAGE.html` |
+| 2.0 (shipped in 0.6.0 bundles) | `v0.6.0/*/` | accepts cases 14–20 (see `hostile-v0.6.0/README.md`) |
 | 0.5.0 `verify.py` / `report.html` | `original/bundle/` | kept for the record only: they accept forgeries (see `hostile/README.md`) |
 
 Brute-force full-register simulation is admitted only from the support recomputed from the source
