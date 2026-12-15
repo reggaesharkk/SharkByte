@@ -68,6 +68,10 @@ battery temperature and thermal status around every run and checks that all runs
 probability sums and fingerprints. Its timings are self-reported, make no receipt, and are not a claim
 until phone results are recorded in `evidence/`.
 
+First result (motorola edge 60 fusion, 2^32 medians): A 4.78 s, B 5.50 s, C 4.60 s, with no heating. The
+slowdown came from the 0.6.1/0.7.0 code, and the current engine recovers it. See
+`evidence/mobile-scale-20261215/engine-benchmark-v0.7.1/`.
+
 ## Receipts and proof bundles
 
 Each run produces a receipt sealed with an unkeyed SHA-256. A proof bundle (Receipts → Download) holds

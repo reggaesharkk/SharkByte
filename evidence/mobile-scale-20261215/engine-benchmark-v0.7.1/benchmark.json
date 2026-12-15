@@ -1,0 +1,25 @@
+{
+  "schema": "sharkbyte.engine_benchmark.v1",
+  "app_version": "0.7.1-alpha",
+  "device_reported": "motorola motorola edge 60 fusion",
+  "bits": 32,
+  "threads": 8,
+  "identical_arithmetic": true,
+  "note": "Self-reported timings; A = 0.6.0 engine, B = 0.7.0 engine, C = current engine.",
+  "median_enumerate_millis": {
+    "A": 4776.977,
+    "B": 5497.981232,
+    "C": 4598.603615
+  },
+  "runs": [
+    {"variant": "A", "round": 1, "enumerate_millis": 4959.373, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "B", "round": 1, "enumerate_millis": 5754.755308, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "C", "round": 1, "enumerate_millis": 6852.163693, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "B", "round": 2, "enumerate_millis": 5497.981232, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "C", "round": 2, "enumerate_millis": 4591.590078, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "A", "round": 2, "enumerate_millis": 4698.015385, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "C", "round": 3, "enumerate_millis": 4598.603615, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "A", "round": 3, "enumerate_millis": 4776.977, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7},
+    {"variant": "B", "round": 3, "enumerate_millis": 5438.062539, "thermal_status_before": 0, "thermal_status_after": 0, "battery_temp_c_before": 26.7, "battery_temp_c_after": 26.7}
+  ]
+}
