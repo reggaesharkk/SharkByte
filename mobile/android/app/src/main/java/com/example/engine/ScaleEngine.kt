@@ -173,13 +173,36 @@ object ScaleEngine {
     data class Fingerprint(val count: Long, val sumRe: Double, val sumIm: Double,
                            val analyticRe: Double, val analyticIm: Double, val tolerance: Double, val passed: Boolean)
 
-    data class Partition(val chunks: Long, val innerSize: Int, val outerCount: Long)
+    /**
+     * The work partition. Outer index o decodes to one support index per [outerComponents] entry, least
+     * significant first (idx_k = (o / prod_{m<k} size_m) mod size_k); inner index j = i * size_b + j_b over the
+     * [innerComponents] (a, b). Chunk c covers outer indices [outerCount*c/chunks, outerCount*(c+1)/chunks).
+     */
+    data class Partition(val chunks: Long, val innerSize: Int, val outerCount: Long,
+                         val outerComponents: List<List<Int>> = emptyList(),
+                         val innerComponents: List<List<Int>> = emptyList(),
+                         /** Local basis index of each support entry, per component, in the same order. */
+                         val outerSupports: List<List<Int>> = emptyList(),
+                         val innerSupports: List<List<Int>> = emptyList())
+
+    /** Test hook: sees every enumerated (outer, inner, signed complex amplitude), from any worker thread. */
+    fun interface AmplitudeTrace { fun visit(outer: Long, inner: Int, re: Double, im: Double) }
+
+    private val runLock = java.util.concurrent.locks.ReentrantLock()
 
     private class Comp(val qubits: IntArray, val dense: DoubleArray /* interleaved re,im of 2^k */,
                        val support: IntArray /* local indices with nonzero amplitude */)
 
+    /** One run at a time: runs share the worker pool, so a second caller waits for the first to finish. */
     fun run(bits: Int, crossCheck: Boolean, monitor: Monitor = Monitor(),
-            threads: Int = Runtime.getRuntime().availableProcessors().coerceIn(1, 16)): Result {
+            threads: Int = Runtime.getRuntime().availableProcessors().coerceIn(1, 16),
+            trace: AmplitudeTrace? = null): Result {
+        runLock.lockInterruptibly()
+        try { return runLocked(bits, crossCheck, monitor, threads, trace) } finally { runLock.unlock() }
+    }
+
+    private fun runLocked(bits: Int, crossCheck: Boolean, monitor: Monitor, threads: Int, trace: AmplitudeTrace?): Result {
+        require(threads in 1..256) { "threads must be 1..256" }
         val t0 = System.nanoTime()
         val source = sourceFor(bits)
         val circuit = QuantumEngine.parseCircuit(source, QuantumEngine.MAX_FRONTIER_QUBITS)
@@ -261,8 +284,15 @@ object ScaleEngine {
         val pool = pool(threads)
         val partials: List<DoubleArray>
         val futures = ArrayList<java.util.concurrent.Future<DoubleArray>>(chunks.toInt())
+        val active = java.util.concurrent.atomic.AtomicInteger(0)
+        val stopped = java.util.concurrent.atomic.AtomicBoolean(false)
         try {
             for (c in 0 until chunks) futures += pool.submit(Callable {
+                active.incrementAndGet()
+                try {
+                    // A chunk that starts after run() began stopping does no work: either the wait below sees it
+                    // in [active], or it sees [stopped] here (both are sequentially consistent atomics).
+                    if (stopped.get()) throw Cancelled()
                     val from = outerCount * c / chunks
                     val to = outerCount * (c + 1) / chunks
                     var sum = 0.0; var comp = 0.0; var maxErr = 0.0; var count = 0L
@@ -292,6 +322,7 @@ object ScaleEngine {
                             if (e > maxErr) maxErr = e
                             sr += innerWr[j] * xr - innerWi[j] * xi
                             si += innerWr[j] * xi + innerWi[j] * xr
+                            if (trace != null) trace.visit(o, j, xr, xi)
                         }
                         count += innerSize
                         val t = sum + local
@@ -305,6 +336,7 @@ object ScaleEngine {
                     }
                     monitor.done.addAndGet(pending * innerSize)
                     doubleArrayOf(sum, comp, maxErr, count.toDouble(), fr + frC, fi + fiC, (to - from).toDouble())
+                } finally { active.decrementAndGet() }
                 })
             partials = futures.map { it.get() }
         } catch (e: java.util.concurrent.ExecutionException) {
@@ -313,8 +345,12 @@ object ScaleEngine {
             Thread.currentThread().interrupt()
             throw Cancelled()
         } finally {
-            // On cancel or failure no chunk keeps running in the shared pool after run() returns.
+            // On cancel or failure no chunk keeps running after run() returns: cancel every chunk (a chunk that
+            // has not started never starts), then wait for the ones already running to observe the
+            // cancellation, which they check before every outer index.
+            stopped.set(true)
             for (f in futures) f.cancel(true)
+            while (active.get() > 0) Thread.onSpinWait()
         }
         // Deterministic combination in chunk order (Neumaier).
         var total = 0.0; var totalC = 0.0; var maxErr = 0.0; var enumerated = 0L
@@ -392,7 +428,9 @@ object ScaleEngine {
             sourceSha256 = HashUtil.sha256Hex(source),
             factoredStateSha256 = factoredDigest(comps),
             fingerprint = Fingerprint(enumerated, fpRe, fpIm, analyticRe, analyticIm, FINGERPRINT_TOLERANCE, fpOk),
-            partition = Partition(chunks, innerSize, outerCount)
+            partition = Partition(chunks, innerSize, outerCount,
+                outerComps.map { it.qubits.toList() }, innerComps.map { it.qubits.toList() },
+                outerComps.map { it.support.toList() }, innerComps.map { it.support.toList() })
         )
     }
 

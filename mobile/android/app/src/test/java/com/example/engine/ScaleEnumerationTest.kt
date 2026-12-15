@@ -83,8 +83,55 @@ class ScaleEnumerationTest {
         }
     }
 
+    /** Global basis index of (outer, inner) from the partition the engine reports. */
+    private fun globalIndex(p: ScaleEngine.Partition, outer: Long, inner: Int): Long {
+        var key = 0L
+        fun place(qs: List<Int>, local: Int) { for (b in qs.indices) if ((local shr b) and 1 == 1) key = key or (1L shl qs[b]) }
+        var r = outer
+        for (k in p.outerComponents.indices) {
+            val size = p.outerSupports[k].size
+            place(p.outerComponents[k], p.outerSupports[k][(r % size).toInt()]); r /= size
+        }
+        assertEquals("outer index $outer decodes completely", 0L, r)
+        when (p.innerComponents.size) {
+            1 -> place(p.innerComponents[0], p.innerSupports[0][inner])
+            2 -> {
+                val sb = p.innerSupports[1].size
+                place(p.innerComponents[0], p.innerSupports[0][inner / sb]); place(p.innerComponents[1], p.innerSupports[1][inner % sb])
+            }
+        }
+        return key
+    }
+
     @Test
-    fun cancellationStopsEveryWorkerAndThePoolIsReusable() {
+    fun theRealLoopVisitsEveryBasisIndexOnceWithItsSignedAmplitude() {
+        for (bits in listOf(17, 19, 20)) {
+            val circuit = QuantumEngine.parseCircuit(ScaleEngine.sourceFor(bits), QuantumEngine.MAX_FRONTIER_QUBITS)
+            var st = SparseState.basis(0L)
+            for (g in circuit.gates) st = SparseState.apply(st, g, 1 shl bits, circuit.qubits)
+            val brute = HashMap<Long, DoubleArray>(st.size * 2)
+            st.forEach { k, r, i -> brute[k] = doubleArrayOf(r, i) }
+            for (threads in listOf(1, 3, 8)) {
+                val seen = java.util.concurrent.ConcurrentHashMap<Long, Long>(1 shl (bits + 1))
+                val raw = java.util.concurrent.ConcurrentLinkedQueue<DoubleArray>()
+                val r = ScaleEngine.run(bits, crossCheck = false, threads = threads,
+                    trace = { o, j, re, im -> raw.add(doubleArrayOf(o.toDouble(), j.toDouble(), re, im)) })
+                var worst = 0.0
+                for (e in raw) {
+                    val key = globalIndex(r.partition, e[0].toLong(), e[1].toInt())
+                    assertEquals("basis index $key visited twice", null, seen.putIfAbsent(key, 1L))
+                    val b = brute[key] ?: throw AssertionError("visited index $key is not populated")
+                    worst = maxOf(worst, kotlin.math.hypot(e[2] - b[0], e[3] - b[1]))
+                }
+                assertEquals("2^$bits/$threads threads: every populated index visited", brute.size, seen.size)
+                assertEquals(r.states, raw.size.toLong())
+                assertTrue("2^$bits/$threads: max signed amplitude delta $worst", worst <= 1e-15)
+            }
+        }
+    }
+
+    @Test
+    fun cancellationStopsEveryWorkerBeforeRunReturns() {
         val m = ScaleEngine.Monitor()
         val canceller = Thread {
             while (m.done.get() < 50_000_000L) Thread.sleep(1)
@@ -96,14 +143,53 @@ class ScaleEnumerationTest {
             ScaleEngine.run(34, crossCheck = false, monitor = m, threads = 4)
             fail("expected Cancelled")
         } catch (e: ScaleEngine.Cancelled) { }
-        canceller.join()
+        // Read immediately: run() only returns once every started chunk has stopped.
         val stoppedAt = m.done.get()
-        Thread.sleep(200)
+        canceller.join()
+        Thread.sleep(300)
         assertEquals("no chunk kept running after cancellation", stoppedAt, m.done.get())
         assertTrue(stoppedAt < (1L shl 34))
         println("cancelled 2^34 after ${"%,d".format(stoppedAt)} amplitudes in ${(System.nanoTime() - t0) / 1_000_000} ms")
         val after = ScaleEngine.run(20, crossCheck = false, threads = 4)
         assertTrue(after.passed)
+    }
+
+    @Test
+    fun aFailingTraceStopsTheRunAndLeavesNoWork() {
+        val m = ScaleEngine.Monitor()
+        val calls = java.util.concurrent.atomic.AtomicLong()
+        try {
+            ScaleEngine.run(26, crossCheck = false, monitor = m, threads = 4,
+                trace = { _, _, _, _ -> if (calls.incrementAndGet() == 1_000_000L) throw IllegalStateException("boom") })
+            fail("expected the trace failure")
+        } catch (e: IllegalStateException) { assertEquals("boom", e.message) }
+        val after = calls.get()
+        Thread.sleep(300)
+        assertEquals("no chunk kept running after a failure", after, calls.get())
+    }
+
+    @Test
+    fun concurrentRunsAreSerializedAndBothCorrect() {
+        val results = java.util.concurrent.ConcurrentLinkedQueue<ScaleEngine.Result>()
+        val errors = java.util.concurrent.ConcurrentLinkedQueue<Throwable>()
+        val ts = listOf(2, 4, 3).map { n -> Thread { try { results.add(ScaleEngine.run(23, crossCheck = false, threads = n)) } catch (t: Throwable) { errors.add(t) } } }
+        ts.forEach { it.start() }; ts.forEach { it.join() }
+        assertTrue("errors: $errors", errors.isEmpty())
+        assertEquals(3, results.size)
+        assertTrue(results.all { it.passed && it.enumerated == 1L shl 23 })
+    }
+
+    @Test
+    fun partitionRuleMatchesTheOwnersPhoneReceipts() {
+        // Five Edge 60 Fusion receipts (8 threads): 2^20 -> 256 x 4096 x 256, 2^32 -> 256 x 1048576 x 4096,
+        // 2^34 -> 256 x 4194304 x 4096. The rule is computed before enumeration, so check it on small runs and
+        // 2^34 uses the same 64 x 64 inner table (checked against those receipts by verify.py).
+        val r20 = ScaleEngine.run(20, crossCheck = false, threads = 8)
+        assertEquals(ScaleEngine.Partition(256, 256, 4096), r20.partition.copy(outerComponents = emptyList(),
+            innerComponents = emptyList(), outerSupports = emptyList(), innerSupports = emptyList()))
+        val r32 = ScaleEngine.run(32, crossCheck = false, threads = 8).partition
+        assertEquals(Triple(256L, 4096, 1_048_576L), Triple(r32.chunks, r32.innerSize, r32.outerCount))
+        assertEquals(listOf(64, 64), r32.innerSupports.map { it.size })
     }
 
     @Test
