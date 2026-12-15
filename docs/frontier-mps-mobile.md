@@ -195,8 +195,10 @@ and `phone-vs-container.md`; receipts: `benchmark/phone-bundle/`. Times are the 
 - **Reference:** 92 phone receipts compared with Qiskit Aer, all AGREE; 16 were stops with nothing to compare.
 - **Verification:** `verify.py` on all 150 receipts of the phone export (benchmark and earlier runs) fails no
   check under `python`, `-O` and `-OO`. At its default replay cap (bond 32) the eight depth-12 and depth-14
-  explore receipts stay PARTIAL; replayed at bond 64, a depth-12 receipt agrees (amplitudes within 2.6e-18, 496 s); the
-  depth-14 explore replay at bond 64 had not finished when this was written.
+  explore receipts stay PARTIAL; replayed at bond 64, a depth-12 receipt agrees (amplitudes within 2.6e-18, 496 s;
+  the other three are byte-identical). The depth-14 explore receipts stay PARTIAL even at bond 64: the
+  verifier replays the untruncated circuit, which needs bond 122, so this truncated phone result has only the
+  Qiskit Aer comparison behind it.
   The browser core (`report.html`) also fails no check; it replays only up to 12 qubits, so 44 receipts stay
   PARTIAL there.
 
