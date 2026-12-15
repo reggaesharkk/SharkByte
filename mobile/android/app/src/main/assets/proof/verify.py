@@ -477,6 +477,12 @@ def verify_scale(rep, rid, receipt, source, brute, brute_max):
                     ("factored_state_sha256", "hex"), ("threads", "int"), ("enumerate_millis", "num"),
                     ("total_millis", "num"), ("states_per_second", "num")):
         need(res, k, kind, "result.")
+    if v2:
+        prod = need(receipt, "producer", "dict", "")
+        exact_keys(prod, ["app", "version", "engine"], [], "producer.")
+        for k in ("app", "version", "engine"):
+            if not isinstance(prod[k], str) or not 0 < len(prod[k]) <= 80:
+                raise Invalid("producer.%s must be a short string" % k)
     S("PASS", "schema", "%s: every required field present exactly once, typed and finite; no unknown fields"
       % receipt["schema"])
 

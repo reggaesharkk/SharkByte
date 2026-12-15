@@ -29,6 +29,16 @@ object ScaleEngine {
     const val REPO_MAX_BITS = 24
     const val MAX_BITS = 34
     const val CROSS_CHECK_MAX_BITS = 20
+    const val FINGERPRINT_TOLERANCE = 1e-9
+    /** The second-largest component joins the inner table only while the table stays at most 2^16 entries. */
+    const val INNER_TABLE_MAX = 1 shl 16
+    private val PHI = (sqrt(5.0) - 1.0) / 2.0
+
+    /** theta_q of the enumeration fingerprint. */
+    fun enumerationWeight(q: Int): Double {
+        val x = (q + 1) * PHI
+        return 2.0 * Math.PI * (x - kotlin.math.floor(x))
+    }
 
     val BASE_SOURCE: String = """quantum frontier_sparse_40_131072 {
     qubits 40;
@@ -147,8 +157,23 @@ object ScaleEngine {
         val crossCheckMillis: Double?,
         val crossCheckNote: String?,
         val sourceSha256: String,
-        val factoredStateSha256: String
+        val factoredStateSha256: String,
+        val fingerprint: Fingerprint,
+        val partition: Partition
     )
+
+    /**
+     * Enumeration fingerprint ("phase_weighted_sum_v1"): F = sum over every enumerated basis index k of
+     * w(k) * a_k, where a_k is the signed complex amplitude the loop computed and
+     * w(k) = exp(i * sum_q theta_q * bit_q(k)), theta_q = 2*pi*frac((q+1)*phi), phi = (sqrt 5 - 1)/2.
+     * Because the state is a product, the exact value is prod_c sum_{x in supp c} w_c(x) a_c(x), which a
+     * verifier recomputes from the source alone. Omitting, duplicating, misplacing or sign-flipping one
+     * amplitude moves F by about 1/sqrt(N), far above the tolerance.
+     */
+    data class Fingerprint(val count: Long, val sumRe: Double, val sumIm: Double,
+                           val analyticRe: Double, val analyticIm: Double, val tolerance: Double, val passed: Boolean)
+
+    data class Partition(val chunks: Long, val innerSize: Int, val outerCount: Long)
 
     private class Comp(val qubits: IntArray, val dense: DoubleArray /* interleaved re,im of 2^k */,
                        val support: IntArray /* local indices with nonzero amplitude */)
@@ -180,80 +205,120 @@ object ScaleEngine {
         if (monitor.cancelled) throw Cancelled()
 
         var states = 1L
-        for (c in comps) states *= c.support.size.toLong()
+        for (c in comps) states = Math.multiplyExact(states, c.support.size.toLong())
 
-        // 3. Stream every amplitude. Two largest components form the inner table.
+        // Public enumeration-fingerprint weights (see enumerationWeight): one unit complex per support entry.
+        val weights = comps.associateWith { c -> supportWeights(c) }
+        var analyticRe = 1.0; var analyticIm = 0.0
+        for (c in comps) {
+            val w = weights.getValue(c); var sr = 0.0; var si = 0.0
+            for (i in c.support.indices) {
+                val l = c.support[i]; val ar = c.dense[2 * l]; val ai = c.dense[2 * l + 1]
+                sr += w[2 * i] * ar - w[2 * i + 1] * ai; si += w[2 * i] * ai + w[2 * i + 1] * ar
+            }
+            val nr = analyticRe * sr - analyticIm * si; analyticIm = analyticRe * si + analyticIm * sr; analyticRe = nr
+        }
+
+        // 3. Stream every amplitude. The inner table is the largest component, plus the second largest
+        //    while the table stays within INNER_TABLE_MAX entries, so memory is bounded for any circuit.
         val ordered = comps.sortedBy { it.support.size }
-        val innerComps = ordered.takeLast(2)
-        val outerComps = ordered.dropLast(2)
-        val innerSize = innerComps.fold(1) { acc, c -> acc * c.support.size }
+        val innerComps = if (ordered.size >= 2 &&
+            ordered[ordered.size - 1].support.size.toLong() * ordered[ordered.size - 2].support.size <= INNER_TABLE_MAX)
+            ordered.takeLast(2) else ordered.takeLast(1)
+        val outerComps = ordered.dropLast(innerComps.size)
+        val innerSize = innerComps.fold(1) { acc, c -> Math.multiplyExact(acc, c.support.size) }
         val innerRe = DoubleArray(innerSize); val innerIm = DoubleArray(innerSize)
+        val innerWr = DoubleArray(innerSize); val innerWi = DoubleArray(innerSize)
         run {
             var n = 0
             val a = innerComps.getOrNull(0); val b = innerComps.getOrNull(1)
+            val wa = a?.let { weights.getValue(it) }; val wb = b?.let { weights.getValue(it) }
             val aSize = a?.support?.size ?: 1; val bSize = b?.support?.size ?: 1
             for (i in 0 until aSize) for (j in 0 until bSize) {
                 val (xr, xi) = if (a != null) amp(a, i) else 1.0 to 0.0
                 val (yr, yi) = if (b != null) amp(b, j) else 1.0 to 0.0
-                innerRe[n] = xr * yr - xi * yi; innerIm[n] = xr * yi + xi * yr; n++
+                innerRe[n] = xr * yr - xi * yi; innerIm[n] = xr * yi + xi * yr
+                val ur = wa?.get(2 * i) ?: 1.0; val ui = wa?.get(2 * i + 1) ?: 0.0
+                val vr = wb?.get(2 * j) ?: 1.0; val vi = wb?.get(2 * j + 1) ?: 0.0
+                innerWr[n] = ur * vr - ui * vi; innerWi[n] = ur * vi + ui * vr
+                n++
             }
         }
         val outerSizes = outerComps.map { it.support.size }.toIntArray()
         val outerAmps = outerComps.map { c -> DoubleArray(c.support.size * 2).also { arr ->
             for (i in c.support.indices) { val (r, im) = amp(c, i); arr[2 * i] = r; arr[2 * i + 1] = im } } }
+        val outerW = outerComps.map { weights.getValue(it) }
         val outerCount = states / innerSize
         val expected = 1.0 / states.toDouble()
 
         monitor.phase = Phase.ENUMERATING
         monitor.total = states
         monitor.done.set(0)
+        // Chunk c covers outer indices [outerCount*c/chunks, outerCount*(c+1)/chunks): consecutive, disjoint,
+        // and together exactly [0, outerCount). Each outer index covers innerSize amplitudes.
         val chunks = (threads * 32).toLong().coerceAtMost(outerCount).coerceAtLeast(1)
+        Math.multiplyExact(outerCount, chunks)   // the chunk bounds below cannot overflow
         val pool = pool(threads)
         val partials: List<DoubleArray>
+        val futures = ArrayList<java.util.concurrent.Future<DoubleArray>>(chunks.toInt())
         try {
-            val futures = (0 until chunks).map { c ->
-                pool.submit(Callable {
+            for (c in 0 until chunks) futures += pool.submit(Callable {
                     val from = outerCount * c / chunks
                     val to = outerCount * (c + 1) / chunks
                     var sum = 0.0; var comp = 0.0; var maxErr = 0.0; var count = 0L
+                    var fr = 0.0; var frC = 0.0; var fi = 0.0; var fiC = 0.0
                     var o = from
                     var pending = 0L
                     while (o < to) {
-                        if (monitor.cancelled) throw Cancelled()
-                        // Decode o into one support index per outer component; prefix product.
-                        var r = o; var pr = 1.0; var pi = 0.0
+                        if (monitor.cancelled || Thread.currentThread().isInterrupted) throw Cancelled()
+                        // Decode o into one support index per outer component; prefix amplitude and weight.
+                        var r = o; var pr = 1.0; var pi = 0.0; var wr = 1.0; var wi = 0.0
                         for (k in outerSizes.indices) {
                             val sz = outerSizes[k]
                             val idx = (r % sz).toInt(); r /= sz
                             val ar = outerAmps[k][2 * idx]; val ai = outerAmps[k][2 * idx + 1]
                             val nr = pr * ar - pi * ai; pi = pr * ai + pi * ar; pr = nr
+                            val br = outerW[k][2 * idx]; val bi = outerW[k][2 * idx + 1]
+                            val mr = wr * br - wi * bi; wi = wr * bi + wi * br; wr = mr
                         }
-                        var local = 0.0
+                        var local = 0.0; var sr = 0.0; var si = 0.0
                         for (j in 0 until innerSize) {
+                            // The signed complex amplitude of basis state (o, j).
                             val xr = pr * innerRe[j] - pi * innerIm[j]
                             val xi = pr * innerIm[j] + pi * innerRe[j]
                             val p = xr * xr + xi * xi
                             local += p
                             val e = abs(p - expected)
                             if (e > maxErr) maxErr = e
+                            sr += innerWr[j] * xr - innerWi[j] * xi
+                            si += innerWr[j] * xi + innerWi[j] * xr
                         }
                         count += innerSize
                         val t = sum + local
                         comp += if (abs(sum) >= abs(local)) (sum - t) + local else (local - t) + sum
                         sum = t
+                        val gr = wr * sr - wi * si; val gi = wr * si + wi * sr
+                        val tr = fr + gr; frC += if (abs(fr) >= abs(gr)) (fr - tr) + gr else (gr - tr) + fr; fr = tr
+                        val ti = fi + gi; fiC += if (abs(fi) >= abs(gi)) (fi - ti) + gi else (gi - ti) + fi; fi = ti
                         o++
                         if (++pending == 1024L) { monitor.done.addAndGet(pending * innerSize); pending = 0L }
                     }
                     monitor.done.addAndGet(pending * innerSize)
-                    doubleArrayOf(sum, comp, maxErr, count.toDouble())
+                    doubleArrayOf(sum, comp, maxErr, count.toDouble(), fr + frC, fi + fiC, (to - from).toDouble())
                 })
-            }
             partials = futures.map { it.get() }
         } catch (e: java.util.concurrent.ExecutionException) {
             throw (e.cause ?: e)
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            throw Cancelled()
+        } finally {
+            // On cancel or failure no chunk keeps running in the shared pool after run() returns.
+            for (f in futures) f.cancel(true)
         }
         // Deterministic combination in chunk order (Neumaier).
         var total = 0.0; var totalC = 0.0; var maxErr = 0.0; var enumerated = 0L
+        var fpRe = 0.0; var fpIm = 0.0; var outerCovered = 0L
         for (p in partials) {
             for (v in doubleArrayOf(p[0], p[1])) {
                 val t = total + v
@@ -262,7 +327,13 @@ object ScaleEngine {
             }
             if (p[2] > maxErr) maxErr = p[2]
             enumerated += p[3].toLong()
+            fpRe += p[4]; fpIm += p[5]
+            outerCovered += p[6].toLong()
         }
+        check(outerCovered == outerCount) { "chunks covered $outerCovered of $outerCount outer indices" }
+        val fpDelta = sqrt((fpRe - analyticRe) * (fpRe - analyticRe) + (fpIm - analyticIm) * (fpIm - analyticIm))
+        val fpOk = enumerated == states && fpDelta <= FINGERPRINT_TOLERANCE &&
+            FINGERPRINT_TOLERANCE < 0.25 / sqrt(states.toDouble())
         val probabilitySum = total + totalC
         val tEnumerated = System.nanoTime()
 
@@ -303,7 +374,7 @@ object ScaleEngine {
         monitor.phase = Phase.DONE
 
         val passed = enumerated == states && abs(probabilitySum - 1.0) <= 1e-12 &&
-            maxErr <= expected * 1e-12 && (ccNote == null || !ccNote.startsWith("MISMATCH"))
+            maxErr <= expected * 1e-12 && fpOk && (ccNote == null || !ccNote.startsWith("MISMATCH"))
         val enumerateMs = (tEnumerated - tEvolved) / 1e6
         return Result(
             bits = bits, states = states, repoWorkload = isRepoWorkload(bits),
@@ -315,11 +386,13 @@ object ScaleEngine {
             evolveMillis = (tEvolved - t0) / 1e6, enumerateMillis = enumerateMs,
             totalMillis = (System.nanoTime() - t0) / 1e6,
             statesPerSecond = if (enumerateMs > 0) states / (enumerateMs / 1000.0) else 0.0,
-            factoredBytes = comps.sumOf { it.dense.size.toLong() * 8 + it.support.size * 4L } + innerSize * 16L,
+            factoredBytes = comps.sumOf { it.dense.size.toLong() * 8 + it.support.size * 20L } + innerSize * 32L,
             crossCheckStates = ccStates, crossCheckMaxAmplitudeDelta = ccDelta,
             crossCheckMillis = ccMillis, crossCheckNote = ccNote,
             sourceSha256 = HashUtil.sha256Hex(source),
-            factoredStateSha256 = factoredDigest(comps)
+            factoredStateSha256 = factoredDigest(comps),
+            fingerprint = Fingerprint(enumerated, fpRe, fpIm, analyticRe, analyticIm, FINGERPRINT_TOLERANCE, fpOk),
+            partition = Partition(chunks, innerSize, outerCount)
         )
     }
 
@@ -334,6 +407,18 @@ object ScaleEngine {
         return Executors.newFixedThreadPool(threads) { r ->
             Thread(r, "sharkbyte-scale-${n++}").apply { isDaemon = true; priority = Thread.NORM_PRIORITY }
         }.also { sharedPool = it; sharedPoolSize = threads }
+    }
+
+    /** Interleaved (cos, sin) of the fingerprint phase of each support entry of [c]. */
+    private fun supportWeights(c: Comp): DoubleArray {
+        val th = DoubleArray(c.qubits.size) { enumerationWeight(c.qubits[it]) }
+        return DoubleArray(c.support.size * 2).also { w ->
+            for (i in c.support.indices) {
+                val l = c.support[i]; var ph = 0.0
+                for (b in th.indices) if ((l shr b) and 1 == 1) ph += th[b]
+                w[2 * i] = cos(ph); w[2 * i + 1] = sin(ph)
+            }
+        }
     }
 
     private fun amp(c: Comp, supportIndex: Int): Pair<Double, Double> {

@@ -2,6 +2,7 @@ package com.example.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.BuildConfig
 import com.example.engine.ComputeMode
 import com.example.engine.HashUtil
 import com.example.engine.HybridEngine
@@ -744,7 +745,12 @@ class StudioViewModel : ViewModel() {
     }
 
     private fun scaleReceipt(r: ScaleEngine.Result): JSONObject = JSONObject().apply {
-        put("schema", "sharkbyte.scale.v1")
+        put("schema", "sharkbyte.scale.v2")
+        put("producer", JSONObject().apply {
+            put("app", "SharkByte Studio Mobile")
+            put("version", BuildConfig.VERSION_NAME)
+            put("engine", "ScaleEngine factored exact streaming")
+        })
         put("mode", if (r.repoWorkload) "support_scaling" else "support_scaling_mobile_extension")
         put("timestamp_utc", utcNow())
         put("backend", "factored_exact_streaming_cpu")
@@ -769,6 +775,21 @@ class StudioViewModel : ViewModel() {
             put("enumerate_millis", r.enumerateMillis)
             put("total_millis", r.totalMillis)
             put("states_per_second", r.statesPerSecond)
+            put("enumeration_check", JSONObject().apply {
+                put("method", "phase_weighted_sum_v1")
+                put("count", r.fingerprint.count)
+                put("sum_re", r.fingerprint.sumRe)
+                put("sum_im", r.fingerprint.sumIm)
+                put("analytic_re", r.fingerprint.analyticRe)
+                put("analytic_im", r.fingerprint.analyticIm)
+                put("tolerance", r.fingerprint.tolerance)
+                put("status", if (r.fingerprint.passed) "PASS" else "FAIL")
+            })
+            put("partition", JSONObject().apply {
+                put("chunks", r.partition.chunks)
+                put("inner_size", r.partition.innerSize)
+                put("outer_count", r.partition.outerCount)
+            })
             r.crossCheckNote?.let { note ->
                 put("cross_check", JSONObject().apply {
                     put("method", "brute_force_sparse_evolution_full_register")

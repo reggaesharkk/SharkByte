@@ -22,6 +22,9 @@ ORIGINAL = EVIDENCE / "original/bundle"
 OLD_VERIFIER = ORIGINAL / "verify.py"
 FORGE = ROOT / "tools/mobile_proof_forge.py"
 RECORD = "285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd"
+V2 = ROOT / "tests/fixtures/mobile-scale-v2/bundle"
+V2_SMALL = "scale-65c37733"      # 2^20, brute-forceable
+V2_LARGE = "scale-b2d409ba"      # 2^32
 
 
 def load(name, path):
@@ -252,6 +255,109 @@ class BundleTampering(Workspace):
     def test_brute_max_is_bounded(self):
         p = run(VERIFIER, ORIGINAL, "--brute-max", str((1 << 22) + 1))
         self.assertEqual(p.returncode, 2)
+
+
+def reseal(bundle, rid, mutate):
+    """Edit one receipt, reseal it exactly as the app would, and refresh bundle.json and the manifest."""
+    import hashlib
+    rdir = Path(bundle) / "receipts" / rid
+    receipt = json.loads((rdir / "receipt.json").read_text(encoding="utf-8"))
+    mutate(receipt)
+    sealed, text = forge.seal(receipt)
+    (rdir / "receipt.json").write_text(json.dumps(sealed, indent=2), encoding="utf-8", newline="\n")
+    (rdir / "receipt.canonical.json").write_text(text, encoding="utf-8", newline="\n")
+    bj = json.loads((Path(bundle) / "bundle.json").read_text(encoding="utf-8"))
+    for e in bj["receipts"]:
+        if e["id"] == rid:
+            e["record_sha256"] = sealed["record_sha256"]
+    (Path(bundle) / "bundle.json").write_text(json.dumps(bj, indent=2), encoding="utf-8", newline="\n")
+    names = sorted(str(p.relative_to(bundle)).replace(os.sep, "/") for p in Path(bundle).rglob("*")
+                   if p.is_file() and p.name != "MANIFEST.sha256")
+    (Path(bundle) / "MANIFEST.sha256").write_text(
+        "".join("%s  %s\n" % (hashlib.sha256((Path(bundle) / n).read_bytes()).hexdigest(), n) for n in names),
+        encoding="utf-8", newline="\n")
+
+
+class SchemaV2(Workspace):
+    def copy_v2(self):
+        dst = Path(tempfile.mkdtemp(dir=str(self.tmp))) / "v2"
+        shutil.copytree(V2, dst)
+        return dst
+
+    def test_fixture_passes_with_full_register_brute_force(self):
+        for opt in ((), ("-O",), ("-OO",)):
+            with self.subTest(opt=opt):
+                code, summary = run_json(V2, "--brute", opt=opt)
+                self.assertEqual(code, 0, failures(summary))
+                passed = {(c["receipt"], c["name"]) for c in summary["checks"] if c["status"] == "PASS"}
+                for rid in (V2_SMALL, V2_LARGE):
+                    self.assertIn((rid, "enumeration fingerprint"), passed)
+                    self.assertIn((rid, "factored state digest"), passed)
+                self.assertIn((V2_SMALL, "brute force: full register"), passed)
+
+    def test_reseal_of_unchanged_receipt_still_passes(self):
+        b = self.copy_v2()
+        reseal(b, V2_LARGE, lambda r: None)
+        code, summary = run_json(b)
+        self.assertEqual(code, 0, failures(summary))
+
+    def forged_v2(self, rid, mutate):
+        b = self.copy_v2()
+        reseal(b, rid, mutate)
+        code, summary = run_json(b)
+        self.assertEqual(code, 1)
+        return failures(summary)
+
+    def test_one_missing_amplitude_moves_the_fingerprint(self):
+        def drop_one(r):
+            ec = r["result"]["enumeration_check"]
+            ec["sum_re"] -= 1.0 / (r["result"]["final_active_states"] ** 0.5)
+        for rid in (V2_SMALL, V2_LARGE):
+            with self.subTest(rid=rid):
+                self.assertIn(("state", "enumeration fingerprint"), self.forged_v2(rid, drop_one))
+
+    def test_sign_flip_of_one_amplitude_moves_the_fingerprint(self):
+        def flip(r):
+            r["result"]["enumeration_check"]["sum_im"] += 2.0 / (r["result"]["final_active_states"] ** 0.5)
+        self.assertIn(("state", "enumeration fingerprint"), self.forged_v2(V2_LARGE, flip))
+
+    def test_analytic_value_in_the_receipt_is_not_trusted(self):
+        def both(r):
+            ec = r["result"]["enumeration_check"]
+            ec["sum_re"] += 0.01
+            ec["analytic_re"] += 0.01
+        self.assertIn(("state", "enumeration fingerprint"), self.forged_v2(V2_LARGE, both))
+
+    def test_partition_and_count_must_cover_N_exactly(self):
+        mutations = {
+            "outer_count": lambda r: r["result"]["partition"].__setitem__("outer_count", r["result"]["partition"]["outer_count"] - 1),
+            "inner_size": lambda r: r["result"]["partition"].__setitem__("inner_size", r["result"]["partition"]["inner_size"] * 2),
+            "chunks": lambda r: r["result"]["partition"].__setitem__("chunks", 0),
+            "count": lambda r: r["result"]["enumeration_check"].__setitem__("count", r["result"]["final_active_states"] - 1),
+        }
+        for name, m in mutations.items():
+            with self.subTest(field=name):
+                self.assertIn(("state", "enumeration coverage"), self.forged_v2(V2_LARGE, m))
+
+    def test_fingerprint_status_fail_is_not_accepted(self):
+        def fail_status(r):
+            r["result"]["enumeration_check"]["status"] = "FAIL"
+        self.assertIn(("state", "enumeration fingerprint"), self.forged_v2(V2_LARGE, fail_status))
+
+    def test_v2_fields_are_required_and_closed(self):
+        mutations = {
+            "no producer": lambda r: r.pop("producer"),
+            "producer extra": lambda r: r["producer"].__setitem__("signed", True),
+            "producer type": lambda r: r.__setitem__("producer", "SharkByte"),
+            "no enumeration_check": lambda r: r["result"].pop("enumeration_check"),
+            "no partition": lambda r: r["result"].pop("partition"),
+            "method": lambda r: r["result"]["enumeration_check"].__setitem__("method", "trust_me"),
+            "tolerance type": lambda r: r["result"]["enumeration_check"].__setitem__("tolerance", "1e-9"),
+            "v1 label on v2 body": lambda r: r.__setitem__("schema", "sharkbyte.scale.v1"),
+        }
+        for name, m in mutations.items():
+            with self.subTest(case=name):
+                self.assertIn(("state", "receipt rejected"), self.forged_v2(V2_SMALL, m))
 
 
 class StrictParsing(unittest.TestCase):

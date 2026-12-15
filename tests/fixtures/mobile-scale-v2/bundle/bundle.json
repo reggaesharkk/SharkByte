@@ -1,0 +1,32 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "test",
+    "device": "Robolectric",
+    "android": "15",
+    "cores": 4,
+    "generated_utc": "2026-12-15T00:00:00Z"
+  },
+  "receipts": [
+    {
+      "id": "scale-b2d409ba",
+      "dir": "receipts/scale-b2d409ba/",
+      "title": "2^32 \u00b7 4,294,967,296 states",
+      "workspace": "Scale Lab",
+      "timestamp_utc": "2026-12-15T09:11:41Z",
+      "schema": "sharkbyte.scale.v2",
+      "record_sha256": "b2d409bac0fa1c4e45bad9f8ce8989c32eb979ac6753cf56d1031bf980efa1bc",
+      "has_source": true
+    },
+    {
+      "id": "scale-65c37733",
+      "dir": "receipts/scale-65c37733/",
+      "title": "2^20 \u00b7 1,048,576 states",
+      "workspace": "Scale Lab",
+      "timestamp_utc": "2026-12-15T09:11:39Z",
+      "schema": "sharkbyte.scale.v2",
+      "record_sha256": "65c37733ff73cce19b45709c87b28092405b340a9a554300486e9fbd773538b0",
+      "has_source": true
+    }
+  ]
+}
