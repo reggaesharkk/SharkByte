@@ -1,0 +1,20 @@
+{
+  "schema": "sharkbyte.frontier30.v1",
+  "execution_id": "sb-bb461da5",
+  "timestamp_utc": "2026-12-15T10:53:26Z",
+  "mode": "frontier_sparse",
+  "status": "FRONTIER_SPARSE_COMPLETED",
+  "circuit": "ghz_phase_30",
+  "qubits": 30,
+  "gates": 63,
+  "support_cap": 1048576,
+  "peak_populated_states": 2,
+  "final_populated_states": 1,
+  "normalization": 0.9999999999999996,
+  "source_sha256": "bd0bae33309e66efb1a02760e3c155112efee62276ee9f69f48b500a6fea8f74",
+  "top_probabilities": {
+    "000000000000000000000000000000": 0.9999999999999996
+  },
+  "scope_note": "Sparse CPU representation; wide register does not imply dense 2^n simulation.",
+  "record_sha256": "eebde97516c215db5d881df1cfbd73f81762cbeedde51d8412f640cdc9f78674"
+}

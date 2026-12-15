@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.7.0-alpha",
+    "device": "motorola edge 60 fusion",
+    "android": "17",
+    "cores": 8,
+    "generated_utc": "2026-12-15T10:55:04Z"
+  },
+  "receipts": [
+    {
+      "id": "sb-bb461da5",
+      "dir": "receipts\/sb-bb461da5\/",
+      "title": "Sparse ≤40q · sb-bb461",
+      "workspace": "Frontier30",
+      "timestamp_utc": "2026-12-15T10:53:26Z",
+      "schema": "sharkbyte.frontier30.v1",
+      "record_sha256": "eebde97516c215db5d881df1cfbd73f81762cbeedde51d8412f640cdc9f78674",
+      "has_source": true,
+      "has_attestation": true
+    }
+  ]
+}

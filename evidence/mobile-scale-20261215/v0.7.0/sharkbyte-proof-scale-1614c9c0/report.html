@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SharkByte Studio · Proof bundle</title>
+<style>
+  :root {
+    --canvas: #0d1014; --panel: #151a20; --panel2: #1b2129; --well: #0a0d10; --border: #27303a;
+    --text: #e8ece6; --muted: #8b96a3; --lime: #c6f07a; --blue: #7cc4ff; --violet: #b69cff;
+    --gold: #ffcf7a; --coral: #ff8f7a; --cyan: #6fe3d6;
+    --mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--canvas); color: var(--text); font: 15px/1.5 var(--sans); }
+  main { max-width: 920px; margin: 0 auto; padding: 28px 18px 64px; }
+  a { color: var(--blue); }
+  .eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--lime); text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 10px 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 18px; margin: 0; }
+  .lede { color: var(--muted); max-width: 680px; margin: 0; }
+  .verdict { margin: 22px 0 8px; padding: 18px 20px; border-radius: 18px; border: 1px solid var(--border);
+             background: linear-gradient(135deg, rgba(198,240,122,.10), rgba(124,196,255,.06)); display: flex; gap: 16px; align-items: center; }
+  .verdict.fail { background: rgba(255,143,122,.10); border-color: var(--coral); }
+  .verdict .big { font: 700 22px/1.2 var(--sans); }
+  .verdict .sub { color: var(--muted); font-size: 13px; }
+  .ring { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          background: var(--lime); color: #10140a; font-weight: 800; font-size: 22px; }
+  .verdict.fail .ring { background: var(--coral); }
+  .vgrid { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 12px; margin-top: 8px; font-size: 13px; align-items: baseline; }
+  .vgrid .vk { color: var(--text); white-space: nowrap; }
+  .vgrid .vv { font: 700 12px var(--mono); color: var(--muted); white-space: nowrap; }
+  .vgrid .vv.ok { color: var(--lime); } .vgrid .vv.bad { color: var(--coral); }
+  .vgrid .vd { color: var(--muted); }
+  @media (max-width: 560px) { .vgrid { grid-template-columns: auto 1fr; } .vgrid .vd { grid-column: 1 / -1; margin-bottom: 4px; } }
+  .cat { font: 500 10px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-left: 6px; }
+  .verdict.run .ring { background: var(--panel2); color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill { font: 500 12px/1 var(--mono); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--panel); white-space: nowrap; }
+  .pill.lime { color: var(--lime); border-color: rgba(198,240,122,.4); }
+  .pill.blue { color: var(--blue); border-color: rgba(124,196,255,.4); }
+  .pill.coral { color: var(--coral); border-color: rgba(255,143,122,.5); }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-top: 18px; }
+  .card.pass { border-color: rgba(198,240,122,.35); }
+  .card.fail { border-color: var(--coral); }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .ws { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+  .title { font-size: 20px; font-weight: 650; margin: 6px 0 2px; }
+  .time { font: 12px var(--mono); color: var(--muted); }
+  .hero { font: 700 clamp(30px, 8vw, 48px)/1.05 var(--sans); letter-spacing: -.03em; margin: 16px 0 2px; font-variant-numeric: tabular-nums; }
+  .hero-sub { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+  .tile { background: var(--well); border-radius: 14px; padding: 12px 14px; }
+  .tile .k { font: 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .tile .v { font: 600 18px/1.3 var(--sans); margin-top: 4px; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .tile.wide { grid-column: 1 / -1; }
+  .tile.wide .v { font: 500 14px/1.4 var(--mono); }
+  .eq { font: 13px var(--mono); color: var(--muted); margin-top: 12px; word-break: break-word; }
+  .checks { list-style: none; padding: 0; margin: 18px 0 0; border-top: 1px solid var(--border); }
+  .checks li { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .st { font: 700 11px/1 var(--mono); padding: 6px 0; text-align: center; border-radius: 8px; height: fit-content; }
+  .st.PASS { background: rgba(198,240,122,.14); color: var(--lime); }
+  .st.FAIL { background: rgba(255,143,122,.16); color: var(--coral); }
+  .st.WARN { background: rgba(255,207,122,.14); color: var(--gold); }
+  .st.SKIP, .st.RUN, .st.INFO { background: var(--panel2); color: var(--muted); }
+  .cn { font-weight: 600; font-size: 14px; }
+  .cd { color: var(--muted); font-size: 13px; word-break: break-word; }
+  .bars { margin-top: 14px; display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: minmax(70px, auto) 1fr 70px; gap: 10px; align-items: center; font: 12px var(--mono); }
+  .bar .track { height: 8px; background: var(--well); border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--cyan)); border-radius: 99px; }
+  .bar .pv { color: var(--muted); text-align: right; }
+  pre { background: var(--well); border-radius: 12px; padding: 12px; overflow: auto; font: 12px/1.5 var(--mono); max-height: 360px; margin: 10px 0 0; white-space: pre; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--blue); font-size: 14px; }
+  textarea { width: 100%; min-height: 120px; background: var(--well); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font: 12px/1.5 var(--mono); }
+  .hash { font: 12px var(--mono); word-break: break-all; margin-top: 8px; }
+  .hash.ok { color: var(--lime); } .hash.bad { color: var(--coral); }
+  .how code { font: 13px var(--mono); background: var(--well); padding: 2px 6px; border-radius: 6px; }
+  .how pre { max-height: none; }
+  .how li { margin: 6px 0; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 28px; }
+  button.run { margin-top: 10px; background: var(--lime); color: #10140a; border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">SharkByte Studio · proof bundle</div>
+  <h1>Don't take our word for it.</h1>
+  <p class="lede">This page re-checks every receipt in this bundle right here in your browser. It re-hashes the sealed bytes and re-simulates the quantum circuits from their source with its own code. Nothing is sent anywhere, and it works offline.</p>
+  <div id="verdict" class="verdict run"><div class="ring">…</div><div><div class="big">Verifying…</div><div class="sub">Re-hashing and re-simulating every receipt.</div></div></div>
+  <div class="meta" id="meta"></div>
+  <div id="receipts"></div>
+
+  <div class="card how">
+    <h2>Check it yourself, without this page</h2>
+    <ol>
+      <li><b>File integrity.</b> Every file's SHA-256 is listed in <code>MANIFEST.sha256</code>.
+        <pre>sha256sum -c MANIFEST.sha256</pre>
+        <span class="cd">Windows PowerShell: <code>Get-FileHash receipts\*\receipt.canonical.json</code> and compare with the manifest.</span></li>
+      <li><b>Seals.</b> Each receipt's <code>record_sha256</code> is the SHA-256 of its <code>receipt.canonical.json</code>, byte for byte.
+        <pre>sha256sum receipts/*/receipt.canonical.json</pre></li>
+      <li><b>Independent re-simulation.</b> <code>verify.py</code> is a separate verifier (Python standard library only, no network). It re-simulates quantum and Scale Lab circuits from <code>source.sb</code> and compares every recorded number.
+        <pre>python3 verify.py
+python3 verify.py --brute   # also re-simulate Scale Lab runs up to 2^20 amplitudes one by one</pre></li>
+      <li><b>Same circuit as the SharkByte repo.</b> Scale Lab sources are the repo file <code>examples/frontier_sparse_40_131072.sb</code> (SHA-256 <code>a24d8f38…cd5316</code>) plus the listed extra <code>h</code> gates. Both checkers rebuild that file from the source and compare hashes.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>What this proves, and what it doesn't</h2>
+    <ul class="cd">
+      <li><b>State correctness (recomputed):</b> for Scale Lab and quantum receipts, this page and <code>verify.py</code> rebuild the circuit from <code>source.sb</code>, check it is the repository circuit plus exactly the listed gates, re-simulate it with their own code, and compare every recorded count, component, amplitude digest and (schema v2) the enumeration fingerprint. Receipt claims are never used to decide how much work to admit.</li>
+      <li><b>Receipt integrity (unkeyed):</b> the seal is a plain SHA-256 of the canonical bytes. It detects edits made without resealing. Anyone can compute a new seal for edited bytes, so the seal alone proves nothing about a result.</li>
+      <li><b>Performance (self-reported):</b> timings, throughput and thread counts come from the device. They are checked only for arithmetic consistency, not measured or authenticated.</li>
+      <li><b>Execution provenance:</b> a receipt without a hardware attestation proves nothing about who made it: a receipt computed off-device would pass the same checks. From 0.7.0 the app signs each receipt with a fresh key generated in the phone's secure hardware (Android Key Attestation). A valid attestation shows that key, for the SharkByte Studio app and signing certificate, on a device whose attestation chains to Google's root, signed these exact bytes. It still does not authenticate the computation or the timings.</li>
+      <li>All results are CPU simulation. No quantum hardware is used. A 40-qubit label does not mean a dense 2<sup>40</sup> statevector: Scale Lab works because its circuit splits into independent parts, each simulated exactly.</li>
+      <li>Classical SharkVM, hybrid and Lucid ODE receipts are seal-checked only. They are not re-executed here.</li>
+    </ul>
+  </div>
+  <div class="foot" id="foot"></div>
+</main>
+
+<script id="bundle-data" type="application/json">{"env":{"app_version":"0.7.0-alpha","device":"motorola edge 60 fusion","android":"17","cores":8,"generated_utc":"2026-12-15T10:55:53Z"},"receipts":[{"id":"scale-1614c9c0","title":"2^20 · 1,048,576 states","workspace":"Scale Lab","timestamp":"2026-12-15T10:55:47Z","receipt":"{\n  \"schema\": \"sharkbyte.scale.v2\",\n  \"producer\": {\n    \"app\": \"SharkByte Studio Mobile\",\n    \"version\": \"0.7.0-alpha\",\n    \"engine\": \"ScaleEngine factored exact streaming\"\n  },\n  \"mode\": \"support_scaling\",\n  \"timestamp_utc\": \"2026-12-15T10:55:47Z\",\n  \"backend\": \"factored_exact_streaming_cpu\",\n  \"real_quantum_hardware_used\": false,\n  \"dense_statevector_allocated\": false,\n  \"source_sha256\": \"3ad041f11d47376c4ad80e5d56c21d77bf80280928a029029511b4b9a1f51d01\",\n  \"base_source_sha256\": \"a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316\",\n  \"added_gates\": [\n    [\n      \"h\",\n      14\n    ],\n    [\n      \"h\",\n      16\n    ],\n    [\n      \"h\",\n      18\n    ]\n  ],\n  \"result\": {\n    \"status\": \"PASS\",\n    \"qubits\": 40,\n    \"gates\": 52,\n    \"final_active_states\": 1048576,\n    \"enumerated_amplitudes\": 1048576,\n    \"probability_sum\": 0.9999999999999993,\n    \"max_uniform_probability_error\": 4.129285617864714E-21,\n    \"components\": [\n      {\n        \"qubits\": [\n          0,\n          1,\n          12,\n          13,\n          24,\n          30,\n          36\n        ],\n        \"support\": 16\n      },\n      {\n        \"qubits\": [\n          4,\n          5,\n          16,\n          17,\n          26,\n          32,\n          38\n        ],\n        \"support\": 16\n      },\n      {\n        \"qubits\": [\n          2,\n          3,\n          10,\n          11,\n          25,\n          29,\n          37\n        ],\n        \"support\": 8\n      },\n      {\n        \"qubits\": [\n          8,\n          9,\n          20,\n          21,\n          28,\n          34\n        ],\n        \"support\": 8\n      },\n      {\n        \"qubits\": [\n          14,\n          15,\n          31\n        ],\n        \"support\": 4\n      },\n      {\n        \"qubits\": [\n          18,\n          19,\n          33\n        ],\n        \"support\": 4\n      },\n      {\n        \"qubits\": [\n          6,\n          7,\n          27,\n          39\n        ],\n        \"support\": 2\n      },\n      {\n        \"qubits\": [\n          22,\n          23,\n          35\n        ],\n        \"support\": 2\n      }\n    ],\n    \"factored_state_sha256\": \"b51db40b383b05c283f21bc0720d9e4cdfda588d6051b22ff4e3d24cadcf5ac7\",\n    \"threads\": 8,\n    \"enumerate_millis\": 4.220615,\n    \"total_millis\": 807.333231,\n    \"states_per_second\": 2.4844151859385425E8,\n    \"enumeration_check\": {\n      \"method\": \"phase_weighted_sum_v1\",\n      \"count\": 1048576,\n      \"sum_re\": 0.05141200264812043,\n      \"sum_im\": -0.1643567212889076,\n      \"analytic_re\": 0.0514120026481207,\n      \"analytic_im\": -0.16435672128890744,\n      \"tolerance\": 1.0E-9,\n      \"status\": \"PASS\"\n    },\n    \"partition\": {\n      \"chunks\": 256,\n      \"inner_size\": 256,\n      \"outer_count\": 4096\n    },\n    \"cross_check\": {\n      \"method\": \"brute_force_sparse_evolution_full_register\",\n      \"note\": \"PASS\",\n      \"states\": 1048576,\n      \"max_amplitude_delta\": 4.599880250050122E-19,\n      \"millis\": 801.275461\n    }\n  },\n  \"record_sha256\": \"1614c9c04d55ce844417df59619088b59dcb8adc807584e9a54dd183d71f2eb7\"\n}","canonical":"{\"added_gates\":[[\"h\",14],[\"h\",16],[\"h\",18]],\"backend\":\"factored_exact_streaming_cpu\",\"base_source_sha256\":\"a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316\",\"dense_statevector_allocated\":false,\"mode\":\"support_scaling\",\"producer\":{\"app\":\"SharkByte Studio Mobile\",\"engine\":\"ScaleEngine factored exact streaming\",\"version\":\"0.7.0-alpha\"},\"real_quantum_hardware_used\":false,\"result\":{\"components\":[{\"qubits\":[0,1,12,13,24,30,36],\"support\":16},{\"qubits\":[4,5,16,17,26,32,38],\"support\":16},{\"qubits\":[2,3,10,11,25,29,37],\"support\":8},{\"qubits\":[8,9,20,21,28,34],\"support\":8},{\"qubits\":[14,15,31],\"support\":4},{\"qubits\":[18,19,33],\"support\":4},{\"qubits\":[6,7,27,39],\"support\":2},{\"qubits\":[22,23,35],\"support\":2}],\"cross_check\":{\"max_amplitude_delta\":4.599880250050122E-19,\"method\":\"brute_force_sparse_evolution_full_register\",\"millis\":801.275461,\"note\":\"PASS\",\"states\":1048576},\"enumerate_millis\":4.220615,\"enumerated_amplitudes\":1048576,\"enumeration_check\":{\"analytic_im\":-0.16435672128890744,\"analytic_re\":0.0514120026481207,\"count\":1048576,\"method\":\"phase_weighted_sum_v1\",\"status\":\"PASS\",\"sum_im\":-0.1643567212889076,\"sum_re\":0.05141200264812043,\"tolerance\":1.0E-9},\"factored_state_sha256\":\"b51db40b383b05c283f21bc0720d9e4cdfda588d6051b22ff4e3d24cadcf5ac7\",\"final_active_states\":1048576,\"gates\":52,\"max_uniform_probability_error\":4.129285617864714E-21,\"partition\":{\"chunks\":256,\"inner_size\":256,\"outer_count\":4096},\"probability_sum\":0.9999999999999993,\"qubits\":40,\"states_per_second\":2.4844151859385425E8,\"status\":\"PASS\",\"threads\":8,\"total_millis\":807.333231},\"schema\":\"sharkbyte.scale.v2\",\"source_sha256\":\"3ad041f11d47376c4ad80e5d56c21d77bf80280928a029029511b4b9a1f51d01\",\"timestamp_utc\":\"2026-12-15T10:55:47Z\"}","source":"quantum frontier_sparse_40_131072 {\n    qubits 40;\n    h 0;\n    h 2;\n    h 4;\n    h 6;\n    h 8;\n    h 10;\n    h 12;\n    h 14;\n    h 16;\n    h 18;\n    h 20;\n    h 22;\n    cx 0 1;\n    cx 2 3;\n    cx 4 5;\n    cx 6 7;\n    cx 8 9;\n    cx 10 11;\n    cx 12 13;\n    cx 14 15;\n    cx 16 17;\n    cx 18 19;\n    cx 20 21;\n    cx 22 23;\n    cx 0 24;\n    cx 2 25;\n    cx 4 26;\n    cx 6 27;\n    cx 8 28;\n    cx 10 29;\n    cx 12 30;\n    cx 14 31;\n    cx 16 32;\n    cx 18 33;\n    cx 20 34;\n    cx 22 35;\n    cx 0 36;\n    cx 2 37;\n    cx 4 38;\n    cx 6 39;\n    cp 1.0471975511965976 0 12;\n    cp -0.7853981633974483 4 16;\n    cp 0.5235987755982988 8 20;\n    cp 0.39269908169872414 2 29;\n    h 0;\n    h 4;\n    h 8;\n    h 10;\n    h 12;\n    h 14;\n    h 16;\n    h 18;\n    measure_all;\n}\n","attestation":"{\n  \"format\": \"sharkbyte.android_key_attestation.v1\",\n  \"record_sha256\": \"1614c9c04d55ce844417df59619088b59dcb8adc807584e9a54dd183d71f2eb7\",\n  \"signed_file\": \"receipt.canonical.json\",\n  \"signature_algorithm\": \"SHA256withECDSA\",\n  \"signature_der_base64\": \"MEQCIDhww8Onr3H2u0UtdCIGbBguwpp3gpjFpRPdYXiXU0wlAiA9VttI4bSJFXNnbXJDxWi068RTeG23Iv3atrJhK2g9RQ==\",\n  \"strongbox_requested\": false,\n  \"certificate_chain_der_base64\": [\n    \"MIICpDCCAkmgAwIBAgIBATAKBggqhkjOPQQDAjA5MQwwCgYDVQQKEwNURUUxKTAnBgNVBAMTIDc1ZThmNWU0NzRkOGUwMTg4ZDc4YjU1MDcwZGFhYTM4MB4XDTcwMDEwMTAwMDAwMFoXDTQ4MDEwMTAwMDAwMFowHzEdMBsGA1UEAxMUQW5kcm9pZCBLZXlzdG9yZSBLZXkwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARAKGv8Ad9yxaEpU3s41ShYCqMsqSzKP5wEji\\\/2bk6FXDJooZNut77GXhrbLZidd5AWx04jeNtaG14RDekQDIaVo4IBWjCCAVYwDwYDVR0PAQH\\\/BAUDAweAADCCAUEGCisGAQQB1nkCAREEggExMIIBLQICASwKAQECAgEsCgEBBCAWFMnATVXOhEQX31lhkIi1ncuK3IB1hOmlTdGD1x8utwQAMFW\\\/hT0IAgYBonlYHhy\\\/hUVFBEMwQTEbMBkEFGNvbS5zaGFya2J5dGUuc3R1ZGlvAgEHMSIEIKW4y90wzgCb768rlTin5Mqs1vLE0LETop4gILGdL1s3MIGhoQUxAwIBAqIDAgEDowQCAgEApQUxAwIBBKoDAgEBv4N3AgUAv4U+AwIBAL+FQEwwSgQgTv2sJ9KZmSCJW1\\\/rLFVKRPDFp+pBTY6l4GCBsfr6W9QBAf8KAQAEINsGqtOqfpbzDtLgn\\\/B5s5VweZq9PnEURMxcTDkmDBwtv4VBBQIDApgQv4VCBQIDAxdzv4VOBgIEATUo7b+FTwYCBAE1KO0wCgYIKoZIzj0EAwIDSQAwRgIhAL98ivrIy5qXgEXp3I9E6HmUlNPUN1syKCDGnqtM93eaAiEA+JYA6Tv+URxHp7EjNI7qyGUmAgLU9gxU2G1cygju8B0=\",\n    \"MIICojCCAkigAwIBAgIQdej15HTY4BiNeLVQcNqqODAKBggqhkjOPQQDAjApMRMwEQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTMwHhcNMjYxMjA2MTIwNjQ3WhcNMjYxMjE4MTcxOTE5WjA5MQwwCgYDVQQKEwNURUUxKTAnBgNVBAMTIDc1ZThmNWU0NzRkOGUwMTg4ZDc4YjU1MDcwZGFhYTM4MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEP82BB5zcRgEkOH+u309RRHYU59PdCtWt3nfNUQxV2iF96dgQduuyj2DSt7kVEbzWv9rQcytFfg3xCwoywbkZ36OCAUAwggE8MB0GA1UdDgQWBBQhJ\\\/aNDetgeBS8qz4lRuCN+FMZ4DAfBgNVHSMEGDAWgBTPetaUYsBAdYOwSBBOvme63cxpmjAPBgNVHRMBAf8EBTADAQH\\\/MA4GA1UdDwEB\\\/wQEAwICBDCB2AYKKwYBBAHWeQIBHgSByaUBGEADaG1vdG9yb2xhBaUBaEFQUFJPVkVEAnhAZmUxOTlkNTgwNmY5ZWI3ZTM4N2Q2ZDM5ZTI3ZWIxYTNjMDk3ZGI0OGExZjBkODU2MmMyODc5YTVlMGZlZjE4YgNoQVBQUk9WRUQEeEttb3Rvcm9sYS9zY291dF9nX3N5cy9zY291dDoxNy9BMTcxVkNILjQxLTE1L2VmNzA3Yy0zZTkyOTc6dXNlci9yZWxlYXNlLWtleXMGZVBIT05FBxoBNSiJCGVncmVlbjAKBggqhkjOPQQDAgNIADBFAiEAkmg8gkEqb9R\\\/SIRH0iIYk8RSw+6yTq+M49QEpsBHAAACIHYaD6NenUtp54Lhxnai+J6HtRfKwZOi7BLZQUjbqySr\",\n    \"MIIC7jCCAnWgAwIBAgITTy37\\\/26JFzAEIC\\\/\\\/lGPGRGydLTAKBggqhkjOPQQDAzApMRMwEQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTIwHhcNMjYxMTE4MTI0NjI1WhcNMjcwMTI3MTI0NjI0WjApMRMwEQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQgb7HIrjlimIeXN679PR8nzW0FMGU2CDEL8YkbI2EGm6DHykquZriARtFZbveXqnOT7ZdyXO5SLYzGnTulcAc7o4IBejCCAXYwDgYDVR0PAQH\\\/BAQDAgIEMA8GA1UdEwEB\\\/wQFMAMBAf8wHQYDVR0OBBYEFM961pRiwEB1g7BIEE6+Z7rdzGmaMB8GA1UdIwQYMBaAFEUgMj4fpvmPHNXDRy7UelD+O6jgMIGNBggrBgEFBQcBAQSBgDB+MHwGCCsGAQUFBzAChnBodHRwOi8vcHJpdmF0ZWNhLWNvbnRlbnQtNjlhNDczNWItMDAwMC0yNWEyLWE3MWMtM2MyODZkMzhlYjlhLnN0b3JhZ2UuZ29vZ2xlYXBpcy5jb20vN2MyY2U5ZTVlMGI4OTgxYTc2MWIvY2EuY3J0MIGCBgNVHR8EezB5MHegdaBzhnFodHRwOi8vcHJpdmF0ZWNhLWNvbnRlbnQtNjlhNDczNWItMDAwMC0yNWEyLWE3MWMtM2MyODZkMzhlYjlhLnN0b3JhZ2UuZ29vZ2xlYXBpcy5jb20vN2MyY2U5ZTVlMGI4OTgxYTc2MWIvY3JsLmNybDAKBggqhkjOPQQDAwNnADBkAjAQwmnwcOwWIEVIO7ZMKHNqJ16623eiX6nzmIt7gEAeyBCwRQfd1mkW4vcYs1eEzVQCMFz16mqMnnlFA6IeWaBLJsTpI92kzu+u+obkkdy8w5rTnRFVaF5Pzm0LptJl22sDAg==\",\n    \"MIICZTCCAeugAwIBAgIRALGEywXsUP3JhfDsUyl8+CMwCgYIKoZIzj0EAwMwUjEcMBoGA1UEAwwTS2V5IEF0dGVzdGF0aW9uIENBMTEQMA4GA1UECwwHQW5kcm9pZDETMBEGA1UECgwKR29vZ2xlIExMQzELMAkGA1UEBhMCVVMwHhcNMjYwMjA5MTk1NzEwWhcNMjkwMjA4MTk1NzEwWjApMRMwEQYDVQQKEwpHb29nbGUgTExDMRIwEAYDVQQDEwlEcm9pZCBDQTIwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAT19+tRAlmwuauVyRrgHqykkymaEkOS1IYSoXAQyBRvUNEnY5FGqmi44dOWcqMxu0uIbB3in5TD3GsR1NBmi3f\\\/\\\/mI0aiARbBtdP3YaIff8yy076NY9dPMnBiCMIwjRR2Cjga0wgaowRwYDVR0fBEAwPjA8oDqgOIY2aHR0cHM6Ly9hbmRyb2lkLmdvb2dsZWFwaXMuY29tL2F0dGVzdGF0aW9uL2tleV9jYTEuY3JsMB0GA1UdDgQWBBRFIDI+H6b5jxzVw0cu1HpQ\\\/juo4DAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH\\\/BAUwAwEB\\\/zAfBgNVHSMEGDAWgBRSMrss+0ZDm9zWgakOZWbgNEHqQDAKBggqhkjOPQQDAwNoADBlAjBfOXmY1+SCcT\\\/oWL17AuVS7uoxMXssLksjChHT+VhTMpWu9J42x3G20hHVGTj+3ZICMQDBYZjd7+vfuyLVCZkTX7wlvjcRJjvrEWyxvkZE5vlq8c3lwH9JyNBP3OeTd3o8IJs=\",\n    \"MIICIjCCAaigAwIBAgIRAISp0Cl7DrWK5\\\/8OgN52BgUwCgYIKoZIzj0EAwMwUjEcMBoGA1UEAwwTS2V5IEF0dGVzdGF0aW9uIENBMTEQMA4GA1UECwwHQW5kcm9pZDETMBEGA1UECgwKR29vZ2xlIExMQzELMAkGA1UEBhMCVVMwHhcNMjUwNzE3MjIzMjE4WhcNMzUwNzE1MjIzMjE4WjBSMRwwGgYDVQQDDBNLZXkgQXR0ZXN0YXRpb24gQ0ExMRAwDgYDVQQLDAdBbmRyb2lkMRMwEQYDVQQKDApHb29nbGUgTExDMQswCQYDVQQGEwJVUzB2MBAGByqGSM49AgEGBSuBBAAiA2IABCPaI3FO3z5bBQo8cuiEas4HjqCtG\\\/mLFfRT0MsIssPBEEU5Cfbt6sH5yOAxqEi5QagpU1yX4HwnGb7OtBYpDTB57uH5Eczm34A5FNijV3s0\\\/f0UPl7zbJcTx6xwqMIRq6NCMEAwDwYDVR0TAQH\\\/BAUwAwEB\\\/zAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFFIyuyz7RkOb3NaBqQ5lZuA0QepAMAoGCCqGSM49BAMDA2gAMGUCMETfjPO\\\/HwqReR2CS7p0ZWoD\\\/LHs6hDi422opifHEUaYLxwGlT9SLdjkVpz0UUOR5wIxAIoGyxGKRHVTpqpGRFiJtQEOOTp\\\/+s1GcxeYuR2zh\\\/80lQyu9vAFCj6E4AXc+osmRg==\"\n  ]\n}"}]}</script>
+<script id="sharkbyte-verifier-core">
+"use strict";
+// SharkByte proof-bundle verifier core for the browser (no DOM, no network). It mirrors verify.py 2.2:
+// strict JSON, closed schemas, exact source and component correspondence, a bit-for-bit factored-state
+// digest, the v2 enumeration fingerprint, and resource admission from independently computed values.
+// Four separate verdicts: receipt integrity, state correctness, performance claims, execution provenance.
+var SharkVerify = (function () {
+  const VERSION = "2.2";
+  const PRUNE = 1e-30;
+  const REPO_BASE_SHA = "a24d8f389850e4a298f611d45ab4c5e953ead59c153777071916ecea73cd5316";
+  const ADDED_SEQUENCE = [14, 16, 18, 20, 22, 2, 6, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
+  const MIN_BITS = 17, REPO_MAX_BITS = 24, MAX_BITS = 34;
+  const CROSS_CHECK_METHOD = "brute_force_sparse_evolution_full_register";
+  const FINGERPRINT_TOLERANCE = 1e-9, INNER_TABLE_MAX = 1 << 16, CHUNKS_PER_THREAD = 32;
+  const SKIP_NOTE = "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone.";
+  const MAX_TEXT = 8 << 20, MAX_SOURCE = 65536, MAX_GATES = 1024, MAX_QUBITS = 40, MAX_COMPONENT_QUBITS = 16;
+  const BRUTE_MAX = 1 << 20, SPARSE_CAP = 1 << 20, MAX_DEPTH = 64;
+  const PHI = (Math.sqrt(5) - 1) / 2;
+  const HEX64 = /^[0-9a-f]{64}$/;
+  const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+
+  class Invalid extends Error {}
+  // Real calendar instant in YYYY-MM-DDTHH:MM:SSZ (rejects Feb 30, hour 24, leap seconds).
+  function validTimestamp(t) {
+    if (typeof t !== "string" || !TIMESTAMP.test(t)) return false;
+    const [y, mo, d, h, mi, se] = t.match(/\d+/g).map(Number);
+    const dt = new Date(Date.UTC(y, mo - 1, d, h, mi, se));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d &&
+      dt.getUTCHours() === h && dt.getUTCMinutes() === mi && dt.getUTCSeconds() === se;
+  }
+  // Exact dyadic rationals {m: BigInt, e: int} = m * 2^e, for exact probability arithmetic.
+  const F64 = new DataView(new ArrayBuffer(8));
+  function dy(x) {
+    if (x === 0) return { m: 0n, e: 0 };
+    F64.setFloat64(0, x);
+    const hi = F64.getUint32(0), lo = F64.getUint32(4), ex = (hi >>> 20) & 0x7ff;
+    let m = (BigInt(hi & 0xfffff) << 32n) | BigInt(lo), e;
+    if (ex === 0) e = -1074; else { m |= 1n << 52n; e = ex - 1075; }
+    return { m: x < 0 ? -m : m, e };
+  }
+  const dyMul = (a, b) => ({ m: a.m * b.m, e: a.e + b.e });
+  const dyAdd = (a, b) => { const e = Math.min(a.e, b.e); return { m: (a.m << BigInt(a.e - e)) + (b.m << BigInt(b.e - e)), e }; };
+  const dyCmp = (a, b) => { const d = dyAdd(a, { m: -b.m, e: b.e }); return d.m > 0n ? 1 : d.m < 0n ? -1 : 0; };
+  const dyAbs = a => ({ m: a.m < 0n ? -a.m : a.m, e: a.e });
+  function dyToNum(a) {
+    if (a.m === 0n) return 0;
+    const neg = a.m < 0n; let m = neg ? -a.m : a.m, e = a.e;
+    const bits = m.toString(2).length; if (bits > 60) { m >>= BigInt(bits - 60); e += bits - 60; }
+    return (neg ? -1 : 1) * Number(m) * Math.pow(2, e);
+  }
+  class CapExceeded extends Error {}
+
+  // ------------------------------------------------------------ SHA-256 (FIPS 180-4) over UTF-8
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function sha256Hex(text) {
+    const msg = new TextEncoder().encode(text);
+    const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len << 3) >>> 0);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < total; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const a = W[i - 15], b = W[i - 2];
+        W[i] = (W[i - 16] + (rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3)) + W[i - 7] + (rotr(b, 17) ^ rotr(b, 19) ^ (b >>> 10))) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+        const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    return Array.from(H, x => x.toString(16).padStart(8, "0")).join("");
+  }
+
+  // ------------------------------------------------------------ strict JSON
+  // Rejects duplicate keys, NaN/Infinity, overflowing numbers, deep nesting and trailing data. Numbers written
+  // with a fraction or exponent are remembered as floats so integer fields can be checked exactly.
+  const FLOATS = new WeakMap();
+  function markFloat(container, key) { if (!FLOATS.has(container)) FLOATS.set(container, new Set()); FLOATS.get(container).add(key); }
+  function isFloatLex(container, key) { const s = FLOATS.get(container); return !!(s && s.has(key)); }
+  function strictParse(text, what) {
+    if (typeof text !== "string") throw new Invalid(what + " is not text");
+    if (text.length > MAX_TEXT) throw new Invalid(what + " is too large");
+    let i = 0;
+    const fail = msg => { throw new Invalid(what + ": " + msg + " at offset " + i); };
+    const ws = () => { while (i < text.length && " \t\n\r".indexOf(text[i]) >= 0) i++; };
+    function str() {
+      if (text[i] !== '"') fail("expected string");
+      i++; let out = "";
+      for (;;) {
+        if (i >= text.length) fail("unterminated string");
+        const ch = text[i++];
+        if (ch === '"') return out;
+        if (ch < " ") fail("control character in string");
+        if (ch !== "\\") { out += ch; continue; }
+        const e = text[i++];
+        if (e === "u") {
+          const h = text.slice(i, i + 4); if (!/^[0-9a-fA-F]{4}$/.test(h)) fail("bad \\u escape");
+          out += String.fromCharCode(parseInt(h, 16)); i += 4;
+        } else {
+          const m = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" }[e];
+          if (m === undefined) fail("bad escape"); out += m;
+        }
+      }
+    }
+    function value(depth, container, key) {
+      if (depth > MAX_DEPTH) fail("nesting deeper than " + MAX_DEPTH);
+      ws();
+      const ch = text[i];
+      if (ch === "{") {
+        i++; const obj = {}; const seen = new Set(); ws();
+        if (text[i] === "}") { i++; return obj; }
+        for (;;) {
+          ws(); const k = str();
+          if (seen.has(k)) fail("duplicate key '" + k + "'");
+          seen.add(k); ws(); if (text[i++] !== ":") fail("expected ':'");
+          const v = value(depth + 1, obj, k);
+          Object.defineProperty(obj, k, { value: v, enumerable: true, writable: true, configurable: true });
+          ws(); const c = text[i++];
+          if (c === "}") return obj;
+          if (c !== ",") fail("expected ',' or '}'");
+        }
+      }
+      if (ch === "[") {
+        i++; const arr = []; ws();
+        if (text[i] === "]") { i++; return arr; }
+        for (;;) {
+          arr.push(value(depth + 1, arr, arr.length)); ws();
+          const c = text[i++];
+          if (c === "]") return arr;
+          if (c !== ",") fail("expected ',' or ']'");
+        }
+      }
+      if (ch === '"') return str();
+      if (text.startsWith("true", i)) { i += 4; return true; }
+      if (text.startsWith("false", i)) { i += 5; return false; }
+      if (text.startsWith("null", i)) { i += 4; return null; }
+      const m = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(text.slice(i, i + 400));
+      if (!m) fail(/^-?(NaN|Infinity)/.test(text.slice(i, i + 10)) ? "non-finite number" : "unexpected character");
+      i += m[0].length;
+      const num = Number(m[0]);
+      if (!Number.isFinite(num)) fail("non-finite number " + m[0]);
+      if (m[2] || m[3]) markFloat(container, key);
+      return num;
+    }
+    const holder = {};
+    const v = value(0, holder, "root"); ws();
+    if (i !== text.length) fail("trailing data");
+    return v;
+  }
+
+  // ------------------------------------------------------------ Java/Android formatting
+  function javaDouble(x) {
+    if (x === 0) return Object.is(x, -0) ? "-0.0" : "0.0";
+    const sign = x < 0 ? "-" : "", ax = Math.abs(x);
+    const m = /^(\d)(?:\.(\d+))?e([+-]\d+)$/.exec(ax.toExponential());   // shortest round-trip digits
+    let digits = (m[1] + (m[2] || "")).replace(/0+$/, "") || "0";
+    const e = parseInt(m[3], 10);
+    if (ax >= 1e-3 && ax < 1e7) {
+      if (e >= 0) return sign + digits.slice(0, e + 1).padEnd(e + 1, "0") + "." + (digits.slice(e + 1) || "0");
+      return sign + "0." + "0".repeat(-e - 1) + digits;
+    }
+    return sign + digits[0] + "." + (digits.slice(1) || "0") + "E" + e;
+  }
+
+  // ------------------------------------------------------------ circuits
+  function parseCircuit(source, maxQubits) {
+    if (new TextEncoder().encode(source).length > MAX_SOURCE) throw new Invalid("source exceeds " + MAX_SOURCE + " bytes");
+    const stripped = source.split("\n").map(l => l.split("//")[0]).join("\n");
+    const m = /^\s*quantum\s+([A-Za-z_]\w*)\s*\{([\s\S]*)\}\s*$/.exec(stripped);
+    const body = m ? m[2] : stripped;
+    let n = null, measured = false; const gates = [];
+    const idx = s => {
+      if (!/^\d+$/.test(s)) throw new Invalid("invalid qubit index " + s);
+      const q = parseInt(s, 10);
+      if (n === null || !(q >= 0 && q < n)) throw new Invalid("qubit index " + s + " out of range");
+      return q;
+    };
+    const angle = s => {
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) throw new Invalid("invalid angle " + s);
+      const a = parseFloat(s);
+      if (Math.abs(a) > 4 * Math.PI) throw new Invalid("angle outside [-4pi, 4pi]");
+      return a;
+    };
+    for (const stmt of body.split(";")) {
+      const p = stmt.split(/\s+/).filter(Boolean);
+      if (!p.length) continue;
+      const op = p[0].toLowerCase(), a = p.slice(1);
+      if (measured && op !== "measure_all") throw new Invalid("statement after measure_all");
+      if (op === "qubits") {
+        if (n !== null || a.length !== 1 || !/^\d+$/.test(a[0])) throw new Invalid("bad qubits declaration");
+        n = parseInt(a[0], 10);
+        if (!(n >= 1 && n <= maxQubits)) throw new Invalid("qubit count " + n + " outside [1, " + maxQubits + "]");
+      } else if (op === "shots" || op === "seed") {
+        if (a.length !== 1 || !/^\d+$/.test(a[0])) throw new Invalid("bad " + op);
+      } else if (op === "measure_all") {
+        if (n === null || a.length || measured) throw new Invalid("invalid measure_all");
+        measured = true;
+      } else if ((op === "h" || op === "x" || op === "z") && a.length === 1) gates.push({ op, t: null, q: [idx(a[0])] });
+      else if (op === "cx" && a.length === 2) {
+        const c = idx(a[0]), t = idx(a[1]); if (c === t) throw new Invalid("cx control equals target");
+        gates.push({ op, t: null, q: [c, t] });
+      } else if (op === "cp" && a.length === 3) {
+        const th = angle(a[0]), c = idx(a[1]), t = idx(a[2]); if (c === t) throw new Invalid("cp control equals target");
+        gates.push({ op, t: th, q: [c, t] });
+      } else if ((op === "rx" || op === "ry" || op === "rz") && a.length === 2) gates.push({ op, t: angle(a[0]), q: [idx(a[1])] });
+      else throw new Invalid("unsupported statement " + stmt.trim().slice(0, 40));
+      if (gates.length > MAX_GATES) throw new Invalid("more than " + MAX_GATES + " gates");
+    }
+    if (n === null || !measured) throw new Invalid("circuit needs `qubits N;` and `measure_all;`");
+    return { n, gates };
+  }
+  function componentsOf(n, gates) {
+    const parent = Array.from({ length: n }, (_, i) => i);
+    const find = x => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    for (const g of gates) if (g.q.length === 2) parent[find(g.q[0])] = find(g.q[1]);
+    const groups = new Map();
+    for (let q = 0; q < n; q++) { const r = find(q); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(q); }
+    return [...groups.values()].map(g => g.sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+  }
+  // Operation-for-operation mirror of the app's ScaleEngine evolution (bit-identical IEEE-754 results).
+  function evolveExact(qs, gates) {
+    const loc = new Map(qs.map((q, i) => [q, i])), n = 1 << qs.length, v = new Float64Array(2 * n);
+    v[0] = 1; const s2 = 1 / Math.sqrt(2);
+    const pair = (m, ar, ai, br, bi, cr, ci, dr, di) => {
+      for (let i = 0; i < n; i++) if ((i & m) === 0) {
+        const j = i | m, xr = v[2 * i], xi = v[2 * i + 1], yr = v[2 * j], yi = v[2 * j + 1];
+        v[2 * i] = ar * xr - ai * xi + br * yr - bi * yi;
+        v[2 * i + 1] = ar * xi + ai * xr + br * yi + bi * yr;
+        v[2 * j] = cr * xr - ci * xi + dr * yr - di * yi;
+        v[2 * j + 1] = cr * xi + ci * xr + dr * yi + di * yr;
+      }
+    };
+    for (const g of gates) {
+      if (!loc.has(g.q[0])) continue;
+      if (g.op === "cx") {
+        const c = 1 << loc.get(g.q[0]), t = 1 << loc.get(g.q[1]);
+        for (let i = 0; i < n; i++) if ((i & c) && !(i & t)) {
+          const j = i | t, r = v[2 * i], im = v[2 * i + 1];
+          v[2 * i] = v[2 * j]; v[2 * i + 1] = v[2 * j + 1]; v[2 * j] = r; v[2 * j + 1] = im;
+        }
+        continue;
+      }
+      if (g.op === "cp") {
+        const both = (1 << loc.get(g.q[0])) | (1 << loc.get(g.q[1])), pc = Math.cos(g.t), ps = Math.sin(g.t);
+        for (let i = 0; i < n; i++) if ((i & both) === both) {
+          const r = v[2 * i], im = v[2 * i + 1]; v[2 * i] = r * pc - im * ps; v[2 * i + 1] = r * ps + im * pc;
+        }
+        continue;
+      }
+      const m = 1 << loc.get(g.q[0]);
+      if (g.op === "h") pair(m, s2, 0, s2, 0, s2, 0, -s2, 0);
+      else if (g.op === "x") pair(m, 0, 0, 1, 0, 1, 0, 0, 0);
+      else if (g.op === "z") { for (let i = 0; i < n; i++) if (i & m) { v[2 * i] = -v[2 * i]; v[2 * i + 1] = -v[2 * i + 1]; } }
+      else if (g.op === "rx") { const c = Math.cos(g.t / 2), s = Math.sin(g.t / 2); pair(m, c, 0, 0, -s, 0, -s, c, 0); }
+      else if (g.op === "ry") { const c = Math.cos(g.t / 2), s = Math.sin(g.t / 2); pair(m, c, 0, -s, 0, s, 0, c, 0); }
+      else if (g.op === "rz") {
+        const c = Math.cos(g.t / 2), sn = Math.sin(g.t / 2);
+        for (let i = 0; i < n; i++) { const s = (i & m) ? sn : -sn, r = v[2 * i], im = v[2 * i + 1]; v[2 * i] = r * c - im * s; v[2 * i + 1] = r * s + im * c; }
+      }
+    }
+    const support = [];
+    for (let i = 0; i < n; i++) if (v[2 * i] * v[2 * i] + v[2 * i + 1] * v[2 * i + 1] > PRUNE) support.push(i);
+    return { v, support };
+  }
+  // 2x2 gate as [re00, im00, re01, im01, re10, im10, re11, im11]
+  function mat(g) {
+    const s2 = Math.SQRT1_2;
+    if (g.op === "h") return [s2, 0, s2, 0, s2, 0, -s2, 0];
+    if (g.op === "x") return [0, 0, 1, 0, 1, 0, 0, 0];
+    if (g.op === "z") return [1, 0, 0, 0, 0, 0, -1, 0];
+    const c = Math.cos(g.t / 2), s = Math.sin(g.t / 2);
+    if (g.op === "rx") return [c, 0, 0, -s, 0, -s, c, 0];
+    if (g.op === "ry") return [c, 0, -s, 0, s, 0, c, 0];
+    return [c, -s, 0, 0, 0, 0, c, s];
+  }
+  // Second, structurally different dense simulator (gate matrices on a split re/im vector).
+  function denseSim(n, gates) {
+    const N = 1 << n, re = new Float64Array(N), im = new Float64Array(N); re[0] = 1;
+    for (const g of gates) {
+      if (g.op === "cx") { const c = 1 << g.q[0], t = 1 << g.q[1];
+        for (let i = 0; i < N; i++) if ((i & c) && !(i & t)) { const j = i | t; [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+      else if (g.op === "cp") { const b = (1 << g.q[0]) | (1 << g.q[1]), pr = Math.cos(g.t), pi = Math.sin(g.t);
+        for (let i = 0; i < N; i++) if ((i & b) === b) { const r = re[i], m = im[i]; re[i] = r * pr - m * pi; im[i] = r * pi + m * pr; } }
+      else { const M = mat(g), m = 1 << g.q[0];
+        for (let lo = 0; lo < N; lo++) { if (lo & m) continue; const hi = lo | m;
+          const ar = re[lo], ai = im[lo], br = re[hi], bi = im[hi];
+          re[lo] = M[0]*ar - M[1]*ai + M[2]*br - M[3]*bi; im[lo] = M[0]*ai + M[1]*ar + M[2]*bi + M[3]*br;
+          re[hi] = M[4]*ar - M[5]*ai + M[6]*br - M[7]*bi; im[hi] = M[4]*ai + M[5]*ar + M[6]*bi + M[7]*br; } }
+    }
+    return { re, im };
+  }
+  const P2 = Array.from({ length: 53 }, (_, i) => Math.pow(2, i));
+  const bit = (k, q) => Math.floor(k / P2[q]) % 2;   // safe for 40-bit indices (JS bit operators are 32-bit)
+  // Whole-register sparse simulation; stops once more than `cap` amplitudes are populated.
+  function sparseSim(n, gates, cap) {
+    let st = new Map([[0, [1, 0]]]);
+    for (const g of gates) {
+      const out = new Map();
+      if (g.op === "cx") { const c = g.q[0], t = g.q[1];
+        for (const [k, v] of st) out.set(bit(k, c) ? (bit(k, t) ? k - P2[t] : k + P2[t]) : k, v); }
+      else if (g.op === "cp") { const pr = Math.cos(g.t), pi = Math.sin(g.t);
+        for (const [k, v] of st) out.set(k, bit(k, g.q[0]) && bit(k, g.q[1]) ? [v[0]*pr - v[1]*pi, v[0]*pi + v[1]*pr] : v); }
+      else { const M = mat(g), q = g.q[0];
+        for (const k of st.keys()) { const lo = bit(k, q) ? k - P2[q] : k; if (out.has(lo)) continue; const hi = lo + P2[q];
+          const a = st.get(lo) || [0, 0], b = st.get(hi) || [0, 0];
+          const y0 = [M[0]*a[0] - M[1]*a[1] + M[2]*b[0] - M[3]*b[1], M[0]*a[1] + M[1]*a[0] + M[2]*b[1] + M[3]*b[0]];
+          const y1 = [M[4]*a[0] - M[5]*a[1] + M[6]*b[0] - M[7]*b[1], M[4]*a[1] + M[5]*a[0] + M[6]*b[1] + M[7]*b[0]];
+          out.set(lo, y0); out.set(hi, y1);
+          if (out.size > 2 * cap) throw new CapExceeded(); }
+        for (const [k, v] of out) if (v[0]*v[0] + v[1]*v[1] <= PRUNE) out.delete(k); }
+      if (out.size > cap) throw new CapExceeded();
+      st = out;
+    }
+    return st;
+  }
+  function weightPhase(q) { const x = (q + 1) * PHI; return 2 * Math.PI * (x - Math.floor(x)); }
+
+  // ------------------------------------------------------------ field validation
+  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+  function need(obj, key, kind, where) {
+    if (!isObj(obj) || !Object.prototype.hasOwnProperty.call(obj, key)) throw new Invalid("missing field " + where + key);
+    const v = obj[key];
+    const ok = {
+      str: typeof v === "string", bool: typeof v === "boolean",
+      int: typeof v === "number" && Number.isInteger(v) && !isFloatLex(obj, key) && Number.isSafeInteger(v),
+      num: typeof v === "number" && Number.isFinite(v), list: Array.isArray(v), dict: isObj(v),
+      hex: typeof v === "string" && HEX64.test(v)
+    }[kind];
+    if (!ok) throw new Invalid("field " + where + key + " has an invalid value (" + kind + " expected)");
+    return v;
+  }
+  function exactKeys(obj, required, optional, where) {
+    const keys = Object.keys(obj);
+    const missing = required.filter(k => keys.indexOf(k) < 0).sort();
+    const extra = keys.filter(k => required.indexOf(k) < 0 && optional.indexOf(k) < 0).sort();
+    if (missing.length) throw new Invalid("missing field(s) " + where + missing.join(", "));
+    if (extra.length) throw new Invalid("unexpected field(s) " + where + extra.join(", "));
+  }
+  function sameJson(a, b, ca, cb, ka, kb) {
+    if (typeof a === "number" || typeof b === "number") return a === b && typeof a === typeof b;
+    if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return a === b;
+    if (Array.isArray(a) !== Array.isArray(b)) return false;
+    const x = Object.keys(a), y = Object.keys(b);
+    return x.length === y.length && x.every(k => Object.prototype.hasOwnProperty.call(b, k) && sameJson(a[k], b[k], a, b, k, k));
+  }
+
+  const SCALE_TOP = ["schema", "mode", "timestamp_utc", "backend", "real_quantum_hardware_used",
+    "dense_statevector_allocated", "source_sha256", "base_source_sha256", "added_gates", "result", "record_sha256"];
+  const SCALE_RESULT = ["status", "qubits", "gates", "final_active_states", "enumerated_amplitudes", "probability_sum",
+    "max_uniform_probability_error", "components", "factored_state_sha256", "threads", "enumerate_millis",
+    "total_millis", "states_per_second"];
+  const fmt = n => Number(n).toLocaleString("en-US");
+  const ex = (x, d) => Number(x).toExponential(d == null ? 1 : d);
+
+  // ------------------------------------------------------------ Scale Lab receipts
+  function verifyScale(add, rec, source, opts) {
+    const v2 = rec.schema === "sharkbyte.scale.v2";
+    const S = (st, name, detail) => add("state", st, name, detail);
+    const P = (st, name, detail) => add("performance", st, name, detail);
+    exactKeys(rec, v2 ? SCALE_TOP.concat(["producer"]) : SCALE_TOP, [], "");
+    const res = need(rec, "result", "dict", "");
+    exactKeys(res, v2 ? SCALE_RESULT.concat(["enumeration_check", "partition"]) : SCALE_RESULT, ["cross_check"], "result.");
+    [["mode", "str"], ["timestamp_utc", "str"], ["backend", "str"], ["real_quantum_hardware_used", "bool"],
+     ["dense_statevector_allocated", "bool"], ["source_sha256", "hex"], ["base_source_sha256", "hex"], ["added_gates", "list"]]
+      .forEach(([k, t]) => need(rec, k, t, ""));
+    [["status", "str"], ["qubits", "int"], ["gates", "int"], ["final_active_states", "int"], ["enumerated_amplitudes", "int"],
+     ["probability_sum", "num"], ["max_uniform_probability_error", "num"], ["components", "list"], ["factored_state_sha256", "hex"],
+     ["threads", "int"], ["enumerate_millis", "num"], ["total_millis", "num"], ["states_per_second", "num"]]
+      .forEach(([k, t]) => need(res, k, t, "result."));
+    if (v2) {
+      const prod = need(rec, "producer", "dict", "");
+      exactKeys(prod, ["app", "version", "engine"], [], "producer.");
+      for (const k of ["app", "version", "engine"])
+        if (typeof prod[k] !== "string" || !(prod[k].length > 0 && prod[k].length <= 80)) throw new Invalid("producer." + k + " must be a short string");
+    }
+    S("PASS", "Schema", rec.schema + ": every required field present exactly once, typed and finite; no unknown fields");
+
+    // exact source correspondence
+    const added = rec.added_gates;
+    for (let i = 0; i < added.length; i++) {
+      const g = added[i];
+      if (!(Array.isArray(g) && g.length === 2 && g[0] === "h" && typeof g[1] === "number" && Number.isInteger(g[1]) && !isFloatLex(g, 1)))
+        throw new Invalid('added_gates entries must be ["h", qubit]');
+    }
+    const aq = added.map(g => g[1]), k = aq.length, bits = MIN_BITS + k;
+    if (!(bits >= MIN_BITS && bits <= MAX_BITS) || aq.some((q, i) => q !== ADDED_SEQUENCE[i])) {
+      S("FAIL", "Workload identity", "added gates " + JSON.stringify(aq) + " are not a prefix of the Scale Lab sequence"); return null;
+    }
+    const lines = source.split("\n"), mi = lines.indexOf("    measure_all;");
+    if (mi < 0) { S("FAIL", "Workload identity", "source has no `    measure_all;` line"); return null; }
+    const base = lines.slice(0, mi - k).concat(lines.slice(mi)).join("\n"), baseSha = sha256Hex(base);
+    const tailOk = mi - k >= 0 && aq.every((q, i) => lines[mi - k + i] === "    h " + q + ";");
+    if (!tailOk || baseSha !== REPO_BASE_SHA || rec.base_source_sha256 !== REPO_BASE_SHA) {
+      S("FAIL", "Workload identity", "source is not examples/frontier_sparse_40_131072.sb plus exactly the listed h lines"); return null;
+    }
+    const wantMode = bits <= REPO_MAX_BITS ? "support_scaling" : "support_scaling_mobile_extension";
+    if (rec.mode !== wantMode) { S("FAIL", "Workload identity", "mode '" + rec.mode + "', but 2^" + bits + " is '" + wantMode + "'"); return null; }
+    S("PASS", "Workload identity", "source = the repository's examples/frontier_sparse_40_131072.sb (sha256 " + baseSha.slice(0, 12) + "…) + " + k +
+      " h gates; 2^" + bits + " is " + (bits <= REPO_MAX_BITS ? "the repository family" : "a mobile-only extension"));
+    if (rec.backend !== "factored_exact_streaming_cpu" || rec.real_quantum_hardware_used !== false || rec.dense_statevector_allocated !== false) {
+      S("FAIL", "Backend claims", "backend must be factored_exact_streaming_cpu, with no quantum hardware and no dense vector"); return null;
+    }
+    S("PASS", "Backend claims", "CPU factored streaming; no quantum hardware; no dense 2^40 vector");
+    const c = parseCircuit(source, MAX_QUBITS);
+    if (res.qubits !== c.n || res.gates !== c.gates.length) {
+      S("FAIL", "Register and gate count", "receipt " + res.qubits + " qubits / " + res.gates + " gates; source has " + c.n + " / " + c.gates.length); return null;
+    }
+    S("PASS", "Register and gate count", c.n + " qubits, " + c.gates.length + " gates, recounted from source.sb");
+
+    // independent recomputation
+    const t0 = Date.now();
+    const groups = componentsOf(c.n, c.gates);
+    if (Math.max.apply(null, groups.map(g => g.length)) > MAX_COMPONENT_QUBITS) {
+      S("FAIL", "Components", "a component has more than " + MAX_COMPONENT_QUBITS + " qubits; refusing to simulate"); return null;
+    }
+    const comps = [];
+    for (const qs of groups) {
+      const gl = c.gates.filter(g => g.q.some(q => qs.indexOf(q) >= 0));
+      const { v, support } = evolveExact(qs, gl);
+      const loc = new Map(qs.map((q, i) => [q, i]));
+      const d = denseSim(qs.length, gl.map(g => ({ op: g.op, t: g.t, q: g.q.map(q => loc.get(q)) })));
+      let worst = 0;
+      for (let i = 0; i < d.re.length; i++) worst = Math.max(worst, Math.hypot(v[2 * i] - d.re[i], v[2 * i + 1] - d.im[i]));
+      if (worst > 1e-12) { S("FAIL", "Component simulation", "two independent simulators disagree by " + ex(worst)); return null; }
+      comps.push({ qubits: qs, v, support });
+    }
+    let N = 1; for (const cp of comps) N *= cp.support.length;
+    const want = comps.map(cp => ({ qubits: cp.qubits, support: cp.support.length }))
+      .sort((a, b) => b.support - a.support || a.qubits[0] - b.qubits[0]);
+    for (const x of res.components) {
+      if (!isObj(x)) throw new Invalid("components entries must be objects");
+      exactKeys(x, ["qubits", "support"], [], "result.components[].");
+      need(x, "support", "int", "result.components[].");
+      const qs = need(x, "qubits", "list", "result.components[].");
+      qs.forEach((q, i) => { if (!(typeof q === "number" && Number.isInteger(q) && !isFloatLex(qs, i))) throw new Invalid("component qubits must be integers"); });
+    }
+    const same = res.components.length === want.length && want.every((w, i) =>
+      res.components[i].support === w.support && res.components[i].qubits.length === w.qubits.length &&
+      w.qubits.every((q, j) => res.components[i].qubits[j] === q));
+    if (!same) { S("FAIL", "Components", "recorded qubit membership or supports differ from the circuit's components"); return null; }
+    S("PASS", "Components", comps.length + " components; exact qubit membership and supports recomputed (" + want.map(w => w.support).join(" × ") + ")");
+    if (N !== P2[bits] || res.final_active_states !== N || res.enumerated_amplitudes !== N) {
+      S("FAIL", "Populated amplitudes", "recomputed N = " + fmt(N) + "; receipt final_active_states " + fmt(res.final_active_states) +
+        ", enumerated_amplitudes " + fmt(res.enumerated_amplitudes)); return null;
+    }
+    S("PASS", "Populated amplitudes", "N = " + fmt(N) + " = 2^" + bits + "; final_active_states and enumerated_amplitudes both equal N");
+    let text = "";
+    for (const cp of comps) {
+      text += "q=" + cp.qubits.join(",") + ";";
+      for (const l of cp.support) text += l + ":" + javaDouble(cp.v[2 * l]) + "," + javaDouble(cp.v[2 * l + 1]) + ";";
+      text += "\n";
+    }
+    const digest = sha256Hex(text);
+    if (digest !== res.factored_state_sha256) {
+      S("FAIL", "Factored state digest", "recomputed " + digest.slice(0, 16) + "…, receipt " + res.factored_state_sha256.slice(0, 16) + "…"); return null;
+    }
+    S("PASS", "Factored state digest", "SHA-256 of every component amplitude, recomputed bit for bit (" + digest.slice(0, 16) + "…)");
+    let worstRel = 0, totalP = 1;
+    for (const cp of comps) {
+      const s = cp.support.length; let sum = 0;
+      for (const l of cp.support) { const p = cp.v[2 * l] * cp.v[2 * l] + cp.v[2 * l + 1] * cp.v[2 * l + 1]; sum += p; worstRel = Math.max(worstRel, Math.abs(p * s - 1)); }
+      totalP *= sum;
+    }
+    if (worstRel > 1e-9 || Math.abs(totalP - 1) > 1e-12) { S("FAIL", "Uniform distribution", "worst relative error " + ex(worstRel) + ", Σp − 1 = " + ex(totalP - 1)); return null; }
+    S("PASS", "Uniform distribution", "every populated amplitude has probability 1/N (worst relative error " + ex(worstRel) + ")");
+    // Independent, exact: probabilities of the recomputed binary64 state are dyadic rationals; the sum and the
+    // largest |p - 1/N| follow from per-component sums and extremes (all probabilities are positive).
+    let xSum = { m: 1n, e: 0 }, xHi = { m: 1n, e: 0 }, xLo = { m: 1n, e: 0 };
+    for (const cp of comps) {
+      let s = { m: 0n, e: 0 }, mx = null, mn = null;
+      for (const l of cp.support) {
+        const a = dy(cp.v[2 * l]), b = dy(cp.v[2 * l + 1]), p = dyAdd(dyMul(a, a), dyMul(b, b));
+        s = dyAdd(s, p); if (!mx || dyCmp(p, mx) > 0) mx = p; if (!mn || dyCmp(p, mn) < 0) mn = p;
+      }
+      xSum = dyMul(xSum, s); xHi = dyMul(xHi, mx); xLo = dyMul(xLo, mn);
+    }
+    const invN = { m: 1n, e: -bits };
+    const eHi = dyAbs(dyAdd(xHi, { m: -1n, e: -bits })), eLo = dyAbs(dyAdd(xLo, { m: -1n, e: -bits }));
+    const xErr = dyCmp(eHi, eLo) >= 0 ? eHi : eLo, xSumDev = dyAbs(dyAdd(xSum, { m: -1n, e: 0 }));
+    S(dyToNum(xSumDev) <= 1e-12 && dyCmp(dyMul(xErr, { m: 1000000000000n, e: 0 }), invN) <= 0 ? "PASS" : "FAIL", "Independent probability measurement",
+      "exact rational arithmetic over the recomputed amplitudes: |Σp − 1| = " + ex(dyToNum(xSumDev), 2) + ", max |p − 1/N| = " + ex(dyToNum(xErr), 2) + " (computed here, not taken from the receipt)");
+    const psum = res.probability_sum, perr = res.max_uniform_probability_error;
+    if (res.status !== "PASS" || !(Math.abs(psum - 1) <= 1e-12 && perr >= 0 && perr <= 1e-12 / N)) {
+      S("FAIL", "Recorded pass rule", "status '" + res.status + "'; |Σp − 1| = " + ex(Math.abs(psum - 1)) + " (limit 1e-12); max uniform error " +
+        ex(perr, 3) + " (limit " + ex(1e-12 / N, 3) + ")"); return null;
+    }
+    S("PASS", "Recorded pass rule", "status PASS; the device's own measurements |Σp − 1| = " + ex(Math.abs(psum - 1)) + " and max uniform error " + ex(perr, 2) +
+      " comply with the thresholds. These two numbers are self-reported floating-point measurements: compliance is checked, the values themselves are not reproducible here");
+    if (Object.prototype.hasOwnProperty.call(res, "cross_check")) {
+      const cc = res.cross_check;
+      if (!isObj(cc)) throw new Invalid("result.cross_check must be an object");
+      exactKeys(cc, ["method", "note"], ["states", "max_amplitude_delta", "millis"], "result.cross_check.");
+      if (need(cc, "method", "str", "result.cross_check.") !== CROSS_CHECK_METHOD) throw new Invalid("result.cross_check.method must be '" + CROSS_CHECK_METHOD + "'");
+      if (Object.prototype.hasOwnProperty.call(cc, "millis") && !(need(cc, "millis", "num", "result.cross_check.") >= 0)) throw new Invalid("result.cross_check.millis must be >= 0");
+      const note = need(cc, "note", "str", "result.cross_check.");
+      if (bits > 20) {
+        const ok = note === SKIP_NOTE && Object.keys(cc).length === 2;
+        S(ok ? "PASS" : "FAIL", "Device cross-check claim", ok ? "device reports the brute-force cross-check as skipped above 2^20 (nothing claimed)"
+          : "a brute-force cross-check above 2^20 is claimed; the app cannot run one");
+      } else if (note === "PASS") {
+        const st = need(cc, "states", "int", "result.cross_check."), dl = need(cc, "max_amplitude_delta", "num", "result.cross_check.");
+        S(st === N && dl >= 0 && dl <= 1e-12 ? "PASS" : "FAIL", "Device cross-check claim", "device reports " + fmt(st) + " amplitudes re-simulated, max |Δ| " + ex(dl) + " (self-reported)");
+      } else S("INFO", "Device cross-check claim", "device note: " + note);
+    }
+    if (v2) verifyEnumerationCheck(S, res, comps, N, res.threads);
+    S("INFO", "Recompute time", "independent recomputation took " + (Date.now() - t0) + " ms here");
+
+    // performance: self-reported, checked for consistency only
+    const thr = res.threads, em = res.enumerate_millis, tm = res.total_millis, sps = res.states_per_second, problems = [];
+    if (!(thr >= 1 && thr <= 256)) problems.push("threads " + thr + " outside 1..256");
+    if (!(em > 0)) problems.push("enumerate_millis must be > 0");
+    if (!(tm >= em)) problems.push("total_millis " + tm + " < enumerate_millis " + em);
+    if (em > 0 && Math.abs(sps - N / (em / 1000)) > 1e-9 * Math.max(1, sps)) problems.push("states_per_second " + ex(sps, 5) + " ≠ N / enumerate time = " + ex(N / (em / 1000), 5));
+    if (!validTimestamp(rec.timestamp_utc)) problems.push("timestamp_utc is not YYYY-MM-DDTHH:MM:SSZ");
+    if (problems.length) P("FAIL", "Timing consistency", problems.join("; "));
+    else {
+      P("PASS", "Timing consistency", fmt(N) + " amplitudes in " + (em / 1000).toFixed(3) + " s on " + thr + " threads = " + ex(sps, 3) + " amplitudes/s (arithmetic consistent)");
+      P("INFO", "Observed performance", "self-reported by the device; not measured or authenticated by this page");
+    }
+    return { n: c.n, gates: c.gates, comps, N, bits };
+  }
+  // ScaleEngine.run's exact work partition for these components and thread count (see verify.py).
+  function enginePartition(comps, N, threads) {
+    const ordered = comps.map((c, i) => [c, i]).sort((x, y) => x[0].support.length - y[0].support.length || x[1] - y[1]).map(x => x[0]);
+    const L = ordered.length;
+    const inner = L >= 2 && ordered[L - 1].support.length * ordered[L - 2].support.length <= INNER_TABLE_MAX ? ordered.slice(L - 2) : ordered.slice(L - 1);
+    const innerSize = inner.reduce((a, c) => a * c.support.length, 1), outer = N / innerSize;
+    return { chunks: Math.max(1, Math.min(threads * CHUNKS_PER_THREAD, outer)), inner_size: innerSize, outer_count: outer };
+  }
+  function verifyEnumerationCheck(S, res, comps, N, threads) {
+    const ec = need(res, "enumeration_check", "dict", "result.");
+    exactKeys(ec, ["method", "count", "sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance", "status"], [], "result.enumeration_check.");
+    if (ec.method !== "phase_weighted_sum_v1") throw new Invalid("unknown enumeration_check method");
+    ["sum_re", "sum_im", "analytic_re", "analytic_im", "tolerance"].forEach(k => need(ec, k, "num", "result.enumeration_check."));
+    need(ec, "count", "int", "result.enumeration_check."); need(ec, "status", "str", "result.enumeration_check.");
+    const pt = need(res, "partition", "dict", "result.");
+    exactKeys(pt, ["chunks", "inner_size", "outer_count"], [], "result.partition.");
+    ["chunks", "inner_size", "outer_count"].forEach(k => need(pt, k, "int", "result.partition."));
+    if (ec.tolerance !== FINGERPRINT_TOLERANCE) { S("FAIL", "Enumeration fingerprint", "recorded tolerance " + ec.tolerance + "; the engine's tolerance is exactly 1e-9"); return; }
+    const want = enginePartition(comps, N, threads);
+    if (ec.count !== N || pt.chunks !== want.chunks || pt.inner_size !== want.inner_size || pt.outer_count !== want.outer_count) {
+      S("FAIL", "Enumeration coverage", "count " + ec.count + " and partition " + JSON.stringify(pt) + "; ScaleEngine's rule for these components on " + threads +
+        " threads gives count " + N + " and partition " + JSON.stringify(want)); return;
+    }
+    S("PASS", "Enumeration coverage", "partition " + want.chunks + " chunks × " + fmt(want.outer_count) + " outer indices × " + want.inner_size +
+      " inner amplitudes is exactly ScaleEngine's rule for these components on " + threads + " threads, and covers N = " + fmt(N) + " once");
+    // Own value: F = prod_c sum_{x in supp c} w_c(x) a_c(x).
+    let Fr = 1, Fi = 0;
+    for (const cp of comps) {
+      const th = cp.qubits.map(weightPhase); let sr = 0, si = 0;
+      for (const l of cp.support) {
+        let ph = 0; for (let b = 0; b < th.length; b++) if ((l >> b) & 1) ph += th[b];
+        const wr = Math.cos(ph), wi = Math.sin(ph), ar = cp.v[2 * l], ai = cp.v[2 * l + 1];
+        sr += wr * ar - wi * ai; si += wr * ai + wi * ar;
+      }
+      const nr = Fr * sr - Fi * si; Fi = Fr * si + Fi * sr; Fr = nr;
+    }
+    const term = 1 / Math.sqrt(N), tol = FINGERPRINT_TOLERANCE;
+    if (!(tol < term / 4)) { S("FAIL", "Enumeration fingerprint", "N too large for this fingerprint to detect a single amplitude"); return; }
+    const aDelta = Math.hypot(ec.analytic_re - Fr, ec.analytic_im - Fi);
+    if (aDelta > 1e-12) { S("FAIL", "Enumeration fingerprint", "the device's recorded analytic value differs from the independent product formula by " + ex(aDelta, 2)); return; }
+    const delta = Math.hypot(ec.sum_re - Fr, ec.sum_im - Fi);
+    if (delta > tol || ec.status !== "PASS") {
+      S("FAIL", "Enumeration fingerprint", "device sum (" + ec.sum_re + ", " + ec.sum_im + ") vs independent (" + Fr + ", " + Fi + "): |Δ| " + ex(delta) + ", status '" + ec.status + "'"); return;
+    }
+    S("PASS", "Enumeration fingerprint", "the device's phase-weighted sum over its " + fmt(N) + " enumerated (index, signed complex amplitude) pairs equals the independent product formula, |Δ| " +
+      ex(delta) + ". Any single omitted, duplicated, misplaced or sign-flipped amplitude would move it by at least " + ex(term) +
+      ". Limits: it is one linear functional, so several errors can cancel; and its correct value is computable without enumerating, so it shows consistency, not that the enumeration ran");
+  }
+  // Full-register brute force, admitted only from the independently computed N.
+  function bruteForceScale(ctx, cap) {
+    if (ctx.N > cap) return { status: "SKIP", detail: "independently computed N = " + fmt(ctx.N) + " exceeds this page's limit " + fmt(cap) + "; not started" };
+    const t0 = Date.now(); let st;
+    try { st = sparseSim(ctx.n, ctx.gates, cap); }
+    catch (e) { if (e instanceof CapExceeded) return { status: "FAIL", detail: "the register populated more than " + fmt(cap) + " amplitudes; stopped" }; throw e; }
+    if (st.size !== ctx.N) return { status: "FAIL", detail: fmt(st.size) + " amplitudes populated, factored N = " + fmt(ctx.N) };
+    let worst = 0;
+    for (const [key, a] of st) {
+      let pr = 1, pi = 0;
+      for (const cp of ctx.comps) {
+        let local = 0; cp.qubits.forEach((q, b) => { if (bit(key, q)) local |= 1 << b; });
+        const ar = cp.v[2 * local], ai = cp.v[2 * local + 1], nr = pr * ar - pi * ai; pi = pr * ai + pi * ar; pr = nr;
+      }
+      worst = Math.max(worst, Math.hypot(pr - a[0], pi - a[1]));
+    }
+    return { status: worst <= 1e-12 ? "PASS" : "FAIL", detail: fmt(ctx.N) + " amplitudes simulated over all " + ctx.n + " qubits without factoring in " +
+      ((Date.now() - t0) / 1000).toFixed(1) + " s; every signed complex amplitude matches the factored product, max |Δ| " + ex(worst) };
+  }
+
+  // ------------------------------------------------------------ other receipt kinds
+  function verifyDense(add, rec, source) {
+    const S = (st, name, detail) => add("state", st, name, detail);
+    const res = need(rec, "result", "dict", ""), c = parseCircuit(source, 6), d = denseSim(c.n, c.gates), probs = {};
+    for (let i = 0; i < d.re.length; i++) probs[i.toString(2).padStart(c.n, "0")] = d.re[i] * d.re[i] + d.im[i] * d.im[i];
+    const recorded = need(res, "probabilities", "dict", "result.");
+    if (Object.keys(recorded).some(k => !(k in probs))) { S("FAIL", "Re-simulated: probabilities", "receipt lists basis states the register does not have"); return null; }
+    let worst = 0;
+    for (const k of Object.keys(probs)) {
+      const r = Object.prototype.hasOwnProperty.call(recorded, k) ? recorded[k] : 0;
+      if (typeof r !== "number") throw new Invalid("probabilities must be numbers");
+      worst = Math.max(worst, Math.abs(probs[k] - r));
+    }
+    S(worst <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: probabilities", d.re.length + " basis states recomputed, max |Δp| = " + ex(worst));
+    const counts = need(res, "counts", "dict", "result."), shots = need(res, "shots", "int", "result.");
+    if (Object.keys(counts).some(k => !(typeof counts[k] === "number" && Number.isInteger(counts[k]) && !isFloatLex(counts, k) && counts[k] >= 0)))
+      throw new Invalid("counts must be non-negative integers");
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const bad = Object.keys(counts).filter(k => counts[k] > 0 && (probs[k] || 0) <= 1e-12);
+    S(total === shots && !bad.length ? "PASS" : "FAIL", "Shot counts", total === shots && !bad.length ? fmt(shots) + " shots, all on outcomes the circuit can produce"
+      : "counts total " + total + " vs " + shots + " shots; impossible outcomes " + bad.slice(0, 3).join(", "));
+    if (need(res, "qubits", "int", "result.") !== c.n || need(res, "gates", "int", "result.") !== c.gates.length)
+      S("FAIL", "Register and gate count", "receipt counts differ from source.sb");
+    return { bars: Object.entries(probs).filter(e => e[1] > 1e-9).sort((a, b) => b[1] - a[1]).slice(0, 8) };
+  }
+  function verifyFrontier(add, rec, source) {
+    const S = (st, name, detail) => add("state", st, name, detail);
+    const c = parseCircuit(source, MAX_QUBITS);
+    if (need(rec, "qubits", "int", "") !== c.n || need(rec, "gates", "int", "") !== c.gates.length) {
+      S("FAIL", "Register and gate count", "receipt counts differ from source.sb"); return;
+    }
+    const t0 = Date.now(); let st;
+    try { st = sparseSim(c.n, c.gates, SPARSE_CAP); }
+    catch (e) { if (e instanceof CapExceeded) { S("SKIP", "Re-simulation", "more than " + fmt(SPARSE_CAP) + " populated amplitudes; outside this page's admission limit"); return; } throw e; }
+    const want = need(rec, "final_populated_states", "int", "");
+    S(st.size === want ? "PASS" : "FAIL", "Re-simulated: populated states", fmt(st.size) + " recomputed in " + (Date.now() - t0) + " ms (receipt: " + fmt(want) + ")");
+    let sum = 0; for (const v of st.values()) sum += v[0] * v[0] + v[1] * v[1];
+    const norm = need(rec, "normalization", "num", "");
+    S(Math.abs(sum - norm) <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: normalization", "Σp = " + sum.toFixed(15));
+    const top = need(rec, "top_probabilities", "dict", ""), re = new RegExp("^[01]{" + c.n + "}$");
+    let worst = 0;
+    for (const k of Object.keys(top)) {
+      if (!re.test(k) || typeof top[k] !== "number") throw new Invalid("top_probabilities keys must be " + c.n + "-bit strings");
+      const v = st.get(parseInt(k, 2)) || [0, 0];
+      worst = Math.max(worst, Math.abs(v[0] * v[0] + v[1] * v[1] - top[k]));
+    }
+    S(worst <= 1e-9 ? "PASS" : "FAIL", "Re-simulated: top basis states", Object.keys(top).length + " recorded states, max |Δp| = " + ex(worst));
+  }
+
+  // ------------------------------------------------------------ one embedded receipt
+  // entry: { id, receipt (receipt.json text), canonical (sealed bytes as text), source (text or null) }
+  // ------------------------------------------------------------ hardware key attestation (mirrors verify.py)
+  // Android Key Attestation with no platform crypto: DER/X.509, ECDSA P-256/P-384 and RSA PKCS#1 v1.5 in BigInt,
+  // and Google's attestation roots pinned by SHA-256 of their public key.
+  const GOOGLE_ROOTS = {
+    "feb2ea7551ee316ed4bb443c8293b884dbfdea40b603ee3e4f4a897e4580fbae": "Google hardware attestation root (RSA-4096, 2022)",
+    "3ee44512a1af2beb39c889490c60ea3f82e43f5d5a5532f5ab9419f676cd07ec": "Google Key Attestation CA1 (ECDSA P-384, 2025)"
+  };
+  const APP_PACKAGE = "com.sharkbyte.studio";
+  const APP_SIGNING_CERT_SHA256 = ["a5b8cbdd30ce009befaf2b9538a7e4caacd6f2c4d0b113a29e2020b19d2f5b37"];
+  const ATTESTATION_FORMAT = "sharkbyte.android_key_attestation.v1";
+  const KEY_DESCRIPTION_OID = "1.3.6.1.4.1.11129.2.1.17";
+  const LEVELS = { 0: "Software", 1: "TrustedEnvironment", 2: "StrongBox" };
+  const BOOT = { 0: "Verified", 1: "SelfSigned", 2: "Unverified", 3: "Failed" };
+  const utf8 = s => new TextEncoder().encode(s);
+  const hex = b => Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  const eqBytes = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const bigOf = b => b.length ? BigInt("0x" + hex(b)) : 0n;
+  function bytesOf(n, len) { let h = n.toString(16); if (h.length > 2 * len) throw new Invalid("integer too large"); h = h.padStart(2 * len, "0"); const o = new Uint8Array(len); for (let i = 0; i < len; i++) o[i] = parseInt(h.substr(2 * i, 2), 16); return o; }
+  function b64(s) {
+    if (typeof s !== "string" || s.length % 4 || !/^[A-Za-z0-9+/]*={0,2}$/.test(s)) throw new Invalid("attestation.json: invalid base64");
+    const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", out = [];
+    for (let i = 0; i < s.length; i += 4) {
+      const c = [0, 1, 2, 3].map(j => s[i + j] === "=" ? 0 : A.indexOf(s[i + j]));
+      const v = (c[0] << 18) | (c[1] << 12) | (c[2] << 6) | c[3];
+      out.push((v >> 16) & 255); if (s[i + 2] !== "=") out.push((v >> 8) & 255); if (s[i + 3] !== "=") out.push(v & 255);
+    }
+    return new Uint8Array(out);
+  }
+  function sha256Bytes(msg) {
+    const len = msg.length, total = ((len + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(total - 8, Math.floor(len / 0x20000000)); dv.setUint32(total - 4, (len << 3) >>> 0);
+    const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W = new Uint32Array(64), rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < total; off += 64) {
+      for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+      for (let i = 16; i < 64; i++) { const a = W[i - 15], b = W[i - 2]; W[i] = (W[i - 16] + (rotr(a, 7) ^ rotr(a, 18) ^ (a >>> 3)) + W[i - 7] + (rotr(b, 17) ^ rotr(b, 19) ^ (b >>> 10))) >>> 0; }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+        const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    const o = new Uint8Array(32); const ov = new DataView(o.buffer); H.forEach((x, i) => ov.setUint32(4 * i, x)); return o;
+  }
+  // SHA-384 / SHA-512 (FIPS 180-4) in BigInt: only certificates are hashed with them, so speed does not matter.
+  const K512 = ["428a2f98d728ae22","7137449123ef65cd","b5c0fbcfec4d3b2f","e9b5dba58189dbbc","3956c25bf348b538","59f111f1b605d019","923f82a4af194f9b","ab1c5ed5da6d8118","d807aa98a3030242","12835b0145706fbe","243185be4ee4b28c","550c7dc3d5ffb4e2","72be5d74f27b896f","80deb1fe3b1696b1","9bdc06a725c71235","c19bf174cf692694","e49b69c19ef14ad2","efbe4786384f25e3","0fc19dc68b8cd5b5","240ca1cc77ac9c65","2de92c6f592b0275","4a7484aa6ea6e483","5cb0a9dcbd41fbd4","76f988da831153b5","983e5152ee66dfab","a831c66d2db43210","b00327c898fb213f","bf597fc7beef0ee4","c6e00bf33da88fc2","d5a79147930aa725","06ca6351e003826f","142929670a0e6e70","27b70a8546d22ffc","2e1b21385c26c926","4d2c6dfc5ac42aed","53380d139d95b3df","650a73548baf63de","766a0abb3c77b2a8","81c2c92e47edaee6","92722c851482353b","a2bfe8a14cf10364","a81a664bbc423001","c24b8b70d0f89791","c76c51a30654be30","d192e819d6ef5218","d69906245565a910","f40e35855771202a","106aa07032bbd1b8","19a4c116b8d2d0c8","1e376c085141ab53","2748774cdf8eeb99","34b0bcb5e19b48a8","391c0cb3c5c95a63","4ed8aa4ae3418acb","5b9cca4f7763e373","682e6ff3d6b2b8a3","748f82ee5defb2fc","78a5636f43172f60","84c87814a1f0ab72","8cc702081a6439ec","90befffa23631e28","a4506cebde82bde9","bef9a3f7b2c67915","c67178f2e372532b","ca273eceea26619c","d186b8c721c0c207","eada7dd6cde0eb1e","f57d4f7fee6ed178","06f067aa72176fba","0a637dc5a2c898a6","113f9804bef90dae","1b710b35131c471b","28db77f523047d84","32caab7b40c72493","3c9ebe0a15c9bebc","431d67c49c100d4c","4cc5d4becb3e42b6","597f299cfc657e2a","5fcb6fab3ad6faec","6c44198c4a475817"].map(x => BigInt("0x" + x));
+  function sha512Family(msg, iv, outLen) {
+    const M = (1n << 64n) - 1n, rotr = (x, n) => ((x >> n) | (x << (64n - n))) & M;
+    const len = msg.length, total = Math.ceil((len + 17) / 128) * 128;
+    const buf = new Uint8Array(total); buf.set(msg); buf[len] = 0x80;
+    const bitLen = BigInt(len) * 8n; for (let i = 0; i < 16; i++) buf[total - 1 - i] = Number((bitLen >> BigInt(8 * i)) & 255n);
+    const H = iv.map(x => BigInt("0x" + x)), W = new Array(80);
+    for (let off = 0; off < total; off += 128) {
+      for (let i = 0; i < 16; i++) W[i] = bigOf(buf.subarray(off + 8 * i, off + 8 * i + 8));
+      for (let i = 16; i < 80; i++) {
+        const a = W[i - 15], b = W[i - 2];
+        W[i] = (W[i - 16] + (rotr(a, 1n) ^ rotr(a, 8n) ^ (a >> 7n)) + W[i - 7] + (rotr(b, 19n) ^ rotr(b, 61n) ^ (b >> 6n))) & M;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 80; i++) {
+        const t1 = (h + (rotr(e, 14n) ^ rotr(e, 18n) ^ rotr(e, 41n)) + ((e & f) ^ (~e & M & g)) + K512[i] + W[i]) & M;
+        const t2 = ((rotr(a, 28n) ^ rotr(a, 34n) ^ rotr(a, 39n)) + ((a & b) ^ (a & c) ^ (b & c))) & M;
+        h = g; g = f; f = e; e = (d + t1) & M; d = c; c = b; b = a; a = (t1 + t2) & M;
+      }
+      [a, b, c, d, e, f, g, h].forEach((x, i) => { H[i] = (H[i] + x) & M; });
+    }
+    const out = new Uint8Array(64); H.forEach((x, i) => out.set(bytesOf(x, 8), 8 * i)); return out.slice(0, outLen);
+  }
+  const HASH = {
+    sha256: m => sha256Bytes(m),
+    sha384: m => sha512Family(m, ["cbbb9d5dc1059ed8","629a292a367cd507","9159015a3070dd17","152fecd8f70e5939","67332667ffc00b31","8eb44a8768581511","db0c2e0d64f98fa7","47b5481dbefa4fa4"], 48),
+    sha512: m => sha512Family(m, ["6a09e667f3bcc908","bb67ae8584caa73b","3c6ef372fe94f82b","a54ff53a5f1d36f1","510e527fade682d1","9b05688c2b3e6c1f","1f83d9abfb41bd6b","5be0cd19137e2179"], 64)
+  };
+
+  function derOne(d, pos) {
+    const start = pos;
+    if (pos + 2 > d.length) throw new Invalid("DER: truncated");
+    const b = d[pos++]; const cls = b >> 6, cons = !!(b & 0x20); let num = b & 0x1f;
+    if (num === 0x1f) { num = 0; let i = 0; for (;; i++) { if (i >= 5 || pos >= d.length) throw new Invalid("DER: bad tag"); const c = d[pos++]; num = num * 128 + (c & 0x7f); if (!(c & 0x80)) break; } }
+    if (pos >= d.length) throw new Invalid("DER: truncated length");
+    let n = d[pos++];
+    if (n & 0x80) {
+      const k = n & 0x7f;
+      if (k === 0 || k > 4 || pos + k > d.length || d[pos] === 0) throw new Invalid("DER: bad length");
+      n = 0; for (let i = 0; i < k; i++) n = n * 256 + d[pos++];
+      if (n < 0x80) throw new Invalid("DER: non-minimal length");
+    }
+    const end = pos + n; if (end > d.length) throw new Invalid("DER: element runs past its container");
+    return [{ cls, cons, num, body: d.subarray(pos, end), raw: d.subarray(start, end) }, end];
+  }
+  function derAll(d) { const out = []; let p = 0; while (p < d.length) { const [e, q] = derOne(d, p); out.push(e); p = q; } return out; }
+  function derExact(d) { const [e, end] = derOne(d, 0); if (end !== d.length) throw new Invalid("DER: trailing bytes"); return e; }
+  const kids = e => { if (!e.cons) throw new Invalid("DER: expected a constructed element"); return derAll(e.body); };
+  function derInt(e) {
+    if (e.cls !== 0 || (e.num !== 2 && e.num !== 10) || !e.body.length) throw new Invalid("DER: expected INTEGER");
+    let v = bigOf(e.body); if (e.body[0] & 0x80) v -= 1n << BigInt(8 * e.body.length); return v;
+  }
+  function derOid(e) {
+    if (e.cls !== 0 || e.num !== 6 || !e.body.length) throw new Invalid("DER: expected OBJECT IDENTIFIER");
+    const parts = []; let v = 0;
+    for (const b of e.body) { v = v * 128 + (b & 0x7f); if (!(b & 0x80)) { parts.push(v); v = 0; } }
+    const first = parts[0] < 40 ? 0 : parts[0] < 80 ? 1 : 2;
+    return [first, parts[0] - 40 * first].concat(parts.slice(1)).join(".");
+  }
+  function derBits(e) { if (e.cls !== 0 || e.num !== 3 || !e.body.length || e.body[0] !== 0) throw new Invalid("DER: expected BIT STRING with no unused bits"); return e.body.subarray(1); }
+  function derOctets(e) { if (e.cls !== 0 || e.num !== 4) throw new Invalid("DER: expected OCTET STRING"); return e.body; }
+  function derTime(e) {   // as YYYYMMDDHHMMSS, comparable as a string
+    let s = String.fromCharCode.apply(null, e.body);
+    if (e.num === 23 && /^\d{12}Z$/.test(s)) s = (Number(s.slice(0, 2)) >= 50 ? "19" : "20") + s;
+    else if (!(e.num === 24 && /^\d{14}Z$/.test(s))) throw new Invalid("X.509: bad time " + s);
+    return s.slice(0, 14);
+  }
+  function parseCert(der) {
+    const cert = kids(derExact(der)); if (cert.length !== 3) throw new Invalid("X.509: certificate must have 3 parts");
+    const tbs = kids(cert[0]); const i = tbs.length && tbs[0].cls === 2 && tbs[0].num === 0 ? 1 : 0;
+    const validity = kids(tbs[i + 3]), spki = tbs[i + 5], alg = kids(kids(spki)[0]), keyOid = derOid(alg[0]), pub = derBits(kids(spki)[1]);
+    let key;
+    if (keyOid === "1.2.840.10045.2.1") key = { kind: "ec", curve: derOid(alg[1]), pub };
+    else if (keyOid === "1.2.840.113549.1.1.1") { const ne = kids(derExact(pub)); key = { kind: "rsa", n: derInt(ne[0]), e: derInt(ne[1]) }; }
+    else key = { kind: "unsupported", oid: keyOid };
+    const ext = {};
+    for (const t of tbs.slice(i + 6)) if (t.cls === 2 && t.num === 3) for (const x of kids(derExact(t.body))) {
+      const p = kids(x), id = derOid(p[0]); if (ext[id]) throw new Invalid("X.509: extension " + id + " repeated"); ext[id] = derOctets(p[p.length - 1]);
+    }
+    return { tbs: cert[0].raw, sigAlg: derOid(kids(cert[1])[0]), sig: derBits(cert[2]), serial: derInt(tbs[i]),
+      issuer: hex(tbs[i + 2].raw), subject: hex(tbs[i + 4].raw), notBefore: derTime(validity[0]), notAfter: derTime(validity[1]),
+      key, spki: spki.raw, ext };
+  }
+  const CURVES = {
+    "1.2.840.10045.3.1.7": { name: "P-256", p: 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn, a: -3n,
+      b: 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn,
+      gx: 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, gy: 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n,
+      n: 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n },
+    "1.3.132.0.34": { name: "P-384", p: 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffffn, a: -3n,
+      b: 0xb3312fa7e23ee7e4988e056be3f82d19181d9c6efe8141120314088f5013875ac656398d8a2ed19d2a85c8edd3ec2aefn,
+      gx: 0xaa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7n,
+      gy: 0x3617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5fn,
+      n: 0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973n }
+  };
+  const SIG_ALGS = { "1.2.840.10045.4.3.2": ["ec", "sha256"], "1.2.840.10045.4.3.3": ["ec", "sha384"], "1.2.840.10045.4.3.4": ["ec", "sha512"],
+    "1.2.840.113549.1.1.11": ["rsa", "sha256"], "1.2.840.113549.1.1.12": ["rsa", "sha384"], "1.2.840.113549.1.1.13": ["rsa", "sha512"] };
+  const DIGEST_INFO = { sha256: "3031300d060960864801650304020105000420", sha384: "3041300d060960864801650304020205000430", sha512: "3051300d060960864801650304020305000440" };
+  const mod = (a, m) => { const r = a % m; return r < 0n ? r + m : r; };
+  function modPow(b, e, m) { let r = 1n; b = mod(b, m); while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  const modInv = (a, p) => modPow(a, p - 2n, p);   // p prime
+  function jDouble(P, c) {
+    const [X, Y, Z] = P, p = c.p; if (Y === 0n || Z === 0n) return [0n, 1n, 0n];
+    const S = 4n * X * Y * Y % p, M = mod(3n * X * X + c.a * modPow(Z, 4n, p), p), X2 = mod(M * M - 2n * S, p);
+    return [X2, mod(M * (S - X2) - 8n * modPow(Y, 4n, p), p), 2n * Y * Z % p];
+  }
+  function jAdd(P, Q, c) {
+    const p = c.p; if (P[2] === 0n) return Q; if (Q[2] === 0n) return P;
+    const Z1s = P[2] * P[2] % p, Z2s = Q[2] * Q[2] % p, U1 = P[0] * Z2s % p, U2 = Q[0] * Z1s % p;
+    const S1 = P[1] * Z2s % p * Q[2] % p, S2 = Q[1] * Z1s % p * P[2] % p;
+    if (U1 === U2) return S1 === S2 ? jDouble(P, c) : [0n, 1n, 0n];
+    const H = mod(U2 - U1, p), R = mod(S2 - S1, p), H2 = H * H % p, H3 = H * H2 % p, U1H2 = U1 * H2 % p;
+    const X3 = mod(R * R - H3 - 2n * U1H2, p);
+    return [X3, mod(R * (U1H2 - X3) - S1 * H3, p), H * P[2] % p * Q[2] % p];
+  }
+  function ecPoint(c, d) {
+    const size = (c.p.toString(2).length + 7) >> 3; let x, y;
+    if (d.length === 2 * size + 1 && d[0] === 4) { x = bigOf(d.subarray(1, 1 + size)); y = bigOf(d.subarray(1 + size)); }
+    else if (d.length === size + 1 && (d[0] === 2 || d[0] === 3)) {
+      x = bigOf(d.subarray(1)); y = modPow(mod(x * x * x + c.a * x + c.b, c.p), (c.p + 1n) / 4n, c.p);
+      if (Number(y & 1n) !== d[0] - 2) y = c.p - y;
+    } else throw new Invalid("ECDSA: bad public key encoding");
+    if (x >= c.p || y >= c.p || mod(y * y - (x * x * x + c.a * x + c.b), c.p) !== 0n) throw new Invalid("ECDSA: public key is not on " + c.name);
+    return [x, y, 1n];
+  }
+  function ecdsaVerify(c, pub, digest, sigDer) {
+    const parts = kids(derExact(sigDer)); if (parts.length !== 2) return false;
+    const r = derInt(parts[0]), s = derInt(parts[1]); if (!(r > 0n && r < c.n && s > 0n && s < c.n)) return false;
+    let e = bigOf(digest); const nb = c.n.toString(2).length; if (digest.length * 8 > nb) e >>= BigInt(digest.length * 8 - nb);
+    const w = modInv(s, c.n), u1 = e * w % c.n, u2 = r * w % c.n;
+    const G = [c.gx, c.gy, 1n], Q = ecPoint(c, pub), GQ = jAdd(G, Q, c), tbl = [null, G, Q, GQ];
+    let R = [0n, 1n, 0n];
+    for (let i = Math.max(u1.toString(2).length, u2.toString(2).length) - 1; i >= 0; i--) {
+      R = jDouble(R, c); const bi = BigInt(i), bit = Number((u1 >> bi) & 1n) | (Number((u2 >> bi) & 1n) << 1);
+      if (bit) R = jAdd(R, tbl[bit], c);
+    }
+    if (R[2] === 0n) return false;
+    return R[0] * modInv(R[2] * R[2] % c.p, c.p) % c.p % c.n === r;
+  }
+  function rsaVerify(key, hname, digest, sig) {
+    const k = (key.n.toString(2).length + 7) >> 3;
+    if (sig.length !== k || key.n.toString(2).length < 2048) return false;
+    const s = bigOf(sig); if (s >= key.n) return false;
+    const t = DIGEST_INFO[hname] + hex(digest);
+    return hex(bytesOf(modPow(s, key.e, key.n), k)) === "0001" + "ff".repeat(k - 3 - t.length / 2) + "00" + t;
+  }
+  function signatureOk(key, algOid, msg, sig) {
+    const a = SIG_ALGS[algOid]; if (!a) throw new Invalid("unsupported signature algorithm " + algOid);
+    const digest = HASH[a[1]](msg);
+    if (a[0] === "ec" && key.kind === "ec") { if (!CURVES[key.curve]) throw new Invalid("unsupported curve " + key.curve); return ecdsaVerify(CURVES[key.curve], key.pub, digest, sig); }
+    if (a[0] === "rsa" && key.kind === "rsa") return rsaVerify(key, a[1], digest, sig);
+    throw new Invalid("signature algorithm " + algOid + " does not match a " + key.kind + " key");
+  }
+  function authList(e) {
+    const out = {};
+    for (const it of kids(e)) { if (it.cls !== 2 || !it.cons) throw new Invalid("KeyDescription: malformed authorization list"); if (out[it.num]) throw new Invalid("KeyDescription: tag " + it.num + " repeated"); out[it.num] = derExact(it.body); }
+    return out;
+  }
+  // Returns "google", "weak", "fail" or null (no attestation), adding provenance checks through P.
+  function verifyAttestation(P, entry, rec, record, roots) {
+    if (entry.attestation === null || entry.attestation === undefined) return null;
+    try {
+      if (typeof entry.attestation !== "string") throw new Invalid("attestation must be text");
+      const att = strictParse(entry.attestation, "attestation.json");
+      if (!isObj(att)) throw new Invalid("attestation.json must be an object");
+      exactKeys(att, ["format", "record_sha256", "signed_file", "signature_algorithm", "signature_der_base64", "strongbox_requested", "certificate_chain_der_base64"], [], "attestation.");
+      if (att.format !== ATTESTATION_FORMAT || att.signed_file !== "receipt.canonical.json" || att.signature_algorithm !== "SHA256withECDSA") throw new Invalid("attestation.json: unknown format, signed file or algorithm");
+      if (att.record_sha256 !== record) throw new Invalid("attestation.json names a different record_sha256");
+      const chainB64 = need(att, "certificate_chain_der_base64", "list", "attestation.");
+      if (chainB64.length < 2 || chainB64.length > 10) throw new Invalid("attestation.json: the certificate chain must hold 2 to 10 certificates");
+      const certs = chainB64.map(b => parseCert(b64(b))), sig = b64(need(att, "signature_der_base64", "str", "attestation."));
+      for (let k = 0; k < certs.length - 1; k++) {
+        if (certs[k].issuer !== certs[k + 1].subject) throw new Invalid("certificate " + k + " is not issued by certificate " + (k + 1));
+        if (!signatureOk(certs[k + 1].key, certs[k].sigAlg, certs[k].tbs, certs[k].sig)) throw new Invalid("certificate " + k + ": signature by certificate " + (k + 1) + " does not verify");
+      }
+      const root = certs[certs.length - 1], rootId = hex(sha256Bytes(root.spki));
+      if (!Object.prototype.hasOwnProperty.call(roots, rootId)) throw new Invalid("the chain ends at a root that is not a pinned attestation root (public key " + rootId.slice(0, 16) + "...)");
+      if (root.issuer !== root.subject || !signatureOk(root.key, root.sigAlg, root.tbs, root.sig)) throw new Invalid("the root certificate is not validly self-signed");
+      if (!validTimestamp(rec.timestamp_utc)) throw new Invalid("the receipt has no valid timestamp to check certificate validity against");
+      const when = rec.timestamp_utc.replace(/[-:TZ]/g, "");
+      certs.slice(1).forEach((c, k) => { if (!(c.notBefore <= when && when <= c.notAfter)) throw new Invalid("certificate " + (k + 1) + " was not valid at the receipt's time " + rec.timestamp_utc); });
+      P("PASS", "attestation chain", certs.length + " certificates, each signature verified here, ending at " + roots[rootId] + "; issuing certificates valid at the receipt's time");
+      const leaf = certs[0];
+      if (!leaf.ext[KEY_DESCRIPTION_OID]) throw new Invalid("the leaf certificate has no key attestation extension");
+      if (certs.slice(1).some(c => c.ext[KEY_DESCRIPTION_OID])) throw new Invalid("a certificate above the leaf carries a key attestation extension");
+      const kd = kids(derExact(leaf.ext[KEY_DESCRIPTION_OID])); if (kd.length < 8) throw new Invalid("KeyDescription: too few fields");
+      const level = Number(derInt(kd[1])), sw = authList(kd[6]), hw = authList(kd[7]);
+      if (hex(derOctets(kd[4])) !== record) throw new Invalid("the attestation challenge is not this receipt's record_sha256");
+      if ((level !== 1 && level !== 2) || Number(derInt(kd[3])) !== level) throw new Invalid("the key is not attested by secure hardware (level " + (LEVELS[level] || level) + ")");
+      if (!hw[702] || derInt(hw[702]) !== 0n) throw new Invalid("the key was not generated inside the secure hardware (origin is not GENERATED)");
+      if (!hw[2] || derInt(hw[2]) !== 3n) throw new Invalid("the attested key is not an EC key");
+      if (leaf.key.kind !== "ec" || leaf.key.curve !== "1.2.840.10045.3.1.7") throw new Invalid("the attested key is not P-256");
+      if (!ecdsaVerify(CURVES[leaf.key.curve], leaf.key.pub, sha256Bytes(utf8(entry.canonical)), sig)) throw new Invalid("the signature over receipt.canonical.json does not verify with the attested key");
+      P("PASS", "hardware-attested signature", "the attested key signed receipt.canonical.json (verified here); the key was generated inside " + LEVELS[level] + " for exactly this receipt (attestation challenge = record_sha256)");
+      const weak = [], app = sw[709] || hw[709];
+      if (!app) throw new Invalid("the attestation does not name the app");
+      const ai = kids(derExact(derOctets(app))); if (ai.length !== 2) throw new Invalid("attestationApplicationId: expected package infos and signature digests");
+      const names = Array.from(new Set(kids(ai[0]).map(x => String.fromCharCode.apply(null, derOctets(kids(x)[0]))))).sort();
+      const digests = Array.from(new Set(kids(ai[1]).map(x => hex(derOctets(x)))));
+      if (names.length !== 1 || names[0] !== APP_PACKAGE) throw new Invalid("the attested app is " + (names.join(", ") || "unnamed") + ", not " + APP_PACKAGE);
+      if (digests.length === 1 && APP_SIGNING_CERT_SHA256.indexOf(digests[0]) >= 0) P("PASS", "attested app", APP_PACKAGE + ", signed with the SharkByte Studio signing certificate " + digests[0].slice(0, 16) + "...");
+      else { weak.push("signer"); P("WARN", "attested app", APP_PACKAGE + ", but signed with certificate(s) " + digests.map(d => d.slice(0, 16) + "...").join(", ") + ", not the known SharkByte Studio signing certificate: a different build of the app"); }
+      if (hw[704]) {
+        const rot = kids(hw[704]), locked = rot[1].body.length === 1 && rot[1].body[0] === 0xff, state = BOOT[Number(derInt(rot[2]))] || "unknown";
+        if (locked && state === "Verified") P("PASS", "device boot state", "bootloader locked, verified boot state Verified (attested by " + LEVELS[level] + ")");
+        else { weak.push("boot"); P("WARN", "device boot state", "bootloader " + (locked ? "locked" : "UNLOCKED") + ", verified boot state " + state + ": the operating system that reported the app identity is not verified"); }
+      } else { weak.push("rot"); P("WARN", "device boot state", "the attestation carries no root of trust"); }
+      return weak.length ? "weak" : "google";
+    } catch (e) {
+      P("FAIL", "attestation", (e instanceof Invalid ? "" : "malformed attestation: " + (e && e.name ? e.name + ": " : "")) + String(e && e.message || e));
+      return "fail";
+    }
+  }
+  function verifyEntry(entry, opts) {
+    opts = opts || {};
+    const checks = [], out = { id: entry.id, checks, rec: null, view: null, scale: null, attested: null };
+    const add = (category, status, name, detail) => checks.push({ category, status, name, detail: detail || "" });
+    try {
+      const rec = strictParse(entry.receipt, "receipt.json");
+      if (!isObj(rec)) throw new Invalid("receipt.json must be an object");
+      out.rec = rec;
+      const canon = strictParse(entry.canonical, "receipt.canonical.json");
+      const record = need(rec, "record_sha256", "hex", "");
+      const digest = sha256Hex(entry.canonical);
+      if (digest !== record) { add("integrity", "FAIL", "Seal", "SHA-256 of the sealed bytes is " + digest.slice(0, 16) + "…, receipt says " + record.slice(0, 16) + "…"); return out; }
+      const body = Object.assign({}, rec); delete body.record_sha256;
+      if (!isObj(canon) || Object.prototype.hasOwnProperty.call(canon, "record_sha256") || !sameJson(canon, body)) {
+        add("integrity", "FAIL", "Seal", "receipt.json says something other than the sealed canonical bytes"); return out;
+      }
+      add("integrity", "PASS", "Seal", "SHA-256(canonical bytes) = record_sha256 = " + record.slice(0, 16) + "…. Unkeyed: shows the receipt was not edited without resealing, nothing more");
+      out.attested = verifyAttestation((st, name, detail) => add("provenance", st, name, detail), entry, rec, record,
+        Object.assign({}, GOOGLE_ROOTS, opts.testRoots || {}));
+      const S = (st, name, detail) => add("state", st, name, detail);
+      if (Object.prototype.hasOwnProperty.call(rec, "source_sha256")) {
+        need(rec, "source_sha256", "hex", "");
+        if (typeof entry.source !== "string" || sha256Hex(entry.source) !== rec.source_sha256) { S("FAIL", "Source hash", "source.sb missing or does not match source_sha256"); return out; }
+        S("PASS", "Source hash", "SHA-256(source.sb) = source_sha256");
+      }
+      const schema = need(rec, "schema", "str", "");
+      if (schema === "sharkbyte.scale.v1" || schema === "sharkbyte.scale.v2") {
+        const ctx = verifyScale(add, rec, entry.source, opts);
+        out.scale = ctx;
+        if (ctx) {
+          out.view = { hero: fmt(ctx.N), heroSub: "amplitudes of a 40-qubit register, recomputed here from the source",
+            eq: ctx.comps.map(c => c.support.length).filter(s => s > 1).sort((a, b) => b - a).join(" × ") + " = " + fmt(ctx.N) };
+          if (opts.brute) { const b = bruteForceScale(ctx, Math.min(opts.bruteMax || BRUTE_MAX, 1 << 22)); add("state", b.status, "Brute force: full register", b.detail); }
+          else if (ctx.N <= BRUTE_MAX) out.bruteAvailable = true;
+        }
+      } else if (schema === "sharkbyte.quantum.v1") { const v = verifyDense(add, rec, entry.source); if (v) out.view = v; }
+      else if (schema === "sharkbyte.frontier30.v1") {
+        if (opts.frontier || entry.forceFrontier) verifyFrontier(add, rec, entry.source);
+        else { S("SKIP", "Re-simulation", "tap “Re-simulate” to recompute this circuit here (bounded to " + fmt(SPARSE_CAP) + " amplitudes)"); out.frontierAvailable = true; }
+      }
+      else if (schema === "sharkbyte.run.v1" || schema === "sharkbyte.hybrid.v1") S("SKIP", "Re-execution", "no second SharkVM in this page: only the seal and source hash are checked");
+      else if (schema.indexOf("lucid") >= 0) S("SKIP", "Re-integration", "the ODE is not re-integrated here: only the seal is checked");
+      else S("FAIL", "Schema", "unknown receipt schema '" + schema + "'");
+    } catch (e) {
+      add("state", "FAIL", "Receipt rejected", (e instanceof Invalid ? "" : (e && e.name ? e.name + ": " : "")) + String(e && e.message || e));
+    }
+    return out;
+  }
+  function provenanceVerdict(all, results) {
+    if (all.some(c => c.category === "provenance" && c.status === "FAIL")) return "FAIL";
+    const states = results.map(r => r.attested), good = states.filter(v => v === "google").length, weak = states.filter(v => v === "weak").length;
+    if (!states.length || good + weak === 0) return "NOT ESTABLISHED";
+    return (weak ? "ATTESTED SIGNER WITH WARNINGS" : "HARDWARE-ATTESTED SIGNER") + " (" + (good + weak) + " of " + states.length + " receipts)";
+  }
+  function verdicts(all, results) {
+    const v = cat => {
+      const cs = all.filter(c => c.category === cat);
+      if (cs.some(c => c.status === "FAIL")) return "FAIL";
+      return cs.some(c => c.status === "PASS") ? "PASS" : "NOT CHECKED";
+    };
+    const perf = v("performance");
+    return { receipt_integrity: v("integrity"), state_correctness: v("state"),
+      performance_claims: perf === "FAIL" ? "INCONSISTENT" : perf === "PASS" ? "SELF-REPORTED, CONSISTENT" : "NOT CHECKED",
+      execution_provenance: provenanceVerdict(all, results || []) };
+  }
+  // data: the embedded bundle JSON as text.
+  function verifyData(text, opts) {
+    const data = strictParse(text, "embedded bundle data");
+    if (!isObj(data) || !Array.isArray(data.receipts)) throw new Invalid("embedded bundle data has no receipts list");
+    const ids = new Set(), results = [];
+    for (const r of data.receipts) {
+      if (!isObj(r) || typeof r.id !== "string" || typeof r.receipt !== "string" || typeof r.canonical !== "string") throw new Invalid("malformed receipt entry");
+      if (ids.has(r.id)) throw new Invalid("receipt " + r.id + " listed twice");
+      ids.add(r.id);
+      results.push(verifyEntry(r, opts));
+    }
+    const all = [];
+    results.forEach(r => r.checks.forEach(c => all.push(c)));
+    all.push({ category: "integrity", status: "INFO", name: "Files", detail: "this page checks the receipts embedded in it; MANIFEST.sha256 and the files beside it are checked by verify.py or sha256sum -c" });
+    const attested = results.filter(r => r.attested === "google" || r.attested === "weak").length;
+    if (attested) all.push({ category: "provenance", status: "INFO", name: "What the attestation shows", detail: "a key generated in the phone's secure hardware, for the app named above, signed these exact receipt bytes. It does not authenticate the computation or the timings: those are as trustworthy as that app build and the device it ran on, and the signing certificate is only as safe as its key. Certificate revocation is checked by verify.py --attestation-status, not by this page" });
+    if (attested < results.length || !results.length) all.push({ category: "provenance", status: "INFO", name: "Authenticated execution", detail: "NOT ESTABLISHED for receipts without a valid attestation: every check here can be satisfied by a receipt computed without running the app" });
+    return { version: VERSION, data, results, verdicts: verdicts(all, results), failed: all.filter(c => c.status === "FAIL").length };
+  }
+  return { VERSION, Invalid, strictParse, javaDouble, sha256Hex, parseCircuit, verifyEntry, verifyData, verdicts, bruteForceScale, BRUTE_MAX,
+    parseCert, signatureOk, sha256Bytes, HASH, GOOGLE_ROOTS };
+})();
+if (typeof module !== "undefined") module.exports = SharkVerify;
+</script>
+<script>
+"use strict";
+// Rendering only: every check comes from SharkVerify (the script above), which uses no DOM.
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmtN = n => Number(n).toLocaleString("en-US");
+const VERDICT_TEXT = {
+  receipt_integrity: ["Receipt integrity", "unkeyed SHA-256: detects edits made without resealing"],
+  state_correctness: ["State correctness", "recomputed here from source.sb with this page's own simulators"],
+  performance_claims: ["Performance claims", "timings are the device's own report, checked only for arithmetic consistency"],
+  execution_provenance: ["Execution provenance", "who signed the receipt (hardware key attestation), never proof of the computation or its timings"]
+};
+function tiles(rec) {
+  const t = [], res = (rec && rec.result) || {}, put = (k, v) => { if (v !== undefined && v !== null && v !== "") t.push([k, v]); };
+  if (!rec) return t;
+  if (rec.schema === "sharkbyte.scale.v1" || rec.schema === "sharkbyte.scale.v2") {
+    put("Status", res.status);
+    if (typeof res.states_per_second === "number") put("Throughput (self-reported)", res.states_per_second >= 1e9 ? (res.states_per_second / 1e9).toFixed(2) + " G/s" : (res.states_per_second / 1e6).toFixed(0) + " M/s");
+    if (typeof res.enumerate_millis === "number") put("Enumerate (self-reported)", (res.enumerate_millis / 1000).toFixed(3) + " s");
+    put("CPU threads", res.threads); put("Gates", res.gates);
+    if (rec.producer) put("Producer", rec.producer.app + " " + rec.producer.version);
+    put("Dense vector", rec.dense_statevector_allocated === false ? "not allocated" : undefined);
+  } else if (rec.schema === "sharkbyte.quantum.v1") {
+    put("Qubits", res.qubits); put("Gates", res.gates); put("Shots", fmtN(res.shots)); put("Seed", res.seed);
+  } else if (rec.schema === "sharkbyte.frontier30.v1") {
+    put("Register", rec.qubits + " qubits"); put("Gates", rec.gates); put("Populated", fmtN(rec.final_populated_states)); put("Cap", fmtN(rec.support_cap));
+  } else if (rec.schema === "sharkbyte.run.v1") {
+    put("Instructions", fmtN(res.vm_instruction_count)); put("Step limit", fmtN(res.vm_step_limit)); put("Wall (self-reported)", res.wall_millis + " ms");
+  } else if (rec.schema === "sharkbyte.hybrid.v1") {
+    put("Qubits", rec.qubits); put("Iterations", rec.iterations);
+  }
+  put("Backend", rec.backend); put("Quantum hardware", rec.real_quantum_hardware_used === false ? "none (CPU)" : undefined);
+  return t;
+}
+const pageOpts = {};
+function render(text) {
+  const out = SharkVerify.verifyData(text, pageOpts), data = out.data;
+  const root = document.getElementById("receipts"); root.innerHTML = "";
+  const env = data.env || {}, meta = document.getElementById("meta"); meta.innerHTML = "";
+  [["lime", data.receipts.length + " receipt" + (data.receipts.length === 1 ? "" : "s")], ["", "SharkByte Studio " + (env.app_version || "")],
+   ["", env.device ? env.device + " (as reported by the device)" : ""], ["", env.android ? "Android " + env.android : ""], ["", env.cores ? env.cores + " CPU cores" : ""],
+   ["", "exported " + (env.generated_utc || "")], ["blue", "verifier " + SharkVerify.VERSION]]
+    .filter(x => String(x[1]).trim()).forEach(([c, t]) => meta.appendChild(el("span", "pill " + c, esc(t))));
+  out.results.forEach((r, idx) => {
+    const entry = data.receipts[idx], rec = r.rec, f = r.checks.filter(c => c.status === "FAIL").length;
+    const card = el("section", "card " + (f ? "fail" : "pass")), head = el("div", "head");
+    head.appendChild(el("div", "", '<div class="ws">' + esc(entry.workspace || "") + '</div><div class="title">' + esc(entry.title || entry.id) + '</div><div class="time">' +
+      esc(entry.timestamp || "") + " · " + esc(rec && rec.schema || "") + "</div>"));
+    head.appendChild(el("span", "pill " + (f ? "coral" : "lime"), f ? f + " failed" : "no check failed"));
+    card.appendChild(head);
+    if (r.view && r.view.hero) { card.appendChild(el("div", "hero", esc(r.view.hero))); card.appendChild(el("div", "hero-sub", esc(r.view.heroSub))); }
+    const g = el("div", "grid"); tiles(rec).forEach(([k, v]) => g.appendChild(el("div", k === "Backend" ? "tile wide" : "tile", '<div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + "</div>"))); card.appendChild(g);
+    if (r.view && r.view.eq) card.appendChild(el("div", "eq", esc(r.view.eq)));
+    if (r.view && r.view.bars) { const b = el("div", "bars"); r.view.bars.forEach(([k, p]) => b.appendChild(el("div", "bar", '<span>|' + esc(k) + '⟩</span><div class="track"><div class="fill" style="width:' + (p * 100).toFixed(2) + '%"></div></div><span class="pv">' + (p * 100).toFixed(3) + "%</span>"))); card.appendChild(b); }
+    const ul = el("ul", "checks");
+    r.checks.forEach(c => ul.appendChild(el("li", "", '<span class="st ' + c.status + '">' + c.status + '</span><div><div class="cn">' + esc(c.name) + ' <span class="cat">' + esc(c.category) + '</span></div><div class="cd">' + esc(c.detail) + "</div></div>")));
+    card.appendChild(ul);
+    if (r.bruteAvailable && r.scale) {
+      const btn = el("button", "run", "Brute-force all " + fmtN(r.scale.N) + " amplitudes over the full register");
+      btn.onclick = () => { btn.textContent = "Simulating…"; btn.disabled = true; setTimeout(() => {
+        const b = SharkVerify.bruteForceScale(r.scale, SharkVerify.BRUTE_MAX);
+        btn.replaceWith(el("ul", "checks", '<li><span class="st ' + b.status + '">' + b.status + '</span><div><div class="cn">Brute force: full register <span class="cat">state</span></div><div class="cd">' + esc(b.detail) + "</div></div></li>"));
+      }, 30); };
+      card.appendChild(btn);
+    }
+    if (r.frontierAvailable) {
+      const btn = el("button", "run", "Re-simulate this circuit here");
+      btn.onclick = () => { btn.textContent = "Simulating…"; setTimeout(() => { pageOpts.frontier = true; render(text); }, 30); };
+      card.appendChild(btn);
+    }
+    if (typeof entry.source === "string") { const d = el("details"); d.appendChild(el("summary", "", "Source (source.sb)")); d.appendChild(el("pre", "", esc(entry.source))); card.appendChild(d); }
+    const dj = el("details"); dj.appendChild(el("summary", "", "Receipt (receipt.json)")); dj.appendChild(el("pre", "", esc(entry.receipt))); card.appendChild(dj);
+    if (rec && typeof rec.record_sha256 === "string") {
+      const dt = el("details"); dt.appendChild(el("summary", "", "Try to tamper with it"));
+      dt.appendChild(el("div", "cd", "These are the exact bytes that were sealed. Change any character and the SHA-256 no longer matches. Because the seal has no key, anyone could also compute a new seal for edited bytes: that is why every number above is recomputed instead of trusted."));
+      const ta = el("textarea"); ta.value = entry.canonical; ta.spellcheck = false; const hv = el("div", "hash ok");
+      const upd = () => { const h = SharkVerify.sha256Hex(ta.value), ok = h === rec.record_sha256; hv.className = "hash " + (ok ? "ok" : "bad"); hv.textContent = (ok ? "✓ matches record_sha256: " : "✗ does not match. SHA-256 is now ") + h; };
+      ta.oninput = upd; upd(); dt.appendChild(ta); dt.appendChild(hv); card.appendChild(dt);
+    }
+    root.appendChild(card);
+  });
+  const v = document.getElementById("verdict"), failed = out.failed;
+  v.className = "verdict" + (failed ? " fail" : "");
+  v.innerHTML = '<div class="ring">' + (failed ? "!" : "✓") + '</div><div><div class="big">' + (failed ? failed + " check" + (failed > 1 ? "s" : "") + " failed" : "No check failed") +
+    '</div><div class="vgrid">' + Object.keys(VERDICT_TEXT).map(k => '<div class="vk">' + esc(VERDICT_TEXT[k][0]) + '</div><div class="vv ' + (out.verdicts[k] === "FAIL" || out.verdicts[k] === "INCONSISTENT" ? "bad" : out.verdicts[k] === "PASS" || /^HARDWARE-ATTESTED/.test(out.verdicts[k]) ? "ok" : "") + '">' +
+      esc(out.verdicts[k]) + '</div><div class="vd">' + esc(VERDICT_TEXT[k][1]) + "</div>").join("") + "</div></div>";
+  document.getElementById("foot").textContent = "Generated by SharkByte Studio. This page is self-contained: open it offline in any modern browser.";
+}
+setTimeout(() => {
+  try { render(document.getElementById("bundle-data").textContent); }
+  catch (e) { const v = document.getElementById("verdict"); v.className = "verdict fail"; v.innerHTML = '<div class="ring">!</div><div><div class="big">Could not read the bundle</div><div class="sub">' + esc(e.message) + "</div></div>"; }
+}, 20);
+</script>
+</body>
+</html>

@@ -703,6 +703,39 @@ class HardwareAttestation(Workspace):
                            encoding="utf-8", timeout=120)
         self.assertEqual(json.loads(p.stdout), [[True, True, False]] * len(roots), p.stderr)
 
+    def test_real_phone_attestations_pass_and_break_when_touched(self):
+        # 0.7.0-alpha bundles from the owner's phone: real Google chains, checked at the receipts' own time.
+        bundles = sorted((EVIDENCE / "v0.7.0").glob("sharkbyte-proof-*"))
+        self.assertEqual(len(bundles), 3)
+        for b in bundles:
+            for opt in ((), ("-O",), ("-OO",)):
+                code, out = run_json(b, opt=opt)
+                self.assertEqual(code, 0, (b.name, opt, failures(out)))
+                self.assertEqual(out["verdicts"]["execution_provenance"], "HARDWARE-ATTESTED SIGNER (1 of 1 receipts)")
+            if NODE:
+                p = subprocess.run([NODE, str(NODE_RUNNER), str(b / "report.html")], capture_output=True, text=True,
+                                   encoding="utf-8", timeout=300)
+                self.assertEqual(json.loads(p.stdout)["verdicts"]["execution_provenance"],
+                                 "HARDWARE-ATTESTED SIGNER (1 of 1 receipts)", b.name)
+        # Reseal the 2^20 receipt with one changed field: the old attestation no longer covers it.
+        b = self.tmp / "edited"
+        shutil.copytree(EVIDENCE / "v0.7.0/sharkbyte-proof-scale-1614c9c0", b)
+        forge.reseal_bundle(b, "scale-1614c9c0", lambda r: r["result"].update(threads=4))
+        code, out = run_json(b)
+        self.assertEqual(code, 1)
+        self.assertEqual(out["verdicts"]["execution_provenance"], "FAIL")
+        # Swap in another real receipt's attestation, renamed to this record: the challenge gives it away.
+        b = self.tmp / "swapped"
+        shutil.copytree(EVIDENCE / "v0.7.0/sharkbyte-proof-scale-1614c9c0", b)
+        other = json.loads((EVIDENCE / "v0.7.0/sharkbyte-proof-scale-7f8b2e3e/receipts/scale-7f8b2e3e/attestation.json").read_text())
+        other["record_sha256"] = json.loads((b / "receipts/scale-1614c9c0/receipt.json").read_text())["record_sha256"]
+        (b / "receipts/scale-1614c9c0/attestation.json").write_text(json.dumps(other, indent=2))
+        forge.reseal_bundle(b, "scale-1614c9c0", lambda r: None)
+        code, out = run_json(b)
+        self.assertEqual(code, 1)
+        self.assertIn("challenge is not this receipt's record_sha256",
+                      " | ".join(c["detail"] for c in out["checks"] if c["status"] == "FAIL"))
+
     def test_unattested_receipts_keep_provenance_not_established(self):
         for b in [ORIGINAL] + V060_BUNDLES:
             code, out = run_json(b)

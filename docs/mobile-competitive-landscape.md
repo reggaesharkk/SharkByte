@@ -45,4 +45,4 @@ execution provenance. Published options for stronger evidence:
 
 Even attested receipts would show which app key signed a result, not that a timing was honest:
 benchmark timings are not authenticated by signing ([arXiv:2610.01756](https://arxiv.org/pdf/2610.01756)).
-SharkByte Studio Mobile 0.7.0-alpha adds Key Attestation signing (see [`mobile/README.md`](../mobile/README.md)). It has been tested only against synthetic chains so far, not against a real phone's attestation.
+SharkByte Studio Mobile 0.7.0-alpha adds Key Attestation signing (see [`mobile/README.md`](../mobile/README.md)). The first real attestations, from one phone's TEE, verify with the app's own verifiers and with OpenSSL ([`evidence/mobile-scale-20261215/v0.7.0/`](../evidence/mobile-scale-20261215/v0.7.0/README.md)).

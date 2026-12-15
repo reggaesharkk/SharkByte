@@ -1,0 +1,90 @@
+{
+  "note": "All timing fields are self-reported by the device. The attestation shows which app build and kind of device signed each receipt; it does not authenticate the timings.",
+  "runs": [
+    {
+      "bundle": "sharkbyte-proof-sb-bb461da5",
+      "uploaded_zip_sha256": "472473f8e94f07df8a4dc5249b8ef67d9a861728385f79be6e7ca907b276fcee",
+      "record_sha256": "eebde97516c215db5d881df1cfbd73f81762cbeedde51d8412f640cdc9f78674",
+      "schema": "sharkbyte.frontier30.v1",
+      "timestamp_utc": "2026-12-15T10:53:26Z",
+      "device_reported": {
+        "app_version": "0.7.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:55:04Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      }
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-1614c9c0",
+      "uploaded_zip_sha256": "4371da794491ccdf215e2b55f06519f3a99d1353346041638acb27392986dbb5",
+      "record_sha256": "1614c9c04d55ce844417df59619088b59dcb8adc807584e9a54dd183d71f2eb7",
+      "schema": "sharkbyte.scale.v2",
+      "timestamp_utc": "2026-12-15T10:55:47Z",
+      "device_reported": {
+        "app_version": "0.7.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:55:53Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      },
+      "amplitudes": 1048576,
+      "threads": 8,
+      "enumerate_millis": 4.220615,
+      "total_millis": 807.333231,
+      "states_per_second": 248441518.59385425,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 256,
+        "outer_count": 4096
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "PASS",
+        "states": 1048576,
+        "max_amplitude_delta": 4.599880250050122e-19,
+        "millis": 801.275461
+      }
+    },
+    {
+      "bundle": "sharkbyte-proof-scale-7f8b2e3e",
+      "uploaded_zip_sha256": "5d20c4a658d23f292d30a8e9d08b7323f1a7f4a09259fffc6078a641ae03d8f0",
+      "record_sha256": "7f8b2e3e9760f9cf12f0243c737ff95eeec1c2c328bb28ce3a1b8a0d0f190825",
+      "schema": "sharkbyte.scale.v2",
+      "timestamp_utc": "2026-12-15T10:54:33Z",
+      "device_reported": {
+        "app_version": "0.7.0-alpha",
+        "device": "motorola edge 60 fusion",
+        "android": "17",
+        "cores": 8,
+        "generated_utc": "2026-12-15T10:55:05Z"
+      },
+      "attestation": {
+        "chain_length": 5,
+        "strongbox_requested": false
+      },
+      "amplitudes": 17179869184,
+      "threads": 8,
+      "enumerate_millis": 22832.513309,
+      "total_millis": 22834.853001,
+      "states_per_second": 752430052.3336661,
+      "partition": {
+        "chunks": 256,
+        "inner_size": 4096,
+        "outer_count": 4194304
+      },
+      "cross_check": {
+        "method": "brute_force_sparse_evolution_full_register",
+        "note": "Skipped: brute-force sparse cross-check runs up to 2^20 states on a phone."
+      }
+    }
+  ]
+}

@@ -45,7 +45,9 @@ What it does not show:
 - anything beyond the app's own report of the app identity on an unlocked device (reported as a warning).
 
 The synthetic chains in `tools/mobile_attestation_fixture.py` use a TEST root and only exercise the
-verifiers; no real-device attestation has been checked in this repository yet.
+verifiers. Real attestations from the owner's phone (TEE, chained to Google's Key Attestation CA1 root and
+cross-checked with OpenSSL) are in
+[`evidence/mobile-scale-20261215/v0.7.0/`](../evidence/mobile-scale-20261215/v0.7.0/README.md).
 
 ## Scale Lab scope
 

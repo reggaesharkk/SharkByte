@@ -1,0 +1,23 @@
+{
+  "schema": "sharkbyte.proof_bundle.v1",
+  "env": {
+    "app_version": "0.7.0-alpha",
+    "device": "motorola edge 60 fusion",
+    "android": "17",
+    "cores": 8,
+    "generated_utc": "2026-12-15T10:55:53Z"
+  },
+  "receipts": [
+    {
+      "id": "scale-1614c9c0",
+      "dir": "receipts\/scale-1614c9c0\/",
+      "title": "2^20 · 1,048,576 states",
+      "workspace": "Scale Lab",
+      "timestamp_utc": "2026-12-15T10:55:47Z",
+      "schema": "sharkbyte.scale.v2",
+      "record_sha256": "1614c9c04d55ce844417df59619088b59dcb8adc807584e9a54dd183d71f2eb7",
+      "has_source": true,
+      "has_attestation": true
+    }
+  ]
+}
