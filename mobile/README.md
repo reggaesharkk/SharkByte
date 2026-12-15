@@ -30,5 +30,21 @@ mean a dense 2^40 simulation, and this method does not apply to general circuits
 ## Receipts and proof bundles
 
 Each run produces a receipt sealed with an unkeyed SHA-256. A proof bundle (Receipts → Download) holds
-the receipt, its source, `verify.py` and an offline `report.html`. See
-`evidence/mobile-scale-20261215/README.md` for what these verifiers do and do not establish.
+the receipts, their sources, `verify.py` and an offline `report.html`. Both verifiers recompute the
+Scale Lab state from `source.sb` instead of trusting receipt fields. They report four separate verdicts:
+
+- receipt integrity: unkeyed, so it only detects edits made without resealing;
+- state correctness: recomputed independently;
+- performance claims: self-reported by the device, checked only for consistency;
+- execution provenance: never established.
+
+From 0.6.0-alpha, Scale Lab receipts use schema `sharkbyte.scale.v2`, which adds an enumeration
+fingerprint over every signed complex amplitude and the work partition. See
+[`evidence/mobile-scale-20261215/README.md`](../evidence/mobile-scale-20261215/README.md) for the 2^34
+phone receipt and the forgeries the 0.5.0 verifiers accepted.
+
+```bash
+python3 app/src/main/assets/proof/verify.py --bundle PATH/TO/UNZIPPED/BUNDLE [--brute] [--json]
+node ../../tools/mobile_report_verify.js PATH/TO/UNZIPPED/BUNDLE/report.html
+python -m unittest tests.test_mobile_proof_verifier   # from the repository root
+```

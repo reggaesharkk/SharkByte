@@ -1,0 +1,79 @@
+# SharkByte Studio Mobile: 2^34 Scale Lab receipt and hostile verification (2026-12-15)
+
+The owner ran Scale Lab's largest workload in SharkByte Studio Mobile 0.5.0-alpha and exported a proof
+bundle. Hostile testing then showed that the verifiers shipped in that bundle accepted forged receipts.
+This folder keeps the original bundle unchanged, the forgeries, and the results of the hardened
+verifiers. The four kinds of claim below are separate: passing one says nothing about the others.
+
+| Folder | Contents |
+|---|---|
+| [`original/`](original/) | the exported bundle, byte for byte (`original/bundle/`), and its [provenance note](original/PROVENANCE.md) |
+| [`hostile/`](hostile/) | 13 resealed forgeries, what each verifier did with them, and [`results.json`](hostile/results.json) |
+
+## The run
+
+- Receipt `285bdb45abc24353ba0ab150ae53e180d9194114b27a279a2138964778a699fd`, schema `sharkbyte.scale.v1`
+- Circuit: the repository's `examples/frontier_sparse_40_131072.sb` plus 17 `h` gates; 40 qubits, 66 gates
+- 17,179,869,184 = 2^34 populated amplitudes (`support_scaling_mobile_extension`: no desktop receipt exists
+  for this size)
+- Device as reported by Android in the bundle: motorola edge 60 fusion, Android 17, 8 cores
+
+## 1. State correctness: established by independent recomputation
+
+`verify.py` 2.0 and the `report.html` verifier core each rebuild the circuit from `source.sb` and check
+that it is the repository circuit plus exactly the listed `h` lines. They factor it into its 8
+independent components, simulate each one twice with different code, and recompute:
+
+- component membership and supports, 64 × 64 × 64 × 32 × 8 × 8 × 8 × 4 = 2^34;
+- every component amplitude, hashed in the app's exact format. Both verifiers reproduce the receipt's
+  `factored_state_sha256` (`befb3a40…`) bit for bit: Python on Linux and V8 (Node). Other platforms'
+  math libraries could differ in the last bit of `cos`/`sin` for the four `cp` angles. This has not
+  been tested on Windows;
+- the uniform distribution: every amplitude has probability exactly 1/N within 1e-9 relative error.
+
+This establishes that the recorded *state* is the correct state of the recorded circuit. It does not
+establish that the phone enumerated all 2^34 amplitudes: a v1 receipt has no per-amplitude evidence.
+Receipts from 0.6.0-alpha (schema `sharkbyte.scale.v2`) add an enumeration fingerprint. It is a
+phase-weighted sum over every enumerated (index, signed complex amplitude) pair, which a verifier
+recomputes as a product over components. One omitted, duplicated, misplaced or sign-flipped amplitude
+moves it by about 1/√N, far above the 1e-9 tolerance. A verifier can still only check that the reported
+sum is correct; it cannot see how the device produced it.
+
+## 2. Observed performance: self-reported, consistent
+
+The receipt reports 13.680618078 s of enumeration on 8 threads, i.e. 1.255781653 × 10^9 amplitudes/s.
+The verifiers check only that these numbers are arithmetically consistent
+(`states_per_second` = N / `enumerate_millis`, `total_millis` ≥ `enumerate_millis`, threads in range).
+Nothing here measures or authenticates them, and nothing in this folder re-runs the workload on a phone.
+The 0.6.0 loop also accumulates the fingerprint for every amplitude. In the development container
+(4 cores, JVM), 2^32 went from about 2.0 s to 3.0 s, so v2 phone timings are expected to be slower than
+this v1 receipt.
+
+## 3. Receipt integrity: unkeyed
+
+`record_sha256` is the SHA-256 of the canonical receipt bytes, and `MANIFEST.sha256` lists every file.
+Both match (`cd original/bundle && sha256sum -c MANIFEST.sha256`). Because no key is involved, anyone can
+edit a receipt and compute a new seal and manifest. All 13 forgeries in `hostile/` carry valid seals.
+Integrity only shows that a file was not edited *without* resealing.
+
+## 4. Execution provenance: not established
+
+There is no signature, no hardware attestation and no trusted clock. A receipt computed off the phone,
+with any device name in `bundle.json`, passes every check above. SHA-256 is not proof of execution.
+
+## The verifiers
+
+| Verifier | Where | Status |
+|---|---|---|
+| `verify.py` 2.0 | `mobile/android/app/src/main/assets/proof/verify.py` (shipped in 0.6.0 bundles) | rejects all 13 forgeries; runs under `python`, `-O`, `-OO` |
+| `report.html` core 2.0 | `<script id="sharkbyte-verifier-core">` in `mobile/android/app/src/main/assets/proof/report.html` | rejects all 13; run it headless with `node tools/mobile_report_verify.js PAGE.html` |
+| 0.5.0 `verify.py` / `report.html` | `original/bundle/` | kept for the record only: they accept forgeries (see `hostile/README.md`) |
+
+Brute-force full-register simulation is admitted only from the support recomputed from the source
+(default 2^20, hard limit 2^22), never from a count written in the receipt.
+
+```bash
+python3 mobile/android/app/src/main/assets/proof/verify.py --bundle evidence/mobile-scale-20261215/original/bundle
+python3 -OO mobile/android/app/src/main/assets/proof/verify.py --bundle evidence/mobile-scale-20261215/original/bundle --json
+python3 -m unittest tests.test_mobile_proof_verifier -v
+```
